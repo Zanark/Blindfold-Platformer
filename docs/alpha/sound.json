@@ -1,0 +1,194 @@
+{
+  "id": "BP13-SOUND-1",
+  "status": "Design only. Original score and effects brief for the isolated alpha; no recordings, playback tests, rights clearance or listener results.",
+  "sources": {
+    "calls": "sound-calls.jsonl: join id to route.jsonl, layouts.jsonl, staging.jsonl and witnesses.jsonl. Each cues list is a palette, not a playlist. Include alternate routes and misses; never play every entry at load.",
+    "authority": "Use the resolved verdict in rules.json and the clear, settings and interruption contract in progress.json. Milo walks automatically after TAKE or GO. The friend moves boxes, never the child. No audio event starts, delays or changes play.",
+    "research": "docs\\research\\audio.json (BP12-AUDIO), report.json D10-D11 and topics\\MUS.jsonl, SFX.jsonl, ADP.jsonl under docs\\research. Follow route.from, not an ordinal. The shared high rail is L11; the rat's reply moved to L12. All notes, timings and levels below are production proposals."
+  },
+  "score": {
+    "title": "Half a Heart at Number Seven",
+    "idea": "Milo springs up a sixth and misses home by a step. The friend reaches down a fifth. Each gesture alone leaves the eighth slot empty. Only together do the two lines resolve to D.",
+    "grid": "D major, A4 = 440 Hz, 4/4, bpm counts quarters. Note triples are [zero-based onset, length, pitch]. Loops use sixteenths from the start of the whole loop. Short tags use thirty-seconds. Unwritten slots rest.",
+    "motifs": {
+      "call": {"owner":"Milo","voice":"Round pocket reed, soft tongue, slight lift on the high note; no vibrato.","notes":[[0,2,"A4"],[3,1,"F#5"],[4,3,"E5"]]},
+      "reply": {"owner":"friend","voice":"Palm-damped nylon string, finger pad not nail, 15 ms soft front; no wooden pick click.","notes":[[0,2,"B4"],[3,1,"E4"],[4,3,"F#4"]]}
+    },
+    "stems": "Print bed and line from the same origin at identical length. Bed voicings are simultaneous, one array per two bars; overlap changes by 80 ms without a fresh hit on every beat. Line is a separate sparse part. Both must work over indefinite inspection without a drum clock, riser or approach warning.",
+    "master": "Future originals only: record or synthesize from scratch and document instrument and sample rights before use. Author at 48 kHz, 24-bit PCM; stereo music, centered mono actions. Loop frames count PCM frames per channel, excluding the end point. Check decoded length and encoder padding in the actual web build.",
+    "seam": "Print a clean first pass without a preceding tail. For repeats fold the last decay (at most 350 ms) over the head at equal length, not a second attack or an extra bar. Play the clean pass once, then the repeat. Don't add a live send to the printed tail.",
+    "transition": "Use the row's stems on visible room entry. Across adjacent rooms with the same loop keep phase, fade only the changed stem over 120 ms. At a confirmed change of place crossfade to the clean new bed over 180 ms, even mid-bar. Never predict Next. Omit late pickups; never wait for a downbeat. L20 has no bed.",
+    "tags": "Start at the named visible story event, once, off the loop grid. Dip the bed 9 dB and remove line during a tag. If the event is skipped, blocked or overtaken, drop or shorten the tag, not the action. Do not repeat an opening on Retry or play a clearance tune on a box hit.",
+    "refs": ["MUS-F01","MUS-F02","MUS-F03","ADP-F01","ADP-F02","ADP-F03","ADP-F04","ADP-F05","ADP-F06"]
+  },
+  "cues": [
+    {
+      "id":"M-HOME","kind":"music","form":"loop","name":"One Mitten Short","owner":"home","bpm":100,"bars":8,"frames":921600,
+      "bed":[["D3","A3","B3","F#4"],["B2","F#3","A3","D4"],["G2","D3","B3","E4"],["A2","E3","B3","D4"]],
+      "line":[[6,5,"F#4"],[15,2,"A4"],[39,7,"E4"],[77,4,"B4"],[85,6,"G4"],[112,9,"E4"]],
+      "treatment":"Slow felt harmonium under fingered glass harmonics. Leave the doorstep question to the reed; no tune on the rocking box."
+    },
+    {
+      "id":"M-WORKS","kind":"music","form":"loop","name":"The Polite Girder","owner":"works","bpm":100,"bars":8,"frames":921600,
+      "bed":[["D3","A3","E4"],["F#2","C#3","A3","E4"],["G2","D3","F#3","B3"],["A2","E3","A3","D4"]],
+      "line":[[9,3,"A4"],[14,4,"E4"],[48,6,"C#5"],[70,4,"B4"],[79,3,"F#4"],[105,8,"E4"]],
+      "treatment":"Breathy low free reeds, bowed aluminum above, no metallic attacks. Take the upper part out across L05 to L06, not when a tray starts. Same harmony for ally and thief."
+    },
+    {
+      "id":"M-SEWER","kind":"music","form":"loop","name":"Post Through Water","owner":"sewer","bpm":90,"bars":12,"frames":1536000,
+      "bed":[["B2","F#3","D4"],["G2","D3","A3"],["D3","A3","E4"],["E3","B3","G4"],["G2","D3","B3"],["A2","E3","B3"]],
+      "line":[[11,9,"F#4"],[45,7,"A4"],[76,8,"E4"],[106,5,"G4"],[141,9,"D4"],[188,4,"B4"]],
+      "treatment":"Airy viola fifths and distant bowed-bottle tones. Keep the final B soft across the seam. No accelerating pulse for a repost, ticking gate or false finish during a long look."
+    },
+    {
+      "id":"M-PLANT","kind":"music","form":"loop","name":"A Ward for One Splinter","owner":"plant","bpm":80,"bars":8,"frames":1152000,
+      "bed":[["D3","A3","B3","F#4"],["G2","B3","D4","F#4"],["E3","G3","B3","D4"],["A2","E3","B3","C#4"]],
+      "line":[[12,6,"A4"],[38,8,"B4"],[58,3,"F#4"],[79,7,"G4"],[111,8,"E4"]],
+      "treatment":"Broaden the viola into a small legato choir of strings. Bass clarinet sighs between it. The room gets calmer as the machinery gets larger; reserve the formal cadence for the repair."
+    },
+    {
+      "id":"M-BACK","kind":"music","form":"loop","name":"Across One Block","owner":"return","bpm":100,"bars":8,"frames":921600,
+      "bed":[["D3","F#3","B3","E4"],["B2","D3","A3","F#4"],["G2","D3","E4","B4"],["A2","B3","D4","E4"]],
+      "line":[[8,7,"E4"],[27,4,"G4"],[43,6,"B4"],[75,5,"E4"],[103,4,"A4"],[114,6,"F#4"]],
+      "treatment":"Bring back the home organ. Reverse the six pitches of the glass line, re-space them on a quiet bowed string. Withhold a closing chord even on the lift."
+    },
+    {
+      "id":"M-CALL","kind":"music","form":"tag","name":"Your Turn","owner":"Milo","bpm":100,"slots":8,
+      "parts":[{"motif":"call","offset":0}],
+      "trigger":"Missed opening bump or the visor's solo claim at the window. Keep the last slot empty. No friend part on this cue."
+    },
+    {
+      "id":"M-REPLY","kind":"music","form":"tag","name":"From Below","owner":"friend","bpm":100,"slots":8,
+      "parts":[{"motif":"reply","offset":0}],
+      "trigger":"Only a listed, earned manual rescue after safe exit, never a grip, dispatch, automatic boost, clerk's receipt or apex. Let the last F# stand without a bass resolution."
+    },
+    {
+      "id":"M-SEAL","kind":"music","form":"tag","name":"Very Important Work","owner":"Department of Box Safety","bpm":80,"slots":4,
+      "notes":[[0,2,"A3"],[0,2,"C#4"],[0,2,"E4"],[2,2,"A3"],[2,2,"D4"],[2,2,"F#4"]],
+      "trigger":"Tiny splinter meets dish or tiny plaster sticks, never the blade, press or bow.",
+      "treatment":"Stopped horn trio, very soft connected A major to D over A. Give both jobs the same straight-faced close. No comic pitch dive.",
+      "refs":["MUS-F04","MUS-F05","MUS-F06"]
+    },
+    {
+      "id":"M-PAIR","kind":"music","form":"tag","name":"Both Halves","owner":"both friends","bpm":100,"slots":12,
+      "parts":[{"motif":"call","offset":0,"finish":[8,3,"D5"]},{"motif":"reply","offset":1,"finish":[8,3,"D4"]}],
+      "trigger":"The heart joins after the player's accepted L20 lift. Keep each voice with its person. Both land on D together, then cut to air for the rat. No repeat on the end card."
+    },
+    {
+      "id":"F-BREAK","kind":"sfx","owner":"spent box","peak_dbfs":-11,
+      "trigger":"First resolved launch of this identity, including a wrong boost. L20 has no ordinary launch: use the single visible story break after the heart and SOLO correction, not the earlier gift snap.",
+      "treatment":"One 105 ms dry cross-grain snap. A narrow 2 kHz tear dies inside the body. No pitched spring or bouncing fragment hits.",
+      "variants":"One fixed attack and tail throughout, especially the two lives of number seven.",
+      "silent":"Wood visibly splits at the sole; the body rises as pieces fall.",
+      "refs":["SFX-F04","SFX-F05"]
+    },
+    {
+      "id":"F-STEP","kind":"sfx","owner":"grounded shoe","peak_dbfs":-15,
+      "trigger":"Actual landing is tap one; next distinct grounded foot plant is tap two. Continue on supported strides. Never double a landing with a walk pose. Stop at the lip, in air and at rest.",
+      "treatment":"65 ms soft rubber toe with a short brushed steel rim. Derive spacing from distance walked and supported foot plants, never from tempo or the end of a jump animation.",
+      "variants":"Left and right have fixed 12 ms fronts. Per foot rotate three matched tails: felt, fine grit, smooth sole. Preserve duration, level and attack; no consecutive repeat on that foot.",
+      "silent":"Plant the visible sole on the stripe; restore the ordinary stride only when supported.",
+      "refs":["SFX-F01","SFX-F03","SFX-F08"]
+    },
+    {
+      "id":"F-SET","kind":"sfx","owner":"newly solid wood","peak_dbfs":-16,
+      "trigger":"Accepted free PLACE, solid timed dispatch, actual drop-mode outlet or the successful L20 snap beneath the friend. Not an outline, staged rest, pipe intake, bin, rack return, ghost, cancel or rejection.",
+      "treatment":"80 ms hollow knuckle on an empty case, rounded body near 450 Hz. No splinter. No second knock when it settles.",
+      "variants":"Same body for hand and machine. Suppress it for a simultaneous split of that box.",
+      "silent":"Outline becomes one solid square at the accepted center or outlet.",
+      "refs":["SFX-F02","SFX-F03"]
+    },
+    {
+      "id":"F-TAKE","kind":"sfx","owner":"friend's hand","peak_dbfs":-21,
+      "trigger":"Accepted TAKE of an exposed identity, including a regrab. Not a pointer-down by itself, repeat motion, restored grip or denied reach.",
+      "treatment":"45 ms soft sleeve brush, no hard attack or tone.",
+      "variants":"Same for drag and tap-place; no extra release tick.",
+      "silent":"The held outline replaces the solid case; the vacated carrier continues empty.",
+      "refs":["SFX-F02","SFX-F10"]
+    },
+    {
+      "id":"F-MAIL","kind":"sfx","owner":"occupied pipe","peak_dbfs":-18,
+      "trigger":"Accepted inlet transfer and actual rack return only. No preview, busy rejection, delayed-release countdown or repeated gate noise.",
+      "variants":{"in":"75 ms soft air drawn in, same for every open collar.","rack":"95 ms outward puff as the same identity becomes available again."},
+      "treatment":"No pitch code for the winning mouth. A drop ends with F-SET or F-BREAK; direct filing ends with F-FILE, not another puff.",
+      "silent":"Pulse traverses the visible path; show a stationary parcel at a held gate and the actual destination state.",
+      "refs":["SFX-F03","SFX-F05","ADP-F07"]
+    },
+    {
+      "id":"F-RAIL","kind":"sfx","owner":"one moving mesh ticket","peak_dbfs":-22,
+      "trigger":"Start once on boarding. Continue until dock or termination, including the empty remainder after a split or regrab.",
+      "variants":{"board":"35 ms soft rim scrape.","loaded":"Seamless 24000-frame low wheel wash.","empty":"Same phase, 4 dB thinner, no new onset."},
+      "treatment":"Slip continuously, never click in step. No new wheel for the other L11 pad. Crossing glass is silent.",
+      "silent":"Slotted lip moves beneath intact cargo; show the punched ticket and any empty continuation.",
+      "refs":["SFX-F01","SFX-F03","SFX-F06"]
+    },
+    {
+      "id":"F-FILE","kind":"sfx","owner":"clerk's terminal custody","peak_dbfs":-18,
+      "trigger":"One dock arrival or direct file-mode arrival. Not a bay entry, grab cutoff, rack return, bin, miss or level clear.",
+      "variants":{"loaded":"One polite 170 ms damped bell with the enclosed square.","empty":"One 65 ms dry paper stamp on air, no bell or loaded receipt."},
+      "treatment":"Same loaded bell for stolen wood and a useful diversion. No major or minor chord. Do not replay it on a later cutaway.",
+      "silent":"Frame enclosed wood in its locker or show the clerk stamping an empty slot.",
+      "refs":["SFX-F06","ADP-F06"]
+    },
+    {
+      "id":"F-BIN","kind":"sfx","owner":"returns slot","peak_dbfs":-21,
+      "trigger":"An intentional bin PLACE actually removes a spare. No tone for simply holding wood out of the way.",
+      "variants":"One 80 ms cloth-lined scuff for both bins; no receipt bell.",
+      "treatment":"Stop at the slot. The clerk's later ceremony and printed refusal are visual only.",
+      "silent":"The spare visibly disappears into the slot, not under a sole.",
+      "refs":["SFX-F05","SFX-F06"]
+    },
+    {
+      "id":"F-WHISTLE","kind":"sfx","owner":"lifeguard rat","peak_dbfs":-18,
+      "trigger":"Plank disappears down the drain after L01 clear, or the visible exhale after L20 heart and SOLO correction.",
+      "variants":{"drain":"110 ms muffled cork whistle, 7 dB below the close version.","window":"One 230 ms warm, rounded whistle with a falling breath tail. No repeat."},
+      "treatment":"Same breath shape at both distances. No sharp alarm peak. Keep the final inhale silent.",
+      "silent":"Drain ripple at the plank; at home show puffed cheeks, exhale and optional [whistle] caption away from the feet.",
+      "refs":["SFX-F09","SFX-F10"]
+    },
+    {
+      "id":"F-AIR","kind":"sfx","owner":"background only","peak_dbfs":-32,
+      "trigger":"Room ambience while its listed zone is visible, never keyed to a moving hazard.",
+      "variants":{"works":"Wind through scaffolding.","sewer":"Diffuse duct air, no drips.","plant":"Filtered motor breath behind glass."},
+      "treatment":"Each a seamless 384000-frame wash below 900 Hz without discrete hits. Separate ambience submix under effects, never shared with a live pipe or rail.",
+      "silent":"Scenery establishes the space. No action or timing information.",
+      "refs":["SFX-F07","ADP-F07"]
+    }
+  ],
+  "mix": {
+    "target": "Nominal dry peaks at unity, not measured loudness: bed plus line -26 dBFS, tags -20 dBFS, effects as listed. Leave headroom, check the worst summed case against -1 dBTP. Keep actions centered and intelligible in mono. Reduce competing parts before boosting an attack.",
+    "priority_high_to_low": [["F-BREAK"],["F-STEP"],["F-SET","F-TAKE"],["F-MAIL","F-RAIL","F-FILE","F-BIN"],["F-WHISTLE","M-PAIR","M-CALL","M-REPLY"],["M-SEAL","F-AIR"],["M-HOME","M-WORKS","M-SEWER","M-PLANT","M-BACK"]],
+    "events": "Use architecture.json event meanings. Consume each current attempt_id, sim_tick and sequence once. Fire responsive effects immediately; no beat snapping, hit stop, blanket cooldown or waiting for an asset. A returned box can be taken and posted again; a spent box cannot split again.",
+    "aliases": "One TAKE can report select and reclaim: one brush. A routed place reports post or bin instead of the free knock. A deliver-to-file and file for one arrival share one bell. Real land then launch on the same tick keeps both attacks. An empty dock uses the actual rail endpoint, not a timer.",
+    "collisions": [
+      "Use the verdict, never a second collision query. Same box, same tick: split replaces set; no rail start if contact beat boarding. Keep an already moving empty rail. A real dock or filing is not inferred from the shoes.",
+      "Preserve distinct real actions, even adjacent cracks or a second pickup during the first arc. Keep both attacks; trim earlier tails and dip sustained wheels by 6 dB for 100 ms under a split. Keep the clerk audible but short beside a new action.",
+      "Discard competing decoration, optional tags and their tails before masking an action. Never queue a displaced cue for the next opening. Under equal priority use verdict order. No miss, restart, score, menu or end-card fanfare."
+    ],
+    "quiet": {
+      "rule":"In sound-calls.jsonl use inclusive event windows, not predictions or wall timers. Overlap takes the quieter mix. Close unresolved play windows at clear before story tags, or at miss, retry or leave. Never invent a second step. Protect misses too. Real action and custody effects stay live.",
+      "thin":"Mute line and tags, lower bed 9 dB and F-AIR 12 dB.",
+      "bare":"Mute both stems, tags and F-AIR. Keep the split and return of supported footsteps exposed.",
+      "still":"No autonomous sound, loop or reminder. Only an accepted hand action may speak.",
+      "edges":"Ramp down in 5 ms and restore over 180 ms at current phase. Never swell in anticipation. On any real split in L01-L19 use bare through the second actual grounded plant or terminal verdict, even on an unexpected route."
+    },
+    "refs": ["SFX-F05","SFX-F07","ADP-F06","ADP-F07","MUS-F10"]
+  },
+  "lifecycle": {
+    "web_reference":"https://docs.godotengine.org/en/4.5/tutorials/export/exporting_for_web.html#audio-playback",
+    "web_render":"Plan for pre-rendered clips. Web Sample playback does not support AudioEffects or procedural generation. Test short action samples with explicit voice gain and pre-mixed variants; never assume native bus processing. Trial Stream only where needed for loop phase or layering, measuring onset delay and seams on the actual single-thread build. Simplify to one quiet bed or effects alone before compromising the contact cue.",
+    "mute":"Read progress.json settings mute, music_pct and sfx_pct. Apply changes immediately; each percentage scales its own kind from silence to unity. Master mute, host mute, blocked output, unread preferences or suspension override all buses and tails. Never change the saved choice on host events. No new save keys.",
+    "web":"Start silent. A permitted gesture may unlock output without consuming a gameplay command or replaying missed events. If unavailable, play silently. Drop muted one-shots; on unmute fade in only the current permitted bed and still-active continuous sounds. Visor words remain attached visual copy, not speech. Never require headphones, stereo, a pitch distinction or audio to finish.",
+    "pace":"Use actual simulation events for steps, trip duration and gate opening at both speeds. At 75% keep effect attacks, pitch, score BPM and UI unchanged. A sustained carrier follows its owner for the longer trip, not a fixed-duration recording.",
+    "pause":"On suspension cut output, freeze musical phase, active ownership and consumed cue flags with the attempt. Flush scheduled starts. Require host permission, deliberate Resume and any needed grip reacquisition. Resume the held phase and current sustained state only; no elapsed-time catch-up, old attacks, extra grab or count-in.",
+    "retry":"On miss cut the moving sounds and leave the clue quiet. Retry cancels old events, loops tied to objects, callbacks, tags and tails before the new ready state. Reset attempt eligibility and inventories, keep settings and clears. Retain only the same-room music phase as a starting proposal; no greeting replay. Motion still awaits TAKE or GO.",
+    "leave":"Next or level selection invalidates the old attempt immediately. Preserve musical phase only for same-zone Next or same-room Retry. Stop all voices on leave. Cold return restores no live audio state. A retained L20 clear can open END silently; no replayed whistle.",
+    "refs":["ADP-F08","ADP-F09","ADP-F10","SFX-F08","SFX-F10","MUS-F07","MUS-F08"]
+  },
+  "checks": [
+    {"probes":["SFX-T03"],"test":"Mute first. Verify both gestures, rejected glass, loaded versus empty, wrong-height launch, zero-jump clear and returned gift by sight. Any sound-only rule blocks the mix."},
+    {"probes":["SFX-T01","SFX-T02","ADP-T02"],"test":"Effects only, mono phone: compare steady versus -12 dB background in matched hit and miss windows, then fixed versus rotated shoe tails separately. Count real cracks, steps and false clears. Drop optional flourishes that hide either L10 catch."},
+    {"probes":["MUS-T01","MUS-T02","ADP-T01"],"test":"Compare adding the score to unchanged effects. Separately swap only the duet instruments, then vary only the plaster's second supporting chord. Check retelling, urgency, clean first entry, three wraps, rapid exits and indefinite wait. Keep effects alone if score obscures agency.","refs":["MUS-F09","MUS-F10"]},
+    {"probes":["MUS-T03","ADP-T03"],"test":"Compare held phrase versus restart on voluntary retries at both speeds. Separate fatigue and false timing reports from clear counts. Interrupt a regrab, a gated post and the gift, then resume muted. Any stale cue, leak, duplicate credit or dropped grip fails."}
+  ]
+}

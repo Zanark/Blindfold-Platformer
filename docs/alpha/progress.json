@@ -1,0 +1,67 @@
+{
+  "id": "BP-13-PROGRESS",
+  "status": "Design only. Future isolated Godot 4 Standard web alpha; no jam save, scene or export is read or changed.",
+  "route": "route.jsonl in L01-L20 order. BP-12 rooms 11 and 12 correspond to L19 and L20 here.",
+  "save_example": {
+    "version": 1,
+    "route": "bp13-20-v1",
+    "revision": 24,
+    "cleared": ["L01", "L02", "L03", "L04", "L05", "L06", "L07", "L08", "L09", "L10", "L11", "L12", "L13", "L14", "L15", "L16", "L17", "L18", "L19"],
+    "settings": {
+      "speed_pct": 75,
+      "mute": true,
+      "music_pct": 60,
+      "sfx_pct": 80,
+      "reduced_motion": false,
+      "reminders": true
+    }
+  },
+  "example_result": "19/20. L01-L19 replayable. Continue opens L20 with the repaired case available. No ending yet.",
+  "settings_defaults": {
+    "speed_pct": 100,
+    "mute": false,
+    "music_pct": 70,
+    "sfx_pct": 80,
+    "reduced_motion": false,
+    "reminders": true
+  },
+  "validation": {
+    "record": "Store one UTF-8 JSON text per slot, at most 4096 bytes. Reject invalid UTF-8, duplicate keys at any depth, nonfinite values, fractional and exponent tokens before a lossy decode. Require unsigned decimal integers, no coercion. Then check save.schema.json (Draft 2020-12). Schema alone cannot detect duplicate keys or distinguish 1 from 1.0 after parsing. The schema describes the contract, not a runtime dependency.",
+    "revision": "Range 1 to 9007199254740991. At the maximum preserve both records, refuse further persistent writes, report tab-only changes and continue in memory. Never wrap.",
+    "identity": "Only version 1 and route bp13-20-v1. Preserve unsupported versions and foreign routes untouched; no implicit migration from the jam or twelve-room pitch.",
+    "cleared": "An exact ordered prefix of route IDs, length 0-20. Reject holes, repeats, unknown IDs and END. Never infer credit from a room number, visor, unlock flag or scene name.",
+    "settings": "speed_pct is 100 (normal) or 75 (practice); music_pct and sfx_pct are integers 0-100. All three switches are booleans. Apply mute, mix, reduced motion and optional reminders immediately. Apply speed at the next fresh attempt to the whole simulation, not menus. Both speeds earn identical clears."
+  },
+  "campaign": {
+    "entry": "No record: empty prefix, default settings, only L01 available. With n clears, unlock the first min(n+1,20) rooms. Continue targets the first uncleared room or the genuine end card at 20. Derive these on every load; never save a replay cursor.",
+    "select": "List route names with cleared, available or locked status. Reject locked requests even outside the menu. Open a fresh stationary room. Host launch, Continue, Next and Retry never start walking; wait for a new pickup or Go. L20 waits for the gift instead.",
+    "clear": "L01-L19: accept the active attempt's resolved safe exit once, not a jump, parcel stamp or cue. L18 can clear without jumping. Append only the first uncleared ID, unlock its successor and request a save before the joke. Ignore duplicate or stale attempt events.",
+    "advance": "Offer Next (the cleared room's unlocked successor, absent at END), Replay, Level Select or Stop. No countdown. Retry restores only this room and all its supplies. Miss, retry, leaving and replay never shorten the prefix or reset settings.",
+    "replay": "Any cleared room can be replayed immediately, including L01 and L20 after completion. No second credit, required stunts, missing seals or streaks. Continue still targets campaign progress. END is a card, never L21."
+  },
+  "ending": {
+    "L19": "Record the lift exit before the visor boasts. Distinct first-clear card: 19/20, Next: One Step Left. No final credits or completion flag. Replaying L19 after the ending still shows 20/20.",
+    "L20_wait": "Untimed. Only the player's PLACE of repaired B1 under the friend's shoes (layouts.jsonl L20 gift.accept) counts. A miss returns the case. Waiting, Go, a cancelled gesture or a cutscene cannot finish it. Reload with 19 clears returns to this decision via Continue.",
+    "L20_clear": "Append L20 once on that gesture and request the save before the heart, SOLO correction, break and whistle. Then show THANX FOR PLAYING. If interrupted after a retained clear, offer the real end card and optional L20 replay; never require the gesture twice."
+  },
+  "suspend": {
+    "ordinary_web": "On Pause, focus loss, hidden page, pagehide, pointer cancellation or an aim disrupted by reflow, freeze at the last resolved tick. Discard hidden elapsed time; guard against a scheduling gap even if visibility never changed.",
+    "live_return": "Keep the attempt in memory: shoes and velocity, supplies and ownership, tray and pipe positions, pending decisions, timers, cue state and any clear or ending beat. Stop audio. Invalidate old pointer events; held wood stays reserved, never dropped or spent.",
+    "resume": "Require a visible, focused game and a fresh Resume action; consume it. Reconfirm an existing live hand on its shelf before clocks run, never issue a new TAKE. No catch-up ticks or backlogged sounds. If the snapshot is unusable, offer a stationary same-room retry with full supplies, not a loss. A clear already earned wins over retry.",
+    "cold_return": "Reload, eviction or process death cannot restore a live tick. Restore only confirmed milestones and settings, never a drag, partial attempt, queued input or old cue."
+  },
+  "local_storage": {
+    "scope": "Ordinary browser and itch.io: local-first IndexedDB namespace blindfold.alpha, slots current and previous in the same store. No account or network sync. Origin, embed partition, browser profile and data clearing can change availability. An itch launch click is not Go or audio permission. Stay silent until allowed; a blocked start never changes saved mute.",
+    "restore": "Read both slots before writing. Both absent means a fresh game. Validate separately. Use the longest valid prefix; take settings from the highest valid revision, current on ties. Warn if the newer copy has fewer clears.",
+    "recovery": "If either record is unreadable or unsupported, disclose recovery from the valid copy or offer fresh tab-only play if none survives. Keep writes off. Allow explicit replacement of malformed data only after a successful read and player confirmation. Never replace unknown versions or routes.",
+    "commit": "Queue writes immediately on first clears and explicit settings changes, never rely on unload. Inside one serialized read-write transaction re-read and validate both slots again. Abort on a new read error, invalid or unsupported data. Take the longest compatible prefix across disk and memory and overlay only explicitly changed settings on the newest valid settings. Keep the prior valid slot with the longest prefix as previous (newest revision then current on ties; leave absent for the first write). Store the merge as current at max revision + 1 (first: 1).",
+    "conflict": "Concurrent tabs cannot retract clears. Last committed explicit edit wins per setting. Refresh menus, never relocate an active attempt. Ignore late callbacks for obsolete writes. Show Saving until transaction completion and validated readback of the intended revision and data; on mismatch reconcile again, never stamp success for an older snapshot.",
+    "failure": "Denied, unavailable, quota, timeout or failed verification: keep play, clears and dirty settings in memory. Show 'Not saved — this tab only' with Retry Save. A timeout is unknown, not necessarily an abort. Re-read and reconcile before retry; never overwrite an unread store with defaults. A file close or persistence capability check is not confirmation.",
+    "crash": "Reopen from actually retained valid records. A pending transaction may not survive. With only L19 retained, offer L20 again; with L20 retained, completion stands. Label verified writes 'Saved in this browser', not permanent or cross-device."
+  },
+  "optional_youtube": "Not an alpha target. A separately authorized Playables edition must recheck host rules, use only host progress storage after successful host load, never fall back to local saves, honor host mute over preferences and pause all execution on host callbacks. Host resume permits deliberate re-entry; ordinary page visibility is not its authority.",
+  "research": {
+    "WEB": ["WEB-F01", "WEB-F03", "WEB-F04", "WEB-F07", "WEB-F10"],
+    "LOP": ["LOP-F02", "LOP-F03", "LOP-F04"]
+  }
+}

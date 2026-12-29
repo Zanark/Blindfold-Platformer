@@ -1,0 +1,123 @@
+{
+  "id": "BP-13-PLAYTEST",
+  "status": "proposal_only",
+  "run_count": 0,
+  "participants": 0,
+  "scope": "No contact, data or results. These are proposed pilot decisions, not balance targets or approval. Each study needs separate authorization and consent. BP-03 paper first; no build, production or distribution authority here.",
+  "sources": {
+    "trials": "..\\research\\trial-plan.json",
+    "route": "route.jsonl",
+    "join": "Match order.id to the trial gate; inherit its prerequisites, workstream and optional diagnostics. Map proposal room strings by route.from, never by ordinal or jam scene. Null origins have new_room_learning checks. Use layouts.jsonl and witnesses.jsonl as the facilitator's key, not player instructions."
+  },
+  "legacy_to_level": {
+    "01": "L01", "02": "L04", "03": "L05", "04": "L06", "05": "L08", "06": "L10",
+    "07": "L11", "08": "L13", "09": "L14", "10": "L16", "11": "L19", "12": "L20"
+  },
+  "protocol": [
+    "Start with P0A then P0B. Pick one contrast and primary outcome per round, not the catalogue. Freeze the cards or build, instructions, retries and observation limit. Mix puzzle and precision players; include people who prefer not to drag.",
+    "Use the single allocation listed for the selected gate. Keep isolated, spoiled and first campaign exposures separate. Split pointer and physical phone; emulation is not touch. A gate is a design checkpoint, not a requirement that the same people return.",
+    "Paper: trace the layout. Fold a note with shoes, use coins for wood, a finger for mesh, double lines for steel, one for rail, clear film for glass. Hide the next card. Ask: 'What would you move first? Where will each end up?' Stage their choice without a clock. Ask: 'Show what you would try next, or stop.' No coaching.",
+    "Playable: let pickup or Go start motion. Observe silently until the first outcome; ask 'What happened?' Leave the clue visible; offer immediate same-room retry or exit. Up to three voluntary attempts per isolated case. Never force a miss, retry or encore. Stop on request or discomfort; time limits censor, not fail.",
+    "Keep only anonymous local tallies with permission. No recordings, identifiers or telemetry. Separate observed action, attributed cause and optional opinion. Unknown is valid. A retrospective explanation is not a prediction."
+  ],
+  "allocation": {
+    "basis": "Proposed problem-finding pilots, not powered effect estimates. Independent arms get different people; paired means each person sees both orders' conditions once, three AB and three BA in total. Count a person once per condition, not once per retry. Never pool paper, listening, route, spoiler, observer or device cohorts.",
+    "gates": {
+      "P0A": {"design":"independent","n_per_arm":4,"arms":["caption","blank"],"primary":"Joint unaided placement on L01 and airborne transfer to L04. Isolate the first-read comparison from the held-contact diagnostic."},
+      "P0B": {"design":"independent","n_per_arm":4,"arms":["helpful tray","plain delivery"],"primary":"Predict a helpful rescue on an early dispatch, see the contradiction, then demonstrate a working changed plan unaided. Report accurate initial predictions separately; never engineer a loss."},
+      "P0C": {"design":"paired","n":6,"arms":["higher goal","lower goal"],"primary":"At least 2 of 3 in each order change the plan with the goal; more than half of the switchers in each order also route the saved supply. Score L13 transfer separately."},
+      "P0D": {"design":"independent","n_per_arm":4,"arms":["echo","neutral"],"primary":"First gift to the friend AND unaided link to the missed opening bump. Identical advance disclosure of the reunion, not its control."},
+      "P1A": {"design":"paired","n":6,"arms":["drag","two taps"],"primary":"Unaided deliberate placement with each gesture on the same device. Test held, canceled and duplicate contact sequences separately as deterministic checks with zero tolerance."},
+      "P1B": {"design":"stratified","n_per_arm":4,"arms":[100,75],"strata":["riding catch","reclaim then replace"],"primary":"First chosen-route clear per valid prior plan and device. Block randomize by plan before revealing pace. Stop at four per plan per pace or 24 starters per device, whichever comes first. Never prompt a sparse plan. Log other plans, including a direct freehand save, outside the two planned contrasts."},
+      "P1C": {"design":"independent","n_per_arm":4,"arms":["generic stamp","cutout stamp"],"primary":"Freely tries the other performance AND correctly attributes the stamp. A win without boarding earns full credit but gives no stamp exposure; show that denominator. Optional return experiment needs a fresh separate 4+4."},
+      "P2A": {"design":"route","n":6,"primary":"New starters in story order per device. Apply curve.denominator, not a pooled 5/6 readability threshold."},
+      "P2B": {"design":"paired","n":6,"arms":["steady","dip"],"primary":"Use the listening-specific 12 catch and six miss denominators in order. Match the clean-route time window even on a miss. The contrast is a test mix, not the shipping quiet-window rule."},
+      "P2C": {"design":"independent","n_per_arm":4,"arms":["stable voices","swapped voices"],"primary":"Both owners correctly named by at least 3 of 4 in the stable arm, beating swap without worse handoff retelling. Balance the starting voice two each way in each arm; randomize isolated-line order. Hold the first four scenes and dwell times fixed across arms."},
+      "P3": {"design":"paired","n":6,"arms":["embedded","fullscreen"],"primary":"Per desktop browser use two clean profiles per person; separate the first-ever exposure from a second cold profile. Six different mobile fullscreen starters per target. Record timing and ability to reach the first decision; no pilot threshold waives an export defect."}
+    },
+    "stop": "Predeclare a common observation cap per round: 10 minutes for paper or listening, 15 minutes for isolated playable or entry, 30 minutes for route. No visible countdown or forced completion. Stop immediately on request, discomfort or a technical invalidator. Freeze assignments after the cap. Do not recruit replacements to erase stops.",
+    "exclusions": "Before assignment screen for prior spoilers if the question requires a first encounter. After assignment retain all starts. Label protocol deviations, interruptions, non-exposure, refusal, override and missing ratings separately. Report observed/eligible and observed/assigned side by side. Do not infer failure, satisfaction or return from missing data.",
+    "decision": "A specific gate rule overrides review.pilot. For directional comparisons report arm counts and the named guardrails; a technical breach stops interpretation. Treat ties, incomplete or order-dependent comparisons and a direction reversed or tied by changing one person's result as inconclusive, not evidence of equivalence. Keep the simpler treatment pending a fresh scoped retest. Use explicit minimum counts as screens, not significance tests.",
+    "tally_fields": ["gate","arm_or_order","device_group","level","exposure","prior_prediction","attempted_action","observed_input","actual_contact_or_route","outcome","unaided_explanation","attributed_cause","voluntary_choice","exit_reason_if_offered","satisfaction_if_offered","frustration_if_offered","pressure_if_offered","unknown_or_interruption"],
+    "observer": "If separately authorized, use a separate tally for a spectator's prediction, causal reading, visible reaction and retelling. Never substitute a laugh for the player's own explanation, enjoyment or voluntary return. Do not identify or link people in shared output."
+  },
+  "order": [
+    {
+      "id": "P0A", "first": "LVL-T01", "levels": ["L01", "L04"],
+      "test": "Caption 'Box under his feet' vs blank. Count first wood picks and, jointly, showing a spring under the soles then independently placing it in open air on the silent L04 card. Show solid wood before shoe contact, then one split. If they steer Milo, restage pickup. Separately compare held contact vs release or second tap across the same path; paper cannot settle timing."
+    },
+    {
+      "id": "P0B", "first": "TRL-T01", "levels": ["L05", "L06"],
+      "test": "Helpful automatic tray vs equally long plain delivery. Same L06 for both. Also tally both endpoints predicted correctly / assigned before reveal. Early: intact parcel in locker, shoes fall past it. Late: break on moving wood. Reclaim before glass: empty trip, freehand catch. For a first win show the early counterfactual only afterward.",
+      "decision": "Count working changes / missers offered another choice; separate immediate solvers and tray-free wins. Compare the joint mistaken-help then successful-correction count / assigned, with no increase in input blame. A correct original forecast is comprehension, not evidence of a prank. If the cause is missed, expose the mesh and separate locker from bank before expanding."
+    },
+    {
+      "id": "P0C", "first": "LVL-T04", "levels": ["L07", "L08", "L13"],
+      "test": "After L07, pair two L08 cards changing only the marked goal; no feedback between cards. Count leaving the spring for high but removing it for low, then sending it through the inlet past glass. Check declining L13's gift without seeking a pipe. If only routing fails, teach the path, not faster removal."
+    },
+    {
+      "id": "P0D", "first": "COM-T04", "levels": ["L01", "L06", "L11", "L19", "L20"],
+      "test": "Separate silent strips: L20 wrists echo the missed greeting vs neutral. Wait without a countdown. Count first placements under the friend's shoes before the heart plus unaided links to L01 afterward. Distinguish the plain L19 spare from the repaired gift and SOLO from the real ending."
+    },
+    {
+      "id": "P1A", "first": "GDT-T02", "levels": ["L01", "L04"],
+      "test": "Before tricks cross the soles held, cancel, then place on a fresh run and re-enter during break. Only committed contact launches, once. Pair drag vs two taps on each device; tally first catches / starters per method, wrong or hidden picks / attempts and any impossible no-hold step. Fix grip before tuning speed."
+    },
+    {
+      "id": "P1B", "first": "LVL-T03", "levels": ["L05", "L06"],
+      "test": "Show the same delivery and early example. Before pace assignment take an unaided plan: late moving bounce, retrieve before glass and replace, or other. Apply assist. Both solutions need actual observed success; a wrong prior plan goes back to P0B."
+    },
+    {
+      "id": "P1C", "first": "COM-T02", "levels": ["L06"],
+      "test": "Show both wins equally. Compare generic empty stamp vs sole/mitten cutout. After clear offer replay or finish equally. Count deliberate alternate attempts / assigned and / clearers offered; separate failed pickups and pre-clear exits. Keep a mark only for more alternate attempts with correct credit, no added stops or pressure.",
+      "return": "Separate optional round: assign a note vs blank only after clear. Count freely started L06 rescues after the same break / clearers assigned; also show returns / starters. Immediate replay is different."
+    },
+    {
+      "id": "P2A", "first": "DIF-T04", "levels": ["L01", "L02", "L03", "L04", "L05", "L06", "L07", "L08", "L09", "L10", "L11", "L12", "L13", "L14", "L15", "L16", "L17", "L18", "L19", "L20"],
+      "test": "Stage any doubtful new_room_learning choice untimed on paper first. With fresh players follow story order and curve; compare first actions to those same checks. Note assists, changes, fatigue, prior experience and stops. Do not disclose desired peaks."
+    },
+    {
+      "id": "P2B", "first": "SFX-T01", "levels": ["L06", "L11", "L14"],
+      "test": "Only after mute-safe visuals, BP-04 clearance and approved production. Six listeners, mono phone, no picture or music. Pair steady machinery vs a 12 dB dip through the same landing window. Ask what broke and when walking resumed. Need two more correct break-then-steps reports / 12 catches per mix (decoy rescue and one saw-side catch) without more false breaks / six locker misses."
+    },
+    {
+      "id": "P2C", "first": "MUS-T01", "levels": ["L01", "L05", "L11", "L19", "L20"],
+      "test": "After identical introductions keep vs swap only the two instruments at the greeting. Count unaided recipient and SOLO retellings, then both motif owners identified / assigned. Favor stable voices only for better identification without worse retelling. Compare effects alone separately before claiming music adds value."
+    },
+    {
+      "id": "P3", "first": "WEB-T01", "levels": ["L01", "L06", "L19", "L20"],
+      "test": "Exact authorized browser candidate: cold embedded vs fullscreen desktop; physical small phone separately. Record host, version, viewport, input and launch-to-ready seconds. Start muted, try both gestures. Separately interrupt aim, transit and clear; rotate, resume deliberately, check supplies, mute and earned progress against uninterrupted play. Check 19/20 is not END; only the gift ends play. Local is not hosted qualification."
+    }
+  ],
+  "new_room_learning": {
+    "L02": "Pass the carpet on continuous stripes; save wood for the real break.",
+    "L03": "Leave the useful staged spring; use the rack for the second gap.",
+    "L07": "Remove the harmful spring to descend, then reuse it without a pipe.",
+    "L09": "Trace the near return and far delivery; score a repost separately from a correct first send.",
+    "L12": "Choose the near low tray for shoe contact, not the far high filing chute.",
+    "L15": "Pick reachable plain wood, not the marked patient behind glass.",
+    "L17": "Transfer L02 under motion: ignore the shadow, catch at the fixed gap.",
+    "L18": "Remove the spring and enter the lift without a jump or replacement."
+  },
+  "assist": {
+    "speed_pct": [100, 75],
+    "contrast": "Within willing players by predeclared plan, input and device, randomize normal vs disclosed 75% for the first attempt. Scale walk, fall, wood, pipe and tray together, never menus. Same paths, windows in ticks and clear credit. Allow override before Go; changes apply on fresh attempts. No automatic rescue or 80% arm.",
+    "measure": "First and within-three chosen-route clears / assigned valid planners per cell; also show all assignments, other plans, declines, overrides and actual settings. Do not pool practice, self-selected retries or speed switches.",
+    "read": "More conversions with fewer early/late misses suggests a time constraint, not proof of reflexes or optimal pace. Same failures at both speeds: inspect occlusion, pickup and feedback. A changed solution invalidates the comparison."
+  },
+  "curve": {
+    "ask": "After each first outcome, including misses and returned gifts, invite overall effort E (1 effortless to 10 extreme). L08-L13: also ask too easy/manageable/too hard; L10 and L11: rate hand timing and figuring out the plan separately on the same scale.",
+    "crest": "Per person: min(E10,E11) > max(E08,E13) for the legacy shoulders; test again against max(E09,E12) for the new neighbors. Expect motor10 > motor11 (catch then dispatch) AND plan11 > plan10 (spend one rail trip via side bait or two sends). Count each test and their intersection; separate ties.",
+    "easing": "Check median E01-04 < median E05-09 and min(E10,E11) > median E13-16 > median E17-20 within each person. Flag every later room tying or beating the lower crest. Waiting at the gift is not effort. If both crests feel rushed give L11 thinking time; remove the first late obstruction, never harden the sewers.",
+    "denominator": "Show each test / complete pairs and / all starters per device, personal peaks, missing ratings, exits and room medians with n. For a provisional crest require at least 4 of 6 starters per device meeting both crest comparisons, both demand contrasts and rise/easing without a late spike. The four need complete relevant ratings. Missing starters cannot supply a majority; otherwise unresolved. Inspect earliest exits."
+  },
+  "review": {
+    "counts": "One first encounter per person per room. Report reaches / starters; lesson shown without hints, first clears, eventual clears and pre-clear exits / entrants separately. Keep legal alternate wins even if the lesson is unshown. Tally retries to clear or stop, post-clear exits, prompted actions and free encores separately. Mark satisfied, friction, other, unknown, interruption and not offered distinctly; no imputed zeroes.",
+    "retry": "For each voluntary retrier's first retry, split seconds from restart to usable control, then to chosen pickup/Go, then to the failed decision. Report median, range, repeated catches and never-reached / retriers. Do not call preparation forced wait.",
+    "pilot": "For an unaided readability screen only, look for 3/4 assigned per independent arm or 5/6 per paired or route group on that cue. This is not the rule for a treatment advantage, curve, technical defect or listening test. Below it, diagnose the first missed cue. Two people hitting the same blocker in a group trigger one change and fresh retest. If repeated, cut or replace that beat. Not audience estimates.",
+    "conflict": "Preserve contrary counts. Missing opportunities, sparse plan cells, order effects, split devices or a one-person reversal leave the choice unresolved. Hold the simpler version, isolate one cause and repeat with fresh people. Never pool contradictory arms or count retries as independent votes.",
+    "technical": "Clear = grounded safe exit or valid L20 gift, not a stamp. Any unintended spend, double launch, missing supply, false clear, lost progress, forced replay or mute leak blocks the candidate. Fix and repeat before interpreting humor. A passing trace cannot establish human acceptance.",
+    "art": "On muted physical phone, also check reduced motion and no reliance on color: identify VR, feet, reachable wood and cargo destination; bow and saw must not prompt ducking or hide the catch. Count each unaided read / viewers. Review cute pixel acting and the final left turn separately with the creator; legibility is not art approval.",
+    "fun": "After the choice, ask what felt satisfying, funny, unfair or pressured, if anything. Count players naming a satisfying known save / assigned, separately from surprise, laughter, replay and spectator response. A satisfied stop is valid. If they clear but resent repeating it, shorten setback or restore choice. Replay proves neither fun nor retention."
+  }
+}

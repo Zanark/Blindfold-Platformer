@@ -1,0 +1,60 @@
+Status: IN_PROGRESS
+Milestone: Preserve the history of decisions across workstreams
+Dependencies: None
+Purpose: Explain why the plan changed, what actually happened and where to check it. Not a feature issue.
+
+Tasks:
+  [x] Anchor the revival to the original jam source and distinguish the later web export.
+  [x] Record the creative direction and the decision to set up planning before implementation.
+  [ ] Add a dated entry for each meaningful change, setback, decision or handoff.
+
+Acceptance criteria:
+  Each entry identifies the related workstream, action, consequence, evidence and unresolved limits.
+  New entries go first. Preserve prior observations and correct them with dated follow-ups.
+  Keep private notes and raw feedback out. This continuing ledger is not the reader-facing diary.
+
+Completion evidence:
+  TODO/00_INDEX.todo is the status map. docs/README.md is the edition map.
+  Source history is anchored to 422c71e; later planning documents are local additions.
+
+Completion log:
+  2026-12-29 - BP-13 | The player can leave the clerk waiting
+    Action: Integrated nine parallel planning tracks around one 20-level route and fixed-tick examples.
+    Reason: A different model should not need private conversation history to preserve the rescue.
+    Effect: L06 also permits a direct catch without a trip. L11 can reuse its own bait. Neither needs
+      a hard-coded exception. L04's narrower paper timing is a risk for the intended middle crest.
+    Correction: The initial tool search missed an existing matched 4.5.1 Standard pair. Proposed using
+      that isolated launcher instead of acquiring 4.6.3. Only the named files were checked, not run.
+    Evidence: docs/alpha/handoff.json, verification.json, export.json and manifest.json.
+    Edition: Updated the design desk and living diary. Preserve the book, board and diary 03b cutoffs.
+    Limits: Plans and calculations only. No campaign, art, sound, qualification or publishing authority.
+
+  2026-12-29 - BP-12 | Research before production
+    Action: Connected design questions to primary material, conflicting accounts and testable alternatives.
+    Reason: More research was requested across the loop, comedy, controls, art, music and player experience.
+    Effect: A future agent can trace a proposal to a bounded claim and a way to challenge it.
+    Evidence: docs/research/report.json, index.json and trial-plan.json. No participant data collected.
+    Edition: AI-first source supplement only. Preserve the existing design book and diary cutoffs.
+
+  2026-12-29 - BP-02 | Separate the next decision from permission to build
+    Action: Added numbered workstreams, contributor guidance and a read-only tracking preview.
+    Reason: The creator asked for the development workflow before any game code changes.
+    Effect: The paper rescue review and the permission review can proceed independently.
+    Evidence: AGENTS.md, TODO/00_INDEX.todo, docs/GITHUB-TRACKING.md, docs/journal/README.md.
+    Edition: Updated the diary with "Room four fits on a table"; retained the earlier book and diary.
+    Limits: No public mirror or selected Project. Implementation, art and distribution remain deferred.
+
+  2026-12-29 - BP-01 | The hard part moved underground
+    Action: Read the three original rooms, character strip and unused props. Compared two trap games.
+    Reason: The creator clarified the headset, route, chibi movement and bell-shaped difficulty.
+    Effect: The proposed sewer pair tests timing and planning; later rooms ease toward the last handoff.
+    Evidence: docs/02-archive, docs/03-references, docs/05-rooms and the three local PDFs in docs.
+    Limits: The new route and character names are proposals. No playable version of the new rooms was reviewed.
+
+  2021-04-12 - Historical reference | Another way in
+    422c71e added a static export under HTML. It did not add another level or prove a public launch.
+
+  2020-04-18 to 2020-04-27 - Historical reference | The friend outside the headset
+    558fbbf describes the friend. 8d16784 records the two-room prototype after the early C# attempt.
+    eafbb68 narrowed contact to the shoes. 94814e4 added the third room and ending.
+    3112083 changed the fall and break timing. These are historical changes, not new execution results.

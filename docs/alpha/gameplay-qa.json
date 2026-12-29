@@ -1,0 +1,183 @@
+{
+  "id": "BP-13-GAMEPLAY-QA",
+  "version": 1,
+  "status": "design_only",
+  "run_count": 0,
+  "scope": "Future gameplay qualification, not test code, a playthrough, permission to build, or a release decision.",
+  "sources": {
+    "route": "route.jsonl",
+    "geometry": "layouts.jsonl",
+    "examples": "witnesses.jsonl",
+    "extras": "verification.json: compare the sparse projection of the authored inputs; separately check its six counterexamples as guards against hard-coded solutions.",
+    "simulation": "rules.json",
+    "input": "controls.json",
+    "campaign": "progress.json",
+    "interfaces": "architecture.json",
+    "build": "export.json",
+    "join": "Join each room_checks.id to exactly one matching id in each JSONL file. Require L01 through L20 in order, each next equal to its successor and L20.next equal to END. Reject gaps, duplicates, extras and legacy room numbers.",
+    "oracle": "Use clear, contrast, expect and every supplied alternate from the matching witness. Do not infer timing from animation, copy schedules here or add a secret route requirement. A different legal solution counts as a win, not proof of a specific example."
+  },
+  "parameters": {
+    "world_px": [320, 180],
+    "physics_hz": 60,
+    "speed_pct": [100, 75],
+    "gestures": ["drag and release", "select then tap to place"],
+    "time": "In L01-L19 accept GO or a legal TAKE at t=0 before advancing. Later commands use integer simulation ticks after motion and before contact. PLACE uses the box center in world pixels. L20 is stationary; its example times give order and optional waits only."
+  },
+  "evidence": {
+    "model": "Future isolated rule checks. Use exact logical commands and controlled boundary states for otherwise unreachable ties. Record the initial state, ordered inputs and per-tick verdicts. A model, editor or fixture result never counts as a browser clear.",
+    "web": "Use the actual new export and visible controls only. Record manual or external browser-driven pointer and key actions separately. Read-only observations can explain events, never drive them. Report Edge and Firefox separately. Physical touch requires an authorized device route to the same bytes; emulation is not a substitute.",
+    "exclude": [
+      "Jam HTML, editor play, headless model output or a different export substituted for the candidate",
+      "Seeded or edited progress, copied browser state, direct scene entry, unlock flags, level jumps or debug shortcuts",
+      "Calling game methods, injecting logical witness commands, warping objects or time, stepping physics, forcing outcomes or replacing served code",
+      "Expected schedules reported as observed inputs, stitched wins presented as one run, screenshots of a menu or end card without the play that earned it"
+    ],
+    "required_fields": {
+      "candidate": ["build_id", "source_revision_and_local_delta", "design_file_hashes", "engine_and_export_template_versions", "export_preset", "zip_sha256", "served_file_sha256_manifest", "origin_and_entry_path"],
+      "session": ["build_id", "run_id", "date_with_offset", "os", "browser_and_version", "device", "viewport_css_px", "pixel_ratio", "zoom", "safe_css_rect", "stage_rect", "input_source", "gesture", "profile_start_state", "settings", "console_and_network_log"],
+      "attempt": ["run_id", "attempt_id", "gate_and_case", "level_id", "variant", "entry_action", "prefix_before", "speed_pct", "ready_state", "input_log", "observed_event_log", "expected", "observed", "prefix_after", "save_status", "capture_reference", "verdict"],
+      "input": ["sequence", "elapsed_ms", "pointer_id_or_key", "phase", "client_xy_if_pointer", "stage_rect", "mapped_center_or_ui_target", "accepted_or_rejected", "reason"],
+      "model_event": ["attempt_id", "sim_tick_or_stationary", "sequence", "command_or_event", "box_id_if_any", "foot_position_and_motion", "box_states_and_centers", "tray_ticket_and_cargo", "pipe_contents", "decision"],
+      "web_event": ["attempt_id", "elapsed_ms", "capture_marker", "visible_action_or_outcome", "level_and_box_if_applicable", "progress_display"],
+      "campaign": ["run_id", "ordered_attempt_ids", "ordered_first_clears", "transition_markers", "ending_markers", "uncut_capture_reference", "artifact_hashes"]
+    },
+    "receipt": "Keep local, build-bound technical QA receipts outside the served tree and ZIP, not participant data or profiles. Link web input and observations to the same game-only capture. Keep misses, cancellations, failed comparisons and retests. Record exact ticks in model traces; never infer a tie or hidden state from video. No diagnostic hooks required in the release. Model checks need no browser or video fields.",
+    "verdict": "PASS requires every named variant and observable outcome on the identified candidate. FAIL on a contradiction; BLOCKED for missing observations, an unexercised boundary or an incomplete run; NOT RUN before execution. Report the first divergent event and retain both traces. A new build needs its own evidence."
+  },
+  "gates": [
+    {
+      "id": "GP-EXPORT",
+      "lane": "web",
+      "cases": [
+        {"id":"E01","when":"Follow export.json for a separately authorized new AlphaGame Web release. Match the ZIP extraction to the export, then serve only AlphaBuilds\\<fresh-id>\\verify on isolated loopback. Compare the fetched entry, scripts, WASM, pack and other resources to the build manifest.","expect":"Exact relative names and candidate bytes throughout. No writes to GodotSrc, HTML, executables or release_files; no fallback to an archive, editor, live preview or external host."},
+        {"id":"E02","when":"Open the entry in a new disposable browser profile with no saves, cookies, cached assets or controlling service worker. Check the origin, storage partition and resource log.","expect":"Only the candidate loads. No shared user profile or session, pre-earned room, missing dependency, script error or automatic start. Only L01 is available."}
+      ]
+    },
+    {
+      "id": "GP-INPUT",
+      "lane": "web",
+      "repeat": "Exercise both gestures where applicable. Report mouse, keyboard, pen and physical touch separately. Require zero wrong-owner actions, stale commits and displacement between preview and resolved placement before motion.",
+      "cases": [
+        {"id":"I01","when":"Enter L01, wait, use settings, touch Milo, scenery and empty space, then try GO and a legal TAKE in separate fresh attempts.","expect":"No clock, motion or selection on entry or a miss. GO starts once with an empty hand. TAKE starts once with B1 selected. Further GO does not rewind motion."},
+        {"id":"I02","when":"On L11 select B1. Press B2 with another pointer, move and release that pointer, then finish the original gesture. Repeat with an emulated mouse event following touch and a duplicate release.","expect":"At most one owner and one selection. No replacement, second start, extra PLACE, duplicate spend or stuck hand. A release without an active placement cannot commit."},
+        {"id":"I03","when":"Move a held outline across the soles, an inlet, a tray pad and a bin in their respective rooms. Cancel, then aim again. Compare with deliberate releases at the same targets.","expect":"Aiming and CANCEL neither launch nor dispatch nor dispose. CANCEL resets the outline to the pickup center, retaining the selection without stopping play. Earlier overlaps are not buffered."},
+        {"id":"I04","when":"Use controls.json device_examples vectors in small, resized, high pixel ratio and fullscreen views. Release over a button or past the stage. Compare a raised finger drag into the lower clearance strip with a fresh tap there.","expect":"Map client CSS through the fitted rectangle without a DPR multiplier. Only a dragging finger aims 16 world pixels higher and may finish in the strip. Tap, mouse and pen aim directly. Never clamp or activate a crossed control."},
+        {"id":"I05","when":"With clear air at the other coordinate test centers x=8,312 versus 7,313 on L01 and y=8,172 versus 7,173 over the L04 gap. In separate L01 attempts target x112 at y98,104,105,110,111 and 121.","expect":"Inclusive world bounds accept; outside rejects. The first four L01 centers snap to rest y104 including the +/-6 edges. The deck crosses the box at y111 outside snap tolerance; y121 is below the lowest deck. Reject both without spending the selection. Show the resolved snap position in the preview."},
+        {"id":"I06","when":"Aim above the decks at L08 world x=159.4, 159.5 and 160. Try the direct contrast placement, then redirect to the inlet. Try taking the marked patient in L15.","expect":"Round placement halves toward increasing coordinates. Center 159 is reachable, 160 is behind glass. No blocked drop spends the selection or substitutes a prior legal point. The scenic patient is never selectable and cannot start play."},
+        {"id":"I07","when":"Press the four edges of an exposed 16x16 pickup square. Miss then drag in. Try a secondary mouse button and a disabled B2 slot. On the L06 early delivery, try direct, shelf and keyboard retrieval before and at glass.","expect":"Include left/top and exclude right/bottom. No drag-in or secondary pickup. Every input path rechecks that ID at its actual command tick; glass blocks all equally. No substitution if a target moves away."},
+        {"id":"I08","when":"Compare 7 and 8 CSS px pickup excursions, reaching threshold only on up and crossing it then returning. Contrast a long stationary first press with a short second tap using a new pointer ID.","expect":"Below threshold selects without placing on pickup. Drag latches at 8 even on return. Use the final up sample once. A fresh second tap can place without dragging or a timeout."},
+        {"id":"I09","when":"Tab and Shift+Tab through controls. Use Space, 1/2, arrows, Shift+arrows, Enter, Escape, P and R with and without focus, during a press and behind a menu. Repeat the keyboard gift in controls.json.","expect":"Only enabled focused actions run. Arrows move a held cursor by 1 or 8, never Milo. Enter places once. No system-repeat action except arrows, no world input behind UI, no leaked repeats after focus loss. P does not resume; gift needs no pointer."},
+        {"id":"I10","lane":"model","when":"Overlap two exposed pickup squares. Test nearer B2 and exact equal distance. Queue a fast valid down/up in one physics interval and separately a press followed by CANCEL.","expect":"Pick nearest center, then B1 on a tie. Keep edge order even in one interval; no collapsed gesture, duplicated TAKE, promotion of another pointer or release after cancellation."}
+      ]
+    },
+    {
+      "id": "GP-WOOD",
+      "lane": "model",
+      "cases": [
+        {"id":"W01","when":"Test grounded, just departing, descending and rising soles. Vary absolute horizontal separation at 14 and just over, and sole y at both box edges (center +/-8) and just beyond. Include subpixel differences that render identically.","expect":"Use unrounded positions and inclusive bounds. Only a legal grounded or non-rising sole on live released wood triggers one launch. A head, side beyond reach, rising pass, held outline, rack, enclosed or spent crate cannot fire."},
+        {"id":"W02","when":"Cross both ends of a deck, leave it, pass upward through a top, descend across more than one top, and approach a side from below. Drop wood flush, over open air and past the bottom.","expect":"Left inclusive, right exclusive. Departure starts at fall age zero. Land only on the first crossed descending top; no wall climb or ceiling. Free wood falls vertically, rests on steel, never stacks, and disappears when its top passes y180."},
+        {"id":"W03","when":"Compare L03 preplaced wood with rack supply, the L05 silhouette with its actual dispatch, and L10 reserve with L13 gift before and after B1 breaks. Repeat the break notification.","expect":"Preplaced rest is already released. Timed wood is live only when due. A first launch unlocks the reserve as selectable rack wood or drops a live gift exactly once. No earlier TAKE or phantom contact."},
+        {"id":"W04","when":"Place centers 12 px from a pipe, bin or tray pad on each axis, including the corner, then 13 px away on one axis. Try a busy inlet, an in-transit TAKE, a rack return and a file delivery.","expect":"Inclusive square, not radial distance. Outside is not routed there. Intake and bin resolve before free placement. Busy rejects without spending; transit hides the same ID until max(post tick + delay, not_before). Rack returns it, file encloses it, drop releases it."},
+        {"id":"W05","when":"On L06 compare the last exposed carrier center with the first at or past glass_x. Regrab before glass, replace, and offer wood again to the same rail. Also let a load reach the dock. Repeat across the two L11 pads.","expect":"TAKE requires center x < glass_x and empty hand. Reclaim keeps the ID; the empty tray continues once, never rewinds, reloads or redirects. One ticket spans both pads. Intact docked cargo is enclosed. Glass blocks the hand, not the walker or live wood contact."}
+      ]
+    },
+    {
+      "id": "GP-TIES",
+      "lane": "model",
+      "repeat": "Record the preceding, deciding and following tick when present. Reverse incidental callback order while preserving intentional command order. Compare event identities, counts and decision, not only the final pose.",
+      "cases": [
+        {"id":"T01","when":"A just-released loose box is eligible for both a legal sole and an unused tray on the same tick. Repeat with the sole just outside, rising, and with the box still held.","expect":"Legal shoe wins: one spend and launch, no boarding, ticket intact if no other cargo. An ineligible sole lets loose wood board; an outline triggers neither."},
+        {"id":"T02","when":"A pad snap would move a noncontacting box into the soles. Separately compare a moving load before docking with one that docks on the contact tick.","expect":"No second shoe pass after snap. Test the new position next tick. Already carried wood can launch before docking, leaving empty mesh; arrival encloses it before contact. Bare mesh never supports or launches Milo."},
+        {"id":"T03","when":"Two live boxes touch the soles. Make B2 nearer, then tie their distances. Separately offer both boxes to the same pad and then to different L11 pads.","expect":"Nearest wins the sole, B1 on equal distance. At most one launch per tick. Resolve surviving loose wood by first eligible pad then B1 before B2. Never duplicate an ID, trip or break."},
+        {"id":"T04","when":"TAKE exposed wood on a would-be shoe tick, PLACE at a legal sole in a separate attempt, and try taking a reserve in its unlock tick. Post another parcel as the previous one exits.","expect":"Motion and due arrivals precede ordered commands. TAKE removes contact eligibility; valid PLACE participates immediately. A post can use a freed pipe. A launch-triggered reserve does not exist during that tick's earlier TAKE."},
+        {"id":"T05","when":"Resolve a grounded exit with launchable wood underfoot. Separately test a legal rescue at the fall boundary y=168, then repeat without that rescue.","expect":"Grounded clear precedes a new launch. A legal rescue precedes fall; otherwise fall resolves. Emit one terminal verdict, never both clear and miss. Late effects cannot spend again or change that verdict."},
+        {"id":"T06","when":"Queue a release or contact while restarting, navigating away or suspending before the tick resolves. Deliver a stale error, input or clear after changing attempts.","expect":"Navigation, suspension or restart precedes pending world work. No stale event crosses the attempt boundary. A previously resolved clear is never rolled back."}
+      ]
+    },
+    {
+      "id": "GP-INTERRUPT",
+      "lane": "web",
+      "cases": [
+        {"id":"H01","when":"While dragging and separately between taps, interrupt before commit by Pause, blur, tab hide, pagehide, pointer cancellation, unexpected capture loss or aim-disrupting resize. Send the old up event on return.","expect":"Freeze at the last resolved tick. Stop audio. Keep held wood reserved, never released, spent or stolen. Ignore old pointer events. Ordinary capture cleanup after a valid release cannot cancel it or place twice."},
+        {"id":"H02","when":"Repeat in midair, during a loaded L06 trip, with a parcel waiting in L12, at a miss, and around the L19 clear or L20 handoff. Include rotation, host pause and a scheduling gap of at least 250 ms with no visibility change.","expect":"No invisible motion, lost cargo, queued cue burst, countdown, revoked clear or free gift. Preserve clocks, pending decisions and resolved state; discard elapsed inactive time."},
+        {"id":"H03","when":"Regain focus without input, try resuming while hidden or unfocused, then Resume once visible, focused, fitted and host-enabled. With held wood wait before confirming the marked shelf slot. Compare with uninterrupted play.","expect":"No implicit resume or click-through. With a selection the clock stays frozen until a second fresh activation confirms the reserved ID, not a new TAKE. Require fresh placement. Unusable live state offers same-room ready retry, never a penalty or reversal of a clear."},
+        {"id":"H04","when":"Separately reload mid-aim, with a retained L19 clear and with a retained L20 clear. Contrast an unavailable save store.","expect":"Cold return restores only confirmed milestones and settings, never a partial gesture or live tick. Continue offers the gift at 19 or the real end card at 20. Failed persistence keeps tab progress playable and visibly unsaved; no false promise after close."}
+      ]
+    },
+    {
+      "id": "GP-RETRY",
+      "lane": "web",
+      "cases": [
+        {"id":"R01","when":"Retry a fall, bypass and overshoot. For an overflight try L03's staged first launch then catch the second fall late below the lip, as in verification.json. Restart while holding, after a break, in pipe transit, with a punched ticket and after a reserve or gift appears. Compare with that room's original ready snapshot.","expect":"Same room, stationary starting pose and decks, original box IDs, positions and availability, fresh ticket and transport, initial triggers and cues, zero clock and rate remainder, no stale input, selection, velocity, effects or pending deliveries."},
+        {"id":"R02","when":"Repeat Retry rapidly with a previous pointer still down. Wait, then start once by GO or legal TAKE. Repeat the intended technique including a miss; then change the failed decision.","expect":"No auto-start, menu detour, forced failure, auto-solve or difficulty drift. Judge visible cause and outcome here, not unobservable tick equality. A corrected attempt can win. Prefix, preferences and earned history survive; L20 misses return the case, not a loss."}
+      ]
+    },
+    {
+      "id": "GP-RATE",
+      "lane": "model",
+      "cases": [
+        {"id":"S01","when":"From zero remainder compare four active 60 Hz physics ticks at 100% and 75%. Repeat with different render cadences and multiple draws per physics tick.","expect":"Four versus three whole simulation steps. Accumulate four or three quarters per active physics tick and spend four per step. No fractional movement, callback-driven steps, render dependence or change in simulation step size."},
+        {"id":"S02","when":"Replay matching simulation-tick commands at both speeds over all room examples. Compare walk, jump, fall, wood, scheduled supplies, tray, pipe delay and gate, contact, miss and clear events.","expect":"Same per-step state, windows, event order and credit. All play scales together; no runner-only slowdown, altered geometry, auto-catch or slower controls and menus. L20 remains untimed."},
+        {"id":"S03","when":"Pause with a partial quarter accumulator. Change the speed preference while paused, resume, then retry or open a fresh room.","expect":"Preserve remainder and current attempt rate until reset. The new rate applies at the next fresh attempt with zero remainder. No hidden steps, instant jump or second spend."}
+      ]
+    },
+    {
+      "id": "GP-PROGRESS",
+      "lane": "web",
+      "cases": [
+        {"id":"P01","when":"At each first-uncleared room inspect Level Select and Continue, try a locked destination, and repeat Next, Retry and Replay inputs across transitions.","expect":"Only the cleared prefix and its immediate successor are available. Continue targets the first uncleared room. One deliberate Next opens only route.next in ready; no input carries through. Replay never advances the frontier."},
+        {"id":"P02","lane":"model","when":"Request a locked ID outside the menu. Validate records with a gap, duplicate, reordered or unknown ID, END or a different route. Deliver a duplicate or old-attempt clear.","expect":"No skipped, forged or double credit. Reject invalid prefixes and foreign records; use only valid progress under progress.json. No fabricated progress is admissible in web evidence."},
+        {"id":"P03","lane":"model","when":"Compare grounded contact on the authored exit deck at exit.x and just before x312 against x below exit.x, x>=312, an airborne crossing and a wrong_y landing.","expect":"Only grounded exit.y with exit.x <= x < 312 clears. At x>=312 without clear, overshoot; wrong deck gives bypass. A jump, parcel receipt, animation or score is not a clear. L18 needs no jump."},
+        {"id":"P04","when":"Commit the current frontier, wait through the joke, replay an earlier room, then return to Continue. At L19 wait through the visor score.","expect":"Append only the active first-uncleared ID once and request save before the joke. No countdown, retraction or bonus unlock. L19 is 19/20, not END; Next opens One Step Left."},
+        {"id":"P05","when":"At L20 wait, use GO, cancel, release outside the stage, and place on Milo. Compare centers on the left/top, just inside right/bottom and exactly on right/bottom of gift.accept in fresh or earned replay visits.","expect":"No walking, timeout, fall or automatic gift. Invalid outside-stage input cancels the press and retains selection; in-stage misses restore B1 to the rack. Only the repaired case placed inside the half-open friend rectangle snaps beneath the friend and commits L20 once."},
+        {"id":"P06","lane":"model","when":"Provide a campaign catalog with a missing level, duplicate ID, out-of-order successor or absent required geometry. Request the affected room.","expect":"Visible content error. No silent substitution, bypass to the next room, credit, or overwrite of retained progress."},
+        {"id":"P07","lane":"model","when":"Validate all 21 prefix lengths. Try duplicated JSON keys, over 4096 bytes, fractional numeric tokens, an extra setting, speed 80 and an unsupported version. Try valid previous at revision 24 with 19 clears plus valid current at 25 with 18 and mute on. Change only music. Repeat at maximum revision.","expect":"All true prefixes pass. Reject malformed slots and never overwrite unknown versions or routes. In the two-valid case warn, restore 19 with mute on, write 26 retaining both decisions, preserve the 19-clear prior as previous. No overflow or false success at the limit."},
+        {"id":"P08","when":"In two owned tabs on the same origin earn an additional clear in one and edit only mute in the other from an older view. Reverse commit order. Reopen from disk in the same test profile. Repeat with storage denied in an isolated profile.","expect":"A successful readback keeps the longest prefix and the explicit mute change in either order, without relocating the live attempt. Denied storage allows progress but never a saved claim. No cross-profile expectation."},
+        {"id":"P09","lane":"model","when":"Abort after a successful request but before transaction completion. Simulate a late completion after timeout, retry while a newer edit is dirty, and deliver an obsolete readback. Separately substitute a foreign route between the first read and the transaction.","expect":"Never trust request success alone. Keep the in-memory prefix and newer edit. Retry reconciles actual disk state without duplicating credit. A stale reply cannot clear newer dirty state. Unknown records are left untouched."}
+      ]
+    },
+    {
+      "id": "GP-ROOMS",
+      "lane": "web",
+      "web_requires": ["GP-EXPORT"],
+      "cases": [
+        {"id":"A01","lane":"model","when":"At both speeds replay each clear, contrast and alternate twice from fresh initial state, including the ordered untimed L20 gestures. Compare with paper-results.jsonl per verification.json. Then run its counterexamples, boundaries and placement grid separately.","expect":"Matching commands produce matching ordered events and verdicts. Only the named primary and alternate examples require the listed launch IDs. Contrast matches witnesses.expect with no new credit. Allow legal shortcuts; no hard-coded tray trip, spare, receipt or launch requirement. Investigate any divergence against rules.json before changing an expectation."},
+        {"id":"A02","when":"Earn access through play. For each room at normal speed perform the contrast with no further rescue, then retry and clear using the intended technique. For L20 use the returned case. Repeat every authored alternate through legitimate replay.","expect":"Separate receipts for each variant and actual retry. Show ready, first action, decisive interaction, outcome and prefix before/after. No contrast skip. Match the listed cause, not just the final screen."},
+        {"id":"A03","when":"Reproduce each intended clear via visible controls from a fresh ready entry on the same export. Include a 75% pass, both gesture paths on L01, L06, L08, L10 and L20, and compare at least one interrupted and clean attempt.","expect":"20 distinct successful room IDs at each speed. Link original and repeat receipts. Report observed input timing and any drift; require the same decisions and outcomes, not identical wall times. A different legal win does not replace missing technique evidence."}
+      ]
+    },
+    {
+      "id": "GP-RUN",
+      "lane": "web",
+      "requires": ["GP-EXPORT"],
+      "cases": [
+        {"id":"C01","when":"Independently start the same export in another empty profile at normal speed. Capture one continuous visit from launch through L01-L20, using GO or TAKE, real placements and each deliberate Next. Keep every ordinary miss and same-room retry in the record.","expect":"One build, run ID and browser context. No reload, Continue shortcut, Level Select jump, spliced attempt or progress substitution. First clears equal route.id in exact order, with 19 safe exits followed by one accepted gift."},
+        {"id":"C02","when":"Keep recording from the L19 lift through the fake solo result, the waiting bedroom, player handoff, ending and idle end card. Check the replay choice separately after the run.","expect":"Credit L19 before the boast. Only the friend placement earns 20/20 before the heart, SOLO correction, break and whistle. THEN show THANX FOR PLAYING. No L21, automatic replay, missing clear or forced repeat. END is not a room."}
+      ]
+    }
+  ],
+  "room_checks": [
+    {"id":"L01","launches":["B1"],"contrast":"fall","observe":"Star wood splits at shoe contact; GO alone supplies no spring."},
+    {"id":"L02","launches":["B1"],"contrast":"fall","observe":"Continuous footing over the print; spending B1 there leaves the real gap open."},
+    {"id":"L03","launches":["B1","B2"],"contrast":"fall","observe":"Staged B1 fires without handling. It cannot pay for the second gap."},
+    {"id":"L04","launches":["B1"],"contrast":"fall","observe":"Launch below the departure plane; an early ledge launch falls short."},
+    {"id":"L05","launches":["B1","B2"],"contrast":"fall","observe":"After B1, automatic B2 breaks on moving mesh without a second pickup. GO alone misses the first gap."},
+    {"id":"L06","launches":["B1"],"contrast":"fall","observe":"Prove both the moving catch and exposed reclaim with an empty continuing tray. Early unattended cargo docks intact."},
+    {"id":"L07","launches":["B1"],"contrast":"bypass","observe":"Move and reuse the original spring below. Leaving it sends Milo high."},
+    {"id":"L08","launches":["B1"],"contrast":"fall","observe":"Post the reclaimed box behind glass. The direct drop rejects; no further action means a fall."},
+    {"id":"L09","launches":["B1"],"contrast":"fall","observe":"Show direct far delivery and near return then repost of the same ID. Return alone is not a rescue."},
+    {"id":"L10","launches":["B1","B2"],"contrast":"fall","observe":"First break unlocks B2. Far dispatch and deliberate loop then repost both work one-handed; loop alone fails."},
+    {"id":"L11","launches":["B2"],"contrast":"fall","observe":"Side bait or first pipe parcel consumes one shared trip. The next load reaches the soles; one lone post is intercepted."},
+    {"id":"L12","launches":["B1"],"contrast":"fall","observe":"Near post waits for the low rail; far post files the only wood high."},
+    {"id":"L13","launches":["B1"],"contrast":"bypass","observe":"First crack drops live B2. Decline it for the low door; leaving it causes a real unwanted boost."},
+    {"id":"L14","launches":["B1","B2"],"contrast":"fall","observe":"Two independent gaps, with a safe walk between. The saw cannot supply the omitted second rescue."},
+    {"id":"L15","launches":["B1"],"contrast":"fall","observe":"Only the loose plain case can help. The marked patient remains scenery."},
+    {"id":"L16","launches":["B1"],"contrast":"fall","observe":"Ordinary rescue, no bow input. Neither the bow nor press changes footing."},
+    {"id":"L17","launches":["B1"],"contrast":"fall","observe":"Shadow moves, support does not. Spending B1 on the shadow leaves the alley uncovered."},
+    {"id":"L18","launches":[],"contrast":"bypass","observe":"Remove the spring and reach the lower lift with zero launches. GO alone takes the high bypass."},
+    {"id":"L19","launches":["B1"],"contrast":"fall","observe":"Plain wood waits, rides low and launches. The ambulance patient never supplies the jump or ending."},
+    {"id":"L20","launches":[],"contrast":"waiting","observe":"No moving-room launch. A wrong recipient returns the case. Direct gift and miss then gift both finish once."}
+  ],
+  "acceptance": "All gates are required; a case lane overrides the gate lane. GP-ROOMS and GP-RUN need independent web evidence for the same bytes. Neither a sum of room wins nor a sequential pass alone suffices. Technical qualification does not establish device coverage, hosted behavior, fun, human approval or publication."
+}

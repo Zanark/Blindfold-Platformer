@@ -1,0 +1,25 @@
+Status: NOT_STARTED
+Milestone: Qualify a specific browser candidate before any public upload
+Dependencies: BP-07, BP-08
+Purpose: Make the intended itch.io experience work in a small browser window as well as fullscreen.
+ID: BP-09
+GitHub issue: Pending (public mirror not yet adopted)
+
+Tasks:
+  [ ] Identify the exact candidate and intended devices. Keep the historical HTML export separate.
+  [ ] Exercise first visit, muted start, pointer and real touch, small view, resize, focus loss and recovery.
+  [ ] Follow actual miss/retry paths and separately finish an uncut L01-L20 run on the same candidate.
+  [ ] Verify the same bytes after extraction, saved and tab-only play, 75% pace and L19's boast vs L20's ending.
+  [ ] Record environments, failures, successful retests and untested cases in the release evidence.
+
+Acceptance criteria:
+  The candidate opens without installing anything, the first rescue is clear and necessary controls fit.
+  An interruption does not spend a box or erase an earned clear. The ending and replay choice are usable.
+  Results identify the tested artifact and distinguish local browser checks from a hosted itch.io session.
+
+Completion evidence:
+  No candidate qualified. The historical HTML directory is not a current browser report.
+  docs/alpha/export.json, gameplay-qa.json, visual-qa.json and playtest.json specify separate checks.
+
+Completion log:
+  2026-12-29 - Created an independent browser gate; future distribution channels are not part of this check.

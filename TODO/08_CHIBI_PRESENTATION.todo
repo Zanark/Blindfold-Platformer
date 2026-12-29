@@ -1,0 +1,25 @@
+Status: NOT_STARTED
+Milestone: Make the rescue readable as a small, silent pixel comedy
+Dependencies: BP-04, BP-06
+Purpose: Keep the VR child unmistakable and the feet readable even when the world is misbehaving.
+ID: BP-08
+GitHub issue: Pending (public mirror not yet adopted)
+
+Tasks:
+  [ ] After separate art approval, establish the approved palette, pose and credit references.
+  [ ] Review idle, stride, launch, landing and recovery against light, dark and busy locations.
+  [ ] Check that wood, safe footing, transport and distant gags remain distinguishable without color alone.
+  [ ] Map original effects to actual contact and custody, then audition the score and its quiet windows.
+  [ ] Compare muted and audible play, reduced motion and a small viewport; update captions and credits.
+
+Acceptance criteria:
+  The black bar reads as a VR headset, motion stays cute and expressive, and the soles remain a timing cue.
+  No essential instruction is audio-only. Acting and background jokes do not cover the next rescue.
+  Only cleared material enters a release candidate. Report artistic approval separately from readability.
+
+Completion evidence:
+  No new art or audio. docs/Vision-Board.pdf and docs/06-audience/README.md are reference material.
+  Production briefs only: docs/alpha/art.json, sound.json, their level calls and visual-qa.json.
+
+Completion log:
+  2026-12-29 - Kept production separate from the audit of the existing sprites and permission questions.

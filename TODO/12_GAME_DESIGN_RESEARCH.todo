@@ -1,0 +1,29 @@
+Status: DONE
+Milestone: Make evidence and testable design choices retrievable before prototyping
+Dependencies: BP-01
+Purpose: Turn the creative proposal into a machine-readable decision resource without changing the game.
+ID: BP-12
+GitHub issue: Pending (public mirror not yet adopted)
+
+Tasks:
+  [x] Trace what is present versus proposed and pin the supporting sources.
+  [x] Research player motivation, comedy, game feel, story, sound, music, levels and player experience.
+  [x] Connect the evidence to alternative designs, disconfirming observations and a prioritized trial plan.
+  [x] Verify retrieval, references and provenance; record the source-only handoff without new PDFs.
+
+Acceptance criteria:
+  A later agent can start from one report, fetch by question or room, trace a claim and identify its limits.
+  Proposals, creator direction, observed source behavior and unexecuted tests are distinguishable.
+  No game, art, media, telemetry, public issue or published edition is created by the research.
+
+Completion evidence:
+  docs/research/index.json and report.json: 20 topic files, 174 findings, 74 unexecuted probes.
+  docs/research/manifest.json: 218 source records across 209 distinct URL strings, not independent studies.
+  All topic rows parsed against the schema; 693 lookup keys checked against their targets.
+  Local research only. The design book and diary keep their earlier cutoffs; no new media or code.
+  No player contact, implementation, approval, public tracking or release is claimed.
+
+Completion log:
+  2026-12-29 - Started AI-first research. Existing creative and diary editions remain at their earlier cutoffs.
+  2026-12-29 - Linked evidence, room hypotheses, audio cues, diagnostics and trial gates. BP-03 is still
+    the next unexecuted paper decision. The study does not establish real enjoyment or return behavior.

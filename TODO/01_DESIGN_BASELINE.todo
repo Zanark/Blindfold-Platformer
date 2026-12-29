@@ -1,0 +1,27 @@
+Status: DONE
+Milestone: Record the original game and a candidate creative direction
+Dependencies: None
+Purpose: Make the difference between the jam game, the creator's brief and the new pitch explicit.
+ID: BP-01
+GitHub issue: Pending (public mirror not yet adopted)
+
+Tasks:
+  [x] Read the original scenes, movement, crate contact, endings and character sheets.
+  [x] Compare Level Devil and Trees Hate You against indirect rescue, with sources and limits.
+  [x] Write the story, room cards, bell curve and acting direction using existing pictures.
+  [x] Review the board, design book and separate project diary.
+
+Acceptance criteria:
+  The reader can identify which three rooms exist, locate the proposed twelve and explain the difference.
+  The pitch preserves the headset, friend, chibi pixel direction and rise and fall in difficulty.
+  Source art remains intact. A proposal is not presented as an approved or playable game.
+
+Completion evidence:
+  Game source 422c71e; docs/02-archive/README.md and docs/07-sources/README.md.
+  docs/Vision-Board.pdf (3 plates); docs/Game-Design.pdf (38 pages, story pp. 3-7, route pp. 23-29).
+  docs/Development-Journal.pdf (7 pages, the-friend-02). Edition notes: docs/README.md.
+  Local editorial and visual review only. No playtest, creative sign-off or public release.
+
+Completion log:
+  2026-12-29 - Moved the proposed difficulty crest underground after the creator clarified the route.
+  2026-12-29 - Recorded the existing edition without treating the proposed rooms as implemented.

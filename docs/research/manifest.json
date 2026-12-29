@@ -1,0 +1,137 @@
+{
+  "id": "BP-12-research-snapshot",
+  "version": 1,
+  "created": "2026-12-29T21:28:33+05:30",
+  "game_revision": "422c71e8a300e93a66b93f94c07d145269c98e68",
+  "unit": "Current local research corpus, excluding this receipt. No game run, human validation or publication. Distinct URL strings are not independent studies.",
+  "counts": {
+    "topic_files": 20,
+    "source_records": 218,
+    "distinct_url_strings": 209,
+    "findings": 174,
+    "unexecuted_probes": 74,
+    "local_trace_entries": 19,
+    "proposed_rooms": 12,
+    "observed_participants": 0
+  },
+  "evidence_classes": {
+    "creator": 63,
+    "official": 33,
+    "study": 92,
+    "criticism": 13,
+    "review": 12,
+    "standard": 4,
+    "position": 1
+  },
+  "finding_confidence": {
+    "high": 133,
+    "medium": 41
+  },
+  "stages": {
+    "listening": 6,
+    "playtest": 30,
+    "prototype": 14,
+    "paper": 18,
+    "browser": 6
+  },
+  "same_url": [
+    [
+      "ADP-S11",
+      "WEB-S07"
+    ],
+    [
+      "ADP-S12",
+      "SFX-S13"
+    ],
+    [
+      "COM-S02",
+      "SHR-S02"
+    ],
+    [
+      "DIF-S12",
+      "LOP-S07"
+    ],
+    [
+      "LVL-S01",
+      "STY-S03"
+    ],
+    [
+      "LVL-S02",
+      "UXR-S01"
+    ],
+    [
+      "MUS-S05",
+      "SFX-S11"
+    ],
+    [
+      "SHR-S12",
+      "WEB-S01"
+    ],
+    [
+      "SHR-S14",
+      "WEB-S05"
+    ]
+  ],
+  "related_versions": [
+    {
+      "ids": [
+        "SFX-S07",
+        "JUI-S09"
+      ],
+      "note": "Matching work and authors via author PDF and arXiv. Not two independent results."
+    },
+    {
+      "ids": [
+        "DIF-S06",
+        "FRU-S05"
+      ],
+      "note": "Same Strojny et al. Icy Tower study via publisher and repository. Not independent evidence."
+    }
+  ],
+  "limitations": [
+    "Sources may recur in reviews, mirrors, updates and different locator records. Do not meta-analyze these counts.",
+    "Topic-level raw observations were extracted during parallel research; no raw third-party media or full text is bundled.",
+    "Source access ranges from abstracts to methods and results, selected passages, patch notes or creator interviews. See locator and scope.",
+    "No data from future playtests, cohorts, listening or hosted build qualification."
+  ],
+  "checks": [
+    "Each topic line checked against record.schema.json, scoped link IDs and sequential section ordering.",
+    "Short routes verified against anchor lines, stages and backward links.",
+    "Data as stored in this checkout; normalize line-ending changes before comparing raw bytes on other platforms.",
+    "All 20 topics reached by curated views; tests remain unexecuted. Content checks and sampled public-source review do not certify every inference or URL."
+  ],
+  "sha256": {
+    "audio.json": "ef7f78fa269d71a2fbb631437cb3f2f3af07114101c3fe53452c5f389e08ded5",
+    "comparisons.jsonl": "82cfaf49838728495960c92dc2f56ef92f653bfff9dd9ce76dadeac7ef640e51",
+    "index.json": "6e4758a4481ba54027f280cf492c19d3f4ebfcce6a12ea370106afc8148434b5",
+    "loop.json": "b8b56a47736e5d0af621d66c57de0c522b0788ec26a56b4e3117ef8e9e016232",
+    "project.json": "d574d320f62ffecbd56b0ad2e4a6396e92238fd22e948c0c1d92b9280612bbf5",
+    "record.schema.json": "37125fa17bc4a345d7270ffddebd71a2f88bac539b33ddaaae0fcbf1e9af8556",
+    "report.json": "d8e9611d3762e5a90a83b6e0fc0844eab28bec9a00f42aa38b742a2ba6d5aa1f",
+    "rooms.jsonl": "264389a9cd55e6ef88056f38f292a0020b005fe1db4b0abe282e68a9c52556b5",
+    "routes.jsonl": "8092b359515f8edf743f071d6b39fe3aab8ed0a46f72a91eb302cb3e96f1306b",
+    "topics\\ADP.jsonl": "8c424fc7167d0a1d61e67d0f372ade0ccc7826492ebc832a2201975a8e83106c",
+    "topics\\ANI.jsonl": "fc88d05d7a6b0ffe3e623112897e883a7ee9cb6193d8fb121f89b299e057f6fd",
+    "topics\\COM.jsonl": "c0c22439902ae3497c3b2b156c3af6a0780dc1d4495e3baa067ee86e861eb752",
+    "topics\\DIF.jsonl": "7d08efbfd6489ec9757a991fe46e0b303451263af384db44fee407b7d611956d",
+    "topics\\FRU.jsonl": "bd97cf5af547b63e46876b4795b0012492e76787abef4041b4b414bba2fbfc72",
+    "topics\\GDT.jsonl": "bf660895741ede549d76c2c04050b829ddb24e7060eb109e53f5ea269a11bd86",
+    "topics\\INP.jsonl": "bdbe5f13108a04e05af13bedf2cfde10bdef4b1499bcd2d12b36d164076470ff",
+    "topics\\JUI.jsonl": "dc5853ab7efa4d8da05656535da4f62ebf555f1af0b2a29192da5b53e190e1f8",
+    "topics\\LOP.jsonl": "77463946c5a50bb06eaf78cb7848d024fc675e2a6f899dcd1add4bceea5cd37a",
+    "topics\\LOS.jsonl": "9ea4cb5304ad5f364ca444d52a3bda78cdcdd29c1b70de26b7a9547a1552eb41",
+    "topics\\LVL.jsonl": "a198aa9bf6d6becf13c4d8d1e359afc8aaeda44435ecc8273052f9cf707f010d",
+    "topics\\MOT.jsonl": "df96b842664e78e5dbdc3710e531a20f567899c0e7694429b5df4110c4c6d1e4",
+    "topics\\MUS.jsonl": "275b887afa714e16cd1ffbf55d4448fcc4e49cc758496c196b1308c68dd5f334",
+    "topics\\PRE.jsonl": "7a4314f2e8d195412c1ccc201c02013e15b88e215e536e8980f7e2b85e0b1b27",
+    "topics\\SFX.jsonl": "1b1c5f641dd1ec101071c60bd28ff6f70eba8a5cc907db1ff16fb3eb83fba7cd",
+    "topics\\SHR.jsonl": "8e847e730cc7e6d821087a67000bd3035e43682f3d91e34b7571cdd2a53a407c",
+    "topics\\STY.jsonl": "f4046a035d68927e598af57818f802ff3f6eb02390a25b2d51e42c412eed2586",
+    "topics\\TRL.jsonl": "e7ca3b3f7defdc1b271c81d9353ba0dd9c44348504666bbb780c6150a7231c75",
+    "topics\\UXR.jsonl": "3937afc0594a608d8fdd109772aff457eecb43e44a5f245e7e497b58fcef7380",
+    "topics\\WEB.jsonl": "af0ca8809830d220d4d5d4dade85cb4d337d22d7e4853e88e7315eb4b33c59f3",
+    "triage.jsonl": "0cafdd286848c9bca38f8465ecfca78b52d805515e4ebec9f6fc8f9eb8ddeca5",
+    "trial-plan.json": "e2660fbe382efd3315721a95472bf203ceb252d8a2541db88c41b4e98a99a6cf"
+  },
+  "curated_references": 227
+}

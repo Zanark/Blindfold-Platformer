@@ -1,0 +1,25 @@
+Status: NOT_STARTED
+Milestone: Establish the signature joke in a two-room trial
+Dependencies: BP-05
+Purpose: See whether a useful delivery can become a funny betrayal without making the controls feel broken.
+ID: BP-06
+GitHub issue: Pending (public mirror not yet adopted)
+
+Tasks:
+  [ ] Contrast assisted L05 with player-timed L06 (book 03 and 04, not jam scenes).
+  [ ] Try the early loss, timed bounce and last-second retrieval with the same tray behavior.
+  [ ] Verify a direct catch without boarding earns a clear without a fictitious arrival or stamp.
+  [ ] Observe whether a returning player can outsmart the machine and whether the joke works muted.
+  [ ] Record the decision to keep, revise or retire the pair before expanding the route.
+
+Acceptance criteria:
+  The player can identify why the box left, make a different plan and recover without an invisible rule.
+  The tray cannot take a held outline or reverse a clear. Both intended saves have observed evidence.
+  If the concept fails, record the failure rather than calling a rejected gag a finished feature.
+
+Completion evidence:
+  None in a build. docs/04-the-save/README.md gives the two intended solutions;
+  docs/alpha/verification.json adds the unexpected third case. All remain proposals.
+
+Completion log:
+  2026-12-29 - Isolated the tray from the rest of the campaign so one comparison can change the plan.

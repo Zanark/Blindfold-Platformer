@@ -1,0 +1,26 @@
+Status: READY
+Milestone: Decide which rescue rules deserve a playable trial
+Dependencies: BP-01
+Purpose: Separate a confusing premise from difficult execution before spending time on code or art.
+ID: BP-03
+GitHub issue: Pending (public mirror not yet adopted)
+
+Tasks:
+  [ ] Stage L01/L04, L05/L06 and L07/L08 on paper; use L13 for transfer and a separate group for the ending.
+  [ ] Record each first prediction and the changed plan after a miss without coaching the answer.
+  [ ] Compare contact while held with release-to-place. Check whether tap-to-place tells the same story.
+  [ ] Record which beats to keep, revise or drop and what still needs a playable attempt.
+
+Acceptance criteria:
+  A first-time reader can identify who moves, who helps and what the tray actually protects.
+  The review distinguishes unclear cues from intentional misdirection and includes contrary reactions.
+  The chosen first rescue and retry rule are explicit before any implementation is commissioned.
+
+Completion evidence:
+  None yet. Record anonymized observations and decisions against docs/04-the-save/README.md
+  and docs/06-audience/README.md. A paper reading cannot validate reflexes or input timing.
+  Suggested protocol: docs/alpha/playtest.json P0A-P0D maps docs/research/trial-plan.json to L IDs.
+  BP-12 research and BP-13 arithmetic are not a playtest. No contact or collection is authorized here.
+
+Completion log:
+  2026-12-29 - Identified the smallest comparison: a helpful delivery followed by the same tray's betrayal.

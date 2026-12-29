@@ -17,3 +17,17 @@ The main character to be saved is actually a kid who just got his new VR headset
 **Background and Tile Map** : [Industrial platformer asset pack - Just A Cookie](https://just-a-cookie.itch.io/idnustrial-platformer-asset-pack)
 
 **Character Assets** : [RCXNO](https://rcxno.itch.io/pixel-character-animations-and-more)
+
+## Game design
+
+[Vision board](docs/Vision-Board.pdf) · [One Step Left: the story](docs/00-story/README.md) · [Design book](docs/Game-Design.pdf) · [All design notes](docs/README.md)
+
+These are proposals for a return to the game, not changes to the original jam build.
+
+## Development
+
+For the proposed **20-level game**, start with the [AI handoff](docs/alpha/handoff.json). It connects the [route](docs/alpha/route.jsonl), [design research](docs/research/report.json) and [paper examples](docs/alpha/verification.json). The design book is the earlier 12-room pitch.
+
+See the [workstream index](TODO/00_INDEX.todo) and [contributor guide](AGENTS.md). The next design exercise is a [paper playtest](TODO/03_PAPER_RESCUES.todo); the [asset rights review](TODO/04_ASSET_RIGHTS.todo) can proceed independently.
+
+`GodotSrc` is the original game. `HTML`, `executables` and `release_files` are historical exports, not proof that the proposed game is playable or published.

@@ -1,0 +1,48 @@
+{
+  "id":"BP12-AUDIO",
+  "status":"candidate_only",
+  "scope":"Research and cue decisions, not produced assets, code, a listening report or permission to sample reference games.",
+  "baseline":["A08","A11","A12","A14"],
+  "thesis":"Let sound identify who did what. Let music eventually identify who did it for whom. The box can break correctly and the rescue still fail.",
+  "experiment_order":[
+    {"step":1,"mix":"Mute","question":"Can the friend identify aim, placement, launch, custody, dry ground and the actual end using vision alone?","block":"Any essential rule or decision disappears without sound.","evidence":["SFX-F10","WEB-F03","STY-F03"]},
+    {"step":2,"mix":"Effects only","question":"Does wood separate from steel and from the machine's verdict?","block":"A knock is mistaken for break, retrieval for failure, or a ding for progress.","evidence":["SFX-F02","SFX-F03","SFX-F04","SFX-F05","SFX-F06"],"probes":["SFX-T01","SFX-T03"]},
+    {"step":3,"mix":"Same effects plus a sparse original score","question":"Does the relationship read better and does the second catch remain legible?","block":"Do not select a tune on pleasantness if it masks the legal response.","evidence":["MUS-F01","MUS-F09","MUS-F10","ADP-F07"],"probes":["MUS-T01","ADP-T02"]},
+    {"step":4,"mix":"Repeated voluntary attempts and interruptions","question":"Which elements tire, lose their meaning or signal a false deadline?","block":"No queued old-attempt events, surprise unmute or lost clear. Stop at discomfort.","evidence":["SFX-F08","ADP-F08","ADP-F09","ADP-F10"],"probes":["SFX-T02","MUS-T03","ADP-T03","WEB-T02"]}
+  ],
+  "cue_priority":["accepted_contact","actual_footfall","accepted_placement","tray_custody","story_answer","decorative_machine","background_score"],
+  "priority_semantics":"Protect recognition, not absolute loudness. Preserve both genuine actions if they are distinct. Remove decoration before it competes; never queue an obsolete cue for later.",
+  "cues":[
+    {"id":"accepted_placement","trigger":"Wood becomes solid on a valid release or second tap.","sound":"Short hollow body; no snap.","silent":"Outline solidifies at indicated point.","suppress_on":["hover","invalid glass","cancel","same-instant crack on this box"],"evidence":["SFX-F02","INP-F08"]},
+    {"id":"accepted_contact","trigger":"A legal shoe-to-wood event consumes that box, including a strategically wrong launch in 05.","sound":"One dry crack and an internal splinter tail, not four bouncing pieces.","silent":"Split at the sole; rise begins against falling fragments.","suppress_on":["mere aim","tray contact","late rejection","already spent identity"],"evidence":["SFX-F04","SFX-F05","JUI-F06","ANI-F06"]},
+    {"id":"actual_footfall","trigger":"Actual contact with safe floor and subsequent grounded steps.","sound":"Two clear taps as walking resumes; step spacing follows travel, not a background metronome.","silent":"Sole meets stripe; ordinary walk resumes.","suppress_on":["off-edge stride","apex pose","airborne return to walk cell","suspension"],"evidence":["SFX-F01","SFX-F08","A11","A15"]},
+    {"id":"tray_custody","trigger":"Tray takes wood, then reaches its destination either loaded or empty.","sound":"Wheel slide under the intact square; a polite ding for filed wood or a dry stamp for air. No victory chord.","silent":"Lip under box, rail to glass, visible receipt attached to locker only.","suppress_on":["untriggered bay","decorative tail behind a new attempt"],"evidence":["SFX-F03","SFX-F06","ADP-F06","STY-F03"]},
+    {"id":"story_answer","trigger":"Confirmed story change after the actionable interval.","sound":"Brief reply after an earned rescue, never a prompt to drop. Final paired response waits for the player's lift.","silent":"Gaze, scorecard orientation, mittens and truthful room card.","suppress_on":["unconfirmed exit","aborted attempt","holding at sill","mere arrival of a decoy"],"evidence":["STY-F07","STY-F08","MUS-F01","ADP-F02"]},
+    {"id":"decorative_machine","trigger":"A quiet stretch after landing, outside the next acquisition.","sound":"Solemn tiny accent instead of matching the portrayed machine's size.","silent":"Visible pane and reduced background motion frame the tiny repair.","suppress_on":["second pickup","actionable transport cue","active contact","fast retry"],"evidence":["COM-F07","ANI-F09","SFX-F07","ADP-F07"]},
+    {"id":"background_score","trigger":"Established location or relationship changes.","sound":"Adjust texture first. Introduce a new passage only for an earned change of place or story.","silent":"Environment and role change in the scene itself.","suppress_on":["unresolved host audio state","user mute","unsafe interference with active effects"],"evidence":["ADP-F01","ADP-F03","MUS-F10","WEB-F03"]}
+  ],
+  "identity":{
+    "walker":"Short buoyant call, rounded reed-like color. Leave its reply incomplete at the missed opening bump.",
+    "friend":"Soft damped-string reply, audibly distinct from the dry object attack. Associate with an intentional save rather than every automatic jump.",
+    "department":"An earnest ceremonial ending for trivial jobs. No threatening chase meter during the descent.",
+    "test":"Change only instrument ownership in the last exchange; separately compare harmony under the plaster. Check retelling before describing the intended pair.",
+    "evidence":["MUS-F01","MUS-F02","MUS-F03","MUS-F04","MUS-F05","MUS-F06"],
+    "probes":["MUS-T01","MUS-T02"]
+  },
+  "score_by_room":[
+    {"rooms":["01","02"],"function":"Set up the unanswered greeting, then let the player hear one rescue without competition. The visor's boast is brief and localized.","hazard":"Early melodic closure could tell the player Milo did everything.","evidence":["STY-F03","MUS-F01","SFX-F05"]},
+    {"rooms":["03","04"],"function":"Use related phrasing. Thin a part in 04 instead of changing the entire cue. Do not reveal that the tray will betray an early release.","hazard":"A threatening prelude leaks the twist. A loop restart at a fixed delay becomes a false timing aid.","evidence":["ADP-F01","ADP-F05","TRL-F01"]},
+    {"rooms":["05","06","07"],"function":"A change of passage can mark the descent. Leave room for the waterway and dispatch. Separate 06's quick repost from 07's longer reasoning without a countdown. Relax only after the dry landing.","hazard":"A victory sound on the decoy confuses who succeeded. A rising loop forces a decision that has no such deadline.","evidence":["ADP-F02","ADP-F03","ADP-F06","SFX-F07","DIF-F03"]},
+    {"rooms":["08","09","10"],"function":"Let the machines perform seriously. Establish formal closure on the splinter after a safe interval; test its smaller reprise at the plaster.","hazard":"Constant accents imply live threats behind the glass, producing a second difficulty peak.","evidence":["MUS-F04","MUS-F05","MUS-F06","DIF-F08"]},
+    {"rooms":["11","12"],"function":"Milo's call alone at the apparent score. End the foot rhythm. Wait indefinitely at the sill. Only the player's lift brings the answer. Heart, correction of SOLO, breath, one whistle and the real farewell.","hazard":"A full cadence at 11 or a count-in at 12 removes the friend's agency.","evidence":["MUS-F01","STY-F09","SFX-F09","WEB-F07"]}
+  ],
+  "transition_cases":[
+    {"case":"04 pickup crosses a musical boundary","preserve":"Contact and retrieval run at the chosen game pace. A missing musical pickup can be dropped; never delay an action or predict the result.","evidence":["ADP-F05","JUI-F05"]},
+    {"case":"06 two valid contacts in quick succession","preserve":"Both effects remain identifiable. Avoid blanket cooldowns, layered victory stings and automatic drum accents on every movement.","evidence":["SFX-F05","ADP-F07"]},
+    {"case":"07 choice before a loop finishes or after repeated cycles","preserve":"Check first entry, seam, decay and early exit independently. Retain stable cue attacks; vary less informative tails only if annoying.","evidence":["ADP-F04","ADP-F09","MUS-F07","MUS-F08"]},
+    {"case":"Voluntary retry","preserve":"Return control immediately, discard stale stamps, compare score continuity with a predictable restart. If continuity becomes a bad release cue, use the quieter candidate.","evidence":["ADP-F08","PRE-F07","MUS-F09"]},
+    {"case":"Paused, switched away or host-muted","preserve":"Honor the host, suspend rather than advance during pause, never burst buffered cues on return. Host mute overrides local preferences. Offer independent category levels where permitted.","evidence":["ADP-F10","WEB-F03","WEB-F04","SFX-F10"]},
+    {"case":"12 waits or misses repeatedly","preserve":"No escalating loop, applause bait, automatic handshake, timer or repeated whistle. The breath is visible when the final gesture completes.","evidence":["SFX-F09","STY-F08","STY-F09"]}
+  ],
+  "unknowns":["Listener recognition of the two friends","Attack audibility across inexpensive speakers and mono playback","Whether score continuation helps this short retry loop","Whether the score adds anything beyond effects","Final tempo, instrumentation, dynamics, licensing and acceptance"]
+}

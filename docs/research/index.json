@@ -1,0 +1,59 @@
+{
+  "id":"BP-12",
+  "version":1,
+  "as_of":"2026-12-29",
+  "entry":"report.json",
+  "storage":"UTF-8 JSON and JSONL. Paths below are relative to this directory. No application, database, embeddings or PDF reader required.",
+  "counts":{"topic_files":20,"source_records":218,"distinct_url_strings":209,"findings":174,"unexecuted_probes":74,"local_trace_entries":19,"proposed_rooms":12,"observed_participants":0},
+  "minimum_context":{
+    "resume":"report.json -> read_first -> one priority -> linked finding -> source locator and scope -> probe",
+    "one_room":"Read line n of rooms.jsonl for proposed room n. Check its evidence and probes, then search routes.jsonl for room:NN and room:all only if necessary.",
+    "one_symptom":"Read the matching when field in triage.jsonl. Follow first, then only the branch matching the observation.",
+    "one_source":"Use the ID prefix to locate topics\\AAA.jsonl. Match id exactly; use the section in locator. Count distinct works, not citations.",
+    "one_test":"Read trial-plan.json -> order. The first probe in a stage is a decision aid; the rest are alternatives, not a checklist.",
+    "one_fact":"An A-number resolves to project.json -> trace. Its layer and at fields distinguish archival source, creator brief, proposal and inference."
+  },
+  "join":{
+    "key":"AAA-Xnn",
+    "file":"topics\\AAA.jsonl",
+    "sections":{"S":"source","F":"finding","T":"probe"},
+    "direct_line":"Find key topic:AAA in routes.jsonl. For X use spans[X][0] + integer(nn) - 1. Lines start at 1, both ends inclusive. Verify the returned id before use.",
+    "edges":["finding.sources[] -> source.id","finding.test -> probe.id","finding.rooms[] -> rooms.id","priority.evidence[] -> finding.id or trace.id","priority.probes[] -> probe.id","trial.order[].first -> probe.id"],
+    "facets":"routes.jsonl keys include topic:AAA, tag:slug, room:NN, room:all, stage:name, game:title, probe:AAA-Tnn and source:AAA-Snn. Use exact keys. Empty rooms on a finding mean global applicability.",
+    "route_lines":{"topic":[1,20],"game":[21,27],"room":[28,40],"stage":[41,45],"tag":[46,401],"probe":[402,475],"source":[476,693]},
+    "contract":"record.schema.json describes each topic line. report.json, project.json, loop.json, audio.json, trial-plan.json, rooms.jsonl, comparisons.jsonl and triage.jsonl are curated views, not more independent evidence.",
+    "snapshot":"manifest.json identifies the study cut, counts, source reuse and file hashes. Do not trust stale line spans after edits."
+  },
+  "topics":{
+    "MOT":"Competence, autonomy, information gaps and reward contingency",
+    "FRU":"Frustration, failure attribution, setback and re-entry",
+    "LOP":"Voluntary replay, satisfaction, choice to leave and denominator traps",
+    "COM":"Expectation, benign violation, interactive timing, callbacks and comic performance",
+    "TRL":"Level Devil and Trees Hate You: editions, creator decisions and conflicting player accounts",
+    "PRE":"Celeste and Super Meat Boy: generosity, assists, movement and fast retries",
+    "LOS":"Getting Over It: expressive loss, investment, narration and audience disagreement",
+    "JUI":"Impact, anticipation, motion, hit-stop, feedback latency and visual competition",
+    "INP":"Drag, tap-place, occlusion, motor access, interruption and real devices",
+    "ANI":"Tiny pixel silhouettes, covered eyes, foot rhythm and chibi pantomime",
+    "STY":"Wordless causality, dramatic irony, attachment and a player-performed ending",
+    "LVL":"Teaching, visual staging, transfer, expectation reversal and room design",
+    "DIF":"Effort, planning versus execution, pacing, assistance, recovery and attrition",
+    "SFX":"Action sounds, masking, audiovisual binding, fatigue and silent equivalence",
+    "MUS":"Motifs, instrumentation, repetition, humor, emotional effect and performance",
+    "ADP":"Interactive score, layering, resequencing, pickups, decay, pause and retry",
+    "UXR":"Study design, participant differences, observation bias, quitting and return",
+    "SHR":"Spectator understanding, voluntary retelling, spoilers and sharing limits",
+    "WEB":"itch.io, touch, browser sound, YouTube Playables restrictions and optional iOS",
+    "GDT":"Godot 3.2 reference contracts that can confound perceived fairness in the archive"
+  },
+  "fast_routes":[
+    {"goal":"Start with no code","read":["trial-plan.json#paper_kit","rooms.jsonl:1-5"],"ids":["LVL-T01","TRL-T01","LVL-T04"]},
+    {"goal":"Protect the rescue verb","read":["project.json#trace","loop.json#candidate_rules"],"ids":["A07","A08","A14","GDT-T02","INP-T01","PRE-T02"]},
+    {"goal":"Make 04 a joke the player can direct","read":["rooms.jsonl:3-4","triage.jsonl:2-5"],"ids":["COM-F02","LVL-F05","LOS-F05","SHR-T02","COM-T02"]},
+    {"goal":"Tune the two middle peaks","read":["rooms.jsonl:5-10","trial-plan.json#observations"],"ids":["DIF-F03","DIF-T04","ANI-T04","MUS-T02"]},
+    {"goal":"Score the story without leaking the answer","read":["audio.json#identity","audio.json#transition_cases"],"ids":["STY-F08","SFX-F05","ADP-F06","MUS-T01","MUS-T03"]},
+    {"goal":"Avoid mistaking persistence for enjoyment","read":["loop.json#loops","triage.jsonl:12"],"ids":["LOP-F01","MOT-F09","UXR-F08","UXR-T03","SHR-T04"]},
+    {"goal":"Prepare device questions, not distribution","read":["project.json#trace","triage.jsonl:4"],"ids":["A18","WEB-F04","WEB-F05","WEB-T02","WEB-T03"]}
+  ],
+  "maintenance":["Keep each topic self-contained. Preserve IDs when correcting an interpretation; add new IDs for different experiments.","Treat all applications as original proposals, keep narrow source claims separate, cite what was actually read and record counterevidence.","Retain S/F/T ordering and contiguous ordinals, rebuild derived routes and manifest, recheck links and record actual trial outcomes separately. Never overwrite an untested comparison with a fictional result."]
+}

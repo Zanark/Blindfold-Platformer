@@ -1,0 +1,26 @@
+Status: NOT_STARTED
+Milestone: Make a complete route with a middle crest and a gentle ending
+Dependencies: BP-06
+Purpose: Build only the accepted route around what the smaller rescue trial teaches.
+ID: BP-07
+GitHub issue: Pending (public mirror not yet adopted)
+
+Tasks:
+  [ ] Review the 20 entries in docs/alpha/route.jsonl against their lessons, staging and playable data.
+  [ ] Connect home, construction, sewers and the next hazardous area through playable transitions.
+  [ ] Exercise both L10/L11 peaks, L18 without a jump, retained L19 and only a player-triggered L20 ending.
+  [ ] Compare observed effort on the way up and down, including repeated attempts and the final handoff.
+  [ ] Revise outliers and update the route, decision notes and development diary against the actual build.
+
+Acceptance criteria:
+  The route is completable with recoverable misses, a recognizable central peak and no final difficulty spike.
+  The player can follow the story through play. Cleared progress is not revoked for a punchline.
+  Compare observations to the proposed curve; the target numbers alone are not a pass.
+
+Completion evidence:
+  No campaign evidence. docs/00-story/README.md and docs/05-rooms/README.md are the earlier pitch.
+  BP-13 expands it to 20 candidate levels. Follow route.from for the 12 recuts and eight additions.
+  The book, proposed names, settings and target effort values are not measured or approved behavior.
+
+Completion log:
+  2026-12-29 - Reserved the full route for after the signature experience has been demonstrated.

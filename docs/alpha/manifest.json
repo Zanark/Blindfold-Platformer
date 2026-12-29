@@ -1,0 +1,49 @@
+{
+  "id":"BP-13-alpha-design-snapshot",
+  "version":1,
+  "route":"bp13-20-v1",
+  "created":"2026-12-29T22:51:17+05:30",
+  "entry":"handoff.json",
+  "archive_revision":"422c71e8a300e93a66b93f94c07d145269c98e68",
+  "scope":"Local design snapshot, not a game release. SHA-256 of exact on-disk bytes of the 22 adjacent sources, excluding this manifest. Also verify the separate research manifest and its members. Check for line-ending conversions or edits before reusing evidence.",
+  "research":{"file":"..\\research\\manifest.json","sha256":"18a29fbcff5897dd85c84bf717cff07a47937a13548359e976c727a902049e3f"},
+  "counts":{
+    "levels":20,"adapted_from_pitch":12,"new_to_pitch":8,"ordered_tables":8,
+    "historical_files_inventoried":17,"proposed_art_ids":55,"proposed_music_cues":9,"proposed_effect_cues":10,
+    "paper_paths":45,"supplementary_counterexamples":6,"perturbed_primary_inputs":3302,
+    "future_gameplay_cases":46,"future_visual_checks":11,"future_study_gates":11,
+    "alpha_builds":0,"new_game_assets":0,"engine_runs":0,"browser_runs":0,"human_trials":0
+  },
+  "review":[
+    "Parsed UTF-8 JSON/JSONL with duplicate-key rejection. Joined eight ordered level tables, gameplay and visual cards; checked level schema, deck/exit support, gates, dependencies, placement examples, story order and 12-room mapping.",
+    "Rechecked the authored paper outcomes, extra legal routes, position/time perturbations and independent runner arithmetic described in verification.json. These are not engine tests.",
+    "Compared inventory paths and PNG dimensions; resolved art and sound calls, staged copy, music lengths, quiet modes and research IDs. No images or audio produced for the alpha.",
+    "Checked 21 possible prefix lengths and 20 invalid record shapes against save.schema.json. Checked three input coordinate vectors, presentation profiles and study links. No browser storage, gesture, playtest or visual acceptance ran.",
+    "Compared local tool archives, editor and single-threaded templates as scoped in export.json. Parsed future PowerShell commands for syntax only. No engine launch, installation, download or export."
+  ],
+  "drift":"A hash authenticates neither design quality nor authorization. Preserve the prior review scope. For a change inspect affected lessons, layouts, traces, calls and checks, recompute affected expectations independently, then issue a new snapshot. Do not silently retarget existing build receipts.",
+  "sha256":{
+    "architecture.json":"8c61c230992b3ee6010bd4da3bfa4bcec31fc6755e8dcad6c18b516b5fee22bf",
+    "art-calls.jsonl":"1448abc718496877ba2fd803889e638a30d62c143abbac1db5901d4fa104c363",
+    "art.json":"4982ed3724a0f99a09134da02aa4c73f9a0eadafeea5cb560f2aaac63e2f2237",
+    "controls.json":"0edf1bb04f41a633135ac6f227a158bf7cf5221d0898d4783993a9a440205a8c",
+    "export.json":"1d8b601608f03e613bdd494aed0ca0a6642c9fe0fb311105c6ca52ebc127e6cc",
+    "gameplay-qa.json":"32f20b3c6b59687c31ec8b1b6030936dfe601060fa11efd0536aa9335c8ac497",
+    "handoff.json":"166bf0fb8b287d70bd4f872cfcdbc3c2f0eb3e9d223eaa4ae205f6efd07226ab",
+    "layouts.jsonl":"6926d672e1698b52e5ff23bc04cefa4cedeaab35ec90cc1a9ea696e2cc66d324",
+    "lessons.jsonl":"2176fb56bd2177458e0d0a402df0068d1e522347274a7ba138e84d4b1274c8fd",
+    "level.schema.json":"8102fd34c6cccfa7685d20beb737952611081aa3fea5b911db6c7a06609e8d74",
+    "paper-results.jsonl":"3e8da120926e9ab25f9500fde64d41dc4501ea7a53cc8c5f206178d464c03ca0",
+    "playtest.json":"e57dcb6bb77e96557ac4053141a72e21cc726d4e133e8d80a3cf312ef173d14f",
+    "progress.json":"b21efd11b738cd4926b0b54edc907adb7ca7edfdb29ff7a17baca203b4416f6b",
+    "route.jsonl":"1a9b161ec44d6708d58e8049b332777d57fb3f9d6c0eb62206fee03d1ad44fc8",
+    "rules.json":"6e77f4a6020cd62088c9c024b11ef43de1e1d46b1c5ed9990a5303fbd74679d4",
+    "save.schema.json":"c2dfd02600becc20f77d74e1e3e8313d13ee42e2a1bb3310a7f3905abf16d508",
+    "sound-calls.jsonl":"ae808a89aebe95c06e8493f383d03fe5bc919aa42edd22911ae99f3b8aac3ff0",
+    "sound.json":"e939f0d1fb9ee375a296d5d822321bd6ef2e347d042f1d61104b8ad878fde258",
+    "staging.jsonl":"15a99d25af527406531eaa9054cd0d48e39513238892a91076af0181c3ed3dfa",
+    "verification.json":"33d7306f461fa25aed01da688b3abac54b196e4f352335356b7f042edd92fcfc",
+    "visual-qa.json":"580a6178c8976f2a02505470c7c78241d2a66cc4cc34776d55b23afe3f428e27",
+    "witnesses.jsonl":"3e98a2a9f6ae0a293c9221475fbb89874468bd63647cfdce166abfa78b0d95d1"
+  }
+}

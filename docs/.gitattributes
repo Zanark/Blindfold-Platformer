@@ -1,0 +1,5 @@
+# These manifests identify exact file bytes, including the original line endings.
+alpha/*.json -text whitespace=cr-at-eol
+alpha/*.jsonl -text whitespace=cr-at-eol
+research/**/*.json -text whitespace=cr-at-eol
+research/**/*.jsonl -text whitespace=cr-at-eol

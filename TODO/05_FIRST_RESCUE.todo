@@ -1,0 +1,25 @@
+Status: NOT_STARTED
+Milestone: Prove one legible rescue and a local retry
+Dependencies: BP-03
+Purpose: Establish a fair, repeatable interaction before designing a trick around it.
+ID: BP-05
+GitHub issue: Pending (public mirror not yet adopted)
+
+Tasks:
+  [ ] After authorization, record the original behavior separately from the candidate.
+  [ ] Try L01, then L04 with pointer, two taps and keyboard using permitted placeholders only.
+  [ ] Check a muted isolated Web slice against docs/alpha/handoff.json first_slice and export.json.
+  [ ] Exercise an early placement, late catch, missed drop, cancellation, interruption and retry.
+  [ ] Record the chosen behavior and repeatable evidence; update the relevant chapters and diary.
+
+Acceptance criteria:
+  The friend can make a deliberate catch without steering the child. A single box gives one rescue.
+  The same decision has the same result after reset. A miss restores this room, not a menu tour.
+  Record tested devices and exclusions; distinguish a mouse simulation from an actual touch session.
+
+Completion evidence:
+  No candidate or run. docs/01-vision/README.md describes proposals, not evidence of this milestone.
+  Keep the jam untouched. BP-13 supplies candidate rules, not a substitute for the BP-03 decision.
+
+Completion log:
+  2026-12-29 - Deferred all game changes. A paper decision and separate implementation request come first.

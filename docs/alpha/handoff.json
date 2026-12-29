@@ -1,0 +1,69 @@
+{
+  "id":"BP-13",
+  "route_id":"bp13-20-v1",
+  "as_of":"2026-12-29",
+  "stage":"preproduction",
+  "deliverable":"A proposed twenty-level local Web alpha, specified here but NOT built. A model switch is not a production request. No new game, assets, export, player results or release are implied.",
+  "read_first":{
+    "pitch":"Milo walks out in VR. His friend moves wood, not Milo. His shoes turn a committed box into one jump. The Department of Box Safety is extremely good at saving the wrong thing.",
+    "payoff":"In L05 a machine helps. In L06 it files the parcel while the kid falls. Outwit it with timing or a regrab. In L11 spend its one trip on purpose. In L19 trust it. In L20 Milo finally looks left; place his repaired case under your own shoes.",
+    "creator_direction":["Keep the black bar as a VR headset, cute comic chibi acting and pixel art.","Leave home for construction, sewers and further hazards. Increase then ease the challenge.","Make a funny original platformer for browser play first. Favor itch.io; other storefronts are later possibilities."],
+    "design_defaults":"The names, Department, recovery plant, delivery mechanics, twenty layouts, engine pin and numerical targets are proposed defaults for this scope, not owner approvals or facts about the jam. Keep the rule stable across retries. Reward understanding, not compulsory failure or time spent.",
+    "honest_ui":"Only the fiction may lie. Never fake a broken input, saved game, system control, clear or ending. A loss restores this room. A clear stands. Next, replay and leaving are genuine choices. No tracking, coercive streak, forced share or automatic replay.",
+    "now":"Documentation only. BP-03 paper review and BP-04 permission review remain open and independent. If the owner later authorizes production, apply the actual scope and gates below. Do not infer participant, network, download, repository publication or store permissions.",
+    "location":"Paths below are relative to docs\\alpha unless explicitly from the repository root. Files must be present in this working copy; a remote clone of the archive revision alone will not contain this handoff."
+  },
+  "resume":{
+    "first":["handoff.json","manifest.json","..\\..\\AGENTS.md","..\\..\\TODO\\00_INDEX.todo","..\\research\\report.json#read_first"],
+    "one_level":"For Lnn read physical line nn (one-based) of every table below. Require id equality; never rely on position alone. Then read the matching gameplay-qa.json.room_checks and visual-qa.json.levels. Load only the relevant contracts. No PDF, previous chat or private worksheet is required.",
+    "tables":["route.jsonl","lessons.jsonl","layouts.jsonl","witnesses.jsonl","paper-results.jsonl","staging.jsonl","art-calls.jsonl","sound-calls.jsonl"],
+    "by_task":{
+      "paper":["playtest.json","..\\research\\trial-plan.json#paper_kit","lessons.jsonl"],
+      "simulation":["rules.json","level.schema.json","architecture.json#interfaces","verification.json","gameplay-qa.json"],
+      "input":["controls.json","rules.json#tick_order","visual-qa.json#deterministic"],
+      "flow_and_saves":["architecture.json#state_transitions","progress.json","save.schema.json","gameplay-qa.json"],
+      "art":["art.json","visual-qa.json","..\\02-archive\\README.md","..\\07-sources\\README.md"],
+      "audio":["sound.json","progress.json#settings_defaults","..\\research\\audio.json"],
+      "delivery":["export.json","architecture.json#boundaries","gameplay-qa.json","visual-qa.json"],
+      "unknown_or_disputed":["..\\research\\index.json","..\\research\\triage.jsonl","..\\research\\project.json#trace"]
+    },
+    "lookup":"A #suffix names a JSON field, not a web anchor. Follow lesson and staging refs by exact ID in ..\\research\\topics\\AAA.jsonl. Dnn priorities live in ..\\research\\report.json; Ann facts in project.json. Check source scope, not just the headline.",
+    "integrity":"Check manifest.json against the actual files and inspect local changes before acting. Missing or divergent material needs reconciliation, not regeneration of expectations to match a bug. Do not assume a clean Git revision includes untracked documents."
+  },
+  "precedence":{
+    "archive":"Read-only original at 422c71e8a300e93a66b93f94c07d145269c98e68. Three rooms. GodotSrc, HTML, executables and release_files are not targets. No in-place conversion or reuse of historical exported files.",
+    "pitch":"The 12 room numbers in the original book, board and BP-12 research are not L IDs. For the proposed twenty-level version use route.from, including null for eight new rooms. Full reverse map: playtest.json#legacy_to_level. No save migration from those numbers.",
+    "changes":["L01 has level banks. L04 is the first open-air catch. Book 03/04 are now L05/L06; the crane signal moves to L07.","L09 teaches the short return before L10. L10 and L11 are the execution and planning peaks; the rat's acknowledgment moves from the decoy scene to L12.","The ward, alley and lift expand the descent. L19 is 19/20 on first clear, not END. The untimed L20 gift alone completes the first run."],
+    "authority":"For this proposal: route orders rooms; lessons builds_on is a teaching dependency, never a lock. Layouts supply numbers; rules decide outcomes; controls translate gestures; progress owns retained clears. Staging owns story order and words. Art and sound consume real events. QA asserts behavior but cannot veto a legal solution. Verify meaningful conflicts before changing the baseline.",
+    "evidence":"Paper results are predictions for selected commands. They are not commands to ship, a complete solver, proof of the effort curve or evidence anyone enjoyed the game."
+  },
+  "first_slice":{
+    "gate":"BP-05 only after explicit implementation authority and BP-03 decision, or an explicit decision to proceed provisionally without human evidence. Record any deferral; it does not make BP-03 pass. Use only permitted simple shapes, not jam assets or final production work.",
+    "target":"A separate AlphaGame project using the paired Godot Standard editor and templates in export.json. First export a muted L01 slice, not a title-only demo. Add L04 for the transfer test. Use disposable state and an explicitly scoped catalog. Do not open or modify the jam.",
+    "worked_example":"L01: B1 starts in the rack at (72,56). TAKE at t0; PLACE (112,104) at t100. The runner is then at x66. No jump on release. At t164 x98, horizontal reach is exactly 14 and foot y112 touches the lower corner. One spend. At t324 x178 lands on the far bank. Clear at t576, not on landing.",
+    "changed_condition":"GO alone falls at t309. Retry waits for a fresh action. Hold the outline across the soles: no launch. Repeat the successful placement by drag, separate taps and keyboard. At L04 compare the short early jump with the airborne catch. Check interrupted input and both rates before scaling.",
+    "stop":"Do not multiply rooms to mask a lost release, premature spend, unreadable contact, slow reset or blank Web page. Reproduce the first divergence from the same starting state. A fixture success is not a browser pass."
+  },
+  "integration_order":[
+    {"work":"BP-03","gate":"Use P0A-P0D only with authority and consent. Distinguish the recorded choice, transfer, attribution and uncertainty. Never synthesize participants."},
+    {"work":"BP-04","gate":"For each intended use clear or explicitly exclude the precise file. Keep all 17 historical files out by default. Record provenance and permissions for replacements, fonts, samples and notices."},
+    {"work":"BP-05","gate":"Complete first_slice. Check P1A separately from command replay. A candidate without human evidence stays provisional."},
+    {"work":"BP-06","gate":"Export the L05/L06 pair. Prove the early miss, both planned saves and the tray-free counterexample. A clerk may stamp only a real arrival. Review P1B/P1C before rollout."},
+    {"work":"BP-07","gate":"Add the remaining home and construction lessons, then L08-L12, L13-L16, L17-L20. Replace the slice catalog with all 20 entries, no debug unlocks. Test each wave muted and finish at 19 exits plus one gift. Check P2A before calling it balanced."},
+    {"work":"BP-08","gate":"In parallel with BP-07 only after BP-04, BP-06 and media authority. Qualify one small silent rescue before scaling original art. Add effects then music; check P2B/P2C. Do not let the score, story or illustration change contacts."},
+    {"work":"BP-09","gate":"One new candidate: compare exact ZIP and extraction. Require per-room and independent uncut campaign evidence, visual criteria, real inputs, storage, resume and P3. Local, physical device and authorized host results stay distinct."},
+    {"work":"BP-10","gate":"No upload by default. A public itch.io release needs an explicit destination and build approval, reviewed credits, recovery and a fresh live check. YouTube Playables and native stores are out of this alpha."}
+  ],
+  "parallel_ownership":{
+    "rule":"After each prerequisite, split only independent work. One writer per path. Agree the event meanings, coordinate units, IDs and fixture scope first. Integrate one verified slice before the next wave; never have two editors import or export the same tree.",
+    "coordinator":"Own project, preset, Main, Flow, versioned catalog integration and the one serialized export. Resolve cross-lane changes before use.",
+    "independent":["Attempt and deterministic rule tests","RescueInput and HUD transforms","Progress and WebHost storage/lifecycle","Per-zone level definitions in disjoint files","Stage and licensed original visual sources","Audio Director and cleared original sound sources","Independent QA through visible controls on an immutable candidate"],
+    "return":"Each lane returns owned paths, contract version, exact observed result or blocker, and outstanding assumptions. Never relabel planned QA, an emulator, a placeholder or a human review as another kind of evidence."
+  },
+  "handover_checks":[
+    "Show the difference between jam Level3, book 03 and alpha L03. Locate the real assisted delivery by route.from.",
+    "Explain why t215 and t216 differ on L06's early load, why a correct direct catch can leave the rail unused and why L11 can consume its ticket without sacrificing a box.",
+    "Derive Continue from an exact saved prefix of 19. Distinguish a canceled gift, a returned case, and the accepted lift before any heart, sound or credits.",
+    "Name the first unsupported claim before promising quality: no Godot run, browser clear, rights clearance, participant reaction, acceptance or publication is established by this plan."
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id":"BP13-RULES-1",
+  "status":"normative for the proposed alpha, not a measurement of the jam game",
+  "coordinate_system":{
+    "world_px":[320,180],
+    "origin":"upper left; right and down positive",
+    "units":"Logical pixels and integer simulation ticks. Keep the model precise; round only the presented pose. HUD pixels, CSS pixels and physical pixels are not world units.",
+    "ticks_per_second":60,
+    "normal":"One simulation tick per physics tick. Not one per draw or one per event callback.",
+    "assist":"At 75%, accumulate 3 quarters per physics tick and consume 4 per simulation tick. At normal speed accumulate 4. Keep any remainder across a pause or speed choice, clear on reset. Scale all world clocks together; leave controls, menus and audio output responsive.",
+    "runner":"Foot center; half-width 6. Render the nominal 32x32 frame so its sole is anchored here, not its geometric center. x = 16 + t/2 in moving rooms.",
+    "box":"16x16; stored and aimed by center. Identification, pointer target, drop preview and shoe overlap are distinct.",
+    "time":"The first legal TAKE or GO from ready resolves t=0 at the start position without consuming a motion step. For t>=1 sample after advancing to t, before awarding contact. Queue edges in order for the next simulation step, even across a 75% update with no world step. Pause and focus guards act immediately. An uninterrupted walk reaches x304 at t576. Witness times are not real-time deadlines; L20 is exempt."
+  },
+  "level_format":{
+    "id":"L01..L20, same key in all per-room tables. No implicit mapping from Lnn to the historical room nn.",
+    "decks":"[x_start_inclusive,x_end_exclusive,top_y]. Horizontal one-way surfaces. Unlisted space has no support. Solid visible top stripes align to exactly these spans. Background windows and shadows never collide.",
+    "exit":"[x,y] on the correct deck. Clear once grounded at this y with x>=exit.x and x<312, before any new launch. Never clear by crossing above the door.",
+    "wrong_y":"Optional upper bypass deck. Remaining grounded there after the shoe check resolves a visible wrong-route miss. Passing through from below is legal. Show the unreachable lower exit and the distinct bypass surface; no ceiling hit or duck control.",
+    "glass_x":"If present, centers at x>=glass_x cannot be picked or placed by the hand. Existing world contacts and transport continue. A glass-backed scenic prop such as L15's patient is never interactive even without a foreground barrier.",
+    "boxes":{
+      "key":"Unique B1 or B2 for this attempt. No generated duplicates. Array fields after the state are center x, center y, then optional parameter.",
+      "rack":"Stationary selectable supply, not a spring until placed.",
+      "rest":"Preplaced launchable wood with bottom exactly on steel. Selectable until contact.",
+      "timed":"Automatic new loose wood at the given tick, not before. Anticipation silhouette has no body.",
+      "reserve":"Unlock as rack supply on the named box's first and only launch.",
+      "gift":"Drop from rest in the air on the named box's first and only launch. Unlike reserve, this wood is immediately a live object."
+    },
+    "pipes":"Each at:[x,y] accepts a placed center within 12 px on both axes. On acceptance remove wood from free space. Exit at max(t+delay,not_before) with default not_before=0. One parcel in each pipe; a busy inlet rejects without spending. Exit to:[x,y] in mode drop (loose from rest), rack (available again) or file (visibly enclosed, unusable). A held gate shows a waiting parcel and the linked stripe. No hidden reroll.",
+    "tray":"One ticket per equipped room, one row of pad centers, one dock. Unheld falling wood within 12 px on both axes of an unused pad can board. Resting wood on steel cannot board. The two high pads in L11 share one ticket. Start at the winning pad, age zero. For loaded or empty mesh, center x=min(dock_x,pad_x+speed*age), y=pad_y; speed in px per tick. First arrival ends the trip, enclosing intact cargo if present. Taking or spending cargo leaves mesh moving empty. No ticket refund, reload, redirection or trip on an unused rail.",
+    "bin":"Optional disposal slot with the same inclusive 12px half-width as an inlet. A deliberate placement here removes that object, never the runner. Holding a harmful boost off the path also counts.",
+    "gift":"L20 only. milo and friend are stationary foot centers before the handoff. accept is [left,right) by [top,bottom), stored as [left,top,right,bottom]. Test the requested center, then snap a hit to [friend.x,friend.y+8] = [72,136] with the lid at y128. The example aim [72,144] is not the snap. Only the story pose then moves."
+  },
+  "kinematics":{
+    "basis":"These are new paper tuning constants, not Godot gravity or values to copy from Player.gd. Use integer half-pixel x and 1/128-pixel y for the reference calculation. Do not mix scene physics impulses with these curves.",
+    "support":"Start on the deck at x16. Stay grounded until the first tick outside its span. At that tick set fall origin to the old deck y and age n=0. There is no extra downward step at n=0.",
+    "fall":"Runner y = origin_y + n*n/128 after leaving support.",
+    "launch":"At accepted contact set origin_y to the current sole y, n=0, detach from the deck. Runner y = origin_y + n*(n-160)/128. Apex at n80 is 50 px above origin; return to the same y at n160 after 80 px rightward travel.",
+    "landing":"Only on a descending step at x inside a deck, previous_y <= deck_y <= new_y. Choose the smallest crossed y, clamp to its surface, become grounded. No ceiling or side collision. Crossing upward cannot land. A fall already below a ledge cannot climb up its side.",
+    "wood":"Unheld drop center y = release_y + n*n/64. Fixed x except on a rail. Clamp at the first deck crossed by its bottom, becoming rest. A placement already flush on a deck rests at once. No crate stacking or horizontal drift. Remove fallen wood when its top passes y180.",
+    "shoe_test":"On ground or descending, including the stationary instant of departure, accept if abs(foot_x-box_x)<=14 and box_y-8<=foot_y<=box_y+8. This includes a toe clipping the lower front corner of wood resting on steel. Use unrounded positions. Only rest, falling or carried wood can fire. A held outline cannot fire, but aiming it never disables another live box. Never fire on a rising step.",
+    "one_use":"A contact changes that identity to spent before emitting one launch. Break frames are presentation only. The same box can never fire again, even if another signal arrives. Two eligible boxes: smallest horizontal distance, then stable B1 before B2. No more than one launch per tick.",
+    "miss":"Unless a valid rescue or clear resolves first, descending to foot y>=168 is fall; wrong_y landing is bypass; leaving at x>=312 without a clear is overshoot. The runner may still use a second box before the miss. No time-based or random kill."
+  },
+  "tick_order":[
+    "Resolve room navigation, suspension or restart before world commands. Abandon pending commands from invalidated attempts. A suspended room advances nothing.",
+    "Advance to t: runner and landing, then existing tray and dock, then existing falling wood, then scheduled supplies and pipe arrivals. Within each group use stable B1 then B2 order. A new drop starts at age zero. Deliveries into covered space cannot be grabbed by hand.",
+    "Process current intent commands in arrival order. GO only starts a waiting room. TAKE requires an exposed, unspent identity and empty hand. PLACE consumes selection only if valid. CANCEL never commits wood. Show the selection and allow another aim.",
+    "Check actual grounded clear first. Then evaluate existing and newly released wood against the sole before collection by an unused tray. Resolve one launch at most and unlock named gifts or reserves. An ineligible contact never breaks the box.",
+    "For surviving loose boxes on a waiting pad, use the first eligible pad in array order, then B1 before B2 if both are there. Snap to pad center and consume ticket. A newly snapped position first participates in the next tick's shoe test. Already carried wood is eligible on each tick before docking.",
+    "Resolve any remaining miss in order: grounded bypass, unrescued fall, overshoot. Freeze the terminal snapshot, including the decisive wood position or held outline for explanation. Retire input ownership; no release or grip confirmation on the result card. Publish a single ordered verdict. Never let a delayed effect re-evaluate a contact."
+  ],
+  "actions":{
+    "record":"Witness row commands are [tick,verb,...arguments]. TAKE has box ID. PLACE has logical center x,y. GO has no payload. A live adapter must resolve actual visible targets to these commands without test-only access.",
+    "selection":"One held identity. A valid TAKE detaches it from its rack, floor, flight or carrier; never rewinds a tray. Require its center to be within the visible stage and before any glass. No selection of hidden, piped, filed or future boxes. Refusing a command never ends a real attempt or queues it for a future unlock.",
+    "place":"In a moving room accept a center x=8..312, y=8..172 inclusive only on the hand side of glass. A center in an authored intake or bin routes before free placement. Otherwise snap the center to deck_y minus 8 if within 6 vertical px of that rest position on a deck at this x. Show the resulting center before commit. Reject any remaining overlap with a deck line through the 16px box interior at its center x, or a placement below the lowest deck there. Flush at the bottom is valid. Air above a gap is valid. Rejecting a location leaves the same identity selected and signals why.",
+    "precision":"Validate in world coordinates after mapping the input. For the baseline traces use integer center points. For live placement round to nearest logical pixel, halves toward increasing coordinate. Preview exactly that point including accepted snap destinations. Do not round the moving runner or moving wood for contact.",
+    "gift":"L20 has no running clock, physical fall, simulation deadline or tray test. The witness times express ordering and optional waits. GO alone does nothing. TAKE selects the repaired case. A valid in-stage PLACE outside accept visibly returns it to the rack. A valid gift ends play once. Invalid outside-stage input only cancels the press.",
+    "retry":"Recreate the same initial decks, wood identities, tray ticket, transport, clock, presentation cue eligibility and starting pose. Do not start a walk until a new GO or TAKE. Preserve earned progress, preferences and optional first-clear history."
+  },
+  "working_examples":[
+    {"id":"L06","case":"late","trace":"At t320 x176 leaves steel. A case placed at (184,116) starts the tray. At t360 x196, y108.5 meets wood centered at (204,116), before glass. The new arc descends to y96 at t510, x271. No bare rail can substitute."},
+    {"id":"L06","case":"early","trace":"At t120 the same delivery reaches glass at t216, the dock at t248. Shoes have not reached the edge. At t184 the center is still x216, so regrabbing then is legal."},
+    {"id":"L11","case":"divert","trace":"At t68 the left bay consumes the only trip. A post at t184 exits at t268, falls to rest on the right section at t328 and launches the walker at t356. A correct diversion must not sound like a failed room."}
+  ],
+  "boundary":"The layout covers the intended routes, not every possible move. Preserve unexpected legal solutions. If a shortcut bypasses an essential lesson, change the geometry or teach it later; do not add invisible per-level exceptions."
+}

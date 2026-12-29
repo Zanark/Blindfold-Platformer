@@ -1,0 +1,73 @@
+{
+  "id": "BP13-CONTROLS-1",
+  "status": "Alpha design. The device examples are expected results, not observations or accessibility certification.",
+  "scope": "The friend moves wood, never Milo. Use route.jsonl IDs, layouts.jsonl box identities, rules.json actions and tick_order, witnesses.jsonl traces and progress.json suspension and settings.",
+  "commands": {
+    "GO": "In L01-L19, start the stationary ready room at t=0 without taking anything. Ignore while running. Host launch, focus, audio unlock, room entry and retry are never GO.",
+    "TAKE(box)": "With an empty hand, take exactly one exposed box by ID. Recheck its availability and center at the command tick; never substitute a neighbor. In ready L01-L19 this starts the walk at t=0; never reset a running clock. Keep the held outline nonphysical. No second TAKE, swap or automatic release while selected. A refused pickup does not start a walk.",
+    "PLACE(center)": "Submit the requested rounded center once, before any rule-defined snap. Recheck against rules.json at the command tick. Acceptance releases the selection; it does not itself mean a jump. Rejection shows why and leaves the same unspent box selected at the attempted aim. Never substitute the last legal point.",
+    "CANCEL": "Abort the press and reset the aim to the pickup center as an outline only. Retain the same selected ID without spending, returning it to the world, rewinding a carrier or stopping the clock. With no selection, do nothing.",
+    "PAUSE": "Suspend immediately, invalidating outstanding input and preserving the last resolved state. Repeated requests do not stack.",
+    "RESUME": "Restore the suspended decision only after deliberate re-entry. Never place, start a ready room or advance a result card.",
+    "RETRY": "From play, pause or a miss, discard this attempt and all its presses. Restore this room's starting supplies and stationary ready state, not the title. Keep settings and earned clears. After a clear use the separate Replay choice."
+  },
+  "ending": "L20 stays stationary and untimed. GO does nothing. TAKE and aim normally. An off-stage abort keeps B1 selected. A completed in-stage PLACE outside gift.accept instead returns B1 visibly to its rack for another TAKE, with no loss. Only an accepted handoff under the friend's shoes ends play. Witness ticks here indicate order, not a deadline.",
+  "frame": {
+    "world_px": [320, 180],
+    "box_px": [16, 16],
+    "safe_css": "Use client CSS pixels. [X,Y,W,H] is the visible game rectangle after browser chrome, safe insets, host controls and any embed offset. Do not multiply pointer positions by device pixel ratio.",
+    "ui": "Separate shelf slots B1 and B2 from Go, Cancel, Pause/Resume, Retry and pace. Use 48 by 48 CSS px hit areas with 8 CSS px gaps. Keep slot IDs fixed; disable unavailable actions without rearranging them. Give each control a name, visible focus and an enabled/disabled cue independent of color or sound.",
+    "rails": "Center the groups alongside the stage. Each rail reserves R=56 CSS px including an 8 px gap. With less than 272 px along a rail, wrap both sides to the same depth: N=floor((min(W,H)+8)/56) slots per line, R=56 times ceil(5/N). If N is zero or no positive stage fits, suspend and request a larger frame, not a specific orientation.",
+    "landscape": "W > H: shelf left, actions right. Scale s=min((W-2R)/320,H/212).",
+    "portrait_or_square": "W <= H: actions above, shelf below. Scale s=min(W/320,(H-2R)/212).",
+    "stage": "Left L=X+(W-320s)/2, top T=Y+(H-180s)/2. Show the full 320s by 180s stage, stationary, never cropped, panned, rotated or stretched. The 212-unit fit reserves 16*s CSS px above and below; the lower strip is finger clearance, not extra world.",
+    "mapping": "Direct point = ((clientX-L)/s, (clientY-T)/s), right and down positive. Only a dragging finger aims 16 world pixels above that point. Use the same transform for preview and release. Reject outside [0,320) by [0,180) before rounding; never clamp a release. Round the center to nearest whole world pixel, halves toward increasing coordinates. Mark that requested center and preview the 16 by 16 outline at the resolved destination including any rule-defined snap. Never use a grab-corner offset."
+  },
+  "pointer": {
+    "owner": "Accept one fresh left mouse press, pen tip or touch. Capture its pointer ID for that press. Ignore extra contacts through their own lifts; never promote one. Ignore secondary buttons, synthetic mouse/click echoes and unowned releases. Retire ownership before releasing capture. Suppress page dragging and selection only on the play surface and its controls.",
+    "empty_hand": "On down, test a shelf slot or the actual 16 by 16 square around an exposed center, left/top inclusive and right/bottom exclusive. If two squares overlap, prefer the nearer center, then B1. A slot resolves to that same ID even on a moving tray, never through glass. Issue TAKE immediately. A miss or refusal ignores the rest of that press; dragging in cannot acquire.",
+    "drag_threshold_css_px": 8,
+    "drag": "Latch drag when any owner sample, including up, reaches the threshold in straight-line distance from down. Never unlatch on return. On the pickup press, an up below threshold ends selection input without placing, however long held. After crossing it, move the preview and attempt PLACE on owner up only. Traversing shoes or an inlet is harmless.",
+    "select_then_place": "Always available without a mode switch. After selection, a fresh stage down, even with a different ID, aims rather than picking up. Its up places even below threshold. Taps, mouse and pen aim directly; only a touch crossing the drag threshold uses raised aim. No second-tap timeout, hold duration or prescribed path. The walk continues while deciding.",
+    "finish": "Use the final up sample, not the last move. Only an owned raised drag may finish in the lower clearance strip. An out-of-stage aim, release over a control or release in other padding cancels a pending drop. Never activate the crossed control. Offer a visible Cancel target. After rejection or cancellation the next stage press can tap or drag to try again.",
+    "buttons": "Except for immediate shelf TAKE, activate a button only on a fresh press and release on that same enabled button. Consume the whole gesture, including launch, Resume and Retry. No click-through. On accepted placement mark the release point; distinguish held, blocked and released without audio."
+  },
+  "keyboard": {
+    "focus": "Tab and Shift+Tab traverse stage, eligible shelf slots and enabled controls in listed order, then leave normally. Enter or Space on a focused button activates only that button. After GO, TAKE, RESUME or RETRY focus the stage. Never intercept browser shortcuts, text input or keys outside the game.",
+    "stage": "Space: GO. 1 or 2: TAKE the corresponding enabled B1 or B2. Start the visible cursor at the rounded pickup center. Arrows move only the held cursor by 1 world pixel; Shift+arrow moves 8. Stop at the stage edges, not at the nearest legal drop. Enter: PLACE at the shown center. With no held box, arrows and Enter do nothing.",
+    "shortcuts": "While the game has focus, Escape cancels aim, P pauses, R retries when enabled. While paused, focus Resume first; use its button, not P, to resume. Disable world input behind a menu, miss, clear or ending.",
+    "repeat": "Act once on a fresh keydown; consume keyup and ignore system repeats. Only arrows repeat: first step immediately, then after 180 ms and every 40 ms of real time until release. Stop repeat on focus change, pointer takeover or suspension. During an owned press ignore other gameplay input except Cancel, Pause and Retry. Tabbing away cancels a pending press."
+  },
+  "interruption": {
+    "triggers": "PAUSE on window blur, focus leaving the game, hidden document, pagehide, host pause, owner pointercancel, unexpected loss of capture before up, or a resize, rotation or safe-area change that alters the mapping. Treat a gap of 250 ms or more between active updates as suspension before advancing. Normal lost capture after up, moving between game controls and crossing the stage edge are not interruptions.",
+    "freeze": "Suspend before pending world commands. Retire captures, repeats, queued presses and stale lifts. Keep the resolved tick, fractional progress, hand, world cursor, machine phases, cue state and any earned clear. Stop sound. Refit the complete frame from the new visible rectangle with no orientation lock.",
+    "return": "Wait for visible, focused, fitted and host-enabled play. Returning focus or rotating back is not assent. Require a new Resume activation. If holding wood in a live run or gift, focus the marked 'Continue with B1' or 'Continue with B2' shelf slot and keep clocks frozen until a second fresh activation there. This confirms the reservation, not another TAKE. A terminal snapshot is not a live hand. Only then emit RESUME once. Consume all re-entry actions and require a fresh placement. No elapsed-time catch-up or replay of old sounds.",
+    "fallback": "If the live snapshot cannot be restored, follow progress.json: honor any retained clear, otherwise offer a stationary same-room retry. A reload is not a live resume."
+  },
+  "pace": {
+    "speed_pct": [100, 75],
+    "policy": "Default 100. Offer 75 in ready before GO or TAKE for the upcoming walk. Changes made while a run is paused apply at the next fresh attempt, not on resume; label them pending. Scale the whole simulation together, including shoe motion, box motion, dispatch, trays, pipes and deadlines. Keep input, focus, menus and cursor cadence in real time. Same clears at either speed.",
+    "check": "From reset, 240 uninterrupted 60 Hz updates yield 240 simulation ticks at 100% or 180 at 75%. Paused updates contribute zero. L20 has no deadline at either speed."
+  },
+  "device_examples": {
+    "fixture": "L01 clear, t0 TAKE(B1) at (72,56); t100 PLACE at (112,104). Rectangles are [left,top,width,height] in CSS px. Down on the box, then either drag to the listed up point or lift in place and tap at direct. Expect one identical center and one accepted release, never two.",
+    "vectors": [
+      {"device":"Desktop mouse, embedded","dpr":1,"safe":[80,42,1120,636],"s":3,"stage":[160,90,960,540],"box_side":48,"down":[376,258],"direct":[496,402],"drag_up":[496,402]},
+      {"device":"Phone thumb, portrait","dpr":3,"safe":[0,36,360,728],"s":1.125,"stage":[0,298.75,360,202.5],"box_side":18,"down":[81,361.75],"direct":[126,415.75],"drag_up":[126,433.75]},
+      {"device":"Same phone, landscape","dpr":3,"safe":[24,10,752,318],"s":1.5,"stage":[160,34,480,270],"box_side":24,"down":[268,118],"direct":[328,190],"drag_up":[328,214]}
+    ],
+    "edges": "Portrait: a 7 CSS px pickup excursion selects only; 8 starts drag. Finger drag up at (180,510.25) maps to (160,172) before legality checks. A fresh tap down there is outside the stage and does nothing. The 18 CSS px box still has a separate 48 CSS px shelf target.",
+    "keyboard": "L20 stage: 1, ten Shift+Left steps, four Shift+Down steps, four Down steps, Enter. From (152,108) the cursor reaches (72,144). Wait as long as desired between steps. Expect one gift, no walking."
+  },
+  "acceptance": [
+    "L06 alternate: after the t120 delivery, reclaim B1 at (216,116) at t184 by slot, direct pickup or keyboard. In a separate attempt at t216 the glass blocks retrieval by every route. The empty rail never rewinds.",
+    "L08: PLACE(208,120) at t200 is rejected, not spent. Cancel retains B1. Compare a fresh attempt using PLACE(72,40) at t200. L15: pressing the protected patient alone produces zero commands.",
+    "L10: the locked B2 silhouette cannot steal B1. Reproduce the two successive pickups with one finger and no hold. L18: taking away the boost needs no jump input. L20: PLACE(200,128) returns B1; retake and complete the gift.",
+    "L01: interrupt before up and separately between taps. Lift a second finger first. Rotate portrait to landscape, resume and confirm B1. Expect zero unintended placements, zero hidden ticks and one placement on the fresh landscape tap. Repeat with blur, hidden page, owner cancellation and early capture loss separately. Normal capture cleanup after a valid up must preserve that placement.",
+    "Record exact build, host, OS, browser, zoom, safe CSS bounds, DPR and input method. Separate physical mouse, keyboard, pen and real one-thumb trials from synthetic vectors. Count wrong pickups, blocked releases, duplicate commits and stale actions per attempt. Require zero ownership errors. At the release sample require zero world-pixel displacement from mark to command and from predicted to resolved placement before further motion. Report misses and finger occlusion separately."
+  ],
+  "research": {
+    "INP": ["INP-F01","INP-F02","INP-F03","INP-F04","INP-F05","INP-F07","INP-F08","INP-F09","INP-T01","INP-T02","INP-T04"],
+    "WEB": ["WEB-F01","WEB-F03","WEB-F04","WEB-F05","WEB-F06","WEB-F07","WEB-T01","WEB-T02","WEB-T03","WEB-T04"]
+  }
+}

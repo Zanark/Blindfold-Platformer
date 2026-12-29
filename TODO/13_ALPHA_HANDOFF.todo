@@ -1,0 +1,31 @@
+Status: DONE
+Milestone: Hand a new model an unambiguous twenty-level alpha plan
+Dependencies: BP-01, BP-12
+Purpose: Convert the twelve-room research pitch into a playable-build specification without starting production.
+ID: BP-13
+GitHub issue: Pending (public mirror not yet adopted)
+
+Tasks:
+  [x] Specify L01-L20, including the mapping to the old proposals, story, layout and solution checks.
+  [x] Define the simulation, presentation, input, save, asset, audio and isolated export contracts.
+  [x] Define release gates and independent gameplay, visual and device acceptance criteria.
+  [x] Verify coverage and cross-references; give the next session a bounded starting point.
+
+Acceptance criteria:
+  A new reader can find the controlling design, distinguish plans from evidence and trace a room end to end.
+  Every level has an intended input trace, a contrasting case, dependencies and a measurable outcome.
+  Historical source, builds, artwork and editions are not modified. New gameplay and art require a green flag.
+
+Completion evidence:
+  docs/alpha/handoff.json and manifest.json: role-specific reads, priorities, dependencies and limits.
+  Eight tables join by L ID. Twelve book proposals map to 20 alpha rooms with eight new additions.
+  verification.json: 45 paper paths, six extra legal examples and 3302 perturbed primary inputs.
+  art.json: 17 archived files, 55 proposed original asset IDs. sound.json: nine music cues, ten effects.
+  export.json: matched local Godot 4.5.1 Standard archives and Web templates identified, not run.
+  gameplay-qa.json, visual-qa.json and playtest.json specify future checks, not passing results.
+  No implementation, new game media, human observations, distribution, rights or acceptance claim.
+
+Completion log:
+  2026-12-29 - Began the pre-switch handoff. All new data describes a future isolated alpha.
+  2026-12-29 - Reconciled the parallel briefs, found valid solutions outside the intended pair,
+    and checked the proposal against the research snapshot. BP-03 and BP-04 remain open.

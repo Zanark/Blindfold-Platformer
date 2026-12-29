@@ -1,0 +1,64 @@
+# Blindfold Platformer / The perfect solo run
+
+**He thinks he's playing solo.** Your best friend has walked out of his house in VR. You keep putting boxes under his feet to save him. The city keeps saving the boxes.
+
+**[Vision board](Vision-Board.pdf)** · **[One Step Left: the story](00-story/README.md)** · **[Game design book](Game-Design.pdf)** · [Project diary](journal/Development-Journal-03.pdf)
+
+**AI-first research:** [Decision report](research/report.json) · [Evidence index](research/index.json) · [Room records](research/rooms.jsonl) · [Trial plan](research/trial-plan.json). This research supplement is not in the frozen PDFs.
+
+**Twenty-level proposal:** [Start here](alpha/handoff.json) · [Route](alpha/route.jsonl) · [Teaching sequence](alpha/lessons.jsonl) · [Paper predictions and limits](alpha/verification.json) · [Snapshot](alpha/manifest.json). No new playable export exists.
+
+![The original character's idle, walking and jumping poses](../GodotSrc/assets/sprites/player/sprite%20sheets/PlayerSpriteSheet.png)
+
+*The existing twelve-frame strip. The black bar is his VR headset. With his eyes hidden, the clearest clue to the next rescue is the little flash of yellow in his stride.*
+
+## The walk home
+
+House → construction site → sewers → a hazardous wood-recovery plant → home. **The sewers are the hardest part.** After that, the machines get bigger and more ridiculous while the rescues get easier. The final move is a favor, not a boss fight.
+
+The house, construction site, sewer progression, later danger, bell-shaped difficulty, pixel art and cute, funny chibi animation are the creator's direction. Milo, the Department of Box Safety, the plant and the specific ending are story proposals. *One Step Left* is a working story title, not a rename.
+
+## Three ways in
+
+- **One minute:** the [board](Vision-Board.pdf) and the [first save](01-vision/README.md).
+- **One room:** [Handle With Care](04-the-save/README.md). Read the setup, predict the rescue, then turn the page.
+- **A full design read:** follow the chapters below. If returning after a long break, start with [what survived](02-archive/README.md) and the [diary](journal/README.md).
+
+| Chapter | Question |
+| --- | --- |
+| [00 / One Step Left](00-story/README.md) | How can the very last jump tell the whole story? |
+| [01 / The friend](01-vision/README.md) | What makes this different from a platformer with surprise pits? |
+| [02 / The archive](02-archive/README.md) | What do the three rooms, the art and the old exports actually contain? |
+| [03 / The references](03-references/README.md) | What do Level Devil and Trees Hate You teach, and where should we disagree? |
+| [04 / The signature room](04-the-save/README.md) | Can the player turn the punchline into the solution? |
+| [05 / The route](05-rooms/README.md) | How do three reworked rooms and nine new ones climb to a peak and come back down? |
+| [06 / Acting and audience](06-audience/README.md) | How do tiny pixels, movement and sound sell the joke, even on a phone? |
+| [07 / The evidence](07-sources/README.md) | Which observations, credits and outside sources support the choices? |
+
+**First creative edition · 29 December 2026.** The original game is the Ludum Dare 46 project at `422c71e`. This is a design proposal, not a new build. The board arranges existing pixels; later staging, sounds, captions and room layouts are described on paper. No new game art, playtest results or distribution approvals are implied.
+
+## From the book to twenty levels
+
+Keep three numbers separate. The jam's `Level3` is its last room. The book's `03` is the helpful delivery. The proposed `L03` is a new doorstep photograph. Use [the crosswalk](alpha/playtest.json) or `route.from`, not the digits. The current plan gives home three rooms, construction four, the sewers five, the recovery plant four, the return three and the bedroom one. `L10` asks for execution, `L11` for planning. That is a target, not a measured peak.
+
+**Try one change on paper.** Read line 6 of [the layout](alpha/layouts.jsonl) and [the example actions](alpha/witnesses.jsonl). If you dispatch at tick 120, can you still take the parcel at tick 215? What about one tick later?
+
+The tray moves half a pixel per tick from x184. At tick 215 its cargo center is x231.5. At 216 it reaches the glass at x232. Only the first grab works, even if the drawings look identical. Now skip the tray: a well-placed freehand catch can still save Milo. The [expected events](alpha/paper-results.jsonl) describe examples, not a list of permitted solutions.
+
+For that same room, line 6 also connects [acting and copy](alpha/staging.jsonl), [art calls](alpha/art-calls.jsonl) and [sound calls](alpha/sound-calls.jsonl). The [gameplay](alpha/gameplay-qa.json), [visual](alpha/visual-qa.json) and [player](alpha/playtest.json) reviews require different evidence. None has run.
+
+## Maintaining the editions
+
+For current work, use the [index](../TODO/00_INDEX.todo), [ledger](../TODO/11_DEVELOPMENT_LEDGER.todo) and [contributor guide](../AGENTS.md). [GitHub tracking](GITHUB-TRACKING.md) is a preview, not a second backlog.
+
+| Source | Reviewed reading copy | Update when |
+| --- | --- | --- |
+| Chapters 00–07 above | [Design book, edition 01](Game-Design.pdf), 38 pages | A design decision or observed behavior changes. Keep chapters 02 and 07 explicit about what is implemented. |
+| Original pixels and chapters 01, 05, 06 | [Vision board, edition 01](Vision-Board.pdf), 3 plates | The premise, effort curve or acting direction changes. Preserve the original sprites and attribution. |
+| [Living diary and evidence map](journal/README.md) | [Project diary, edition 03](journal/Development-Journal-03.pdf), 8 pages | A significant decision, failed attempt, correction or capability changes the story. [Edition 02](Development-Journal.pdf) preserves the earlier design cutoff. |
+
+Diary edition 03, print `the-friend-03b`, includes the planning milestone through 29 December 2026, 20:02:59 UTC+05:30. The editable diary continues through the research and alpha handoff. Those supplements are source-only; the design book and board retain the twelve-room creative edition. No refreshed PDF is claimed.
+
+The design book covers the existing jam and the proposed revival. It does not document a future implementation. At the first authorized playable milestone, extend the book from actual source, including the observed rescue and retry paths, a worked miss and its correction. Do not replace the old game with the pitch in the historical chapters.
+
+Keep editable sources current and render a new numbered edition at a meaningful handoff. Preserve older copies, record the exact source cutoff, inspect native pages and navigation, and keep private production receipts out of the public mirror. Editorial review, a player's reaction, permission to redistribute and a live release require different evidence.

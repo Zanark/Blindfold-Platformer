@@ -1,0 +1,82 @@
+{
+  "id":"BP13-ARCH-1",
+  "status":"proposed interfaces, not installed software",
+  "decision":{
+    "engine":"Fresh Godot 4.5.1 Standard GDScript project under AlphaGame. Verify the exact editor and matching official templates from export.json before any future production. Compatibility renderer, single-thread Web, no C#, no external plugins.",
+    "why":"The archive uses a different API and motion contract. A separate small application preserves the working reference, isolates settings and makes a browser smoke test possible before committing to a campaign. The web target needs WebGL 2 and WebAssembly.",
+    "not_chosen":["Converting the only jam checkout in place","Treating the old HTML as editable source","A second non-Godot runtime with different collision behavior","Building the whole route before a real exported rescue","A network service, analytics, account or ad dependency"],
+    "source_evidence":["A03","A05","A06","A07","A08","A10","A11","A13","A19","GDT-F01","WEB-F01","WEB-F04"],
+    "risk":"A clean project requires re-authoring behavior, input and content. The old scripts cannot serve as drop-in code. The asset, timing and performance budget must be checked on a browser candidate, not inferred from the new engine."
+  },
+  "boundaries":{
+    "reference_only":["GodotSrc","HTML","executables","release_files","docs\\research"],
+    "future_project":"AlphaGame\\project.godot",
+    "future_entry":"AlphaGame\\app\\Main.tscn",
+    "future_output":"AlphaBuilds\\<fresh-id>\\web\\index.html",
+    "artifact_rule":"Each build has a distinct destination outside res://. Keep the ZIP, test evidence, internal tooling and reviewed build metadata outside the served web root. Never package the repository.",
+    "source_rule":"The alpha plan is the design baseline. Create runtime data deliberately only after authorization. Never require the docs directory at runtime. Record the plan identity alongside the eventual build; reconcile any measured changes back into a new plan revision.",
+    "slice_rule":"For BP-05 and BP-06 only, permit a separate, explicitly labeled test catalog with a declared ordered subset, local attempt controls and disposable progress. No normal campaign save reads or writes, implied unlocks or END. Keep fixture entry points out of the campaign. Never make the L01-L20 catalog accept missing content to enable a slice.",
+    "no_side_effects":"Do not write into other projects' templates, change global defaults or run a user's open copy as a fixture. Do not touch a running user instance. Use separate test data, an isolated browser profile and known-owned local serving process."
+  },
+  "modules":[
+    {"id":"Main","future_path":"app\\Main.tscn","owns":"Session composition, boot, initial content and progress reads, scene mounting, pause priority, orderly teardown.","reads":["Catalog","Progress","Host"],"writes":["one active Flow"],"invariant":"Bind dependencies once; child scenes know neither absolute parent paths nor platform APIs."},
+    {"id":"Catalog","future_path":"data\\Campaign.tres","owns":"Immutable typed definitions in exact L01-L20 order. Project only the playable values from the crosswalk, layouts and approved presentation records; retain a stable ID on every resource.","reads":["validated local definitions"],"writes":["new attempt values by copy"],"invariant":"Reject invalid or missing mandatory definitions with a visible diagnostic, not a skipped room or silently substituted scene."},
+    {"id":"Flow","future_path":"app\\Flow.gd","owns":"Real menu, select, attempt, results, gift and end states. Monotonic attempt identity. Advances only unlocked successors.","reads":["Catalog","Progress","Attempt verdict","explicit navigation"],"writes":["attempt lifetime","Progress requests","HUD model"],"invariant":"Only a terminal verdict from the current attempt can grant one clear. A replay after completion cannot move progress backward."},
+    {"id":"Input","future_path":"input\\RescueInput.gd","owns":"One active pointer or keyboard owner, target priority, stage transform, visible preview, edge queue and focus restoration. See controls.json.","reads":["current model snapshot","current fitted world rectangle","host/input events"],"writes":["ordered intent commands"],"invariant":"No movement, save, audio or spend authority. Overlay interactions are consumed before world input. Invalidated pointer edges never enter a new attempt."},
+    {"id":"Attempt","future_path":"simulation\\Attempt.gd","owns":"Single authoritative fixed-tick state including runner, selection, boxes, tray, pipe slots, clocks and outcome. Pure values; no Node lookups, timer awaits, sound callbacks or global RNG.","reads":["immutable layout","ordered intent commands","tick budget"],"writes":["snapshot","ordered events","one verdict"],"invariant":"Use rules.json. Rendering and animation cannot change positions or decide contacts. An attempt reset discards all transient state, including pending delivery and old cue IDs."},
+    {"id":"Stage","future_path":"world\\Stage.tscn","owns":"One reusable 320x180 orthographic side view: distant story plane, pane, steel, machines, interactive wood, actor, grip outline, foreground effects. Fit artwork to the model, not the reverse.","reads":["snapshot","staging","art calls","event stream"],"writes":["visuals only"],"invariant":"No independently simulated rigid bodies for hero, tray or crates. Keep origin and camera stable. Physics comparisons use unrounded numbers."},
+    {"id":"HUD","future_path":"ui\\HUD.tscn","owns":"Readable responsive controls, selection and loss explanation, assistance, progress and error states. Separate output-resolution UI outside the logical pixel surface.","reads":["Flow","Input","Progress"],"writes":["explicit UI actions to Flow or Input"],"invariant":"Fictional scores and company receipts do not set HUD state. Menu commands, system controls and saved indicators must be truthful."},
+    {"id":"Sound","future_path":"audio\\Director.gd","owns":"Effect priority, mix settings, adaptive layers, cues and host mute. Only consume actual events matching current attempt.","reads":["event stream","sound calls","Progress settings","Host audio policy"],"writes":["local audio output"],"invariant":"Never delay an action for music or use the playback cursor as the game clock. Keep the critical visual path independent of sound."},
+    {"id":"Progress","future_path":"save\\Progress.gd","owns":"Validated prefix of clears, settings, dirty state, version, serial revisions and conflict handling. See progress.json.","reads":["Flow milestones","Host persistence responses"],"writes":["in-memory profile","save requests","confirmed indicator"],"invariant":"The active attempt is never a save. No raw player histories or identifiers. Failed persistence cannot halt play or appear successful."},
+    {"id":"Host","future_path":"platform\\WebHost.gd","owns":"Compatibility boundary for lifecycle, mute and transactional browser storage. In editor use disposable memory or a separate test store, never claim browser persistence.","reads":["browser state","Progress requests"],"writes":["lifecycle actions to Main","bounded read/write results"],"invariant":"A missing bridge or denied store gives a visible memory-only fallback. No network calls. Do not mix ordinary browser rules with a hypothetical YouTube adapter."}
+  ],
+  "future_data_flow":[
+    "Main loads Catalog and Progress; parse failures are not an empty catalog. Confirm a playable, interactive title before reporting readiness.",
+    "Flow opens an unlocked L ID in READY. Take a deep copy of mutable values; do not mutate shared Godot resources. Bind Stage and Input to the same rectangle and attempt identity.",
+    "Input translates device events to one command stream. Main handles lifecycle first; an interruption suppresses commits. Route remaining gameplay edges to Attempt in arrival order.",
+    "At each eligible physics tick Attempt advances once according to rules.json. Emit values only after deciding contacts, collection, terminal conditions and one-use ownership.",
+    "Flow consumes verdict once, then Progress records any new clear before the story flourish. Stage, HUD and Sound consume the same result. An effect may be omitted; a command may not wait for an effect.",
+    "Retry invalidates old input, world and sound queues before creating a new attempt. Next consumes a deliberate navigation action. End requires the successful L20 gift, not the boast in L19."
+  ],
+  "interfaces":{
+    "identity":"route bp13-20-v1; level_id L01..L20; monotonically increasing attempt_id within launch. Tag model events with attempt_id, sim_tick and sequence; tag host replies separately with save revision and request ID.",
+    "command":"attempt_id, sequence, verb, optional box_id or center. World inputs are GO, TAKE, PLACE, CANCEL. PAUSE, RESUME, RETRY, choose room, advance and settings belong to Flow. Reject stale events. Preserve fast press/release order even if both reach the same tick.",
+    "snapshot":"tick, foot position, motion phase, support, trajectory origin and age, held identity, per-box state and position, delivery deadlines, tray ticket, rail phase, terminal state. Immutable to views.",
+    "semantics":{"select":"box exposed to held","place":"accepted free center only","reject":"no spend","supply":"announced wood becomes live or available","settle":"falling wood reaches steel","post":"named intake owns wood","deliver":"completed transport to drop, rack or file","board":"single trip begins","reclaim":"exposed cargo taken before glass","dock":"one rail trip ends; include loaded or empty","file":"intact cargo secured","bin":"deliberate disposal","launch":"one box is spent by shoe contact","land":"new support crossed, not necessarily a clear","miss":"fall, bypass or overshoot","clear":"actual safe exit L01-L19","return":"unsuccessful gift; wait","gift":"committed handoff L20 only","end":"real ending after the gift"},
+    "event_rule":"Map semantic events to presentation cue IDs by meaning, not by string equality. A launch event has one box ID and foot position. The same tick may report land then launch. Fictional points, empty stamps, character poses and completion of playback are never alternative verdicts.",
+    "diagnostic_result":"For development only: record room, build, start settings, ordered accepted commands, outcome, tick and significant event order. Exclude names, telemetry and raw browser profiles. Do not ship replay injection, menu unlocks or auto-win paths."
+  },
+  "state_transitions":{
+    "BOOT":["TITLE","CONTENT_ERROR"],
+    "TITLE":["SELECT","READY","GIFT","END"],
+    "SELECT":["TITLE","READY","GIFT"],
+    "READY":["RUNNING","PAUSED","SELECT","TITLE"],
+    "RUNNING":["PAUSED","MISS","CLEAR","READY"],
+    "PAUSED":["READY","RUNNING","GIFT","MISS","CLEAR","ENDING","END","SELECT","TITLE"],
+    "MISS":["READY","SELECT","TITLE","PAUSED"],
+    "CLEAR":["READY","GIFT","SELECT","TITLE","PAUSED"],
+    "GIFT":["GIFT","ENDING","PAUSED","SELECT","TITLE"],
+    "ENDING":["END","PAUSED"],
+    "END":["SELECT","GIFT","TITLE","PAUSED"],
+    "CONTENT_ERROR":["BOOT"]
+  },
+  "safety_edges":[
+    "Transitions list allowed targets, not unconditional jumps. Resume only the remembered state. Gift targets always mean the unlocked L20. Restart after a clear replays the room without revoking its recorded progress.",
+    "When interruption and input coincide, suspension wins over new world commands; a verdict already published is irreversible. Treat focus loss, OS pointer cancellation and a changed viewport during a gesture as no-spend discontinuities. Deliberate Cancel is different: leave play running and keep the wood selected.",
+    "No accumulated hidden time. At a scheduling discontinuity request a deliberate resume instead of burning through missed contact windows. World speed never changes the legal route or successful event order at the same simulation tick.",
+    "A missing optional sound can fail the audio gate without blocking visual-only play. Missing playable geometry or a missing required functional cue is a content failure, not an invitation to auto-pass.",
+    "Keep the browser adapter narrowly scoped to the local export. Use JavaScriptBridge with named browser interfaces, retain callback references, queue validated results and handle late or unavailable calls. Do not use dynamic execution of user data. Consume each physical input once: do not also drive gameplay from synthesized Godot mouse events. Map browser client coordinates once, or convert canvas coordinates back through the actual backing-store ratio first.",
+    "A transaction request succeeding is not persistence. Await completion and read back the expected version. Reconcile superseded writes; fall back visibly on failure. Do not assume file access to user:// provides the two-record transaction semantics."
+  ],
+  "cost":"Per tick scan at most four decks, two boxes, two inlets and one carrier in the current corpus. Favor deterministic linear checks and stable tie order over pathfinding or a generalized physics world. No runtime model inference or remote services.",
+  "authority":"Godot references support the chosen tool capabilities, not these game-specific constants. GDT research describes the 3.x archive, not the target API.",
+  "references":[
+    {"url":"https://docs.godotengine.org/en/4.5/tutorials/scripting/idle_and_physics_processing.html","scope":"Frame-dependent idle versus fixed physics processing"},
+    {"url":"https://docs.godotengine.org/en/4.5/tutorials/best_practices/scene_organization.html","scope":"Scene dependency injection and response signals"},
+    {"url":"https://docs.godotengine.org/en/4.5/tutorials/scripting/resources.html","scope":"Shared data resources versus nodes"},
+    {"url":"https://docs.godotengine.org/en/4.5/tutorials/rendering/multiple_resolutions.html","scope":"Base resolution and display fitting"},
+    {"url":"https://docs.godotengine.org/en/4.5/tutorials/export/exporting_for_web.html","scope":"WebGL 2 Compatibility, single-thread web and HTML entry naming"},
+    {"url":"https://docs.godotengine.org/en/4.5/tutorials/platform/web/javascript_bridge.html","scope":"Named JS interfaces and callback ownership"},
+    {"url":"https://developer.mozilla.org/en-US/docs/Web/API/IDBTransaction","scope":"Transaction scope, failure and durability limits"}
+  ]
+}

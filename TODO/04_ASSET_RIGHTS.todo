@@ -1,0 +1,26 @@
+Status: READY
+Milestone: Decide what can safely appear in future game and documentation releases
+Dependencies: BP-01
+Purpose: Resolve permissions for the actual character, industrial pack, title and lettering before reuse.
+ID: BP-04
+GitHub issue: Pending (public mirror not yet adopted)
+
+Tasks:
+  [ ] Match each asset family to its creator, exact source where available, terms and credit obligations.
+  [ ] Distinguish game use, modification, commercial use, document reproduction and raw redistribution.
+  [ ] Reconcile the missing industrial-pack terms and conflicting font labels; document any uncertainty.
+  [ ] Decide retain, exclude or seek a cleared replacement. Do not commission or replace art in this review.
+
+Acceptance criteria:
+  Every intended use has supporting evidence or an explicit exclusion. Unresolved material stays out.
+  Written credits are preserved. The decision log identifies which releases or documents are affected.
+  No private correspondence or unapproved asset archive is included in the evidence.
+
+Completion evidence:
+  Starting references only: docs/07-sources/README.md, A1-A3. The existing credits and a family
+  listing are not proof of the rights for every file. No clearance or outside contact recorded.
+  docs/alpha/art.json lists all 16 historical PNGs and one OTF and excludes them by default.
+  The proposed replacements and sound.json still require original production and provenance.
+
+Completion log:
+  2026-12-29 - Split the permission review from future art production so it can proceed alongside BP-03.

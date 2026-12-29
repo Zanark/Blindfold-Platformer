@@ -1,0 +1,23 @@
+Status: NOT_STARTED
+Milestone: Deliver and verify a separately authorized itch.io browser release
+Dependencies: BP-09
+Purpose: Distinguish a playable local candidate from an actual player-facing release.
+ID: BP-10
+GitHub issue: Pending (public mirror not yet adopted)
+
+Tasks:
+  [ ] Confirm the selected build, destination, credits, audience, listing and owner release approval.
+  [ ] Review the release file list and recovery option. Exclude private notes and unrelated exports.
+  [ ] Only when specifically authorized, publish the approved candidate to the approved destination.
+  [ ] Reopen the public page in a fresh session, try the rescue and retry, and record the actual result.
+
+Acceptance criteria:
+  Evidence ties the live page to the authorized artifact and describes browser and input coverage.
+  A draft, archive, upload receipt or local preview alone is insufficient. Record any unresolved failure.
+  No YouTube Playables submission or App Store release is implied by this milestone.
+
+Completion evidence:
+  Not requested or performed. No destination or public release has been assumed.
+
+Completion log:
+  2026-12-29 - Separated the owner's release decision from the local browser checks.

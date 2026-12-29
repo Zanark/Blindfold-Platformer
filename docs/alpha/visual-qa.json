@@ -1,0 +1,271 @@
+{
+  "id": "BP-13-VISUAL-QA",
+  "version": 1,
+  "status": "specification_only",
+  "execution": "not_run",
+  "run_count": 0,
+  "purpose": "Can the friend see where to put wood, what actually touched the shoes and who got rescued, even in a small silent view?",
+  "boundary": "Proposed visual gates for a future authorized alpha. No build, captures, participant responses, art approval or release verdict. Numeric review thresholds below are local proposals, not research results. This file defines neither collision rules nor an asset inventory.",
+  "sources": {
+    "alpha": "Join levels.id to route.jsonl, layouts.jsonl, witnesses.jsonl, staging.jsonl and art-calls.jsonl by id. Use rules.json for event order, coordinates and eligibility; controls.json for fitted stage and input; art.json for anchors, planes and palette; progress.json for truthful UI. A contrary simulation trace blocks the visual comparison; do not make a drawing compensate for it.",
+    "review": "Use verification.json and paper-results.jsonl only to locate predicted witness beats. Follow gameplay-qa.json for candidate identity, actual inputs and attempts; export.json for the private evidence boundary; playtest.json for authorized human cohorts and decisions. Visual receipts do not replace those gates.",
+    "archive": "docs\\02-archive\\README.md 02A-02F; docs\\research\\project.json A03, A11, A15-A18. The 32x32 cells are larger than the ink. Walk cells 4-7, the tuck and the four 16x16 break cells are references, not an alpha animation clock. Returning to cell 7 does not prove landing.",
+    "direction": "docs\\06-audience\\README.md, A silent performance first and A game for a small window; docs\\research\\report.json D05, D06, D08, D13.",
+    "research": "Finding and probe IDs resolve in docs\\research\\topics\\ANI.jsonl, JUI.jsonl, INP.jsonl and WEB.jsonl. Old room numbers map through route.from, not the digits in Lnn. Follow docs\\research\\trial-plan.json for study gates and privacy."
+  },
+  "capture_plan": {
+    "unit": "One exact candidate, level, witness branch, attempt, view, input mode, settings and beat. Capture clear and contrast for every level plus every authored alternate: 45 paths. Branch names are intended inputs, not observed outcomes. Keep mismatches.",
+    "views": [
+      {"id": "native", "world_px": [320, 180], "purpose": "Lossless world only, 1:1; also review silent full-room motion without enlarging."},
+      {"id": "embed", "host_css_px": [640, 360], "dpr": 1, "purpose": "Small desktop host with its fullscreen affordance."},
+      {"id": "wide", "host_css_px": [1280, 720], "dpr": 1, "purpose": "Desktop fullscreen reference."},
+      {"id": "odd", "host_css_px": [1365, 767], "dpr": 1.25, "purpose": "Fractional device scale, pixel phase and unused margins."},
+      {"id": "portrait", "host_css_px": [360, 640], "dpr": 2, "purpose": "Narrow phone, controls and room for the finger below the stage."},
+      {"id": "landscape", "host_css_px": [640, 360], "dpr": 2, "purpose": "Rotated phone, shallow available height."}
+    ],
+    "coverage": [
+      "Capture every path at native, embed, portrait and landscape, muted, normal pace. Keep both world-only and final host frames for each presentation. Derive color checks from the originals. Repeat native in reduced motion and separately at 75% practice pace; compare by event and tick, not elapsed wall time.",
+      "Also run L01, L04-L06, L08, L10-L12, L14-L16 and L18-L20 at wide and odd, and repeat their small views in reduced motion and at 75% practice pace. Change one setting at a time. Inspect every active UI state in every host view. Include the exact controls.json device_examples and repeat L01 with reminders off.",
+      "These are reproducible layout probes, not a device support list. Add the actual smallest supported host and a physical phone in both orientations, recording real safe insets, browser chrome and DPR. Keep local, embedded, hosted fullscreen, emulated and physical results distinct.",
+      "For L01, L04, L06, L08-L11, L13, L18 and L20 repeat the relevant pickup, aim, correction and placement with mouse, touch drag and select-then-place. Include both input paths for reclaims. Capture keyboard focus, pickup, stepwise cursor, placement and cancel separately. Witness playback alone cannot qualify live controls."
+    ],
+    "every_path": {
+      "ready": "Unobstructed initial room before t0, then the first TAKE or GO. Show the supply or its announced source, actor, next decision and destination in the same shot. L20 remains stationary.",
+      "choice": "For every action retain the last frame before, first frame reflecting it and next distinct pose. Include outlined aim, release or cancellation, first accepted center or rejection, custody changes, last exposed frame and first covered frame where applicable.",
+      "contact": "Keep the whole last stride, departure, accepted sole contact, first split, rising tuck, apex, descent, grounded return and resumed walk where they occur. For a miss keep the corresponding closest approach and intact or already spent state. Never substitute a posed still for the sequence.",
+      "resolution": "Keep the last actionable frame, resolved fall, bypass, waiting or true clear, and the subsequent story/UI state. On a miss hold the causal view through Retry, then capture fresh stationary ready. On a clear show the real choices separately from any boast.",
+      "timing": "Save consecutive lossless frames across each transition with simulation tick, ordered events and presentation frame/time. Include the resolved native event state when display cadence skips it; label it diagnostic, not displayed. Do not insert extra frames into a replay. L20 witness numbers order actions only.",
+      "story": "For each level include the first-entry and retry differences, gesture, foreground and pane arrangement, anticipation, payoff, staged copy and transition in staging.jsonl. Check the corresponding art-calls.jsonl cue and occlusion guard on all branches. A still or deferred gag on a busy hand must never delay the next input."
+    },
+    "evidence": "Use controlled game-only captures, not participant recordings. Retain unannotated sRGB PNGs, the complete viewport at device resolution and synchronized trace. Keep diagnostic world/UI layers, role masks, crops and overlays separately labeled. Exact witness ticks are fixture references; record actual web timings and use only visible controls on the unmodified export. Never substitute an injected trace, magnified sprite, contact sheet or compressed clip for the displayed beat."
+  },
+  "deterministic": [
+    {
+      "id": "V01",
+      "check": "Fixed frame",
+      "measure": "Record host rectangle, safe insets, rails and stage in CSS and device pixels. Compare all four corners with controls.json frame, including offsets, wrapped rails and clearance of 16 times the CSS scale above and below. Track two static deck or sill anchors throughout. Check the three device_examples stage rectangles and an insufficient-fit suspension.",
+      "limit": "Exactly 320x180 logical pixels, top-left origin, +x right and +y down. Fit the whole 16:9 world uniformly; the clearance strips are not extra world. Allow at most one device pixel of edge rounding, none in the CSS mapping. Within a settled view: zero camera translation, shake, rotation, zoom, parallax or landmark drift. No clipped decision cue, active actor ink, needed supply, landing or destination.",
+      "action": "Reflow UI or restore the stage transform. Do not chase a parcel with the camera.",
+      "basis": ["JUI-F07", "JUI-F08"]
+    },
+    {
+      "id": "V02",
+      "check": "Pixel sampling and registration",
+      "measure": "Compare the native world with the final world region before UI in the same color space. Inspect both axes at the visor, moving sole, diagonal plank, glass edge and final stripe. Track each through motion and a paused hold.",
+      "limit": "Nearest sampling only. At integer device enlargement k each native pixel occupies a uniform k by k block. At fractional scale each sample must come from the nearest source texel at its mapped center; widths of complete single-texel runs differ by at most one device pixel. Zero blended edges, neighboring atlas pixels, seams or changing samples on a held frame. Cut 16x16 tiles at the authored span and the final 4px row; never round deck lengths to tiles.",
+      "action": "Inspect filtering, texture borders, draw rounding and host resampling separately. Keep the precise model unchanged."
+    },
+    {
+      "id": "V03",
+      "check": "Silhouette at play size",
+      "measure": "Compare actual opaque ink, not the 32x32 cell, with the approved pose mask at the rounded foot pivot. Inspect idle, extended and passing stride, departure, contact, tuck, descent, landing and bow on light, dark and busiest approved backgrounds. Also inspect a solid silhouette against the full scene.",
+      "limit": "Both actors use local foot pivot [16,32]; zero root drift and grounded sole ink ends on row 31. From VR Start until Milo raises the visor on L20 entry, the opaque black headset is one connected mass with no eye reveal; hair and shirt remain separate masses. The wide and passing steps differ by at least one native pixel of sole span. Preserve the yellow leg accent and two distinct dark soles through crossover. At least one pixel of open negative space beside the tucked legs after separation. No decorative or UI overlap on the visor, in the 20x10 band centered on the soles or over the final 16px of an approach.",
+      "action": "Quiet the background behind the stride first. Check pose registration before changing proportions; do not add eyes or a jump countdown.",
+      "basis": ["ANI-F01", "ANI-F02", "ANI-F03", "ANI-F04", "ANI-F05"]
+    },
+    {
+      "id": "V04",
+      "check": "Local cue contrast",
+      "measure": "Before scoring, freeze nonempty masks for the defining strokes of each visible sole, visor edge, last stripe, wood outline and split, mesh lip, glass boundary, route mouth, exit, selection and HUD state. For each stroke pixel sample its final composite and the adjacent pixel across its labeled edge normal. For a backed glyph compare the solid ink with its actual backing, not antialias fringe. Keep all pairs, coordinates, minimum ratio and fraction meeting target per cue per frame.",
+      "limit": "Decode sRGB to linear RGB; Y = 0.2126R + 0.7152G + 0.0722B. Ratio = (lighter Y + 0.05) / (darker Y + 0.05). Each essential world cue needs at least 3:1 on 90% of its pairs, with no two consecutive weak samples on a stroke. Require 3:1 for control/focus marks and 4.5:1 for text against the worst backing. No averaging across cues, views or beats. Missing or obscured defining marks cannot be excluded from scoring.",
+      "action": "Separate the cue from its local backing or remove competing highlights. Repeat against the busiest frame, not a flat swatch.",
+      "basis": ["ANI-F02", "ANI-F03", "JUI-F02"]
+    },
+    {
+      "id": "V05",
+      "check": "Color-independent meaning",
+      "measure": "Compare the normal composite with linear-Y grayscale and full-severity protan, deutan and tritan simulations. Pin the transform, version and profile in the receipt. Repeat V04. In monochrome compare the registered shape or pattern masks for each competing pair.",
+      "limit": "Zero pairs distinguished by hue alone: steel top versus open mesh; intact diagonal versus broken outline; selected versus committed; exposed versus enclosed; pipe paths and their endpoints; one ticket ready versus punched; real goal versus locker; active versus disabled controls. Each pair needs a visible non-color difference at 1x. Simulations are screens for defects, not evidence about a person's vision.",
+      "action": "Restore a missing edge, pattern, path or state label. Do not just swap red and green."
+    },
+    {
+      "id": "V06",
+      "check": "Steel, glass and foreground",
+      "measure": "Overlay the deck spans and glass_x from layouts.jsonl on the native frame. Compare visible marks to the role masks with and without scenery. Probe the final allowed integer center and the boundary center for a hand action at an otherwise valid height.",
+      "limit": "The steel layer has a continuous 2px top exactly across [start,end) at the declared top y, with zero false spans. A shadow, hat, rail or pane supplies no support stripe. Where glass_x exists, hand eligibility ends at the center boundary, not the leading box edge. Exposed wood retains its grip; covered wood loses the grip and shelf availability, not its visible route or legitimate contact. A scenic pane alone never excludes a foreground action. Zero opaque scenery pixels across the decision strokes.",
+      "action": "Align the glass and reach cues to eligibility. Move machinery behind the action; do not hide cargo or expand a hit region through glass.",
+      "basis": ["JUI-F06", "JUI-F08", "ANI-F09"]
+    },
+    {
+      "id": "V07",
+      "check": "Aim is not placement",
+      "measure": "Compare latest resolved aim, preview and accepted command before subsequent motion. A 16x16 square centered on (x,y) covers [x-8,x+8) by [y-8,y+8). Check the preview at valid edges, inlet, bin, pad and gift snaps as applicable. Exercise CANCEL, blocked glass, busy intake and invalid deck placement separately from witnesses.",
+      "limit": "Zero native-pixel deviation from requested mark to rounded command and from announced snap to resolved destination. No trailing or disappearing aim, hidden correction, jump or tray on held wood. Rejection retains the selected outline at the blocked aim; CANCEL retains it at the pickup center. Neither spends the box. The L20 out-of-target in-stage return is not a canceled aim.",
+      "action": "Repair the visible aim transform or state indication first. Do not alter catch tolerance to conceal a shifted preview.",
+      "basis": ["JUI-F01", "JUI-F03", "INP-F04", "INP-F08"]
+    },
+    {
+      "id": "V08",
+      "check": "The crack belongs to the shoes",
+      "measure": "Join each moving-room launch to its spent identity and unrounded shoe test. On the resolved pose check the projected touching surfaces, including a toe at a side or lower corner, not just centered top hits. Compare the first visible split with the contact region, then the changing silhouettes.",
+      "limit": "One split per confirmed launch, starting at the shoe/wood junction within one native pixel of the projected contact. No full empty pixel between contacting edges. No premature tuck, pointer burst, delayed split, bare-mesh launch or extra spend. Show intact committed wood before contact when those events are distinct; resolve same-tick events without a fake wait. Mesh remains distinguishable below the split. Grounded return, not pose expiry, restores the walking read. Score the L20 story break separately.",
+      "action": "Correct the event-to-pose join, anchor or layer order. Keep a corner rescue visible rather than redrawing it as a centered landing.",
+      "basis": ["ANI-F05", "ANI-F06", "JUI-F01", "JUI-F05", "JUI-F06"]
+    },
+    {
+      "id": "V09",
+      "check": "Motion and reduced motion",
+      "measure": "Pair identical traces by tick in both motion settings. From the last full approach stride or active selection through contact, reclaim or loss, count decorative motion onsets over the sole, next supply, destination and a one-box-height band above reclaimable wood. Inspect every transition and repeat attempts.",
+      "limit": "Zero competing onsets in those regions, compulsory flashes, camera effects, input freezes or simulation ticks changed by acting. No intentional strobe or full-frame luminance inversion. Reduced motion removes decorative travel and repeated flourishes while preserving positions, route, custody, split, landing, result and a still equivalent for story information. No false duck or wait prompt. Functional transport continues visibly.",
+      "action": "Cut the competing accent or move it to safe ground. Never stop the room for a held drawing or erase a functional cue.",
+      "basis": ["ANI-F07", "ANI-F08", "ANI-F09", "JUI-F04", "JUI-F05", "JUI-F09"]
+    },
+    {
+      "id": "V10",
+      "check": "UI and progress tell the truth",
+      "measure": "Capture entry, ready, selected, rejected, pause, resume, miss, retry, settings, level select, clear, save pending, failed save, restored progress and ending. Compare player-facing UI to progress.json, including a replay and a first clear. Inspect short and longest labels, focus and pressed states.",
+      "limit": "Separate screen-space UI, absent from the world-only buffer. Zero clipped labels, overlapping active controls, host-control collisions or live decision pixels hidden by hints, captions, scores or HUD. Locked, available, cleared and selected remain distinct. The visor and receipt never impersonate a control, saved state, room clear or actual end. Pause and disrupted reflow preserve the last resolved world; a stale release never appears as a commit. Show Resume, then a separate shelf confirmation for held wood before motion. Retry restores the stationary room without inherited effects.",
+      "action": "Reflow controls and shorten or defer flavor text. Restore real progress and failure notices independently of the fiction.",
+      "basis": ["JUI-F01", "WEB-F01", "WEB-F04", "WEB-F06"]
+    },
+    {
+      "id": "V11",
+      "check": "Phone reach and occlusion screen",
+      "measure": "Record control and pickup rectangles in CSS px separately from device px and measured mm. Overlay a diagnostic thumb disk of radius 22 CSS px at the contact point; count covered pixels of each decision stroke. Trace L04's low catch, L06's moving reclaim, adjacent sewer choices and L20's gift. Include the lowest legal aim, both sides, rotation while selected and host controls.",
+      "limit": "Shelf and action hit areas 48x48 CSS px with 8px gaps, stable slots and zero unsafe overlap. The world box is still 16x16 logical pixels. Taps aim directly; only a finger drag raises aim by 16 world pixels. Check 7 versus 8 CSS px travel and the portrait lower-strip example in controls.json. Zero clipped legal aims or required off-screen finger positions. Keep the leading sole, needed edge or lip and both upper preview corners readable during drag. For direct taps show the target before contact and the true result after lift; no second choice may require seeing through a finger.",
+      "interpretation": "In the 1.125-scale portrait example the center is only 18 CSS px above the dragging contact. The stress disk can cover the center; record that separately from loss of the outline, shoes or choice. Any covered decision stroke needs a physical check, not a prediction of thumb size.",
+      "action": "Separate competing controls or reserve more finger room outside the world. Check the mapping and legal extremes again with both gestures. A synthetic disk never clears physical thumb comfort.",
+      "basis": ["INP-F02", "INP-F03", "INP-F04", "INP-F05", "WEB-F05", "WEB-T03"]
+    }
+  ],
+  "palette_review": {
+    "method": "Pin art.json direction.palette and the authorized candidate reference, not new colors sampled from a scaled screenshot. Compare fully opaque interior role samples in the unfiltered 1x world. Require exact reference RGB for invariant actor swatches in like poses, zero unapproved substitutions and V04-V05 in each zone. If the reference is missing, record blocked. Do not treat the archive's color count as a quota.",
+    "home": "Keep the headset and the opening mitten gap distinct against the peach light. Carpet print must not create another steel edge.",
+    "works": "Separate the last stripe from blue-grey scaffolding, the mesh lip from wood and the amber bank from the locker.",
+    "sewer": "Preserve soles against dark walls and trace pipe bends to their actual mouths without relying on green.",
+    "plant": "Check the largest glass highlights and moving machinery against the plain foreground crate and both landing edges.",
+    "return": "Check the shadow's darkest crossing against the stationary stripe. The amber lift is distinct from the ambulance and visor.",
+    "bedroom": "Compare the reversed opening light and paired mittens with L01. The other shoes, repaired wood and first leftward look survive without text."
+  },
+  "levels": [
+    {
+      "id": "L01",
+      "clear": ["Missed mitten, visor and marked B1 before movement", "End stripe x112..128, aim center (112,104)", "t164 toe at the lower corner with foot center (98,112); no star fragment before the crack", "Landing versus headset boast"],
+      "contrast": ["GO with B1 still in the rack", "Fall with intact supply, no split or drain fragment"]
+    },
+    {
+      "id": "L02",
+      "clear": ["Unbroken top across the print at x64..96", "Supported step above the print, then wood at the real lip and crossing"],
+      "contrast": ["Early wood at (88,104) genuinely breaks", "Spent supply and actual gap in one view"]
+    },
+    {
+      "id": "L03",
+      "clear": ["Resting B1 versus racked B2", "Automatic first launch and photograph between decisions", "Second placement, second launch and bank"],
+      "contrast": ["Same first launch", "Second gap with B2 untouched; photo never crops the playable view"]
+    },
+    {
+      "id": "L04",
+      "clear": ["Last steel step, falling soles and (152,112) below the lip", "t264 placement and freehand contact in one tick; tuck, girder alignment and far bank"],
+      "contrast": ["Earlier launch at the near deck", "Shortfall with the girder still visibly scenery"]
+    },
+    {
+      "id": "L05",
+      "clear": ["Loaded chute at ready and first freehand catch", "t284 pending silhouette versus t320 solid dispatch", "Moving wood splits above the lip; empty trip, low locker and high exit"],
+      "contrast": ["GO without the first save", "First fall, no false award for the pending delivery"]
+    },
+    {
+      "id": "L06",
+      "clear": ["Match L05's rail, pane and bank from x128; no chute", "t320 placement at (184,116), t360 contact in transit, t510 landing", "Empty delivery versus real clear"],
+      "alternate": ["Early load at t120", "B1 exposed at (216,116) just before TAKE at t184", "Empty mesh continues; new placement at (206,112) and freehand split"],
+      "contrast": ["Same early load through the last exposed frame", "Glass at t216, dock at t248, intact parcel and falling shoes together", "Receipt never substitutes for the miss"],
+      "extra": ["Compare t215 center x231.5 to t216 x232. Even if drawn at the same pixel, the visible grip and shelf availability must change on the actual boundary tick."]
+    },
+    {
+      "id": "L07",
+      "clear": ["Remove B1 and place it at (208,120)", "Step down before the reused case launches Milo; low exit before crane movement"],
+      "contrast": ["Live boost to the upper bypass", "Upper soles and missed lower door together; no pipe intake cue"]
+    },
+    {
+      "id": "L08",
+      "clear": ["Compare L07's two heights with the pane at x160", "Post through (72,40), trace to the covered landing and shoe contact"],
+      "contrast": ["Direct (208,120) rejected with selection still visible", "Inlet still available before the uncorrected fall"]
+    },
+    {
+      "id": "L09",
+      "clear": ["Both non-crossing routes at ready", "Far inlet, outlet behind glass and launch"],
+      "alternate": ["Near loop returns intact B1 to the same rack", "Take it again, post far and launch once"],
+      "contrast": ["Near return without repost", "Returned B1 versus falling shoes"]
+    },
+    {
+      "id": "L10",
+      "clear": ["B2 reserve silhouette versus available B1 at the shared rack", "First split unlocks B2", "Far post and second split without competing motion"],
+      "alternate": ["First split, near return, second pickup of B2", "Far repost and second split"],
+      "contrast": ["Near return only after first split", "B2 still intact when the second rescue is missed"],
+      "extra": ["Compare t83 locked, t84 first split and unlock, t85 available. Never show two active grips at (40,48)."]
+    },
+    {
+      "id": "L11",
+      "clear": ["Both supplies, both high bays and one ticket", "Side diversion punches the ticket", "Second parcel passes the spent bay and launches"],
+      "alternate": ["First pipe parcel takes the trip", "Second post passes the same punched rail and supplies the launch"],
+      "contrast": ["Only pipe parcel intercepted on the high rail", "Filed parcel versus unserved shoes; no second ticket"]
+    },
+    {
+      "id": "L12",
+      "clear": ["Near path to low rail, waiting parcel and linked stripe", "t320 dispatch, then t360 contact behind glass", "Rat's second card only after dry landing"],
+      "contrast": ["Far path to high file", "Intact filed parcel and empty low route; no landing reward"]
+    },
+    {
+      "id": "L13",
+      "clear": ["Paired lights before first contact", "First split releases live B2", "Take B2, bin at (64,48), walk to low door"],
+      "contrast": ["Unremoved live sample triggers a second genuine split", "Upper bypass versus lower door"]
+    },
+    {
+      "id": "L14",
+      "clear": ["Both distinct supplies and first stripe", "First landing, safe inspection walk with surgery behind glass; stop before pickup or defer if busy", "Clear second pickup, stripe, contact and landing"],
+      "contrast": ["Same inspection beat", "Second gap missed with B2 unused; no saw contact"]
+    },
+    {
+      "id": "L15",
+      "clear": ["Plain B1 at (48,48) versus ward patient at (112,48)", "Curtain behind the active plane; B1 remains readable through the save"],
+      "contrast": ["GO with no placement and no automatic help", "Patient never gains the pickup outline"],
+      "extra": ["Separately attempt to select the patient: no selection or loss of foreground reach"]
+    },
+    {
+      "id": "L16",
+      "clear": ["Bow exchange finished before x128 with feet still cycling", "Ordinary last step, jump and landing", "Only then plaster and address reveal"],
+      "contrast": ["Same upper-body acting without a placement", "Fall at gap; no hostile press cue"]
+    },
+    {
+      "id": "L17",
+      "clear": ["Shadow before, across and after x48..96 under unchanged footing", "Real gap at x160 and one catch"],
+      "contrast": ["Early spend over the shadow", "Real gap missed; no shifting stripe"]
+    },
+    {
+      "id": "L18",
+      "clear": ["Resting boost removed and sent to the bin", "Lower walk and lift clear with zero launches"],
+      "contrast": ["Untouched boost gives a real launch", "Upper bypass with the lift below; no invented second pit"]
+    },
+    {
+      "id": "L19",
+      "clear": ["Ordinary spare versus marked patient in ambulance", "Post, visible gate wait, t288 low delivery and moving catch", "Secure lift exit before visor boast; first-clear UI shows 19/20 and Next, not credits"],
+      "contrast": ["GO without posting", "No delivery or false completion"],
+      "extra": ["Replay after the ending: campaign still shows 20/20"]
+    },
+    {
+      "id": "L20",
+      "clear": ["Stationary reveal, lifted visor, first look left and both pairs of shoes", "Unobscured gift area [36,108) by [128,168); B1 aimed at (72,144), preview and snap at (72,136) with the lid at y128", "After credit: heart, SOLO correction, story break, whistle beat, then THANX FOR PLAYING and voluntary choices"],
+      "alternate": ["Placement at (200,128) visibly returns B1", "Unhurried second TAKE and later valid handoff; only one ending"],
+      "contrast": ["Same return without a second placement", "Indefinite waiting with no countdown, fall, automatic finish or corrected score"],
+      "extra": ["Compare preview and actual snap at (36,128) and (107,167) with the intact returns at (108,144) and (72,168). Keep the offer unchanged on off-stage cancellation."]
+    }
+  ],
+  "human_review": {
+    "protocol": "Separate, authorized, consented review only. Follow playtest.json. Use silent, unannotated full-room views at intended size and natural speed first. No coaching, overlays or prompts during timed action. Ask what happened afterward. Use one reading at a time; record prompted details separately from unaided accounts. Keep first exposures, voluntary retries, spectators, modes and devices separate. Allow stopping. Never treat a clear, contrast score or laughter as proof of comprehension.",
+    "screen": "Tally each fact separately: correct, mistaken, unknown, not observed. Apply playtest.json review.pilot: 3/4 assigned per reveal arm or 5/6 per paired or route group unless the chosen probe specifies otherwise. Below the threshold diagnose the first missed cue. Two people hitting the same blocker trigger restaging and fresh review. Incomplete exposure, conflicting evidence or a one-person reversal stays unresolved. Creator review of cute, funny acting is separate.",
+    "readings": [
+      {"levels": ["L01", "L02", "L04", "L17"], "prompt": "Identify the headgear, what the friend can move and where the last safe step ends.", "record": "VR identification, target choice, print or shadow mistaken for a hole, last-step error in display frames. If the feet disappear, compare the quieter band in ANI-T01."},
+      {"levels": ["L03", "L05", "L06"], "prompt": "Describe what caused the rise, where the parcel went and what could still be taken back.", "record": "Wood versus release, mesh or self-jump attribution; which destination counts; perceived stall separately from impact strength. Diagnose with ANI-T02 or JUI-T03, not camera shake."},
+      {"levels": ["L07", "L08", "L09", "L10", "L11", "L12"], "prompt": "Point out the reachable case, the path each traveler took and which trip remains.", "record": "Wrong height, blocked hand versus blocked walker, wrong mouth, returned versus spent and shared ticket errors. Separate wrong predictions from missed execution."},
+      {"levels": ["L13", "L14", "L15", "L16", "L18"], "prompt": "Describe what required action, what the machines were doing and what could be left alone.", "record": "False patient pickup, saw avoidance, duck or wait attempts, recognition of the no-jump win. Tally misses by gap and gag recognition separately; compare ANI-T03 or ANI-T04 only if needed."},
+      {"levels": ["L19", "L20"], "prompt": "State whether play is over, who needs help now and what changed after the gesture.", "record": "False ending, wrong shoes, recognition of the opening callback and true end. Check comprehension without words separately from appeal, humor and affection."}
+    ],
+    "physical_touch": "Repeat the V11 tasks on hardware. Record handedness category, grip, tap versus drag, obscured cue at decision or lift, unreachable point, wrong neighbor, signed aim errors and reclaims per opportunity. Keep missed attempts and interruptions. Any required obscured or unreachable action blocks that configuration; repair and repeat before interpreting comfort. Use INP-T02 and JUI-T02 to separate finger coverage from preview lag. Stop on discomfort; do not average it away.",
+    "limits": "A pilot finding is not an instruction to change gameplay. If comparing variants, preselect one contrast, preserve the probe's specific controls and decision rules, and use independent readers for spoilers. No camera impulse in this fixed-camera alpha."
+  },
+  "failure_record": {
+    "where": "Future evidence belongs in a separate review receipt, not in this specification. Preserve the original discrepancy and link each correction and retest.",
+    "required": ["candidate and reference revisions", "level, branch, attempt and beat", "check ID or human reading", "host, browser, view, DPR, scale and insets", "input and settings", "tick, event order and displayed frame or anonymous cohort denominator", "expected criterion", "observed value with units or category", "fixture evidence or anonymous tally reference", "impact and scope", "corrective action and responsible discipline", "retest candidate, same case and neighboring regression cases", "remaining uncertainty"],
+    "decision": "Mark missing evidence not observed, a missing prerequisite blocked, and an observed breach failed. A deterministic breach blocks that visual claim even if a player succeeds. A mistaken reading remains a human finding even if all pixels match. Repeat the original and contrasting path after a fix; for shared cues repeat every affected level, setting and viewport. Keep artistic acceptance, device qualification and publication separate.",
+    "privacy": "Only anonymous local tallies for human review. No participant screenshots, recordings, identifiers, raw feedback or machine-local paths in shared evidence."
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "id": "BP-13-EXPORT",
+  "as_of": "2026-12-29",
+  "status": "Plan only. A PATH and default-template search missed a separate shared installation. The offline checks below cover files, not an editor launch, import, export, browser test or publication.",
+  "authority": "Wait for explicit production authorization. The commands below are future operator instructions, not an executed script. Do not install, repair or update shared tools on this authority. A local build grants no upload or release permission.",
+  "engine": {
+    "version": "4.5.1-stable",
+    "edition": "Standard",
+    "host": "Windows desktop x86_64",
+    "language": "GDScript",
+    "renderer": "Compatibility (gl_compatibility)",
+    "target": "Single-threaded Web: WebAssembly and WebGL 2.0",
+    "why": "Godot 4 Web excludes C# and the Forward+ and Mobile renderers. Disabling threads and extensions avoids depending on SharedArrayBuffer and cross-origin isolation headers in an iframe. Measure audio and frame pacing on the actual host.",
+    "editor": {
+      "file": "Godot_v4.5.1-stable_win64.exe.zip",
+      "url": "https://github.com/godotengine/godot-builds/releases/download/4.5.1-stable/Godot_v4.5.1-stable_win64.exe.zip",
+      "sha256": "defccc78669e644861b4247626b01ae362cd9f23975edf19c8bfd2eb1f6a1783",
+      "reported_by_install_manifest": "4.5.1.stable.official.f62fdbde1"
+    },
+    "templates": {
+      "version": "4.5.1-stable",
+      "file": "Godot_v4.5.1-stable_export_templates.tpz",
+      "url": "https://github.com/godotengine/godot-builds/releases/download/4.5.1-stable/Godot_v4.5.1-stable_export_templates.tpz",
+      "sha256": "1998af37f1387684e2c211cdb483daf492fc64dc6b12096bddcdca25b6910c86",
+      "release_template": "web_nothreads_release.zip"
+    },
+    "provenance": "Use the existing matched Standard pair for this local experiment, not the initially proposed, absent 4.6.3 pair. This minimizes setup and isolates mutable state. Not a claim that this is the latest version or a release recommendation. Reassess before distribution; a version change requires a new pin, export and qualification."
+  },
+  "offline_check": {
+    "date": "2026-12-29",
+    "location": "GodotTools beside this checkout, outside source control for the game. See its README.md, godot-lock.json and godot.py:114-122,231-294 for verify, project binding, state and passthrough flags.",
+    "observed": "PowerShell 7.6.11, Python 3.13.14. SHA-256 and byte lengths of downloads\\4.5.1-stable\\godot.zip and templates.tpz matched the local lock; digests matched the official release listing. Installed editor, console wrapper and both nonthreaded Web templates matched their respective archive members. Release template contains godot.html, godot.js, godot.wasm and audio worklets. This is not a check of every installed file or proof that the launcher runs here.",
+    "relative_to_tools_sha256": {
+      "godot.py": "72bced09609dedfde8603f97816d367660e8ab9e106e8dbe829d71775150126b",
+      "godot-lock.json": "554a4ab090c48169ff6d36482f896881ba9a1df0695ecb39c59cec3be9a2a0d0",
+      "versions\\4.5.1-stable\\editor\\Godot_v4.5.1-stable_win64.exe": "a829242096d640007de9fa93ea923d0f666d13d6a3b472a0231c820be6dc7627",
+      "versions\\4.5.1-stable\\editor\\Godot_v4.5.1-stable_win64_console.exe": "f0336c8b2ae039d39767a64c416f01b1b49d95d8dde87724012874dd4be1c1a8",
+      "versions\\4.5.1-stable\\export_templates\\4.5.1.stable\\web_nothreads_release.zip": "7f6c5efc9952f6f02509adfb92298161c0152a1f6a81c0bf9b9f4f913676e9c8",
+      "versions\\4.5.1-stable\\export_templates\\4.5.1.stable\\web_nothreads_debug.zip": "db624373952bdbffef4476b248fb70e89a483b525ac6de4438bee31ca2924728"
+    },
+    "portability": "The shared cabinet is not a repository dependency available in a fresh clone. If absent or changed, stop and re-establish approved matching tools and a private profile. Do not download automatically, repin a shared default, open another game or write into the cabinet."
+  },
+  "paths": {
+    "base": "Repository root. AlphaGame and AlphaBuilds must be distinct ordinary local directories, not links, junctions or synced publication roots.",
+    "project": "AlphaGame\\project.godot",
+    "preset": "AlphaGame\\export_presets.cfg",
+    "entry": "AlphaBuilds\\<fresh-id>\\web\\index.html",
+    "zip": "AlphaBuilds\\<fresh-id>\\web.zip",
+    "unpack": "AlphaBuilds\\<fresh-id>\\verify",
+    "boundary": "Keep the entire AlphaBuilds tree local and untracked. Never export into the project, serve the repository or open, upgrade, modify or reuse GodotSrc, HTML, executables or release_files. Preserve failed attempts and prior builds.",
+    "git": "The jam .gitignore excludes export_presets.cfg, *.import and *.zip. That does not protect loose build files or preserve the alpha preset on a clean checkout. Before building, verify local exclusions for AlphaBuilds and AlphaGame\\.godot; retain the reviewed alpha preset and required import settings in the source snapshot. Never retain export_credentials.cfg in source or packages."
+  },
+  "preset": {
+    "setup": "In the future isolated project, set the main scene and Compatibility for both project and Web. Project > Export > Add > Web. Save one preset named exactly Web. Leave its output path unset; pass an absolute HTML path for each release.",
+    "name": "Web",
+    "platform": "Web",
+    "options": {
+      "variant/thread_support": false,
+      "variant/extensions_support": false,
+      "progressive_web_app/enabled": false,
+      "custom_template/release": "",
+      "html/custom_html_shell": "",
+      "html/head_include": "",
+      "html/export_icon": true,
+      "html/canvas_resize_policy": 2
+    },
+    "resources": "Use the stock adaptive shell. Include reviewed runtime scenes and dependencies, dynamically loaded assets, required non-resource data and credits. Check BP-04 permissions, Godot MIT text and third-party notices. Exclude unresolved jam material, tests, debug tools, private data and documentation. Confirm all L01-L20 dependencies for a full candidate.",
+    "bridge": "Use browser interfaces exposed by JavaScriptBridge from the project, without patching index.html. If a first-party host shim proves necessary, review its source, inclusion, package and network behavior as a new preset revision. No remote script or dynamic evaluation.",
+    "scope": "A named BP-05 or BP-06 slice can test only the rooms and capabilities it actually contains. Label unavailable smoke steps NOT RUN. A slice is never the campaign candidate; only the latter can enter BP-09."
+  },
+  "windows_cli": {
+    "assumptions": "Use one fresh PowerShell 7 session at the repository root with Git, Compress-Archive and Python 3.13 on PATH. This recipe expects the reviewed sibling GodotTools and a separately authored AlphaGame preset. Close only an owned development editor before importing the same project. Never run the shared EXE directly or change global environment variables.",
+    "rule": "Enter commands one at a time in order. Stop on a shell error, a nonzero native $LASTEXITCODE, a failed check or an unexplained error in the console or logs, even if files exist. Record the failure before retrying. Do not install missing tools implicitly.",
+    "steps": [
+      {
+        "id": "pin",
+        "commands": [
+          "python --version",
+          "$root = (Get-Location).Path",
+          "$tools = Join-Path (Split-Path $root -Parent) 'GodotTools'",
+          "$launcher = Join-Path $tools 'godot.py'",
+          "$version = '4.5.1-stable'",
+          "Get-FileHash -Algorithm SHA256 -LiteralPath $launcher, \"$tools\\godot-lock.json\", \"$tools\\downloads\\$version\\godot.zip\", \"$tools\\downloads\\$version\\templates.tpz\" | Format-List Path,Hash"
+        ],
+        "check": "Compare with engine and offline_check before invoking anything. Confirm the selected version, executable and nonthreaded Web hashes, read the local launcher and confirm its provenance. A changed launcher or lock needs renewed review, not automatic trust. Do not repair shared templates."
+      },
+      {
+        "id": "preflight",
+        "commands": [
+          "python -B $launcher verify --version $version",
+          "$project = (Get-Item -LiteralPath '.\\AlphaGame' -ErrorAction Stop).FullName",
+          "git --no-pager rev-parse --show-toplevel HEAD",
+          "git --no-pager status --short --untracked-files=all -- AlphaGame AlphaBuilds",
+          "git --no-pager ls-files -- AlphaBuilds",
+          "git check-ignore -v -- 'AlphaBuilds\\probe\\web\\index.html' 'AlphaGame\\.godot\\probe'",
+          "Get-FileHash -Algorithm SHA256 -LiteralPath \"$project\\project.godot\", \"$project\\export_presets.cfg\" | Format-List Path,Hash"
+        ],
+        "check": "Require successful verification, the matching single-thread Web template and reviewed preset above. Check both ignore matches, no tracked builds, correct repository root and no concurrent project edits. Account for every source delta including ignored inputs. If the alpha or preset is missing, stop; never fall back to the jam."
+      },
+      {
+        "id": "reserve",
+        "commands": [
+          "$id = [guid]::NewGuid().ToString('N')",
+          "$run = Join-Path $root \"AlphaBuilds\\$id\"",
+          "New-Item -ItemType Directory -Path $run -ErrorAction Stop",
+          "$web = (New-Item -ItemType Directory -Path \"$run\\web\" -ErrorAction Stop).FullName",
+          "$zip = Join-Path $run 'web.zip'",
+          "$verify = Join-Path $run 'verify'",
+          "$state = Join-Path $run 'tool-state'",
+          "python -B $launcher launch --version $version --state-dir $state $project -- --version"
+        ],
+        "check": "Require 4.5.1.stable.official.f62fdbde1. The fresh ID is the new GUID. Require an empty web directory, distinct private tool-state and absent ZIP and verify paths. On collision, redirection or write failure stop. The launcher binds this profile to the absolute project and supplies --path. Its template views may be hard links: never edit them. Never serve, archive or publish that profile."
+      },
+      {
+        "id": "import",
+        "commands": [
+          "python -B $launcher launch --version $version --state-dir $state $project -- --headless --editor --log-file \"$run\\import.log\" --import"
+        ],
+        "check": "Wait for completion. Inspect import.log and console for parse errors, missing resources, broken UIDs and import failures. Reconcile any changed source or import settings before proceeding."
+      },
+      {
+        "id": "export",
+        "commands": [
+          "python -B $launcher launch --version $version --state-dir $state $project -- --headless --log-file \"$run\\export.log\" --export-release \"Web\" \"$web\\index.html\"",
+          "Get-ChildItem -LiteralPath $web -Recurse -Force | Select-Object FullName,Length,Attributes",
+          "Get-ChildItem -LiteralPath $web -Recurse -File -Force | Get-FileHash -Algorithm SHA256 | Format-List Path,Hash"
+        ],
+        "check": "Require a clean export.log and nonempty index.html, index.js, index.wasm, index.pck and index.png. Review every generated companion, including icons and audio scripts. Reject hidden files, links, unexpected payloads or missing dependencies. Do not rename or patch output. The pinned Web exporter writes HTML and siblings; --export-pack would only package resources."
+      },
+      {
+        "id": "package",
+        "commands": [
+          "Compress-Archive -Path \"$web\\*\" -DestinationPath $zip -ErrorAction Stop",
+          "Get-FileHash -Algorithm SHA256 -LiteralPath $zip",
+          "python -I -m zipfile -l $zip",
+          "python -I -m zipfile -t $zip"
+        ],
+        "check": "Require a valid ZIP with exactly the web contents, one lowercase index.html at its root, no web wrapper, absolute paths, traversal, duplicate or case-colliding names, source tree, logs, credentials or nested archives. Keep the ZIP beside web, never inside it."
+      },
+      {
+        "id": "verify",
+        "commands": [
+          "python -I -m zipfile -e $zip $verify",
+          "Get-ChildItem -LiteralPath $verify -Recurse -File -Force | Get-FileHash -Algorithm SHA256 | Format-List Path,Hash",
+          "git --no-pager status --short --untracked-files=all -- AlphaGame AlphaBuilds"
+        ],
+        "check": "Compare extracted and exported relative paths with exact case, file count and each SHA-256. Any difference, new source drift or exposed build file invalidates the candidate. Test the verified extraction, not editor preview."
+      }
+    ]
+  },
+  "desktop_localhost": {
+    "command": "python -I -m http.server 8765 --bind 127.0.0.1 --directory $verify",
+    "url": "http://127.0.0.1:8765/index.html",
+    "scope": "Windows desktop, separate clean test profiles in Edge and Firefox. Record actual versions and mouse and keyboard results separately. Only serve verify, never use file URLs. If the port is occupied, choose a free loopback port and record the changed origin. Stop this foreground server with Ctrl+C after testing.",
+    "smoke": [
+      {
+        "id": "load",
+        "action": "Open DevTools Network and Console before a cold load. Repeat warm.",
+        "pass": "Cold requests return HTTP 200 with JavaScript served as script, WASM as application/wasm and PCK as application/octet-stream, not an HTML fallback. No missing assets, unexpected network calls, script, WebGL or isolation errors. Record seconds to visible stage and usable pickup separately. The first decision waits for deliberate input."
+      },
+      {
+        "id": "rescue",
+        "action": "Start muted. In L01 use Go without a placement, then Retry and make the first catch by dragging. Replay with select then place. Check Tab traversal, keyboard pickup, aiming and placement against controls.json. Test sound after an explicit interaction and mute again.",
+        "pass": "A miss returns to stationary L01 with supplies restored. One intended shoe contact produces one jump. A safe exit earns one clear. No action depends on audio; no sound leaks through mute or replays from a failed attempt."
+      },
+      {
+        "id": "interrupt",
+        "action": "Resize between small window and fullscreen, pause, switch tabs and return during aim, L06 tray travel and after a clear.",
+        "pass": "Controls and shoes stay visible and mapped correctly. Resume consumes a fresh action; held wood requires a separate shelf confirmation before clocks restart. No stale release, lost box, time catch-up, duplicate cue or lost clear. Check progress.json for live return versus cold restart."
+      },
+      {
+        "id": "progress",
+        "action": "Reopen the same origin and profile after a confirmed clear and settings change. Repeat separately with storage denied.",
+        "pass": "Confirmed progress and settings survive reopening. On failure the game stays playable, reports tab-only progress and offers Retry Save, never false success. A different origin or embedded partition is not a retention test."
+      }
+    ],
+    "failure": "For blank or stale loads check server root, response types, exact case, cache and browser WebGL 2.0 support. A SharedArrayBuffer requirement suggests the wrong template or preset. Never relax browser security. Record blocked environments separately from game failures."
+  },
+  "qualification": {
+    "BP-09": "A smoke pass is not campaign qualification. With the exact candidate after BP-07 and BP-08, exercise L01-L20 in route.jsonl order without skips, contrast and retry cases from witnesses.jsonl, normal and practice speeds, and the real ending and replay. Verify L19 retains 19/20; L20 waits after a miss and only the gift to the friend reaches 20/20. Record gameplay, visual and input results separately.",
+    "physical_touch": "Require separate real touch evidence. Use an authorized test device and approved delivery route for the same bytes; desktop loopback is not reachable from a phone. Repeat launch, drag and tap placement, cancellation, reflow, rotation, resume and full route. Emulation is diagnostic only. Mark unavailable devices NOT RUN, not passed.",
+    "itch_io": {
+      "limits": "Recheck the official guide before any authorized upload. Current default extracted limits: 1000 files, 240 characters per path, 500 MB total, 200 MB per file. Use case-sensitive UTF-8 names and relative URLs.",
+      "preview": "Local-only by default. Only with separate destination and upload approval use a byte-identical reviewed ZIP on the approved private HTML Game page. Test HTTPS iframe Click to Play and fullscreen, focus, sound, storage partition and real touch separately. The outer launch must not spend the first action. Recheck network responses and verify delivered files against the candidate. A draft is not public.",
+      "BP-10": "Only after BP-09, rights and credits review, recovery plan and explicit owner approval of audience, listing, destination and ZIP hash may a public release proceed. Reopen the actual public URL in a fresh session and verify build identity, first rescue, miss and retry. Record any discrepancy and halt promotion; restoring a previous approved build requires authority and save compatibility."
+    },
+    "optional": "YouTube Playables and a native App Store edition are outside the alpha. Each needs separate authorization, current platform eligibility, integration, storage and lifecycle review, rights checks and device evidence. No submission or compatibility follows from a Web pass."
+  },
+  "release_evidence": {
+    "location": "Private run receipt under AlphaBuilds\\<fresh-id>, outside web, verify and the ZIP. Keep secrets, profiles and personal data out.",
+    "build": "UTC time, fresh ID, source revision and dirty or ignored input manifest, project and preset hashes, exact editor version and template identity, measured archive hashes, tool versions, commands, exit codes, import and export logs, reviewed warnings, rights and notices.",
+    "artifact": "Relative path, byte count and SHA-256 for each exported and extracted file, ZIP size and SHA-256, root layout, extracted limits and comparison result.",
+    "tests": "One row per case, build hash and environment: local, physical device, draft and public separately. Record URL or origin, OS, browser, GPU, viewport, input, cache, audio and storage conditions, expected and observed behavior, timings, console and network evidence, and PASS, FAIL, BLOCKED or NOT RUN.",
+    "decision": "Keep failures and retests linked. Any changed build starts with a fresh ID and new evidence. Missing mandatory checks block that qualification. Technical verification, human acceptance, upload permission and confirmed live delivery are separate decisions."
+  },
+  "sources": {
+    "checked": "2026-12-29; local offline evidence above, official release digests and Web reference. Links for future preflight are not runtime evidence.",
+    "published_digests": "https://github.com/godotengine/godot-builds/releases/expanded_assets/4.5.1-stable",
+    "cli": "https://docs.godotengine.org/en/4.5/tutorials/editor/command_line_tutorial.html",
+    "presets": "https://docs.godotengine.org/en/4.5/tutorials/export/exporting_projects.html",
+    "web": "https://docs.godotengine.org/en/4.5/tutorials/export/exporting_for_web.html",
+    "options": "https://docs.godotengine.org/en/4.5/classes/class_editorexportplatformweb.html",
+    "licenses": "https://docs.godotengine.org/en/4.5/about/complying_with_licenses.html",
+    "zip_root": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.archive/compress-archive?view=powershell-7.5",
+    "zip_check": "https://docs.python.org/3.13/library/zipfile.html#command-line-interface",
+    "loopback": "https://docs.python.org/3.13/library/http.server.html#command-line-interface",
+    "itch": "https://itch.io/docs/creators/html5",
+    "research": "docs\\research\\report.json D13; docs\\research\\topics\\WEB.jsonl WEB-T01 to WEB-T04 are proposed probes, not results."
+  }
+}

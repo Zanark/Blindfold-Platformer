@@ -1,0 +1,31 @@
+Status: DONE
+Milestone: Establish the local development workflow without changing the game
+Dependencies: BP-01
+Purpose: Let a returning contributor find the current decision, its evidence and the next bounded task.
+ID: BP-02
+GitHub issue: Pending (public mirror not yet adopted)
+
+Tasks:
+  [x] Add contributor guidance, the numbered index, scoped workstreams and an ongoing ledger.
+  [x] Inspect the GitHub destination read-only and document the candidate mapping and exclusions.
+  [x] Link the book and editable diary, preserving earlier editions and their cutoffs.
+  [x] Reconcile all workstream fields, dependencies, document links and protected paths.
+
+Acceptance criteria:
+  All workstreams have a stable identity, eight required fields and an honest issue-link state.
+  A reader can reach the source chapters, diary, workstreams, ledger and tracking boundary from README.
+  No edits to game source, scenes, art, historical exports or automation. Live tracking is separate.
+
+Completion evidence:
+  AGENTS.md, TODO/00_INDEX.todo, TODO/11_DEVELOPMENT_LEDGER.todo and docs/GITHUB-TRACKING.md.
+  Ten indexed IDs; matching status and dependency fields, no cycle, two independent READY reviews.
+  The 38-page book and original seven-page diary retain their reviewed identities.
+  docs/journal/README.md and docs/journal/Development-Journal-03.pdf: six entries on eight pages,
+  cutoff 2026-12-29T20:02:59+05:30. The native timeline and returns were checked and all pages viewed.
+  Git scope: only contributor guidance, plans and documentation. No game run or player sign-off.
+  GitHub was read-only. Public mirroring, commits, automation and release are outside this outcome.
+
+Completion log:
+  2026-12-29 - Found no existing tracking files. Preserved the creative edition and set up local planning.
+  2026-12-29 - A first diary proof stranded a return link. Reflowed the new story and reviewed print 03b.
+  2026-12-29 - Completed local setup. The paper comparison and rights review remain unstarted.

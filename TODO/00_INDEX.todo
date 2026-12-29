@@ -1,0 +1,53 @@
+Status: IN_PROGRESS
+Milestone: Navigate the revival from the jam game to a possible browser release
+Dependencies: None
+Purpose: Keep the next decision, prerequisites and evidence easy to find. This index is not an issue.
+
+Tasks:
+  [x] Register the design edition and the local development setup.
+  [x] Identify independent paper and rights reviews before new production.
+  [x] Distinguish the AI research and twenty-level handoff from the three-room archive.
+  [ ] Reconcile statuses, dependencies and issue links at each milestone.
+
+Workstreams:
+  ID    | File                          | Status      | Dependencies
+  BP-01 | 01_DESIGN_BASELINE.todo       | DONE        | None
+  BP-02 | 02_REPOSITORY_SETUP.todo      | DONE        | BP-01
+  BP-03 | 03_PAPER_RESCUES.todo         | READY       | BP-01
+  BP-04 | 04_ASSET_RIGHTS.todo          | READY       | BP-01
+  BP-05 | 05_FIRST_RESCUE.todo          | NOT_STARTED | BP-03
+  BP-06 | 06_TRAY_SEQUENCE.todo         | NOT_STARTED | BP-05
+  BP-07 | 07_CAMPAIGN.todo              | NOT_STARTED | BP-06
+  BP-08 | 08_CHIBI_PRESENTATION.todo    | NOT_STARTED | BP-04, BP-06
+  BP-09 | 09_BROWSER_QUALIFICATION.todo | NOT_STARTED | BP-07, BP-08
+  BP-10 | 10_ITCH_DELIVERY.todo         | NOT_STARTED | BP-09
+  BP-12 | 12_GAME_DESIGN_RESEARCH.todo  | DONE        | BP-01
+  BP-13 | 13_ALPHA_HANDOFF.todo         | DONE        | BP-01, BP-12
+
+Reading the queue:
+  READY means the prerequisites are available, not that work or publication is authorized.
+  NOT_STARTED = deferred; IN_PROGRESS = active; BLOCKED = named prerequisite missing.
+  DONE applies only to the stated acceptance criteria. It does not imply a public release.
+  Start with BP-03 (paper) and BP-04 (rights). BP-05 onward describes future work only.
+  Do not schedule YouTube Playables or an App Store version from this list.
+
+Navigation:
+  11_DEVELOPMENT_LEDGER.todo - ongoing history, not a feature issue.
+  docs/README.md - chapters, project diary and edition boundaries.
+  docs/research/index.json - AI lookup for BP-12; report.json lists the decisions.
+  docs/alpha/handoff.json - BP-13 twenty-level proposal; not an export or approval.
+  docs/GITHUB-TRACKING.md - preview only; no live mirror yet.
+  Append new work at 14 or higher. The ledger keeps number 11.
+
+Acceptance criteria:
+  Each real file appears once with its stable ID, exact status and direct prerequisites.
+  IDs are unique, the dependency graph has no cycle and READY entries have completed prerequisites.
+  The index and ledger stay outside the issue inventory.
+
+Completion evidence:
+  Twelve unique workstreams and two continuing records. BP-02 records the original ten-workstream cut.
+  The public issue and Project mirror is pending, not a prerequisite for local paper work.
+
+Completion log:
+  2026-12-29 - Created a separate workstream list for the revival, not one issue per proposed room.
+  2026-12-29 - BP-12 research and BP-13 handoff recorded. BP-03 and BP-04 still need separate evidence.

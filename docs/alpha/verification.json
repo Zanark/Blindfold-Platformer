@@ -1,0 +1,64 @@
+{
+  "scope":"Paper worksheet, not an engine test. Only the authoring contract and specific witness inputs are checked. No runtime, art, audio, device timing or gameplay qualification.",
+  "format":"paper-results.jsonl uses one row per L ID. clear, contrast and alternate where present contain the predicted terminal result, tick and event subset. No physical input samples are inferred from the commands.",
+  "evidence":{"date":"2026-12-29","method":"A temporary offline arithmetic worksheet read the data rows and evaluated the rules, not a Godot build. Reference outputs are retained so a separate future implementation can be compared without importing any worksheet logic.","status":"paper_model_only","primary":20,"alternate":5,"contrast":20,"contrasts":{"fall":16,"bypass":3,"waiting":1},"go_only_moving_rooms":19,"go_only_clears":0,"moving_room_placements":23,"single_axis_samples":138,"single_axis_misses":0,"playthroughs":0,"human_trials":0},
+  "independent_arithmetic":{
+    "method":"Recomputed runner positions using the listed launch ticks as inputs. In units of 1/128px, start a falling velocity counter at 0, or -80 at launch. On each subsequent airborne step add 2*counter+1 to y, then increment the counter. Test crossed deck heights at the new half-pixel x. Check each predicted launch anchor, carried overlap, landing and terminal result/tick.",
+    "matched":{"moving_paths":42,"launch_anchors":37,"carried_contacts":4,"landings":41},
+    "limit":"A separate calculation of movement and support, not an independent solver for which launch ticks occurred. It excludes the three stationary gift examples."
+  },
+  "placement_grid":{
+    "unit":"One reference moving-room clear, TAKE and all nonvaried commands held fixed. For each varied PLACE use the Cartesian product dt={-6,0,6}, dx={-4,0,4}, dy={-4,0,4}; exclude the all-zero offset. A pass requires a clear and no rejected placement.",
+    "one_place":{"count":598,"misses":0,"includes_single_axis":138,"explanation":"23 placements x 26 perturbations. The six single-axis offsets per placement are included, not additional."},
+    "both_places":{"levels":["L10","L11","L13","L14"],"count":2704,"misses":0,"explanation":"On the four two-PLACE primaries vary BOTH, using 26 x 26 nonzero offset pairs per room. All retained the reference launch identities in order."},
+    "limit":"3302 distinct perturbed primary inputs in this grid, not all timings or positions. The pass condition is reachability of the exit, not a guarantee of identical contacts, grabbability through a device, alternate-route slack or perceived fairness."
+  },
+  "timing_risks":{
+    "method":"For the specified primary PLACE alone keep its x,y and all other commands fixed. Sweep integer t strictly after the preceding command and before the next, or through t592 if last. Record inclusive passing intervals. Inputs after the attempt ends are not successes. These are not complete action windows.",
+    "samples":[
+      {"id":"L04","place_tick":264,"pass":[247,279],"meaning":"33 passing tick choices. Early open-air timing may be a larger obstacle than the nominal effort 3 suggests."},
+      {"id":"L06","place_tick":320,"pass":[308,364],"meaning":"At (184,116) t308-359 board and launch from the rail. At t360-364 the sole wins before boarding. t307 and t365 miss. Never infer that every win involved the tray."},
+      {"id":"L10","place_tick":164,"pass":[113,257],"meaning":"Second post with TAKE fixed at t112. The intended execution challenge is reacquiring after a real break, not a single tight release."},
+      {"id":"L11","place_tick":184,"pass":[131,268],"meaning":"Post with TAKE fixed at t130. The planning crest depends on reading the ticket; its margin is not evidence of more thinking time."}
+    ],
+    "duration":"Each of the 19 moving primary clears reaches x304 at t576: 10944 movement ticks total, 182.4 s at normal pace or 243.2 s at 75%. Excludes waiting to start, menus, stops, retries, gift and story. Not a completion-time observation. In L18 a t60 bin leaves 516 ticks of walking. Measure idle stretches rather than padding the route.",
+    "decision":"Check L04 and L06 for an accidental early peak, and L10 versus L11 for genuinely different demands. If a valid plan keeps missing at L04, test a more forgiving approach there before making L10 harder. If L11 feels rushed, increase untimed inspection clarity before speed pressure. Recompute changed witnesses, timings and beat calls; do not silently change only the target numbers."
+  },
+  "reproduce":[
+    "Read line n (one-based) of route, layouts and witnesses. Validate {route,layout,witness} against level.schema.json. All IDs must equal Lnn, names must be distinct, links sequential and END reachable only after L20.",
+    "Check non-overlapping same-height decks, start support and safe exit support. Check active rack/rest centers, gate locations, distinct inlets, optional pad height, dock direction, reserve dependencies and a reachable gesture from outside the glass. L20 has no physical deck or running clock.",
+    "For each case create a clean attempt using only its layout. Do not read expected outputs when computing. Apply each command at the given tick. Evaluate integer ages and exact fractions in rules.json. Finish when the actual verdict occurs, not when the last listed command arrives.",
+    "Compare the ordered significant event projection and result to paper-results.jsonl. Exclude purely cosmetic events. Resolve each state from the preceding tick; do not infer a clear from command count or the room ID. A different legal solution can succeed at a different tick.",
+    "Additionally start L01-L19 with GO alone. None should clear unaided. In L20 wait for arbitrarily long input, return one missed case, then try again. Never impose the moving-room deadline on the gift.",
+    "Repeat the six single-axis checks, then the rest of placement_grid. Evaluate the timing_risks sweeps and the named boundary examples separately. Keep causes, not just pass counts.",
+    "First run the same fixtures against the future simulation module, separately at 100% and 75% using identical simulation coordinates. Then qualify through real controls and the packaged new web export. Never use injected witness input as proof of a playable release."
+  ],
+  "projection":{
+    "events":"Each event starts [tick, kind]. Positions are world coordinates at that tick. These are sparse state-transition markers, not a full input or rendering log.",
+    "tails":{"launch":["box","foot_x","foot_y","wood_state_before_spend"],"land":["foot_x","foot_y"],"supply":["box"],"board":["box","pad_x"],"reclaim":["box","center_x","center_y"],"file":["box"],"post":["box"],"deliver":["box","mode"],"settle":["box"],"bin":["box"],"rejected":["box"],"return":["box"],"gift":["box"]},
+    "detail":"fall on a launch marker means loose airborne wood, not a failed room. land also includes a simple step down. settle marks a fall reaching a surface, not an initially flush placement. file marks intact tray arrival, not the bin or a direct file-mode delivery. Empty dock arrival is deliberately omitted. Map runtime reject to rejected. Gift tick is order only; result end predicts a committed gift, not the time of the end card.",
+    "fixture_limits":"These sparse examples use strictly increasing command times. The worksheet stopped on a refused TAKE as an invalid example, not a game verdict. A live refusal must leave the attempt running. Same-tick press/release, cancellations, busy edges, empty docking, command races and pauses require the separate gameplay-qa.json cases.",
+    "placement_checks":"tick identifies the original PLACE. single_axis entries in order: t-6, t+6, x-4, x+4, y-4, y+4. Each boolean means that variant reached the required outcome without a rejected PLACE, not necessarily by the exact same path.",
+    "slack_ticks_capped_30":"[earlier,later] counts consecutive passing one-tick displacements of that PLACE alone, stopping at the first failure, invalid ordering or 30 each way. A 30 is a lower bound, not the entire window. These are synthetic inputs; do not convert to human reaction-time guarantees."
+  },
+  "boundary_examples":[
+    {"level":"L01","change":"Take B1 at t0. At t100, target x112 with y98,104,105,110,111 and 121 in independent attempts.","expected":"The first four centers are within six pixels of y104, resolve flush and clear. The latter two reject and fall if no correction follows."},
+    {"level":"L03","change":"GO at t0, TAKE B2 at t148, PLACE at (240,104) at t448 while falling instead of using the primary's early placement.","expected":"B2 launches at t448 from y104. The feet are still airborne beyond the exit at x312, t592. Expect overshoot, not a clear. Additional boundary sample, not a replacement for the ordinary contrast."},
+    {"level":"L06","change":"Replace the alternate's TAKE tick 184 with 215, then with 216 on separate attempts.","expected":"At 215 the exposed center x=231.5 is reclaimable. At 216 x=232 meets glass. Refuse TAKE, not a new launch. Normal input can still fail the room later."},
+    {"level":"L10","change":"Try TAKE B2 before and after the first launch at t84 with the other commands unchanged.","expected":"At t83 the reserve cannot be acquired. At t85 the same identity is available. Never let a stale press claim newly released supply."},
+    {"level":"L20","change":"At arbitrary late order 36000 aim at [36,128], [107,167], [108,144], [72,168] on separate fresh gifts.","expected":"First two complete; last two return to waiting. Off-stage cancellation is a separate gesture test."}
+  ],
+  "counterexamples":{
+    "purpose":"Extra paper checks against hard-coding the intended solutions. These are not additional rows in the 45-path reference set. Test them separately; the live verdict follows state, not the card's launch IDs.",
+    "examples":[
+      {"id":"L06","commands":[[0,"TAKE","B1"],[360,"PLACE",206,112]],"predicted":"clear","observe":"Launch t360 from loose wood, land t510. No boarding, ticket punch, wheels, dock stamp or receipt."},
+      {"id":"L08","commands":[[0,"TAKE","B1"],[200,"PLACE",208,120],[227,"PLACE",72,40]],"predicted":"clear","observe":"Reject the first release through glass. Same hand posts, delivers at t315 and launches at t356; no new TAKE."},
+      {"id":"L11","commands":[[0,"TAKE","B1"],[68,"PLACE",88,64],[108,"TAKE","B1"],[184,"PLACE",124,32]],"predicted":"clear","observe":"Reclaim at (128,64); ticket stays spent. B1 exits at t268 and launches t356. B2 is untouched."},
+      {"id":"L11","commands":[[0,"TAKE","B2"],[68,"PLACE",88,64],[130,"TAKE","B1"],[184,"PLACE",124,32]],"predicted":"clear","observe":"The two available boxes can trade jobs. B2 files t260, B1 launches t356."},
+      {"id":"L13","commands":[[0,"TAKE","B1"],[40,"PLACE",72,88],[200,"TAKE","B2"]],"predicted":"clear","observe":"Remove the sample and keep it held. No bin, receipt or second launch. Do not ask to resume a grip after clear."},
+      {"id":"L18","commands":[[0,"TAKE","B1"]],"predicted":"clear","observe":"No placement or launch. Land on lower steel at t320. No clerk salute for a bin that never received anything."}
+    ]
+  },
+  "not_proven":["All possible sequences or alternate solutions","Every combined spatial and timing perturbation","Reachability through a particular pointer transform or keyboard repeat","Godot collision, input buffering, media, save continuity or rendering","A human difficulty curve, fun or receipt of permission to start"],
+  "drift":"If any authored timing, placement, deck, contact rule or pivot changes, regenerate and review affected predictions as a new revision. Do not fix failing checks by editing only the expected result. Distinguish tuning the design from repairing a runtime divergence."
+}
