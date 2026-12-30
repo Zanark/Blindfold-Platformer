@@ -1,0 +1,676 @@
+{
+  "version": 1,
+  "sample_rate": 48000,
+  "format": "Vorbis for music stems; PCM16 WAV tags and effects. Lossless PCM24 FLAC masters. Loop bounds in samples per channel, end exclusive.",
+  "transport": "Start bed-first and line-first together once. At the exact frame count switch to their phase-aligned -loop files. Keep silent layers in phase. The master program and event meanings live in docs/alpha/sound.json.",
+  "cues": [
+    {
+      "id": "M-HOME",
+      "kind": "music",
+      "trigger": "Enter the designated zone; apply the room's stem selection and quiet windows.",
+      "files": [
+        {
+          "variant": "bed-first",
+          "file": "game/audio/music/M-HOME-bed-first.ogg",
+          "master": "source/audio/M-HOME-bed-first.flac",
+          "frames": 921600,
+          "channels": 2,
+          "loop": false,
+          "peak_dbfs": -30.05
+        },
+        {
+          "variant": "bed-loop",
+          "file": "game/audio/music/M-HOME-bed-loop.ogg",
+          "master": "source/audio/M-HOME-bed-loop.flac",
+          "frames": 921600,
+          "channels": 2,
+          "loop": true,
+          "peak_dbfs": -30.05,
+          "loop_samples": [
+            0,
+            921600
+          ]
+        },
+        {
+          "variant": "line-first",
+          "file": "game/audio/music/M-HOME-line-first.ogg",
+          "master": "source/audio/M-HOME-line-first.flac",
+          "frames": 921600,
+          "channels": 2,
+          "loop": false,
+          "peak_dbfs": -31.89
+        },
+        {
+          "variant": "line-loop",
+          "file": "game/audio/music/M-HOME-line-loop.ogg",
+          "master": "source/audio/M-HOME-line-loop.flac",
+          "frames": 921600,
+          "channels": 2,
+          "loop": true,
+          "peak_dbfs": -31.89,
+          "loop_samples": [
+            0,
+            921600
+          ]
+        }
+      ],
+      "form": "loop",
+      "name": "One Mitten Short",
+      "bpm": 100,
+      "midi": "source/score/M-HOME.mid",
+      "audition": {
+        "file": "review/audio/M-HOME.ogg",
+        "gain_db": 12.0,
+        "form": "first + one repeat, full bed and line"
+      }
+    },
+    {
+      "id": "M-WORKS",
+      "kind": "music",
+      "trigger": "Enter the designated zone; apply the room's stem selection and quiet windows.",
+      "files": [
+        {
+          "variant": "bed-first",
+          "file": "game/audio/music/M-WORKS-bed-first.ogg",
+          "master": "source/audio/M-WORKS-bed-first.flac",
+          "frames": 921600,
+          "channels": 2,
+          "loop": false,
+          "peak_dbfs": -29.2
+        },
+        {
+          "variant": "bed-loop",
+          "file": "game/audio/music/M-WORKS-bed-loop.ogg",
+          "master": "source/audio/M-WORKS-bed-loop.flac",
+          "frames": 921600,
+          "channels": 2,
+          "loop": true,
+          "peak_dbfs": -29.2,
+          "loop_samples": [
+            0,
+            921600
+          ]
+        },
+        {
+          "variant": "line-first",
+          "file": "game/audio/music/M-WORKS-line-first.ogg",
+          "master": "source/audio/M-WORKS-line-first.flac",
+          "frames": 921600,
+          "channels": 2,
+          "loop": false,
+          "peak_dbfs": -28.83
+        },
+        {
+          "variant": "line-loop",
+          "file": "game/audio/music/M-WORKS-line-loop.ogg",
+          "master": "source/audio/M-WORKS-line-loop.flac",
+          "frames": 921600,
+          "channels": 2,
+          "loop": true,
+          "peak_dbfs": -28.83,
+          "loop_samples": [
+            0,
+            921600
+          ]
+        }
+      ],
+      "form": "loop",
+      "name": "The Polite Girder",
+      "bpm": 100,
+      "midi": "source/score/M-WORKS.mid",
+      "audition": {
+        "file": "review/audio/M-WORKS.ogg",
+        "gain_db": 12.0,
+        "form": "first + one repeat, full bed and line"
+      }
+    },
+    {
+      "id": "M-SEWER",
+      "kind": "music",
+      "trigger": "Enter the designated zone; apply the room's stem selection and quiet windows.",
+      "files": [
+        {
+          "variant": "bed-first",
+          "file": "game/audio/music/M-SEWER-bed-first.ogg",
+          "master": "source/audio/M-SEWER-bed-first.flac",
+          "frames": 1536000,
+          "channels": 2,
+          "loop": false,
+          "peak_dbfs": -27.94
+        },
+        {
+          "variant": "bed-loop",
+          "file": "game/audio/music/M-SEWER-bed-loop.ogg",
+          "master": "source/audio/M-SEWER-bed-loop.flac",
+          "frames": 1536000,
+          "channels": 2,
+          "loop": true,
+          "peak_dbfs": -27.94,
+          "loop_samples": [
+            0,
+            1536000
+          ]
+        },
+        {
+          "variant": "line-first",
+          "file": "game/audio/music/M-SEWER-line-first.ogg",
+          "master": "source/audio/M-SEWER-line-first.flac",
+          "frames": 1536000,
+          "channels": 2,
+          "loop": false,
+          "peak_dbfs": -33.77
+        },
+        {
+          "variant": "line-loop",
+          "file": "game/audio/music/M-SEWER-line-loop.ogg",
+          "master": "source/audio/M-SEWER-line-loop.flac",
+          "frames": 1536000,
+          "channels": 2,
+          "loop": true,
+          "peak_dbfs": -33.77,
+          "loop_samples": [
+            0,
+            1536000
+          ]
+        }
+      ],
+      "form": "loop",
+      "name": "Post Through Water",
+      "bpm": 90,
+      "midi": "source/score/M-SEWER.mid",
+      "audition": {
+        "file": "review/audio/M-SEWER.ogg",
+        "gain_db": 12.0,
+        "form": "first + one repeat, full bed and line"
+      }
+    },
+    {
+      "id": "M-PLANT",
+      "kind": "music",
+      "trigger": "Enter the designated zone; apply the room's stem selection and quiet windows.",
+      "files": [
+        {
+          "variant": "bed-first",
+          "file": "game/audio/music/M-PLANT-bed-first.ogg",
+          "master": "source/audio/M-PLANT-bed-first.flac",
+          "frames": 1152000,
+          "channels": 2,
+          "loop": false,
+          "peak_dbfs": -27.58
+        },
+        {
+          "variant": "bed-loop",
+          "file": "game/audio/music/M-PLANT-bed-loop.ogg",
+          "master": "source/audio/M-PLANT-bed-loop.flac",
+          "frames": 1152000,
+          "channels": 2,
+          "loop": true,
+          "peak_dbfs": -27.58,
+          "loop_samples": [
+            0,
+            1152000
+          ]
+        },
+        {
+          "variant": "line-first",
+          "file": "game/audio/music/M-PLANT-line-first.ogg",
+          "master": "source/audio/M-PLANT-line-first.flac",
+          "frames": 1152000,
+          "channels": 2,
+          "loop": false,
+          "peak_dbfs": -33.09
+        },
+        {
+          "variant": "line-loop",
+          "file": "game/audio/music/M-PLANT-line-loop.ogg",
+          "master": "source/audio/M-PLANT-line-loop.flac",
+          "frames": 1152000,
+          "channels": 2,
+          "loop": true,
+          "peak_dbfs": -33.09,
+          "loop_samples": [
+            0,
+            1152000
+          ]
+        }
+      ],
+      "form": "loop",
+      "name": "A Ward for One Splinter",
+      "bpm": 80,
+      "midi": "source/score/M-PLANT.mid",
+      "audition": {
+        "file": "review/audio/M-PLANT.ogg",
+        "gain_db": 12.0,
+        "form": "first + one repeat, full bed and line"
+      }
+    },
+    {
+      "id": "M-BACK",
+      "kind": "music",
+      "trigger": "Enter the designated zone; apply the room's stem selection and quiet windows.",
+      "files": [
+        {
+          "variant": "bed-first",
+          "file": "game/audio/music/M-BACK-bed-first.ogg",
+          "master": "source/audio/M-BACK-bed-first.flac",
+          "frames": 921600,
+          "channels": 2,
+          "loop": false,
+          "peak_dbfs": -29.73
+        },
+        {
+          "variant": "bed-loop",
+          "file": "game/audio/music/M-BACK-bed-loop.ogg",
+          "master": "source/audio/M-BACK-bed-loop.flac",
+          "frames": 921600,
+          "channels": 2,
+          "loop": true,
+          "peak_dbfs": -29.73,
+          "loop_samples": [
+            0,
+            921600
+          ]
+        },
+        {
+          "variant": "line-first",
+          "file": "game/audio/music/M-BACK-line-first.ogg",
+          "master": "source/audio/M-BACK-line-first.flac",
+          "frames": 921600,
+          "channels": 2,
+          "loop": false,
+          "peak_dbfs": -31.02
+        },
+        {
+          "variant": "line-loop",
+          "file": "game/audio/music/M-BACK-line-loop.ogg",
+          "master": "source/audio/M-BACK-line-loop.flac",
+          "frames": 921600,
+          "channels": 2,
+          "loop": true,
+          "peak_dbfs": -31.02,
+          "loop_samples": [
+            0,
+            921600
+          ]
+        }
+      ],
+      "form": "loop",
+      "name": "Across One Block",
+      "bpm": 100,
+      "midi": "source/score/M-BACK.mid",
+      "audition": {
+        "file": "review/audio/M-BACK.ogg",
+        "gain_db": 12.0,
+        "form": "first + one repeat, full bed and line"
+      }
+    },
+    {
+      "id": "M-CALL",
+      "kind": "music",
+      "trigger": "Missed opening bump or the visor's solo claim at the window. Keep the last slot empty. No friend part on this cue.",
+      "files": [
+        {
+          "variant": "main",
+          "file": "game/audio/music/M-CALL.wav",
+          "master": "source/audio/M-CALL.flac",
+          "frames": 28800,
+          "channels": 2,
+          "loop": false,
+          "peak_dbfs": -20.0
+        }
+      ],
+      "form": "tag",
+      "name": "Your Turn",
+      "bpm": 100,
+      "midi": "source/score/M-CALL.mid"
+    },
+    {
+      "id": "M-REPLY",
+      "kind": "music",
+      "trigger": "Only a listed, earned manual rescue after safe exit, never a grip, dispatch, automatic boost, clerk's receipt or apex. Let the last F# stand without a bass resolution.",
+      "files": [
+        {
+          "variant": "main",
+          "file": "game/audio/music/M-REPLY.wav",
+          "master": "source/audio/M-REPLY.flac",
+          "frames": 28800,
+          "channels": 2,
+          "loop": false,
+          "peak_dbfs": -20.0
+        }
+      ],
+      "form": "tag",
+      "name": "From Below",
+      "bpm": 100,
+      "midi": "source/score/M-REPLY.mid"
+    },
+    {
+      "id": "M-SEAL",
+      "kind": "music",
+      "trigger": "Tiny splinter meets dish or tiny plaster sticks, never the blade, press or bow.",
+      "files": [
+        {
+          "variant": "main",
+          "file": "game/audio/music/M-SEAL.wav",
+          "master": "source/audio/M-SEAL.flac",
+          "frames": 18000,
+          "channels": 2,
+          "loop": false,
+          "peak_dbfs": -20.0
+        }
+      ],
+      "form": "tag",
+      "name": "Very Important Work",
+      "bpm": 80,
+      "midi": "source/score/M-SEAL.mid"
+    },
+    {
+      "id": "M-PAIR",
+      "kind": "music",
+      "trigger": "The heart joins after the player's accepted L20 lift. Keep each voice with its person. Both land on D together, then cut to air for the rat. No repeat on the end card.",
+      "files": [
+        {
+          "variant": "main",
+          "file": "game/audio/music/M-PAIR.wav",
+          "master": "source/audio/M-PAIR.flac",
+          "frames": 43200,
+          "channels": 2,
+          "loop": false,
+          "peak_dbfs": -20.0
+        }
+      ],
+      "form": "tag",
+      "name": "Both Halves",
+      "bpm": 100,
+      "midi": "source/score/M-PAIR.mid"
+    },
+    {
+      "id": "F-BREAK",
+      "kind": "sfx",
+      "trigger": "First resolved launch of this identity, including a wrong boost. L20 has no ordinary launch: use the single visible story break after the heart and SOLO correction, not the earlier gift snap.",
+      "files": [
+        {
+          "variant": "main",
+          "file": "game/audio/sfx/F-BREAK.wav",
+          "master": "source/audio/F-BREAK.flac",
+          "frames": 5040,
+          "channels": 1,
+          "loop": false,
+          "peak_dbfs": -11.0
+        }
+      ]
+    },
+    {
+      "id": "F-STEP",
+      "kind": "sfx",
+      "trigger": "Actual landing is tap one; next distinct grounded foot plant is tap two. Continue on supported strides. Never double a landing with a walk pose. Stop at the lip, in air and at rest.",
+      "files": [
+        {
+          "variant": "left-1",
+          "file": "game/audio/sfx/F-STEP-left-1.wav",
+          "master": "source/audio/F-STEP-left-1.flac",
+          "frames": 3120,
+          "channels": 1,
+          "loop": false,
+          "peak_dbfs": -15.0
+        },
+        {
+          "variant": "left-2",
+          "file": "game/audio/sfx/F-STEP-left-2.wav",
+          "master": "source/audio/F-STEP-left-2.flac",
+          "frames": 3120,
+          "channels": 1,
+          "loop": false,
+          "peak_dbfs": -15.0
+        },
+        {
+          "variant": "left-3",
+          "file": "game/audio/sfx/F-STEP-left-3.wav",
+          "master": "source/audio/F-STEP-left-3.flac",
+          "frames": 3120,
+          "channels": 1,
+          "loop": false,
+          "peak_dbfs": -15.0
+        },
+        {
+          "variant": "right-1",
+          "file": "game/audio/sfx/F-STEP-right-1.wav",
+          "master": "source/audio/F-STEP-right-1.flac",
+          "frames": 3120,
+          "channels": 1,
+          "loop": false,
+          "peak_dbfs": -15.0
+        },
+        {
+          "variant": "right-2",
+          "file": "game/audio/sfx/F-STEP-right-2.wav",
+          "master": "source/audio/F-STEP-right-2.flac",
+          "frames": 3120,
+          "channels": 1,
+          "loop": false,
+          "peak_dbfs": -15.0
+        },
+        {
+          "variant": "right-3",
+          "file": "game/audio/sfx/F-STEP-right-3.wav",
+          "master": "source/audio/F-STEP-right-3.flac",
+          "frames": 3120,
+          "channels": 1,
+          "loop": false,
+          "peak_dbfs": -15.0
+        }
+      ]
+    },
+    {
+      "id": "F-SET",
+      "kind": "sfx",
+      "trigger": "Accepted free PLACE, solid timed dispatch, actual drop-mode outlet or the successful L20 snap beneath the friend. Not an outline, staged rest, pipe intake, bin, rack return, ghost, cancel or rejection.",
+      "files": [
+        {
+          "variant": "main",
+          "file": "game/audio/sfx/F-SET.wav",
+          "master": "source/audio/F-SET.flac",
+          "frames": 3840,
+          "channels": 1,
+          "loop": false,
+          "peak_dbfs": -16.0
+        }
+      ]
+    },
+    {
+      "id": "F-TAKE",
+      "kind": "sfx",
+      "trigger": "Accepted TAKE of an exposed identity, including a regrab. Not a pointer-down by itself, repeat motion, restored grip or denied reach.",
+      "files": [
+        {
+          "variant": "main",
+          "file": "game/audio/sfx/F-TAKE.wav",
+          "master": "source/audio/F-TAKE.flac",
+          "frames": 2160,
+          "channels": 1,
+          "loop": false,
+          "peak_dbfs": -21.0
+        }
+      ]
+    },
+    {
+      "id": "F-MAIL",
+      "kind": "sfx",
+      "trigger": "Accepted inlet transfer and actual rack return only. No preview, busy rejection, delayed-release countdown or repeated gate noise.",
+      "files": [
+        {
+          "variant": "in",
+          "file": "game/audio/sfx/F-MAIL-in.wav",
+          "master": "source/audio/F-MAIL-in.flac",
+          "frames": 3600,
+          "channels": 1,
+          "loop": false,
+          "peak_dbfs": -18.0
+        },
+        {
+          "variant": "rack",
+          "file": "game/audio/sfx/F-MAIL-rack.wav",
+          "master": "source/audio/F-MAIL-rack.flac",
+          "frames": 4560,
+          "channels": 1,
+          "loop": false,
+          "peak_dbfs": -18.0
+        }
+      ]
+    },
+    {
+      "id": "F-RAIL",
+      "kind": "sfx",
+      "trigger": "Start once on boarding. Continue until dock or termination, including the empty remainder after a split or regrab.",
+      "files": [
+        {
+          "variant": "board",
+          "file": "game/audio/sfx/F-RAIL-board.wav",
+          "master": "source/audio/F-RAIL-board.flac",
+          "frames": 1680,
+          "channels": 1,
+          "loop": false,
+          "peak_dbfs": -22.0
+        },
+        {
+          "variant": "empty",
+          "file": "game/audio/sfx/F-RAIL-empty.wav",
+          "master": "source/audio/F-RAIL-empty.flac",
+          "frames": 24000,
+          "channels": 1,
+          "loop": true,
+          "peak_dbfs": -26.0,
+          "loop_samples": [
+            0,
+            24000
+          ]
+        },
+        {
+          "variant": "loaded",
+          "file": "game/audio/sfx/F-RAIL-loaded.wav",
+          "master": "source/audio/F-RAIL-loaded.flac",
+          "frames": 24000,
+          "channels": 1,
+          "loop": true,
+          "peak_dbfs": -22.0,
+          "loop_samples": [
+            0,
+            24000
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F-FILE",
+      "kind": "sfx",
+      "trigger": "One dock arrival or direct file-mode arrival. Not a bay entry, grab cutoff, rack return, bin, miss or level clear.",
+      "files": [
+        {
+          "variant": "empty",
+          "file": "game/audio/sfx/F-FILE-empty.wav",
+          "master": "source/audio/F-FILE-empty.flac",
+          "frames": 3120,
+          "channels": 1,
+          "loop": false,
+          "peak_dbfs": -18.0
+        },
+        {
+          "variant": "loaded",
+          "file": "game/audio/sfx/F-FILE-loaded.wav",
+          "master": "source/audio/F-FILE-loaded.flac",
+          "frames": 8160,
+          "channels": 1,
+          "loop": false,
+          "peak_dbfs": -18.0
+        }
+      ]
+    },
+    {
+      "id": "F-BIN",
+      "kind": "sfx",
+      "trigger": "An intentional bin PLACE actually removes a spare. No tone for simply holding wood out of the way.",
+      "files": [
+        {
+          "variant": "main",
+          "file": "game/audio/sfx/F-BIN.wav",
+          "master": "source/audio/F-BIN.flac",
+          "frames": 3840,
+          "channels": 1,
+          "loop": false,
+          "peak_dbfs": -21.0
+        }
+      ]
+    },
+    {
+      "id": "F-WHISTLE",
+      "kind": "sfx",
+      "trigger": "Plank disappears down the drain after L01 clear, or the visible exhale after L20 heart and SOLO correction.",
+      "files": [
+        {
+          "variant": "drain",
+          "file": "game/audio/sfx/F-WHISTLE-drain.wav",
+          "master": "source/audio/F-WHISTLE-drain.flac",
+          "frames": 5280,
+          "channels": 1,
+          "loop": false,
+          "peak_dbfs": -25.0
+        },
+        {
+          "variant": "window",
+          "file": "game/audio/sfx/F-WHISTLE-window.wav",
+          "master": "source/audio/F-WHISTLE-window.flac",
+          "frames": 11040,
+          "channels": 1,
+          "loop": false,
+          "peak_dbfs": -18.0
+        }
+      ]
+    },
+    {
+      "id": "F-AIR",
+      "kind": "sfx",
+      "trigger": "Room ambience while its listed zone is visible, never keyed to a moving hazard.",
+      "files": [
+        {
+          "variant": "plant",
+          "file": "game/audio/sfx/F-AIR-plant.wav",
+          "master": "source/audio/F-AIR-plant.flac",
+          "frames": 384000,
+          "channels": 1,
+          "loop": true,
+          "peak_dbfs": -32.0,
+          "loop_samples": [
+            0,
+            384000
+          ]
+        },
+        {
+          "variant": "sewer",
+          "file": "game/audio/sfx/F-AIR-sewer.wav",
+          "master": "source/audio/F-AIR-sewer.flac",
+          "frames": 384000,
+          "channels": 1,
+          "loop": true,
+          "peak_dbfs": -31.99,
+          "loop_samples": [
+            0,
+            384000
+          ]
+        },
+        {
+          "variant": "works",
+          "file": "game/audio/sfx/F-AIR-works.wav",
+          "master": "source/audio/F-AIR-works.flac",
+          "frames": 384000,
+          "channels": 1,
+          "loop": true,
+          "peak_dbfs": -31.99,
+          "loop_samples": [
+            0,
+            384000
+          ]
+        }
+      ]
+    }
+  ]
+}

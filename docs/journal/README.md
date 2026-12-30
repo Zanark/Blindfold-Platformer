@@ -4,6 +4,20 @@
 
 This is the editable, newest-first story. Times are UTC+05:30. The December creative entry covers a day, not a known instant. The older times are commit dates, not recollections of a playthrough.
 
+## The wrong kid
+
+**30 December 2026** · `same-kid`
+
+The first three pictures worked together. The sky behind the house warmed the scaffold. The tray could make off with a box, leave a tiny receipt in the corner and let the boy stroll off the last piece of steel. There was even a new little actor to do the strolling.
+
+That was the problem. The creator wanted the kid who had walked out of the house in 2020.
+
+Back to the strip of twelve drawings. The black rectangle stayed black. The red fringe, the purple shirt and the two little flashes of yellow stayed where the creator had put them. Moving the pictures down one pixel put the soles on the new floor. Ten drawings could come straight across. The next trick was to make him bow without interfering with the legs that had been walking all along.
+
+The creator also brought the reference pack and suggested putting a construction helmet on the knight. So the knight got a job. He now has a safety vest, a flag and the unfortunate habit of taking a thumbs-up very seriously.
+
+The friend outside the headset got to tell the story. The opening promise, the sound coming from the drain and the hand still waiting at the window now live in the same short film. The film can show what happens when the friend makes that final choice. The game still has to wait for a real person to make it.
+
 ## The clerk with nothing to stamp
 
 **29 December 2026, 22:46:05** · `unused-ticket`
@@ -110,6 +124,7 @@ Before there was a right place to put a box, there was already a reason to reach
 
 | Entry | Record and limits |
 | --- | --- |
+| `same-kid` | [Registered source frames](../../AlphaAssets/hero-source.json), [study availability](../../AlphaAssets/README.md), [cut and caption map](../../AlphaAssets/cinema.json) and [asset review](../../AlphaAssets/review/checks.json). Creative production, not an observed playthrough or release. |
 | `unused-ticket` | [Handoff](../alpha/handoff.json), [counterexamples](../alpha/verification.json) and [acting](../alpha/staging.jsonl), L06 and L11. Time marks the manuscript checkpoint. These are predicted rescues, not a recorded player or working build. |
 | `research-before-prototype` | [Research milestone](../research/manifest.json), [decision report](../research/report.json) and [trial plan](../research/trial-plan.json). Time marks the research snapshot. Both players are hypothetical. |
 | `paper-first` | [Setup](../../TODO/02_REPOSITORY_SETUP.todo), [paper review](../../TODO/03_PAPER_RESCUES.todo) and [rights review](../../TODO/04_ASSET_RIGHTS.todo). The exercise is proposed; the timestamp marks the request. |

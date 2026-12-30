@@ -8,6 +8,8 @@
 
 **Twenty-level proposal:** [Start here](alpha/handoff.json) · [Route](alpha/route.jsonl) · [Teaching sequence](alpha/lessons.jsonl) · [Paper predictions and limits](alpha/verification.json) · [Snapshot](alpha/manifest.json). No new playable export exists.
 
+**Creative pass 01 · 30 December 2026:** [Public and local asset inventory](../AlphaAssets/README.md) · [Story sample](../AlphaAssets/review/story/C13.mp4) · [Source map](../AlphaAssets/provenance.json). The full offline gallery and story film are local pending redistribution clearance. These are not a revision to the old books or an in-game recording.
+
 ![The original character's idle, walking and jumping poses](../GodotSrc/assets/sprites/player/sprite%20sheets/PlayerSpriteSheet.png)
 
 *The existing twelve-frame strip. The black bar is his VR headset. With his eyes hidden, the clearest clue to the next rescue is the little flash of yellow in his stride.*
@@ -47,6 +49,12 @@ The tray moves half a pixel per tick from x184. At tick 215 its cargo center is 
 
 For that same room, line 6 also connects [acting and copy](alpha/staging.jsonl), [art calls](alpha/art-calls.jsonl) and [sound calls](alpha/sound-calls.jsonl). The [gameplay](alpha/gameplay-qa.json), [visual](alpha/visual-qa.json) and [player](alpha/playtest.json) reviews require different evidence. None has run.
 
+## The clerk's third ending
+
+What does a clerk stamp if the tray never moves? In the miss study, the clerk has an intact parcel. In the moving rescue, the clerk receives air. In a third, legal rescue the player never uses the machine. That clerk waits. The [three cases](../AlphaAssets/README.md#let-the-machine-be-wrong-never-the-controls) show why a clear alone cannot tell the animator which ending to use.
+
+The [media guide](../AlphaAssets/README.md) works through the first foot contact, the two halves of the greeting, the mixer and the gap between 19/20 and the real ending. The [twenty-room calls](../AlphaAssets/levels.jsonl) and [cutscene triggers](../AlphaAssets/cinema.json) map those decisions to real resources. The [review receipt](../AlphaAssets/review/checks.json) separates loading assets from testing the game.
+
 ## Maintaining the editions
 
 For current work, use the [index](../TODO/00_INDEX.todo), [ledger](../TODO/11_DEVELOPMENT_LEDGER.todo) and [contributor guide](../AGENTS.md). [GitHub tracking](GITHUB-TRACKING.md) is a preview, not a second backlog.
@@ -57,7 +65,7 @@ For current work, use the [index](../TODO/00_INDEX.todo), [ledger](../TODO/11_DE
 | Original pixels and chapters 01, 05, 06 | [Vision board, edition 01](Vision-Board.pdf), 3 plates | The premise, effort curve or acting direction changes. Preserve the original sprites and attribution. |
 | [Living diary and evidence map](journal/README.md) | [Project diary, edition 03](journal/Development-Journal-03.pdf), 8 pages | A significant decision, failed attempt, correction or capability changes the story. [Edition 02](Development-Journal.pdf) preserves the earlier design cutoff. |
 
-Diary edition 03, print `the-friend-03b`, includes the planning milestone through 29 December 2026, 20:02:59 UTC+05:30. The editable diary continues through the research and alpha handoff. Those supplements are source-only; the design book and board retain the twelve-room creative edition. No refreshed PDF is claimed.
+Diary edition 03, print `the-friend-03b`, includes the planning milestone through 29 December 2026, 20:02:59 UTC+05:30. The editable diary continues through the research, alpha handoff and creative pass. The design book and board retain the twelve-room creative edition. No refreshed PDF is claimed.
 
 The design book covers the existing jam and the proposed revival. It does not document a future implementation. At the first authorized playable milestone, extend the book from actual source, including the observed rescue and retry paths, a worked miss and its correction. Do not replace the old game with the pitch in the historical chapters.
 

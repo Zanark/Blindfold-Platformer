@@ -1,0 +1,28 @@
+{
+  "id": "BP14-15-review-01",
+  "date": "2026-12-30",
+  "basis": "Offline creative assets for bp13-20-v1. This is a production receipt, not a playtest, package-size guarantee, licensing decision, human audition or release gate.",
+  "authored": {
+    "planned_sheet_ids":55,"additional_sheet_ids":12,"frames_including_glyphs":324,"glyphs":96,"editable_layers":877,
+    "level_studies":20,"ui_reference_layouts":10,"motion_studies":4,"native_sequences":31,
+    "music_loops":5,"musical_tags":4,"effects_families":10,"score_files":9,"game_audio_files":46,
+    "additional_cinematic_foley":21,"picture_masters":26,"cinema_audio_stems":73,"cutscenes_including_branches":26
+  },
+  "results":[
+    "The L01, L05 and L06 pilot exercised 28 sheets and 12 cue families before expansion. The initial replacement hero was rejected as a direction. Final sheets, studies, movies and UI were rendered again with the original character.",
+    "Matched all 15 supplied reference files by byte inventory. Verified ten registered milo frames pixel-for-pixel against the creator's PNG. Extra gestures, full-body finale and worker are mapped separately. Decoded and recomposed all 67 ORA masters. All named poses and their regions are accounted for.",
+    "Joined all twenty level records, their case skins and audio calls. Checked native animation track names, durations and held states against motion.json. Compared the source strip, updated hero and adapted crew visually.",
+    "All 46 game audio files decoded at 48 kHz with the authored channel counts and durations. All audio master PCM values round-tripped through 24-bit FLAC. Verified the MIDI grids and note releases. Some first and repeat line stems intentionally match when no tail crosses the loop point.",
+    "Decoded 26 in-game Theora/Vorbis scenes, the complete 142 s MP4 and all three alternative MP4s. Separately decoded the local guide cuts. All 57 streams matched the planned frame and audio sample counts. Compared all presentation frames against the authored RGB frames and stereo tracks against the corresponding mix. Maximum per-frame mean absolute RGB difference 5.17/255, lowest audio similarity 0.9959. These are encode checks, not hearing or visual acceptance.",
+    "Reviewed 49 selected storyboard frames, decoded scene contact sheets, all twenty room compositions, ten interface layouts, actor registration, key animation changes and the desktop and narrow gallery. Not every decoded frame was visually inspected.",
+    "An isolated headless Godot 4.5.1 Standard probe loaded 67 textures, one bitmap font, 45 SpriteFrames, 10 StyleBoxTextures, 46 audio resources and 26 VideoStreamTheora resources, with zero harness errors. Checked glyph presence, atlas region, sequence playback weights and duration metadata. No game code, active project or jam editor was used.",
+    "Offline Edge 159 desktop probe covered all gallery pages, scene thumbnails, frame selection, UI examples, 51 audio choices, chapter navigation, the three alternate cuts and local spoken reel. Checked widths 360, 820 and 1440 CSS px. No real phone, game run or hosted browser qualification."
+  ],
+  "corrections":[
+    "Native Vorbis encoding hit a Windows stack failure. Encoding on a bounded larger stack succeeded; decoded assets, not the interrupted files, are included.",
+    "Theora dropped the last static presentation timestamps on the first finale cut. Ending the shots on a small matte movement retained all 288 finale frames at 24 fps. The gift-entry matte opens to a stationary wait.",
+    "A gallery test used an evaluation helper incompatible with the local content policy. The test switched to direct observations; the policy was not weakened."
+  ],
+  "tool_caveat":"All 228 declared shared tool files matched their recorded hashes when checked. Whole-cabinet verification still reported one unlisted binding_generator.cpython-313.pyc in godot-cpp. No shared files were changed. The isolated media load is not a successful whole-cabinet verification. Resolve that separately with the tool owner before a release export.",
+  "remaining":["Play in context and tune animation, readability and mix","Human listening and performance direction","Review licenses for the supplied assets and derivatives","Browser and touch performance, persistence and rollout","No runtime implementation or user acceptance inferred"]
+}

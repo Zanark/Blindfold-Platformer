@@ -18,8 +18,11 @@ Acceptance criteria:
   Only cleared material enters a release candidate. Report artistic approval separately from readability.
 
 Completion evidence:
-  No new art or audio. docs/Vision-Board.pdf and docs/06-audience/README.md are reference material.
-  Production briefs only: docs/alpha/art.json, sound.json, their level calls and visual-qa.json.
+  BP-14 and BP-15 supplied authored files independently of this future gameplay gate. The media
+  is in AlphaAssets; preview and native loading are not in-game acceptance. Use the actual hero
+  provenance and motion tracks rather than the earlier replacement-character brief.
 
 Completion log:
   2026-12-29 - Kept production separate from the audit of the existing sprites and permission questions.
+  2026-12-30 - Creative production requested ahead of gameplay. Keep the BP-04 and BP-06 prerequisites
+    for in-engine presentation qualification. No player, phone, mixed-game or listening verdict yet.

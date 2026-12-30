@@ -4,6 +4,8 @@ Read the [design desk](docs/README.md), [workstream index](TODO/00_INDEX.todo) a
 
 For the twenty-level proposal, start with [the model handoff](docs/alpha/handoff.json). Verify the [snapshot](docs/alpha/manifest.json) against this working copy. For one level read the same numbered line in its eight JSONL tables, check the `id`, then follow only its contracts and QA cases. For the reasoning, use [the research report](docs/research/report.json) and [lookup index](docs/research/index.json). Research is not evidence that the game has been played or a change approved.
 
+**Creative pass 01:** read [the public versus local inventory](AlphaAssets/README.md) before using [the media handoff](AlphaAssets/handoff.json). The catalogues and checks describe the complete local set, not a fresh public clone. The creator explicitly chose their own VR protagonist over a replacement. Keep the registered original artwork, its exact palette and the supplied pack's visual language. The foreman is a supporting character, not a replacement player. The historical design snapshot predates these decisions. Use its rules, not its zero-media inventory, for the next phase.
+
 ## Know which game you are looking at
 
 - **Original:** `GodotSrc/project.godot` opens `TitleScreen.tscn`. The kid walks automatically. The friend moves crates. `Player.gd`, `Dragable.gd` and the three level scenes are the source of truth for the jam game. See the [archive reading](docs/02-archive/README.md). Do not edit generated exports as source.
@@ -11,7 +13,9 @@ For the twenty-level proposal, start with [the model handoff](docs/alpha/handoff
 - **Earlier pitch:** the [story](docs/00-story/README.md), [twelve room cards](docs/05-rooms/README.md) and BP-12 research use `01` through `12`. For example, book `03` becomes `L05`, not `L03`. Never renumber the older sources.
 - **Proposed alpha:** use [route.from](docs/alpha/route.jsonl) to join the old pitch; null means new. The [rules](docs/alpha/rules.json), not an example solution, decide a win. Preserve legal improvisations. The [paper calculations](docs/alpha/verification.json) are neither engine results nor player evidence.
 
-The current phase is pre-production. Begin implementation, new art, human trials or deployment only when the owner requests that scope. A backlog entry or a model change is not permission. After authorization use a separate `AlphaGame` project and the [isolated Web plan](docs/alpha/export.json), never migrate the jam in place. Verify the first rescue and retry before expanding the campaign.
+The owner authorized offline assets, cutscenes, sound and integration guidance, not a gameplay implementation, player study or deployment. A backlog entry or a model change is not permission. After authorization use a separate `AlphaGame` project and the [isolated Web plan](docs/alpha/export.json), never migrate the jam in place. Verify the first rescue and retry before expanding the campaign. Parallelize independent tasks with one writer per path and one integration/import owner per project tree.
+
+Never package `AlphaReview`, `AssetPack`, private context, test profiles or the authoring/review trees with the game. The optional spoken guide is local-only. Source and derivative permissions remain a separate gate before publishing **any** pack or film. Check [provenance](AlphaAssets/provenance.json) and BP-04.
 
 ## Keep a change small and reviewable
 

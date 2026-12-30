@@ -1,0 +1,1783 @@
+{
+  "version": 1,
+  "title": "One Step Left",
+  "fps": 24,
+  "logical_px": [
+    320,
+    180
+  ],
+  "encoded_px": [
+    640,
+    360
+  ],
+  "sound": "Stereo, 48000 Hz. Music, original gestures and character chirrups mixed in; English narration is typeset. Dialogue cues are timed in seconds. No third-party voice in the game files.",
+  "edit": "Playback order is a review edit, NOT a program. Rxx are illustrative inputs with no scene files. Dispatch by trigger only. Use either baked sound or replacement stems, never both. Keep clear/retry authority in Flow.",
+  "endings": "C20 ends on a silent offer. Skip and finish both go to the live stationary gift. Only a valid committed gift can play C21. A saved 20/20 may return to END directly.",
+  "accessibility": "English lines in VTT form plus uncaptioned, lossless APNG plates for relocalization. Use the last key pose and the same text in reduced motion. Skip is immediate; do not replay skipped effects.",
+  "foley": "Non-prefixed events resolve to source/foley/<cue>.flac; F- and M- IDs refer to audio.json. Phase and length use frames per channel. Pan -1 left, +1 right.",
+  "reel": "review/story/One-Step-Left.mp4",
+  "reel_captions": "review/story/One-Step-Left.vtt",
+  "review_edit": [
+    {
+      "id": "C00",
+      "start": 0,
+      "seconds": 16,
+      "kind": "cutscene"
+    },
+    {
+      "id": "R01",
+      "start": 16,
+      "seconds": 5.5,
+      "kind": "illustrated input example for review only"
+    },
+    {
+      "id": "C01",
+      "start": 21.5,
+      "seconds": 4.5,
+      "kind": "cutscene"
+    },
+    {
+      "id": "C02",
+      "start": 26.0,
+      "seconds": 2.75,
+      "kind": "cutscene"
+    },
+    {
+      "id": "C03",
+      "start": 28.75,
+      "seconds": 3.5,
+      "kind": "cutscene"
+    },
+    {
+      "id": "C04",
+      "start": 32.25,
+      "seconds": 3.5,
+      "kind": "cutscene"
+    },
+    {
+      "id": "R05",
+      "start": 35.75,
+      "seconds": 5.25,
+      "kind": "illustrated input example for review only"
+    },
+    {
+      "id": "C05",
+      "start": 41.0,
+      "seconds": 3.25,
+      "kind": "cutscene"
+    },
+    {
+      "id": "R06-miss",
+      "start": 44.25,
+      "seconds": 5.75,
+      "kind": "illustrated input example for review only"
+    },
+    {
+      "id": "C06-filed",
+      "start": 50.0,
+      "seconds": 3.75,
+      "kind": "cutscene"
+    },
+    {
+      "id": "R06-save",
+      "start": 53.75,
+      "seconds": 5.25,
+      "kind": "illustrated input example for review only"
+    },
+    {
+      "id": "C06",
+      "start": 59.0,
+      "seconds": 3.75,
+      "kind": "cutscene"
+    },
+    {
+      "id": "C07",
+      "start": 62.75,
+      "seconds": 7,
+      "kind": "cutscene"
+    },
+    {
+      "id": "C08",
+      "start": 69.75,
+      "seconds": 5,
+      "kind": "cutscene"
+    },
+    {
+      "id": "C09",
+      "start": 74.75,
+      "seconds": 3,
+      "kind": "cutscene"
+    },
+    {
+      "id": "C10",
+      "start": 77.75,
+      "seconds": 2.75,
+      "kind": "cutscene"
+    },
+    {
+      "id": "C11",
+      "start": 80.5,
+      "seconds": 3.25,
+      "kind": "cutscene"
+    },
+    {
+      "id": "C12",
+      "start": 83.75,
+      "seconds": 6.5,
+      "kind": "cutscene"
+    },
+    {
+      "id": "C13-bin",
+      "start": 90.25,
+      "seconds": 3.5,
+      "kind": "cutscene"
+    },
+    {
+      "id": "C14",
+      "start": 93.75,
+      "seconds": 4.25,
+      "kind": "cutscene"
+    },
+    {
+      "id": "C15",
+      "start": 98.0,
+      "seconds": 3.75,
+      "kind": "cutscene"
+    },
+    {
+      "id": "C16",
+      "start": 101.75,
+      "seconds": 7.25,
+      "kind": "cutscene"
+    },
+    {
+      "id": "C17",
+      "start": 109.0,
+      "seconds": 4.25,
+      "kind": "cutscene"
+    },
+    {
+      "id": "C18-bin",
+      "start": 113.25,
+      "seconds": 2.75,
+      "kind": "cutscene"
+    },
+    {
+      "id": "C19",
+      "start": 116.0,
+      "seconds": 5,
+      "kind": "cutscene"
+    },
+    {
+      "id": "C20",
+      "start": 121.0,
+      "seconds": 7,
+      "kind": "cutscene"
+    },
+    {
+      "id": "R20",
+      "start": 128.0,
+      "seconds": 2.0,
+      "kind": "illustrated input example for review only"
+    },
+    {
+      "id": "C21",
+      "start": 130.0,
+      "seconds": 12,
+      "kind": "cutscene"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "C00",
+      "title": "One quick tutorial",
+      "trigger": "Before L01 on a new story, never on Retry",
+      "seconds": 16,
+      "frames": 384,
+      "music": "M-HOME",
+      "captions": [
+        {
+          "at": 0.4,
+          "out": 3.6,
+          "speaker": "Friend",
+          "en": "Milo and I start every game the same way."
+        },
+        {
+          "at": 3.8,
+          "out": 6.8,
+          "speaker": "Friend",
+          "en": "Two mittens. One slightly wonky heart."
+        },
+        {
+          "at": 7,
+          "out": 10,
+          "speaker": "Milo",
+          "en": "One quick tutorial. Then you."
+        },
+        {
+          "at": 10.5,
+          "out": 13,
+          "speaker": "Friend",
+          "en": "He missed my fist by an inch."
+        },
+        {
+          "at": 13.15,
+          "out": 15.9,
+          "speaker": "Friend",
+          "en": "His game asked for a little more room."
+        }
+      ],
+      "foley": [
+        {
+          "at": 0.32,
+          "cue": "star",
+          "pan": 0,
+          "gain_db": -6
+        },
+        {
+          "at": 2.1,
+          "cue": "knit",
+          "pan": -0.32,
+          "gain_db": -2
+        },
+        {
+          "at": 3.66,
+          "cue": "knit",
+          "pan": 0.26,
+          "gain_db": -1
+        },
+        {
+          "at": 6.9,
+          "cue": "visor",
+          "pan": 0.25,
+          "gain_db": -1
+        },
+        {
+          "at": 10.36,
+          "cue": "button",
+          "pan": 0.21,
+          "gain_db": 0
+        },
+        {
+          "at": 10.4,
+          "cue": "M-CALL",
+          "pan": 0,
+          "gain_db": 0
+        },
+        {
+          "at": 12.88,
+          "cue": "visor",
+          "pan": 0.15,
+          "gain_db": -5
+        },
+        {
+          "at": 14.1,
+          "cue": "clunk",
+          "pan": -0.21,
+          "gain_db": -4
+        }
+      ],
+      "direction": "Establish the two separate patches, the seven, the promise, START and the open front door. Present play in ready, never spend wood.",
+      "then": "L01",
+      "movie": "game/cinema/C00.ogv",
+      "plate": "source/picture/C00.png",
+      "dialogue": "source/captions/C00.vtt",
+      "preview": null,
+      "music_phase_frames": 0,
+      "sources": [
+        "source/cinema/C00-bed.flac",
+        "source/cinema/C00-blips.flac",
+        "source/cinema/C00-fx.flac"
+      ],
+      "mix": {
+        "peak_dbfs": -5.23,
+        "rms_dbfs": -26.14,
+        "print_gain_db": 7.044,
+        "frames": 768000
+      }
+    },
+    {
+      "id": "C01",
+      "title": "The other route",
+      "trigger": "After L01 clear",
+      "seconds": 4.5,
+      "frames": 108,
+      "music": "M-HOME",
+      "captions": [
+        {
+          "at": 0.25,
+          "out": 2.05,
+          "speaker": "Friend",
+          "en": "I saved Milo."
+        },
+        {
+          "at": 2.1,
+          "out": 4.2,
+          "speaker": "Friend",
+          "en": "The box took a shortcut."
+        }
+      ],
+      "foley": [
+        {
+          "at": 0.1,
+          "cue": "M-REPLY",
+          "pan": 0,
+          "gain_db": -1
+        },
+        {
+          "at": 0.8,
+          "cue": "knit",
+          "pan": -0.25,
+          "gain_db": -6
+        },
+        {
+          "at": 2.3,
+          "cue": "roll",
+          "pan": 0.15,
+          "gain_db": -6
+        },
+        {
+          "at": 3.05,
+          "cue": "drip",
+          "pan": 0.18,
+          "gain_db": 0
+        },
+        {
+          "at": 3.65,
+          "cue": "F-WHISTLE-drain",
+          "pan": 0.08,
+          "gain_db": 0
+        }
+      ],
+      "direction": "Follow only the marked splinter. Let the whistle come from below.",
+      "then": "L02",
+      "movie": "game/cinema/C01.ogv",
+      "plate": "source/picture/C01.png",
+      "dialogue": "source/captions/C01.vtt",
+      "preview": null,
+      "music_phase_frames": 768000,
+      "sources": [
+        "source/cinema/C01-bed.flac",
+        "source/cinema/C01-blips.flac",
+        "source/cinema/C01-fx.flac"
+      ],
+      "mix": {
+        "peak_dbfs": -6.02,
+        "rms_dbfs": -25.64,
+        "print_gain_db": 7.044,
+        "frames": 216000
+      }
+    },
+    {
+      "id": "C02",
+      "title": "Floor sample",
+      "trigger": "After L02 clear",
+      "seconds": 2.75,
+      "frames": 66,
+      "music": "M-HOME",
+      "captions": [
+        {
+          "at": 0.24,
+          "out": 2.6,
+          "speaker": "Friend",
+          "en": "That first hole was printed on a rug."
+        }
+      ],
+      "foley": [
+        {
+          "at": 0.33,
+          "cue": "roll",
+          "pan": -0.3,
+          "gain_db": -1
+        },
+        {
+          "at": 1.44,
+          "cue": "knit",
+          "pan": 0.28,
+          "gain_db": -1
+        }
+      ],
+      "direction": "A turned corner exposes the backing. Keep the top of the path intact.",
+      "then": "L03",
+      "movie": "game/cinema/C02.ogv",
+      "plate": "source/picture/C02.png",
+      "dialogue": "source/captions/C02.vtt",
+      "preview": null,
+      "music_phase_frames": 984000,
+      "sources": [
+        "source/cinema/C02-bed.flac",
+        "source/cinema/C02-blips.flac",
+        "source/cinema/C02-fx.flac"
+      ],
+      "mix": {
+        "peak_dbfs": -5.0,
+        "rms_dbfs": -23.4,
+        "print_gain_db": 7.044,
+        "frames": 132000
+      }
+    },
+    {
+      "id": "C03",
+      "title": "Proof of delivery",
+      "trigger": "After L03 clear",
+      "seconds": 3.5,
+      "frames": 84,
+      "music": "M-HOME",
+      "captions": [
+        {
+          "at": 0.42,
+          "out": 3.3,
+          "speaker": "Friend",
+          "en": "The delivery photo came out beautifully."
+        }
+      ],
+      "foley": [
+        {
+          "at": 0.24,
+          "cue": "shutter",
+          "pan": -0.17,
+          "gain_db": -3
+        },
+        {
+          "at": 0.81,
+          "cue": "print",
+          "pan": 0.1,
+          "gain_db": 0
+        },
+        {
+          "at": 2.43,
+          "cue": "star",
+          "pan": 0,
+          "gain_db": -6
+        }
+      ],
+      "direction": "The photo crops out the hero. Match the photo border to the next beam.",
+      "then": "L04",
+      "movie": "game/cinema/C03.ogv",
+      "plate": "source/picture/C03.png",
+      "dialogue": "source/captions/C03.vtt",
+      "preview": null,
+      "music_phase_frames": 1116000,
+      "sources": [
+        "source/cinema/C03-bed.flac",
+        "source/cinema/C03-blips.flac",
+        "source/cinema/C03-fx.flac"
+      ],
+      "mix": {
+        "peak_dbfs": -6.8,
+        "rms_dbfs": -24.37,
+        "print_gain_db": 7.044,
+        "frames": 168000
+      }
+    },
+    {
+      "id": "C04",
+      "title": "Safety first",
+      "trigger": "After L04 clear",
+      "seconds": 3.5,
+      "frames": 84,
+      "music": "M-WORKS",
+      "captions": [
+        {
+          "at": 0.25,
+          "out": 3.2,
+          "speaker": "Friend",
+          "en": "One hard hat. Guess who got it."
+        }
+      ],
+      "foley": [
+        {
+          "at": 1.25,
+          "cue": "helmet",
+          "pan": 0.31,
+          "gain_db": 0
+        },
+        {
+          "at": 2.6,
+          "cue": "knit",
+          "pan": -0.42,
+          "gain_db": -3
+        }
+      ],
+      "direction": "The helmet lands on cargo, not the kid.",
+      "then": "L05",
+      "movie": "game/cinema/C04.ogv",
+      "plate": "source/picture/C04.png",
+      "dialogue": "source/captions/C04.vtt",
+      "preview": null,
+      "music_phase_frames": 0,
+      "sources": [
+        "source/cinema/C04-bed.flac",
+        "source/cinema/C04-blips.flac",
+        "source/cinema/C04-fx.flac"
+      ],
+      "mix": {
+        "peak_dbfs": -4.29,
+        "rms_dbfs": -26.32,
+        "print_gain_db": 7.044,
+        "frames": 168000
+      }
+    },
+    {
+      "id": "C05",
+      "title": "Self-taught",
+      "trigger": "After L05 clear",
+      "seconds": 3.25,
+      "frames": 78,
+      "music": "M-WORKS",
+      "captions": [
+        {
+          "at": 0.24,
+          "out": 3.1,
+          "speaker": "Friend",
+          "en": "Milo called it his double jump."
+        }
+      ],
+      "foley": [
+        {
+          "at": 0.43,
+          "cue": "button",
+          "pan": -0.1,
+          "gain_db": -4
+        },
+        {
+          "at": 1.32,
+          "cue": "star",
+          "pan": 0.14,
+          "gain_db": -5
+        }
+      ],
+      "direction": "The visor takes the credit. Keep the same rail visible for its return.",
+      "then": "L06",
+      "movie": "game/cinema/C05.ogv",
+      "plate": "source/picture/C05.png",
+      "dialogue": "source/captions/C05.vtt",
+      "preview": null,
+      "music_phase_frames": 168000,
+      "sources": [
+        "source/cinema/C05-bed.flac",
+        "source/cinema/C05-blips.flac",
+        "source/cinema/C05-fx.flac"
+      ],
+      "mix": {
+        "peak_dbfs": -9.64,
+        "rms_dbfs": -27.07,
+        "print_gain_db": 7.044,
+        "frames": 156000
+      }
+    },
+    {
+      "id": "C06-filed",
+      "title": "Perfect safety record",
+      "trigger": "Optional after an L06 loss with a filed load; never delay Retry",
+      "seconds": 3.75,
+      "frames": 90,
+      "music": "M-WORKS",
+      "captions": [
+        {
+          "at": 0.2,
+          "out": 1.93,
+          "speaker": "Friend",
+          "en": "Not a scratch on the box."
+        },
+        {
+          "at": 2.05,
+          "out": 3.6,
+          "speaker": "Friend",
+          "en": "Thanks a lot."
+        }
+      ],
+      "foley": [
+        {
+          "at": 0.9,
+          "cue": "print",
+          "pan": 0.25,
+          "gain_db": -4
+        },
+        {
+          "at": 2.42,
+          "cue": "knit",
+          "pan": -0.2,
+          "gain_db": -4
+        }
+      ],
+      "direction": "Hold the intact parcel next to the absent shoes. File receipt only, never a success signal. Optional replay insert, not required to learn.",
+      "then": "L06",
+      "movie": "game/cinema/C06-filed.ogv",
+      "plate": "source/picture/C06-filed.png",
+      "dialogue": "source/captions/C06-filed.vtt",
+      "preview": null,
+      "music_phase_frames": 324000,
+      "sources": [
+        "source/cinema/C06-filed-bed.flac",
+        "source/cinema/C06-filed-blips.flac",
+        "source/cinema/C06-filed-fx.flac"
+      ],
+      "mix": {
+        "peak_dbfs": -8.89,
+        "rms_dbfs": -26.87,
+        "print_gain_db": 7.044,
+        "frames": 180000
+      }
+    },
+    {
+      "id": "C06",
+      "title": "Special delivery",
+      "trigger": "After L06 clear with a completed empty trip",
+      "seconds": 3.75,
+      "frames": 90,
+      "music": "M-WORKS",
+      "captions": [
+        {
+          "at": 0.38,
+          "out": 3.55,
+          "speaker": "Friend",
+          "en": "This time I sent them a box of air."
+        }
+      ],
+      "foley": [
+        {
+          "at": 0.23,
+          "cue": "M-REPLY",
+          "pan": 0,
+          "gain_db": 0
+        },
+        {
+          "at": 1.22,
+          "cue": "roll",
+          "pan": 0.2,
+          "gain_db": -6
+        },
+        {
+          "at": 2.25,
+          "cue": "knit",
+          "pan": -0.18,
+          "gain_db": -4
+        }
+      ],
+      "direction": "The clerk examines empty air. Do not replay the actual arrival sound.",
+      "then": "L07",
+      "movie": "game/cinema/C06.ogv",
+      "plate": "source/picture/C06.png",
+      "dialogue": "source/captions/C06.vtt",
+      "preview": null,
+      "music_phase_frames": 504000,
+      "sources": [
+        "source/cinema/C06-bed.flac",
+        "source/cinema/C06-blips.flac",
+        "source/cinema/C06-fx.flac"
+      ],
+      "mix": {
+        "peak_dbfs": -9.67,
+        "rms_dbfs": -26.36,
+        "print_gain_db": 7.044,
+        "frames": 180000
+      }
+    },
+    {
+      "id": "C06-direct",
+      "title": "Unemployed",
+      "trigger": "After L06 clear without an empty arrival",
+      "seconds": 3.25,
+      "frames": 78,
+      "music": "M-WORKS",
+      "captions": [
+        {
+          "at": 0.22,
+          "out": 3.05,
+          "speaker": "Friend",
+          "en": "He still has that stamp in the air."
+        }
+      ],
+      "foley": [
+        {
+          "at": 0.23,
+          "cue": "M-REPLY",
+          "pan": 0,
+          "gain_db": 0
+        },
+        {
+          "at": 1.08,
+          "cue": "knit",
+          "pan": 0.35,
+          "gain_db": -5
+        }
+      ],
+      "direction": "Unused rail: neither punch nor stamp nor receipt. The clerk waits.",
+      "then": "L07",
+      "movie": "game/cinema/C06-direct.ogv",
+      "plate": "source/picture/C06-direct.png",
+      "dialogue": "source/captions/C06-direct.vtt",
+      "preview": "review/story/C06-direct.mp4",
+      "music_phase_frames": 504000,
+      "sources": [
+        "source/cinema/C06-direct-bed.flac",
+        "source/cinema/C06-direct-blips.flac",
+        "source/cinema/C06-direct-fx.flac"
+      ],
+      "mix": {
+        "peak_dbfs": -9.58,
+        "rms_dbfs": -27.8,
+        "print_gain_db": 7.044,
+        "frames": 156000
+      }
+    },
+    {
+      "id": "C07",
+      "title": "A very clear signal",
+      "trigger": "After the low L07 exit",
+      "seconds": 7,
+      "frames": 168,
+      "music": "M-WORKS",
+      "captions": [
+        {
+          "at": 0.2,
+          "out": 2.65,
+          "speaker": "Friend",
+          "en": "The foreman needed a signal."
+        },
+        {
+          "at": 2.86,
+          "out": 5.52,
+          "speaker": "Friend",
+          "en": "The tutorial wanted a thumbs-up."
+        },
+        {
+          "at": 5.83,
+          "out": 6.94,
+          "speaker": "Friend",
+          "en": "Oh, no."
+        }
+      ],
+      "foley": [
+        {
+          "at": 1.72,
+          "cue": "button",
+          "pan": -0.26,
+          "gain_db": -5
+        },
+        {
+          "at": 3.17,
+          "cue": "knit",
+          "pan": 0.24,
+          "gain_db": -2
+        },
+        {
+          "at": 4.38,
+          "cue": "cable",
+          "pan": 0.1,
+          "gain_db": -1
+        },
+        {
+          "at": 5.8,
+          "cue": "cable",
+          "pan": 0.12,
+          "gain_db": -3
+        },
+        {
+          "at": 6.5,
+          "cue": "clunk",
+          "pan": 0,
+          "gain_db": -1
+        }
+      ],
+      "direction": "Opposing thumbs, then a pipe-shaped wipe from the crane into the sewer.",
+      "then": "L08",
+      "movie": "game/cinema/C07.ogv",
+      "plate": "source/picture/C07.png",
+      "dialogue": "source/captions/C07.vtt",
+      "preview": null,
+      "music_phase_frames": 684000,
+      "sources": [
+        "source/cinema/C07-bed.flac",
+        "source/cinema/C07-blips.flac",
+        "source/cinema/C07-fx.flac"
+      ],
+      "mix": {
+        "peak_dbfs": -5.39,
+        "rms_dbfs": -24.67,
+        "print_gain_db": 7.044,
+        "frames": 336000
+      }
+    },
+    {
+      "id": "C08",
+      "title": "A pulse",
+      "trigger": "After L08 clear",
+      "seconds": 5,
+      "frames": 120,
+      "music": "M-SEWER",
+      "captions": [
+        {
+          "at": 0.17,
+          "out": 2.48,
+          "speaker": "Friend",
+          "en": "Somebody found our box."
+        },
+        {
+          "at": 2.62,
+          "out": 4.8,
+          "speaker": "Friend",
+          "en": "Somebody checked its pulse."
+        }
+      ],
+      "foley": [
+        {
+          "at": 0.18,
+          "cue": "drip",
+          "pan": -0.45,
+          "gain_db": -3
+        },
+        {
+          "at": 0.85,
+          "cue": "squeak",
+          "pan": 0.14,
+          "gain_db": -5
+        },
+        {
+          "at": 2.31,
+          "cue": "pulse",
+          "pan": -0.08,
+          "gain_db": -1
+        },
+        {
+          "at": 3.72,
+          "cue": "pulse",
+          "pan": -0.08,
+          "gain_db": -5
+        }
+      ],
+      "direction": "Meet the lifeguard and let the broken star identify the patient.",
+      "then": "L09",
+      "movie": "game/cinema/C08.ogv",
+      "plate": "source/picture/C08.png",
+      "dialogue": "source/captions/C08.vtt",
+      "preview": null,
+      "music_phase_frames": 0,
+      "sources": [
+        "source/cinema/C08-bed.flac",
+        "source/cinema/C08-blips.flac",
+        "source/cinema/C08-fx.flac"
+      ],
+      "mix": {
+        "peak_dbfs": -5.54,
+        "rms_dbfs": -25.93,
+        "print_gain_db": 7.044,
+        "frames": 240000
+      }
+    },
+    {
+      "id": "C09",
+      "title": "Return address",
+      "trigger": "After L09 clear, even after a direct send",
+      "seconds": 3,
+      "frames": 72,
+      "music": "M-SEWER",
+      "captions": [
+        {
+          "at": 0.16,
+          "out": 2.86,
+          "speaker": "Friend",
+          "en": "One pipe led straight back to me."
+        }
+      ],
+      "foley": [
+        {
+          "at": 0.12,
+          "cue": "drip",
+          "pan": -0.33,
+          "gain_db": -4
+        },
+        {
+          "at": 1.73,
+          "cue": "squeak",
+          "pan": 0.22,
+          "gain_db": -5
+        }
+      ],
+      "direction": "Trace the short route as the rat points. Do not claim a return that never happened.",
+      "then": "L10",
+      "movie": "game/cinema/C09.ogv",
+      "plate": "source/picture/C09.png",
+      "dialogue": "source/captions/C09.vtt",
+      "preview": null,
+      "music_phase_frames": 240000,
+      "sources": [
+        "source/cinema/C09-bed.flac",
+        "source/cinema/C09-blips.flac",
+        "source/cinema/C09-fx.flac"
+      ],
+      "mix": {
+        "peak_dbfs": -9.47,
+        "rms_dbfs": -27.6,
+        "print_gain_db": 7.044,
+        "frames": 144000
+      }
+    },
+    {
+      "id": "C10",
+      "title": "That sound again",
+      "trigger": "After L10 clear",
+      "seconds": 2.75,
+      "frames": 66,
+      "music": "M-SEWER",
+      "captions": [
+        {
+          "at": 0.46,
+          "out": 2.57,
+          "speaker": "Friend",
+          "en": "I knew that red rail."
+        }
+      ],
+      "foley": [
+        {
+          "at": 0.08,
+          "cue": "F-STEP-left-1",
+          "pan": -0.2,
+          "gain_db": -5
+        },
+        {
+          "at": 0.28,
+          "cue": "F-STEP-right-1",
+          "pan": -0.16,
+          "gain_db": -5
+        }
+      ],
+      "direction": "Two supported steps. Glimpse the high rail without explaining the trick or ringing a bell.",
+      "then": "L11",
+      "movie": "game/cinema/C10.ogv",
+      "plate": "source/picture/C10.png",
+      "dialogue": "source/captions/C10.vtt",
+      "preview": null,
+      "music_phase_frames": 384000,
+      "sources": [
+        "source/cinema/C10-bed.flac",
+        "source/cinema/C10-fx.flac"
+      ],
+      "mix": {
+        "peak_dbfs": -10.01,
+        "rms_dbfs": -29.07,
+        "print_gain_db": 7.044,
+        "frames": 132000
+      }
+    },
+    {
+      "id": "C11",
+      "title": "No refunds",
+      "trigger": "After L11 clear",
+      "seconds": 3.25,
+      "frames": 78,
+      "music": "M-SEWER",
+      "captions": [
+        {
+          "at": 0.36,
+          "out": 3.05,
+          "speaker": "Friend",
+          "en": "One ride per ticket. Perfect."
+        }
+      ],
+      "foley": [
+        {
+          "at": 0.48,
+          "cue": "knit",
+          "pan": -0.16,
+          "gain_db": -5
+        },
+        {
+          "at": 1.92,
+          "cue": "drip",
+          "pan": 0.35,
+          "gain_db": -5
+        }
+      ],
+      "direction": "Show the punched ticket. No named sacrificial box, no extra rail and no score.",
+      "then": "L12",
+      "movie": "game/cinema/C11.ogv",
+      "plate": "source/picture/C11.png",
+      "dialogue": "source/captions/C11.vtt",
+      "preview": null,
+      "music_phase_frames": 516000,
+      "sources": [
+        "source/cinema/C11-bed.flac",
+        "source/cinema/C11-blips.flac",
+        "source/cinema/C11-fx.flac"
+      ],
+      "mix": {
+        "peak_dbfs": -9.78,
+        "rms_dbfs": -28.1,
+        "print_gain_db": 7.044,
+        "frames": 156000
+      }
+    },
+    {
+      "id": "C12",
+      "title": "The second ten",
+      "trigger": "After L12 dry exit",
+      "seconds": 6.5,
+      "frames": 156,
+      "music": "M-SEWER",
+      "captions": [
+        {
+          "at": 0.32,
+          "out": 2.48,
+          "speaker": "Friend",
+          "en": "Milo got a ten."
+        },
+        {
+          "at": 3.08,
+          "out": 5.52,
+          "speaker": "Friend",
+          "en": "Hang on. Is that one for me?"
+        }
+      ],
+      "foley": [
+        {
+          "at": 0.5,
+          "cue": "button",
+          "pan": 0.35,
+          "gain_db": -6
+        },
+        {
+          "at": 2.67,
+          "cue": "paddle",
+          "pan": -0.3,
+          "gain_db": 0
+        },
+        {
+          "at": 2.83,
+          "cue": "M-REPLY",
+          "pan": 0,
+          "gain_db": 0
+        },
+        {
+          "at": 4.64,
+          "cue": "cheer",
+          "pan": -0.23,
+          "gain_db": -6
+        },
+        {
+          "at": 5.58,
+          "cue": "roll",
+          "pan": 0.02,
+          "gain_db": -3
+        }
+      ],
+      "direction": "The paddle turns outward only on the second ten. Follow the stretcher into the ward.",
+      "then": "L13",
+      "movie": "game/cinema/C12.ogv",
+      "plate": "source/picture/C12.png",
+      "dialogue": "source/captions/C12.vtt",
+      "preview": null,
+      "music_phase_frames": 672000,
+      "sources": [
+        "source/cinema/C12-bed.flac",
+        "source/cinema/C12-blips.flac",
+        "source/cinema/C12-fx.flac"
+      ],
+      "mix": {
+        "peak_dbfs": -5.16,
+        "rms_dbfs": -26.19,
+        "print_gain_db": 7.044,
+        "frames": 312000
+      }
+    },
+    {
+      "id": "C13",
+      "title": "Please take a seat",
+      "trigger": "After L13 clear without a sample return",
+      "seconds": 3.5,
+      "frames": 84,
+      "music": "M-PLANT",
+      "captions": [
+        {
+          "at": 0.3,
+          "out": 3.28,
+          "speaker": "Friend",
+          "en": "Even the sawdust had an appointment."
+        }
+      ],
+      "foley": [
+        {
+          "at": 0.76,
+          "cue": "knit",
+          "pan": -0.28,
+          "gain_db": -5
+        },
+        {
+          "at": 2.16,
+          "cue": "squeak",
+          "pan": 0.18,
+          "gain_db": -4
+        }
+      ],
+      "direction": "No receipt for a withheld or moved sample.",
+      "then": "L14",
+      "movie": "game/cinema/C13.ogv",
+      "plate": "source/picture/C13.png",
+      "dialogue": "source/captions/C13.vtt",
+      "preview": "review/story/C13.mp4",
+      "music_phase_frames": 0,
+      "sources": [
+        "source/cinema/C13-bed.flac",
+        "source/cinema/C13-blips.flac",
+        "source/cinema/C13-fx.flac"
+      ],
+      "mix": {
+        "peak_dbfs": -8.96,
+        "rms_dbfs": -26.75,
+        "print_gain_db": 7.044,
+        "frames": 168000
+      }
+    },
+    {
+      "id": "C13-bin",
+      "title": "No, thank you",
+      "trigger": "After L13 clear following the sample's bin receipt",
+      "seconds": 3.5,
+      "frames": 84,
+      "music": "M-PLANT",
+      "captions": [
+        {
+          "at": 0.3,
+          "out": 3.28,
+          "speaker": "Friend",
+          "en": "Even the sawdust had an appointment."
+        }
+      ],
+      "foley": [
+        {
+          "at": 0.32,
+          "cue": "print",
+          "pan": 0.24,
+          "gain_db": -6
+        },
+        {
+          "at": 0.89,
+          "cue": "knit",
+          "pan": -0.28,
+          "gain_db": -5
+        },
+        {
+          "at": 2.16,
+          "cue": "squeak",
+          "pan": 0.18,
+          "gain_db": -4
+        }
+      ],
+      "direction": "The declined receipt is a callback only for a real bin return.",
+      "then": "L14",
+      "movie": "game/cinema/C13-bin.ogv",
+      "plate": "source/picture/C13-bin.png",
+      "dialogue": "source/captions/C13-bin.vtt",
+      "preview": null,
+      "music_phase_frames": 0,
+      "sources": [
+        "source/cinema/C13-bin-bed.flac",
+        "source/cinema/C13-bin-blips.flac",
+        "source/cinema/C13-bin-fx.flac"
+      ],
+      "mix": {
+        "peak_dbfs": -9.6,
+        "rms_dbfs": -26.02,
+        "print_gain_db": 7.044,
+        "frames": 168000
+      }
+    },
+    {
+      "id": "C14",
+      "title": "The operation",
+      "trigger": "After L14 clear",
+      "seconds": 4.25,
+      "frames": 102,
+      "music": "M-PLANT",
+      "captions": [
+        {
+          "at": 0.22,
+          "out": 2.04,
+          "speaker": "Friend",
+          "en": "Two surgeons."
+        },
+        {
+          "at": 2.3,
+          "out": 4.1,
+          "speaker": "Friend",
+          "en": "One splinter."
+        }
+      ],
+      "foley": [
+        {
+          "at": 0.8,
+          "cue": "knit",
+          "pan": -0.2,
+          "gain_db": -4
+        },
+        {
+          "at": 2.17,
+          "cue": "snip",
+          "pan": 0.18,
+          "gain_db": 0
+        },
+        {
+          "at": 2.38,
+          "cue": "M-SEAL",
+          "pan": 0,
+          "gain_db": 0
+        },
+        {
+          "at": 3.48,
+          "cue": "squeak",
+          "pan": -0.12,
+          "gain_db": -4
+        }
+      ],
+      "direction": "Close-up of the tiny splinter going into the dish. No blade attack. Deduplicate dish reveal and tag if already shown in play.",
+      "then": "L15",
+      "movie": "game/cinema/C14.ogv",
+      "plate": "source/picture/C14.png",
+      "dialogue": "source/captions/C14.vtt",
+      "preview": null,
+      "music_phase_frames": 168000,
+      "sources": [
+        "source/cinema/C14-bed.flac",
+        "source/cinema/C14-blips.flac",
+        "source/cinema/C14-fx.flac"
+      ],
+      "mix": {
+        "peak_dbfs": -7.07,
+        "rms_dbfs": -25.83,
+        "print_gain_db": 7.044,
+        "frames": 204000
+      }
+    },
+    {
+      "id": "C15",
+      "title": "Patient privacy",
+      "trigger": "After L15 clear",
+      "seconds": 3.75,
+      "frames": 90,
+      "music": "M-PLANT",
+      "captions": [
+        {
+          "at": 0.23,
+          "out": 1.86,
+          "speaker": "Friend",
+          "en": "Six nurses."
+        },
+        {
+          "at": 2.08,
+          "out": 3.56,
+          "speaker": "Friend",
+          "en": "No peeking."
+        }
+      ],
+      "foley": [
+        {
+          "at": 0.22,
+          "cue": "squeak",
+          "pan": -0.28,
+          "gain_db": -5
+        },
+        {
+          "at": 0.76,
+          "cue": "squeak",
+          "pan": 0.28,
+          "gain_db": -8
+        },
+        {
+          "at": 1.67,
+          "cue": "curtain",
+          "pan": 0,
+          "gain_db": -1
+        },
+        {
+          "at": 3.05,
+          "cue": "squeak",
+          "pan": 0.04,
+          "gain_db": -5
+        }
+      ],
+      "direction": "Six attendants close a tiny curtain around the rejoined box. The curtain becomes the next scene's opening.",
+      "then": "L16",
+      "movie": "game/cinema/C15.ogv",
+      "plate": "source/picture/C15.png",
+      "dialogue": "source/captions/C15.vtt",
+      "preview": null,
+      "music_phase_frames": 372000,
+      "sources": [
+        "source/cinema/C15-bed.flac",
+        "source/cinema/C15-blips.flac",
+        "source/cinema/C15-fx.flac"
+      ],
+      "mix": {
+        "peak_dbfs": -6.44,
+        "rms_dbfs": -23.8,
+        "print_gain_db": 7.044,
+        "frames": 180000
+      }
+    },
+    {
+      "id": "C16",
+      "title": "One block",
+      "trigger": "After L16 clear",
+      "seconds": 7.25,
+      "frames": 174,
+      "music": "M-PLANT",
+      "captions": [
+        {
+          "at": 0.2,
+          "out": 2.93,
+          "speaker": "Friend",
+          "en": "All that for a sticking plaster."
+        },
+        {
+          "at": 3.46,
+          "out": 5.4,
+          "speaker": "Friend",
+          "en": "Wait. Number seven?"
+        },
+        {
+          "at": 5.52,
+          "out": 7.12,
+          "speaker": "Friend",
+          "en": "That's our house!"
+        }
+      ],
+      "foley": [
+        {
+          "at": 0.21,
+          "cue": "cable",
+          "pan": 0.15,
+          "gain_db": -9
+        },
+        {
+          "at": 1.32,
+          "cue": "patch",
+          "pan": 0.03,
+          "gain_db": 0
+        },
+        {
+          "at": 1.46,
+          "cue": "M-SEAL",
+          "pan": 0,
+          "gain_db": 0
+        },
+        {
+          "at": 3.19,
+          "cue": "paddle",
+          "pan": -0.27,
+          "gain_db": -5
+        },
+        {
+          "at": 4.53,
+          "cue": "cable",
+          "pan": 0.33,
+          "gain_db": -3
+        },
+        {
+          "at": 5.55,
+          "cue": "star",
+          "pan": 0.24,
+          "gain_db": -2
+        }
+      ],
+      "direction": "Reveal tiny plaster, turn the label and match the number to the house. The main copy is a single 7. Do not double-trigger effects already played.",
+      "then": "L17",
+      "movie": "game/cinema/C16.ogv",
+      "plate": "source/picture/C16.png",
+      "dialogue": "source/captions/C16.vtt",
+      "preview": null,
+      "music_phase_frames": 552000,
+      "sources": [
+        "source/cinema/C16-bed.flac",
+        "source/cinema/C16-blips.flac",
+        "source/cinema/C16-fx.flac"
+      ],
+      "mix": {
+        "peak_dbfs": -5.48,
+        "rms_dbfs": -25.09,
+        "print_gain_db": 7.044,
+        "frames": 348000
+      }
+    },
+    {
+      "id": "C17",
+      "title": "Priority transport",
+      "trigger": "After L17 clear",
+      "seconds": 4.25,
+      "frames": 102,
+      "music": "M-BACK",
+      "captions": [
+        {
+          "at": 0.18,
+          "out": 2.06,
+          "speaker": "Friend",
+          "en": "They sent an ambulance."
+        },
+        {
+          "at": 2.34,
+          "out": 4.1,
+          "speaker": "Friend",
+          "en": "Across the alley."
+        }
+      ],
+      "foley": [
+        {
+          "at": 0.61,
+          "cue": "van",
+          "pan": -0.25,
+          "gain_db": -1
+        },
+        {
+          "at": 1.98,
+          "cue": "clunk",
+          "pan": 0.25,
+          "gain_db": -3
+        },
+        {
+          "at": 3.18,
+          "cue": "squeak",
+          "pan": 0.16,
+          "gain_db": -5
+        }
+      ],
+      "direction": "A parade travels almost nowhere. No flashing lights.",
+      "then": "L18",
+      "movie": "game/cinema/C17.ogv",
+      "plate": "source/picture/C17.png",
+      "dialogue": "source/captions/C17.vtt",
+      "preview": null,
+      "music_phase_frames": 0,
+      "sources": [
+        "source/cinema/C17-bed.flac",
+        "source/cinema/C17-blips.flac",
+        "source/cinema/C17-fx.flac"
+      ],
+      "mix": {
+        "peak_dbfs": -5.59,
+        "rms_dbfs": -24.42,
+        "print_gain_db": 7.044,
+        "frames": 204000
+      }
+    },
+    {
+      "id": "C18",
+      "title": "Let him walk",
+      "trigger": "After L18 clear without a bin return",
+      "seconds": 2.75,
+      "frames": 66,
+      "music": "M-BACK",
+      "captions": [
+        {
+          "at": 0.17,
+          "out": 2.6,
+          "speaker": "Friend",
+          "en": "For once, I let him walk."
+        }
+      ],
+      "foley": [
+        {
+          "at": 0.1,
+          "cue": "M-REPLY",
+          "pan": 0,
+          "gain_db": 0
+        },
+        {
+          "at": 1.09,
+          "cue": "F-STEP-left-2",
+          "pan": -0.12,
+          "gain_db": -4
+        },
+        {
+          "at": 1.29,
+          "cue": "F-STEP-right-2",
+          "pan": -0.07,
+          "gain_db": -4
+        }
+      ],
+      "direction": "Let the clerk wait without a salute. No synthetic break to celebrate success.",
+      "then": "L19",
+      "movie": "game/cinema/C18.ogv",
+      "plate": "source/picture/C18.png",
+      "dialogue": "source/captions/C18.vtt",
+      "preview": "review/story/C18.mp4",
+      "music_phase_frames": 204000,
+      "sources": [
+        "source/cinema/C18-bed.flac",
+        "source/cinema/C18-blips.flac",
+        "source/cinema/C18-fx.flac"
+      ],
+      "mix": {
+        "peak_dbfs": -9.41,
+        "rms_dbfs": -27.52,
+        "print_gain_db": 7.044,
+        "frames": 132000
+      }
+    },
+    {
+      "id": "C18-bin",
+      "title": "With honors",
+      "trigger": "After L18 clear and an actual bin return",
+      "seconds": 2.75,
+      "frames": 66,
+      "music": "M-BACK",
+      "captions": [
+        {
+          "at": 0.17,
+          "out": 2.6,
+          "speaker": "Friend",
+          "en": "For once, I let him walk."
+        }
+      ],
+      "foley": [
+        {
+          "at": 0.1,
+          "cue": "M-REPLY",
+          "pan": 0,
+          "gain_db": 0
+        },
+        {
+          "at": 1.09,
+          "cue": "F-STEP-left-2",
+          "pan": -0.12,
+          "gain_db": -4
+        },
+        {
+          "at": 1.29,
+          "cue": "F-STEP-right-2",
+          "pan": -0.07,
+          "gain_db": -4
+        },
+        {
+          "at": 1.76,
+          "cue": "knit",
+          "pan": 0.38,
+          "gain_db": -3
+        }
+      ],
+      "direction": "A solemn salute acknowledges the spare. The repaired case stays offstage.",
+      "then": "L19",
+      "movie": "game/cinema/C18-bin.ogv",
+      "plate": "source/picture/C18-bin.png",
+      "dialogue": "source/captions/C18-bin.vtt",
+      "preview": null,
+      "music_phase_frames": 204000,
+      "sources": [
+        "source/cinema/C18-bin-bed.flac",
+        "source/cinema/C18-bin-blips.flac",
+        "source/cinema/C18-bin-fx.flac"
+      ],
+      "mix": {
+        "peak_dbfs": -6.71,
+        "rms_dbfs": -26.62,
+        "print_gain_db": 7.044,
+        "frames": 132000
+      }
+    },
+    {
+      "id": "C19",
+      "title": "Solo",
+      "trigger": "After the L19 exit is secured, before the 19/20 card",
+      "seconds": 5,
+      "frames": 120,
+      "music": "M-BACK",
+      "captions": [
+        {
+          "at": 0.24,
+          "out": 2.5,
+          "speaker": "Friend",
+          "en": "And back up to his window."
+        }
+      ],
+      "foley": [
+        {
+          "at": 0.08,
+          "cue": "cable",
+          "pan": -0.2,
+          "gain_db": -3
+        },
+        {
+          "at": 1.54,
+          "cue": "cable",
+          "pan": 0.03,
+          "gain_db": -6
+        },
+        {
+          "at": 2.51,
+          "cue": "clunk",
+          "pan": 0.08,
+          "gain_db": -3
+        },
+        {
+          "at": 3.17,
+          "cue": "M-CALL",
+          "pan": 0,
+          "gain_db": 0
+        }
+      ],
+      "direction": "The visor boasts PERFECT SOLO RUN. Leave room for an honest Next control. Never trigger the ending.",
+      "then": "L20",
+      "movie": "game/cinema/C19.ogv",
+      "plate": "source/picture/C19.png",
+      "dialogue": "source/captions/C19.vtt",
+      "preview": null,
+      "music_phase_frames": 336000,
+      "sources": [
+        "source/cinema/C19-bed.flac",
+        "source/cinema/C19-blips.flac",
+        "source/cinema/C19-fx.flac"
+      ],
+      "mix": {
+        "peak_dbfs": -7.59,
+        "rms_dbfs": -25.51,
+        "print_gain_db": 7.044,
+        "frames": 240000
+      }
+    },
+    {
+      "id": "C20",
+      "title": "Then you",
+      "trigger": "On L20 entry, only after deliberate Next or a valid Continue",
+      "seconds": 7,
+      "frames": 168,
+      "music": null,
+      "captions": [
+        {
+          "at": 0.38,
+          "out": 2.9,
+          "speaker": "Friend",
+          "en": "He remembered his promise."
+        },
+        {
+          "at": 3.17,
+          "out": 4.97,
+          "speaker": "Milo",
+          "en": "Your turn."
+        }
+      ],
+      "foley": [
+        {
+          "at": 0.47,
+          "cue": "visor",
+          "pan": 0.32,
+          "gain_db": -5
+        },
+        {
+          "at": 2.26,
+          "cue": "knit",
+          "pan": 0.35,
+          "gain_db": -7
+        },
+        {
+          "at": 4.52,
+          "cue": "knit",
+          "pan": -0.32,
+          "gain_db": -7
+        }
+      ],
+      "direction": "Raise the visor, offer it, first look left. Settle on the exact waiting tableau, with the two mittens apart. Hold silently forever. Never auto-chain to C21.",
+      "then": "WAIT_FOR_GIFT",
+      "movie": "game/cinema/C20.ogv",
+      "plate": "source/picture/C20.png",
+      "dialogue": "source/captions/C20.vtt",
+      "preview": null,
+      "music_phase_frames": null,
+      "sources": [
+        "source/cinema/C20-fx.flac"
+      ],
+      "mix": {
+        "peak_dbfs": -9.85,
+        "rms_dbfs": -35.87,
+        "print_gain_db": 7.044,
+        "frames": 336000
+      }
+    },
+    {
+      "id": "C21",
+      "title": "One step left",
+      "trigger": "Only after an accepted L20 gift and retained clear request",
+      "seconds": 12,
+      "frames": 288,
+      "music": null,
+      "captions": [
+        {
+          "at": 1.8,
+          "out": 4.4,
+          "speaker": "Friend",
+          "en": "We finally got the bump right."
+        },
+        {
+          "at": 6.3,
+          "out": 8.15,
+          "speaker": "Friend",
+          "en": "Almost."
+        },
+        {
+          "at": 9.4,
+          "out": 10.25,
+          "speaker": "Sound",
+          "en": "[whistle]"
+        }
+      ],
+      "foley": [
+        {
+          "at": 0,
+          "cue": "F-SET",
+          "pan": -0.29,
+          "gain_db": -2
+        },
+        {
+          "at": 1.61,
+          "cue": "heart",
+          "pan": 0,
+          "gain_db": -3
+        },
+        {
+          "at": 1.7,
+          "cue": "M-PAIR",
+          "pan": 0,
+          "gain_db": 0
+        },
+        {
+          "at": 4.59,
+          "cue": "knit",
+          "pan": 0.17,
+          "gain_db": -4
+        },
+        {
+          "at": 5.79,
+          "cue": "F-BREAK",
+          "pan": -0.13,
+          "gain_db": 0
+        },
+        {
+          "at": 8.16,
+          "cue": "breath",
+          "pan": -0.04,
+          "gain_db": -3
+        },
+        {
+          "at": 9.42,
+          "cue": "F-WHISTLE-window",
+          "pan": 0,
+          "gain_db": 0
+        }
+      ],
+      "direction": "The friend rises on the repaired case. Join the heart; nudge SOLO away; then break the case. The rat inhales and whistles before the real farewell. END is not a new level.",
+      "then": "END",
+      "movie": "game/cinema/C21.ogv",
+      "plate": "source/picture/C21.png",
+      "dialogue": "source/captions/C21.vtt",
+      "preview": null,
+      "music_phase_frames": null,
+      "sources": [
+        "source/cinema/C21-fx.flac"
+      ],
+      "mix": {
+        "peak_dbfs": -3.15,
+        "rms_dbfs": -30.15,
+        "print_gain_db": 7.044,
+        "frames": 576000
+      }
+    }
+  ]
+}

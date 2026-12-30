@@ -1,0 +1,1424 @@
+{
+  "version": 1,
+  "godot": "4.5.1",
+  "mount": "res://assets/parcel/",
+  "ticks_per_second": 60,
+  "use": {
+    "mount": "Mount the contents of game/ at this root, including art/. No native/ prefix.",
+    "pixels": "Lossless PNG, nearest sampling, no mipmaps. Set centered=false and offset=-anchor.",
+    "poses": "Select a pose by its exact name for a held, zero-FPS drawing. Never cycle a state sheet.",
+    "sequences": "Timed weights are authoring ticks. Resolved events override playback. Never drive gameplay from animation_finished.",
+    "hold": "Null ticks mean wait for the stop event, not a delay. A terminal hold uses weight 1 and remains on screen after playback.",
+    "distance": "milo.seq_stride is paused. Set its frame manually: floor(supported_pixels / 3) modulo 4. Reset on landing.",
+    "loops": "Only milo.seq_idle and verge.seq_wind loop. Stop on their event boundaries. Suspend all playback while paused.",
+    "effects": "Dust and twinkle are optional one-shot suggestions. Hide on completion; omit in reduced motion.",
+    "styles": "Six-pixel nine-slice borders; use the transparent focus rim over the button."
+  },
+  "animations": {
+    "milo": "res://assets/parcel/animations/milo.tres",
+    "act": "res://assets/parcel/animations/act.tres",
+    "offer": "res://assets/parcel/animations/offer.tres",
+    "friend": "res://assets/parcel/animations/friend.tres",
+    "mittens": "res://assets/parcel/animations/mittens.tres",
+    "rat": "res://assets/parcel/animations/rat.tres",
+    "ten": "res://assets/parcel/animations/ten.tres",
+    "wood": "res://assets/parcel/animations/wood.tres",
+    "seven": "res://assets/parcel/animations/seven.tres",
+    "plank": "res://assets/parcel/animations/plank.tres",
+    "patient": "res://assets/parcel/animations/patient.tres",
+    "rack": "res://assets/parcel/animations/rack.tres",
+    "aim": "res://assets/parcel/animations/aim.tres",
+    "steel": "res://assets/parcel/animations/steel.tres",
+    "exit": "res://assets/parcel/animations/exit.tres",
+    "pane": "res://assets/parcel/animations/pane.tres",
+    "pad": "res://assets/parcel/animations/pad.tres",
+    "rail": "res://assets/parcel/animations/rail.tres",
+    "tray": "res://assets/parcel/animations/tray.tres",
+    "ticket": "res://assets/parcel/animations/ticket.tres",
+    "locker": "res://assets/parcel/animations/locker.tres",
+    "clerk": "res://assets/parcel/animations/clerk.tres",
+    "chute": "res://assets/parcel/animations/chute.tres",
+    "bin": "res://assets/parcel/animations/bin.tres",
+    "pipe": "res://assets/parcel/animations/pipe.tres",
+    "port": "res://assets/parcel/animations/port.tres",
+    "stripe_gate": "res://assets/parcel/animations/stripe_gate.tres",
+    "address": "res://assets/parcel/animations/address.tres",
+    "photo": "res://assets/parcel/animations/photo.tres",
+    "hard_hat": "res://assets/parcel/animations/hard_hat.tres",
+    "hoist": "res://assets/parcel/animations/hoist.tres",
+    "belt": "res://assets/parcel/animations/belt.tres",
+    "sawdust": "res://assets/parcel/animations/sawdust.tres",
+    "saw": "res://assets/parcel/animations/saw.tres",
+    "curtain": "res://assets/parcel/animations/curtain.tres",
+    "press": "res://assets/parcel/animations/press.tres",
+    "shutter": "res://assets/parcel/animations/shutter.tres",
+    "ambulance": "res://assets/parcel/animations/ambulance.tres",
+    "lift": "res://assets/parcel/animations/lift.tres",
+    "visor_tag": "res://assets/parcel/animations/visor_tag.tres",
+    "controls": "res://assets/parcel/animations/controls.tres",
+    "dust": "res://assets/parcel/animations/dust.tres",
+    "twinkle": "res://assets/parcel/animations/twinkle.tres",
+    "foreman": "res://assets/parcel/animations/foreman.tres",
+    "verge": "res://assets/parcel/animations/verge.tres"
+  },
+  "styles": {
+    "ui_button-normal": "res://assets/parcel/styles/ui_button-normal.tres",
+    "ui_button-hover": "res://assets/parcel/styles/ui_button-hover.tres",
+    "ui_button-pressed": "res://assets/parcel/styles/ui_button-pressed.tres",
+    "ui_button-disabled": "res://assets/parcel/styles/ui_button-disabled.tres",
+    "ui_button-primary": "res://assets/parcel/styles/ui_button-primary.tres",
+    "ui_panel-paper": "res://assets/parcel/styles/ui_panel-paper.tres",
+    "ui_panel-night": "res://assets/parcel/styles/ui_panel-night.tres",
+    "ui_panel-pause": "res://assets/parcel/styles/ui_panel-pause.tres",
+    "ui_panel-result": "res://assets/parcel/styles/ui_panel-result.tres",
+    "ui_focus-focus": "res://assets/parcel/styles/ui_focus-focus.tres"
+  },
+  "sheets": {
+    "milo": {
+      "texture": "res://assets/parcel/art/milo.png",
+      "cell": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        32
+      ],
+      "poses": [
+        "ready",
+        "breathe",
+        "wide_a",
+        "pass_a",
+        "wide_b",
+        "pass_b",
+        "contact",
+        "rise",
+        "tuck",
+        "drop",
+        "fall",
+        "land",
+        "recover",
+        "stop"
+      ],
+      "sequences": {
+        "seq_idle": {
+          "poses": [
+            "ready",
+            "breathe"
+          ],
+          "ticks": [
+            36,
+            36
+          ],
+          "mode": "loop",
+          "start": "Stationary ready",
+          "stop": "TAKE or Go"
+        },
+        "seq_stride": {
+          "poses": [
+            "wide_a",
+            "pass_a",
+            "wide_b",
+            "pass_b"
+          ],
+          "ticks": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "mode": "distance",
+          "start": "Grounded motion",
+          "stop": "Leave support or stop"
+        },
+        "seq_jump": {
+          "poses": [
+            "contact",
+            "rise",
+            "tuck"
+          ],
+          "ticks": [
+            2,
+            9,
+            null
+          ],
+          "mode": "hold",
+          "start": "One committed launch",
+          "stop": "Actual descent or landing"
+        },
+        "seq_descent": {
+          "poses": [
+            "drop"
+          ],
+          "ticks": [
+            null
+          ],
+          "mode": "hold",
+          "start": "Descending after apex",
+          "stop": "Ground contact or rescue"
+        },
+        "seq_step_off": {
+          "poses": [
+            "fall"
+          ],
+          "ticks": [
+            null
+          ],
+          "mode": "hold",
+          "start": "Loss of support without a launch",
+          "stop": "Rescue, landing or verdict"
+        },
+        "seq_recover": {
+          "poses": [
+            "land",
+            "recover"
+          ],
+          "ticks": [
+            3,
+            3
+          ],
+          "mode": "once",
+          "start": "Confirmed support",
+          "stop": "Return to stride; fresh contact wins immediately"
+        }
+      }
+    },
+    "act": {
+      "texture": "res://assets/parcel/art/act.png",
+      "cell": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        32
+      ],
+      "poses": [
+        "seat_visor",
+        "reach",
+        "nod",
+        "fold",
+        "peek",
+        "straight",
+        "thumb"
+      ],
+      "sequences": {
+        "seq_hello": {
+          "poses": [
+            "seat_visor",
+            "reach"
+          ],
+          "ticks": [
+            10,
+            null
+          ],
+          "mode": "hold",
+          "start": "Opening greeting",
+          "stop": "Ready; never replay on Retry"
+        },
+        "seq_low_joint": {
+          "poses": [
+            "fold",
+            "peek",
+            "fold",
+            "straight"
+          ],
+          "ticks": [
+            18,
+            6,
+            12,
+            6
+          ],
+          "mode": "once",
+          "start": "L08 scenery beat",
+          "stop": "Movement continues"
+        },
+        "seq_bow": {
+          "poses": [
+            "nod",
+            "straight",
+            "nod",
+            "straight"
+          ],
+          "ticks": [
+            6,
+            6,
+            12,
+            6
+          ],
+          "mode": "once",
+          "start": "L16 early approach",
+          "stop": "Before x128; not a duck prompt"
+        },
+        "seq_signal": {
+          "poses": [
+            "thumb"
+          ],
+          "ticks": [
+            null
+          ],
+          "mode": "hold",
+          "start": "L07 actual clear",
+          "stop": "Next"
+        }
+      }
+    },
+    "offer": {
+      "texture": "res://assets/parcel/art/offer.png",
+      "cell": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        32
+      ],
+      "poses": [
+        "touch_rim",
+        "lift",
+        "offer_right",
+        "turn",
+        "look_left",
+        "reach",
+        "nudge"
+      ],
+      "sequences": {
+        "seq_reveal": {
+          "poses": [
+            "touch_rim",
+            "lift",
+            "offer_right",
+            "turn",
+            "look_left"
+          ],
+          "ticks": [
+            7,
+            10,
+            14,
+            7,
+            null
+          ],
+          "mode": "hold",
+          "start": "L20 entry",
+          "stop": "Wait indefinitely for handoff"
+        },
+        "seq_help": {
+          "poses": [
+            "reach",
+            "nudge"
+          ],
+          "ticks": [
+            9,
+            null
+          ],
+          "mode": "hold",
+          "start": "Committed gift",
+          "stop": "SOLO correction"
+        }
+      }
+    },
+    "friend": {
+      "texture": "res://assets/parcel/art/friend.png",
+      "cell": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        32
+      ],
+      "poses": [
+        "dangle",
+        "catch",
+        "rise",
+        "at_sill"
+      ],
+      "sequences": {
+        "seq_friend_lift": {
+          "poses": [
+            "dangle"
+          ],
+          "ticks": [
+            null
+          ],
+          "mode": "hold",
+          "start": "L20 entry",
+          "stop": "Gift accepted"
+        },
+        "seq_friend_rise": {
+          "poses": [
+            "catch",
+            "rise",
+            "at_sill"
+          ],
+          "ticks": [
+            4,
+            11,
+            null
+          ],
+          "mode": "hold",
+          "start": "Gift accepted",
+          "stop": "Heart complete"
+        }
+      }
+    },
+    "mittens": {
+      "texture": "res://assets/parcel/art/mittens.png",
+      "cell": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        8
+      ],
+      "poses": [
+        "friend_left",
+        "milo_right",
+        "joined"
+      ],
+      "sequences": {}
+    },
+    "rat": {
+      "texture": "res://assets/parcel/art/rat.png",
+      "cell": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "poses": [
+        "wait",
+        "pulse",
+        "attend",
+        "dab",
+        "pull",
+        "present",
+        "inhale",
+        "whistle"
+      ],
+      "sequences": {
+        "seq_rescue": {
+          "poses": [
+            "wait",
+            "pulse",
+            "attend"
+          ],
+          "ticks": [
+            12,
+            16,
+            null
+          ],
+          "mode": "hold",
+          "start": "Plank behind glass",
+          "stop": "Before the next decision"
+        },
+        "seq_whistle": {
+          "poses": [
+            "inhale",
+            "whistle"
+          ],
+          "ticks": [
+            24,
+            16
+          ],
+          "mode": "once",
+          "start": "After the L20 break",
+          "stop": "Then show farewell; do not wait for audio"
+        }
+      }
+    },
+    "ten": {
+      "texture": "res://assets/parcel/art/ten.png",
+      "cell": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "poses": [
+        "back",
+        "edge",
+        "ten"
+      ],
+      "sequences": {
+        "seq_reply": {
+          "poses": [
+            "back",
+            "edge",
+            "ten"
+          ],
+          "ticks": [
+            4,
+            5,
+            null
+          ],
+          "mode": "hold",
+          "start": "L12 safe exit only",
+          "stop": "Next"
+        }
+      }
+    },
+    "wood": {
+      "texture": "res://assets/parcel/art/wood.png",
+      "cell": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        8
+      ],
+      "poses": [
+        "whole",
+        "crack",
+        "open",
+        "chips"
+      ],
+      "sequences": {
+        "seq_break": {
+          "poses": [
+            "crack",
+            "open",
+            "chips"
+          ],
+          "ticks": [
+            3,
+            4,
+            6
+          ],
+          "mode": "once",
+          "start": "Successful shoe contact",
+          "stop": "Clear fragments"
+        }
+      }
+    },
+    "seven": {
+      "texture": "res://assets/parcel/art/seven.png",
+      "cell": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        8
+      ],
+      "poses": [
+        "packed",
+        "split",
+        "patched",
+        "split_patched"
+      ],
+      "sequences": {
+        "seq_first_break": {
+          "poses": [
+            "split"
+          ],
+          "ticks": [
+            3
+          ],
+          "mode": "once",
+          "start": "First real L01 contact",
+          "stop": "Continue wood.open then wood.chips; marked plank is separate"
+        },
+        "seq_second_break": {
+          "poses": [
+            "split_patched"
+          ],
+          "ticks": [
+            3
+          ],
+          "mode": "once",
+          "start": "After corrected SOLO text in L20",
+          "stop": "Continue wood.open then wood.chips"
+        }
+      }
+    },
+    "plank": {
+      "texture": "res://assets/parcel/art/plank.png",
+      "cell": [
+        12,
+        6
+      ],
+      "anchor": [
+        6,
+        3
+      ],
+      "poses": [
+        "tip",
+        "fall",
+        "rest"
+      ],
+      "sequences": {
+        "seq_drain": {
+          "poses": [
+            "tip",
+            "fall",
+            "rest"
+          ],
+          "ticks": [
+            6,
+            10,
+            null
+          ],
+          "mode": "hold",
+          "start": "L01 safe exit",
+          "stop": "Cross the drain; no extra supply"
+        }
+      }
+    },
+    "patient": {
+      "texture": "res://assets/parcel/art/patient.png",
+      "cell": [
+        12,
+        12
+      ],
+      "anchor": [
+        6,
+        6
+      ],
+      "poses": [
+        "rejoined",
+        "patched",
+        "address_7"
+      ],
+      "sequences": {}
+    },
+    "rack": {
+      "texture": "res://assets/parcel/art/rack.png",
+      "cell": [
+        20,
+        20
+      ],
+      "anchor": [
+        10,
+        10
+      ],
+      "poses": [
+        "open",
+        "empty",
+        "reserve"
+      ],
+      "sequences": {}
+    },
+    "aim": {
+      "texture": "res://assets/parcel/art/aim.png",
+      "cell": [
+        20,
+        20
+      ],
+      "anchor": [
+        10,
+        10
+      ],
+      "poses": [
+        "pickup",
+        "requested_center",
+        "held",
+        "blocked",
+        "placed"
+      ],
+      "sequences": {}
+    },
+    "steel": {
+      "texture": "res://assets/parcel/art/steel.png",
+      "cell": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "poses": [
+        "left",
+        "run",
+        "last",
+        "single",
+        "facing"
+      ],
+      "sequences": {}
+    },
+    "exit": {
+      "texture": "res://assets/parcel/art/exit.png",
+      "cell": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "poses": [
+        "amber_entry",
+        "reached"
+      ],
+      "sequences": {}
+    },
+    "pane": {
+      "texture": "res://assets/parcel/art/pane.png",
+      "cell": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "poses": [
+        "hand_edge",
+        "corner",
+        "clear",
+        "ward_frame"
+      ],
+      "sequences": {}
+    },
+    "pad": {
+      "texture": "res://assets/parcel/art/pad.png",
+      "cell": [
+        20,
+        20
+      ],
+      "anchor": [
+        10,
+        10
+      ],
+      "poses": [
+        "waiting",
+        "served"
+      ],
+      "sequences": {}
+    },
+    "rail": {
+      "texture": "res://assets/parcel/art/rail.png",
+      "cell": [
+        16,
+        8
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "poses": [
+        "start",
+        "link",
+        "dock"
+      ],
+      "sequences": {}
+    },
+    "tray": {
+      "texture": "res://assets/parcel/art/tray.png",
+      "cell": [
+        16,
+        8
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "poses": [
+        "left_lip",
+        "open_mesh",
+        "right_lip"
+      ],
+      "sequences": {}
+    },
+    "ticket": {
+      "texture": "res://assets/parcel/art/ticket.png",
+      "cell": [
+        12,
+        8
+      ],
+      "anchor": [
+        6,
+        4
+      ],
+      "poses": [
+        "intact",
+        "punched"
+      ],
+      "sequences": {}
+    },
+    "locker": {
+      "texture": "res://assets/parcel/art/locker.png",
+      "cell": [
+        24,
+        24
+      ],
+      "anchor": [
+        12,
+        12
+      ],
+      "poses": [
+        "open",
+        "filed",
+        "empty_stamp"
+      ],
+      "sequences": {
+        "seq_empty": {
+          "poses": [
+            "open",
+            "empty_stamp",
+            "open"
+          ],
+          "ticks": [
+            4,
+            8,
+            null
+          ],
+          "mode": "hold",
+          "start": "Actual empty arrival",
+          "stop": "No trip means no stamp"
+        }
+      }
+    },
+    "clerk": {
+      "texture": "res://assets/parcel/art/clerk.png",
+      "cell": [
+        16,
+        24
+      ],
+      "anchor": [
+        8,
+        24
+      ],
+      "poses": [
+        "attention",
+        "stamp",
+        "salute"
+      ],
+      "sequences": {
+        "seq_stamp": {
+          "poses": [
+            "attention",
+            "stamp",
+            "attention"
+          ],
+          "ticks": [
+            3,
+            5,
+            null
+          ],
+          "mode": "hold",
+          "start": "Arrival",
+          "stop": "Return to attention"
+        }
+      }
+    },
+    "chute": {
+      "texture": "res://assets/parcel/art/chute.png",
+      "cell": [
+        24,
+        24
+      ],
+      "anchor": [
+        12,
+        24
+      ],
+      "poses": [
+        "loaded",
+        "pending",
+        "paired_lights",
+        "empty"
+      ],
+      "sequences": {}
+    },
+    "bin": {
+      "texture": "res://assets/parcel/art/bin.png",
+      "cell": [
+        20,
+        20
+      ],
+      "anchor": [
+        10,
+        10
+      ],
+      "poses": [
+        "inward",
+        "received"
+      ],
+      "sequences": {}
+    },
+    "pipe": {
+      "texture": "res://assets/parcel/art/pipe.png",
+      "cell": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        8
+      ],
+      "poses": [
+        "straight",
+        "bend",
+        "collar",
+        "in_transit"
+      ],
+      "sequences": {}
+    },
+    "port": {
+      "texture": "res://assets/parcel/art/port.png",
+      "cell": [
+        24,
+        24
+      ],
+      "anchor": [
+        12,
+        12
+      ],
+      "poses": [
+        "in_one",
+        "out_one",
+        "in_two",
+        "out_two",
+        "busy_bar"
+      ],
+      "sequences": {}
+    },
+    "stripe_gate": {
+      "texture": "res://assets/parcel/art/stripe_gate.png",
+      "cell": [
+        24,
+        24
+      ],
+      "anchor": [
+        12,
+        12
+      ],
+      "poses": [
+        "empty",
+        "waiting",
+        "open"
+      ],
+      "sequences": {}
+    },
+    "address": {
+      "texture": "res://assets/parcel/art/address.png",
+      "cell": [
+        32,
+        48
+      ],
+      "anchor": [
+        16,
+        48
+      ],
+      "poses": [
+        "door_7",
+        "drain"
+      ],
+      "sequences": {}
+    },
+    "photo": {
+      "texture": "res://assets/parcel/art/photo.png",
+      "cell": [
+        32,
+        24
+      ],
+      "anchor": [
+        16,
+        12
+      ],
+      "poses": [
+        "crop",
+        "print"
+      ],
+      "sequences": {}
+    },
+    "hard_hat": {
+      "texture": "res://assets/parcel/art/hard_hat.png",
+      "cell": [
+        80,
+        16
+      ],
+      "anchor": [
+        40,
+        16
+      ],
+      "poses": [
+        "girder",
+        "helmeted_cargo"
+      ],
+      "sequences": {}
+    },
+    "hoist": {
+      "texture": "res://assets/parcel/art/hoist.png",
+      "cell": [
+        64,
+        48
+      ],
+      "anchor": [
+        32,
+        48
+      ],
+      "poses": [
+        "waiting",
+        "thumb_reply",
+        "lower"
+      ],
+      "sequences": {
+        "seq_transfer": {
+          "poses": [
+            "waiting",
+            "thumb_reply",
+            "lower"
+          ],
+          "ticks": [
+            5,
+            9,
+            null
+          ],
+          "mode": "hold",
+          "start": "After the L07 clear",
+          "stop": "Next"
+        }
+      }
+    },
+    "belt": {
+      "texture": "res://assets/parcel/art/belt.png",
+      "cell": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "poses": [
+        "roller",
+        "stretcher"
+      ],
+      "sequences": {}
+    },
+    "sawdust": {
+      "texture": "res://assets/parcel/art/sawdust.png",
+      "cell": [
+        24,
+        24
+      ],
+      "anchor": [
+        12,
+        24
+      ],
+      "poses": [
+        "sit",
+        "quiver"
+      ],
+      "sequences": {}
+    },
+    "saw": {
+      "texture": "res://assets/parcel/art/saw.png",
+      "cell": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        24
+      ],
+      "poses": [
+        "still",
+        "spin_a",
+        "spin_b",
+        "splinter_in_dish"
+      ],
+      "sequences": {
+        "seq_surgery": {
+          "poses": [
+            "spin_a",
+            "spin_b",
+            "spin_a",
+            "splinter_in_dish"
+          ],
+          "ticks": [
+            5,
+            5,
+            5,
+            null
+          ],
+          "mode": "hold",
+          "start": "Safe inspection walk only",
+          "stop": "Stop motion on pickup; still if busy"
+        }
+      }
+    },
+    "curtain": {
+      "texture": "res://assets/parcel/art/curtain.png",
+      "cell": [
+        48,
+        32
+      ],
+      "anchor": [
+        24,
+        16
+      ],
+      "poses": [
+        "apart",
+        "pull",
+        "closed"
+      ],
+      "sequences": {
+        "seq_privacy": {
+          "poses": [
+            "apart",
+            "pull",
+            "closed"
+          ],
+          "ticks": [
+            5,
+            7,
+            null
+          ],
+          "mode": "hold",
+          "start": "L15 after the rescue",
+          "stop": "Hold behind the glass"
+        }
+      }
+    },
+    "press": {
+      "texture": "res://assets/parcel/art/press.png",
+      "cell": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        0
+      ],
+      "poses": [
+        "raised",
+        "bow",
+        "touch",
+        "plaster"
+      ],
+      "sequences": {
+        "seq_patch": {
+          "poses": [
+            "bow",
+            "touch",
+            "plaster"
+          ],
+          "ticks": [
+            7,
+            6,
+            null
+          ],
+          "mode": "hold",
+          "start": "Only after L16 landing",
+          "stop": "Address reveal"
+        }
+      }
+    },
+    "shutter": {
+      "texture": "res://assets/parcel/art/shutter.png",
+      "cell": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        48
+      ],
+      "poses": [
+        "closed",
+        "house_7"
+      ],
+      "sequences": {}
+    },
+    "ambulance": {
+      "texture": "res://assets/parcel/art/ambulance.png",
+      "cell": [
+        64,
+        32
+      ],
+      "anchor": [
+        32,
+        32
+      ],
+      "poses": [
+        "escort",
+        "at_window"
+      ],
+      "sequences": {}
+    },
+    "lift": {
+      "texture": "res://assets/parcel/art/lift.png",
+      "cell": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        32
+      ],
+      "poses": [
+        "unload",
+        "window"
+      ],
+      "sequences": {}
+    },
+    "visor_tag": {
+      "texture": "res://assets/parcel/art/visor_tag.png",
+      "cell": [
+        128,
+        12
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "poses": [
+        "tail_left",
+        "tail_right"
+      ],
+      "sequences": {}
+    },
+    "controls": {
+      "texture": "res://assets/parcel/art/controls.png",
+      "cell": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        8
+      ],
+      "poses": [
+        "go",
+        "cancel",
+        "pause",
+        "resume",
+        "retry",
+        "leave",
+        "next",
+        "rooms",
+        "mute",
+        "sound",
+        "pace",
+        "motion",
+        "available",
+        "locked",
+        "cleared",
+        "selected"
+      ],
+      "sequences": {}
+    },
+    "dust": {
+      "texture": "res://assets/parcel/art/dust.png",
+      "cell": [
+        24,
+        12
+      ],
+      "anchor": [
+        12,
+        12
+      ],
+      "poses": [
+        "puff_0",
+        "puff_1",
+        "puff_2",
+        "puff_3",
+        "puff_4",
+        "puff_5"
+      ],
+      "sequences": {
+        "seq_puff": {
+          "poses": [
+            "puff_0",
+            "puff_1",
+            "puff_2",
+            "puff_3",
+            "puff_4",
+            "puff_5"
+          ],
+          "ticks": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "mode": "once",
+          "start": "Decoration after a confirmed landing",
+          "stop": "Remove immediately if competing with another action"
+        }
+      }
+    },
+    "twinkle": {
+      "texture": "res://assets/parcel/art/twinkle.png",
+      "cell": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        8
+      ],
+      "poses": [
+        "glint_0",
+        "glint_1",
+        "glint_2",
+        "glint_3",
+        "glint_4"
+      ],
+      "sequences": {
+        "seq_glint": {
+          "poses": [
+            "glint_0",
+            "glint_1",
+            "glint_2",
+            "glint_3",
+            "glint_4"
+          ],
+          "ticks": [
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "mode": "once",
+          "start": "Reveal on a safe story beat",
+          "stop": "Never loop or predict a correct input"
+        }
+      }
+    },
+    "foreman": {
+      "texture": "res://assets/parcel/art/foreman.png",
+      "cell": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        32
+      ],
+      "poses": [
+        "idle",
+        "check",
+        "flag",
+        "thumb",
+        "lever",
+        "wince",
+        "point",
+        "salute"
+      ],
+      "sequences": {
+        "seq_signal": {
+          "poses": [
+            "idle",
+            "check",
+            "flag",
+            "thumb",
+            "lever",
+            "wince"
+          ],
+          "ticks": [
+            8,
+            7,
+            6,
+            12,
+            10,
+            7
+          ],
+          "mode": "once",
+          "start": "Signal after L07 win",
+          "stop": "Pipe transfer"
+        }
+      }
+    },
+    "verge": {
+      "texture": "res://assets/parcel/art/verge.png",
+      "cell": [
+        32,
+        16
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "poses": [
+        "rest",
+        "sway",
+        "bend",
+        "return"
+      ],
+      "sequences": {
+        "seq_wind": {
+          "poses": [
+            "rest",
+            "sway",
+            "bend",
+            "return"
+          ],
+          "ticks": [
+            10,
+            10,
+            10,
+            10
+          ],
+          "mode": "loop",
+          "start": "Quiet edge of home or alley",
+          "stop": "Stop on approach; use rest for reduced motion"
+        }
+      }
+    },
+    "ui_button": {
+      "texture": "res://assets/parcel/art/ui_button.png",
+      "cell": [
+        32,
+        20
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "poses": [
+        "normal",
+        "hover",
+        "pressed",
+        "disabled",
+        "primary"
+      ],
+      "sequences": {}
+    },
+    "ui_panel": {
+      "texture": "res://assets/parcel/art/ui_panel.png",
+      "cell": [
+        48,
+        40
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "poses": [
+        "paper",
+        "night",
+        "pause",
+        "result"
+      ],
+      "sequences": {}
+    },
+    "ui_focus": {
+      "texture": "res://assets/parcel/art/ui_focus.png",
+      "cell": [
+        32,
+        32
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "poses": [
+        "focus"
+      ],
+      "sequences": {}
+    }
+  }
+}

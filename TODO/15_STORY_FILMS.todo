@@ -1,0 +1,28 @@
+Status: DONE
+Milestone: Connect the rescues with original animated scenes and sound
+Dependencies: BP-13
+Purpose: Give the walk a narrator, a visible route home and an ending that belongs to the friend.
+ID: BP-15
+GitHub issue: Pending (public mirror not yet adopted)
+
+Tasks:
+  [x] Write the friend's perspective around the existing room calls, including unexpected legal wins.
+  [x] Animate the story with BP-14 media and score the significant gestures, arrivals and reveals.
+  [x] Deliver individual scene files with skip guidance, caption timing, branch rules and a continuous edit.
+  [x] Check actual encodes and keyframes, and distinguish cinematic review from live game behavior.
+
+Acceptance criteria:
+  The introduction, transitions, recurring cast, alternate outcomes and finale are connected.
+  No story scene grants a clear. The L19 boast is not the ending; waiting cannot trigger the last gift.
+  No obligatory replay on retry. Actual audio and visible story survive independent of future game code.
+
+Completion evidence:
+  AlphaAssets/cinema.json, game/cinema, review/story/One-Step-Left.mp4 and review/checks.json.
+  26 scored OGV scenes, 26 clean animated plates, VTT captions, 21 new sounds and separate stems.
+  The 142-second review includes five illustrated input examples; they must not drive the game.
+  Optional spoken table read kept local only. No implementation of skip logic or in-game triggers.
+
+Completion log:
+  2026-12-30 - The creator expanded the creative pass to narrative continuity, cutscenes and audio.
+  2026-12-30 - Corrected lost final held frames in the first Theora cut. Decoded the full edits,
+    alternate cuts and individual scenes, including the separate private guide versions.

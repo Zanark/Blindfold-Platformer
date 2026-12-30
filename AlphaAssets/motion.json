@@ -1,0 +1,754 @@
+{
+  "version": 1,
+  "timebase": "60 authoring ticks per second; hold (null) has no timer. Durations are suggested, not simulation or hit windows. Stop conditions always win. Stationary story beats use presentation time and never advance the world.",
+  "common": [
+    "Do not center using trimmed ink. Pivot is a cell boundary. Render at nearest integer; physics stays unrounded.",
+    "Advance each stride pose per 3 supported pixels; each wide plant is 6px apart. Blend acting by replacing rows 0..25, retaining current leg rows 26..31.",
+    "The clock for movement-linked poses follows world speed. Menu feedback and audio output do not slow down. Stop all motion while suspended.",
+    "An outline cannot split. A placed box can split the very same tick. Contact outranks a tray capture and an ordinary walk pose.",
+    "No decorative motion in reduced motion mode. Use held story poses, preserving all cues for custody, support, availability and clear.",
+    "Unlisted frames are state choices, not loops. The gallery cycle is for inspection only."
+  ],
+  "tracks": [
+    {
+      "sheet": "milo",
+      "track": "idle",
+      "frames": [
+        {
+          "name": "ready",
+          "frame": 0,
+          "ticks": 36
+        },
+        {
+          "name": "breathe",
+          "frame": 1,
+          "ticks": 36
+        }
+      ],
+      "start": "Stationary ready",
+      "stop": "TAKE or Go",
+      "repeat": true
+    },
+    {
+      "sheet": "milo",
+      "track": "stride",
+      "frames": [
+        {
+          "name": "wide_a",
+          "frame": 2,
+          "ticks": 6
+        },
+        {
+          "name": "pass_a",
+          "frame": 3,
+          "ticks": 6
+        },
+        {
+          "name": "wide_b",
+          "frame": 4,
+          "ticks": 6
+        },
+        {
+          "name": "pass_b",
+          "frame": 5,
+          "ticks": 6
+        }
+      ],
+      "start": "Grounded motion",
+      "stop": "Leave support or stop",
+      "repeat": true
+    },
+    {
+      "sheet": "milo",
+      "track": "jump",
+      "frames": [
+        {
+          "name": "contact",
+          "frame": 6,
+          "ticks": 2
+        },
+        {
+          "name": "rise",
+          "frame": 7,
+          "ticks": 9
+        },
+        {
+          "name": "tuck",
+          "frame": 8,
+          "ticks": null
+        }
+      ],
+      "start": "One committed launch",
+      "stop": "Actual descent or landing",
+      "repeat": false
+    },
+    {
+      "sheet": "milo",
+      "track": "descent",
+      "frames": [
+        {
+          "name": "drop",
+          "frame": 9,
+          "ticks": null
+        }
+      ],
+      "start": "Descending after apex",
+      "stop": "Ground contact or rescue",
+      "repeat": false
+    },
+    {
+      "sheet": "milo",
+      "track": "step_off",
+      "frames": [
+        {
+          "name": "fall",
+          "frame": 10,
+          "ticks": null
+        }
+      ],
+      "start": "Loss of support without a launch",
+      "stop": "Rescue, landing or verdict",
+      "repeat": false
+    },
+    {
+      "sheet": "milo",
+      "track": "recover",
+      "frames": [
+        {
+          "name": "land",
+          "frame": 11,
+          "ticks": 3
+        },
+        {
+          "name": "recover",
+          "frame": 12,
+          "ticks": 3
+        }
+      ],
+      "start": "Confirmed support",
+      "stop": "Return to stride; fresh contact wins immediately",
+      "repeat": false
+    },
+    {
+      "sheet": "act",
+      "track": "hello",
+      "frames": [
+        {
+          "name": "seat_visor",
+          "frame": 0,
+          "ticks": 10
+        },
+        {
+          "name": "reach",
+          "frame": 1,
+          "ticks": null
+        }
+      ],
+      "start": "Opening greeting",
+      "stop": "Ready; never replay on Retry",
+      "repeat": false
+    },
+    {
+      "sheet": "act",
+      "track": "low_joint",
+      "frames": [
+        {
+          "name": "fold",
+          "frame": 3,
+          "ticks": 18
+        },
+        {
+          "name": "peek",
+          "frame": 4,
+          "ticks": 6
+        },
+        {
+          "name": "fold",
+          "frame": 3,
+          "ticks": 12
+        },
+        {
+          "name": "straight",
+          "frame": 5,
+          "ticks": 6
+        }
+      ],
+      "start": "L08 scenery beat",
+      "stop": "Movement continues",
+      "repeat": false
+    },
+    {
+      "sheet": "act",
+      "track": "bow",
+      "frames": [
+        {
+          "name": "nod",
+          "frame": 2,
+          "ticks": 6
+        },
+        {
+          "name": "straight",
+          "frame": 5,
+          "ticks": 6
+        },
+        {
+          "name": "nod",
+          "frame": 2,
+          "ticks": 12
+        },
+        {
+          "name": "straight",
+          "frame": 5,
+          "ticks": 6
+        }
+      ],
+      "start": "L16 early approach",
+      "stop": "Before x128; not a duck prompt",
+      "repeat": false
+    },
+    {
+      "sheet": "act",
+      "track": "signal",
+      "frames": [
+        {
+          "name": "thumb",
+          "frame": 6,
+          "ticks": null
+        }
+      ],
+      "start": "L07 actual clear",
+      "stop": "Next",
+      "repeat": false
+    },
+    {
+      "sheet": "offer",
+      "track": "reveal",
+      "frames": [
+        {
+          "name": "touch_rim",
+          "frame": 0,
+          "ticks": 7
+        },
+        {
+          "name": "lift",
+          "frame": 1,
+          "ticks": 10
+        },
+        {
+          "name": "offer_right",
+          "frame": 2,
+          "ticks": 14
+        },
+        {
+          "name": "turn",
+          "frame": 3,
+          "ticks": 7
+        },
+        {
+          "name": "look_left",
+          "frame": 4,
+          "ticks": null
+        }
+      ],
+      "start": "L20 entry",
+      "stop": "Wait indefinitely for handoff",
+      "repeat": false
+    },
+    {
+      "sheet": "offer",
+      "track": "help",
+      "frames": [
+        {
+          "name": "reach",
+          "frame": 5,
+          "ticks": 9
+        },
+        {
+          "name": "nudge",
+          "frame": 6,
+          "ticks": null
+        }
+      ],
+      "start": "Committed gift",
+      "stop": "SOLO correction",
+      "repeat": false
+    },
+    {
+      "sheet": "friend",
+      "track": "friend_lift",
+      "frames": [
+        {
+          "name": "dangle",
+          "frame": 0,
+          "ticks": null
+        }
+      ],
+      "start": "L20 entry",
+      "stop": "Gift accepted",
+      "repeat": false
+    },
+    {
+      "sheet": "friend",
+      "track": "friend_rise",
+      "frames": [
+        {
+          "name": "catch",
+          "frame": 1,
+          "ticks": 4
+        },
+        {
+          "name": "rise",
+          "frame": 2,
+          "ticks": 11
+        },
+        {
+          "name": "at_sill",
+          "frame": 3,
+          "ticks": null
+        }
+      ],
+      "start": "Gift accepted",
+      "stop": "Heart complete",
+      "repeat": false
+    },
+    {
+      "sheet": "wood",
+      "track": "break",
+      "frames": [
+        {
+          "name": "crack",
+          "frame": 1,
+          "ticks": 3
+        },
+        {
+          "name": "open",
+          "frame": 2,
+          "ticks": 4
+        },
+        {
+          "name": "chips",
+          "frame": 3,
+          "ticks": 6
+        }
+      ],
+      "start": "Successful shoe contact",
+      "stop": "Clear fragments",
+      "repeat": false
+    },
+    {
+      "sheet": "seven",
+      "track": "first_break",
+      "frames": [
+        {
+          "name": "split",
+          "frame": 1,
+          "ticks": 3
+        }
+      ],
+      "start": "First real L01 contact",
+      "stop": "Continue wood.open then wood.chips; marked plank is separate",
+      "repeat": false
+    },
+    {
+      "sheet": "seven",
+      "track": "second_break",
+      "frames": [
+        {
+          "name": "split_patched",
+          "frame": 3,
+          "ticks": 3
+        }
+      ],
+      "start": "After corrected SOLO text in L20",
+      "stop": "Continue wood.open then wood.chips",
+      "repeat": false
+    },
+    {
+      "sheet": "plank",
+      "track": "drain",
+      "frames": [
+        {
+          "name": "tip",
+          "frame": 0,
+          "ticks": 6
+        },
+        {
+          "name": "fall",
+          "frame": 1,
+          "ticks": 10
+        },
+        {
+          "name": "rest",
+          "frame": 2,
+          "ticks": null
+        }
+      ],
+      "start": "L01 safe exit",
+      "stop": "Cross the drain; no extra supply",
+      "repeat": false
+    },
+    {
+      "sheet": "rat",
+      "track": "rescue",
+      "frames": [
+        {
+          "name": "wait",
+          "frame": 0,
+          "ticks": 12
+        },
+        {
+          "name": "pulse",
+          "frame": 1,
+          "ticks": 16
+        },
+        {
+          "name": "attend",
+          "frame": 2,
+          "ticks": null
+        }
+      ],
+      "start": "Plank behind glass",
+      "stop": "Before the next decision",
+      "repeat": false
+    },
+    {
+      "sheet": "rat",
+      "track": "whistle",
+      "frames": [
+        {
+          "name": "inhale",
+          "frame": 6,
+          "ticks": 24
+        },
+        {
+          "name": "whistle",
+          "frame": 7,
+          "ticks": 16
+        }
+      ],
+      "start": "After the L20 break",
+      "stop": "Then show farewell; do not wait for audio",
+      "repeat": false
+    },
+    {
+      "sheet": "ten",
+      "track": "reply",
+      "frames": [
+        {
+          "name": "back",
+          "frame": 0,
+          "ticks": 4
+        },
+        {
+          "name": "edge",
+          "frame": 1,
+          "ticks": 5
+        },
+        {
+          "name": "ten",
+          "frame": 2,
+          "ticks": null
+        }
+      ],
+      "start": "L12 safe exit only",
+      "stop": "Next",
+      "repeat": false
+    },
+    {
+      "sheet": "locker",
+      "track": "empty",
+      "frames": [
+        {
+          "name": "open",
+          "frame": 0,
+          "ticks": 4
+        },
+        {
+          "name": "empty_stamp",
+          "frame": 2,
+          "ticks": 8
+        },
+        {
+          "name": "open",
+          "frame": 0,
+          "ticks": null
+        }
+      ],
+      "start": "Actual empty arrival",
+      "stop": "No trip means no stamp",
+      "repeat": false
+    },
+    {
+      "sheet": "clerk",
+      "track": "stamp",
+      "frames": [
+        {
+          "name": "attention",
+          "frame": 0,
+          "ticks": 3
+        },
+        {
+          "name": "stamp",
+          "frame": 1,
+          "ticks": 5
+        },
+        {
+          "name": "attention",
+          "frame": 0,
+          "ticks": null
+        }
+      ],
+      "start": "Arrival",
+      "stop": "Return to attention",
+      "repeat": false
+    },
+    {
+      "sheet": "hoist",
+      "track": "transfer",
+      "frames": [
+        {
+          "name": "waiting",
+          "frame": 0,
+          "ticks": 5
+        },
+        {
+          "name": "thumb_reply",
+          "frame": 1,
+          "ticks": 9
+        },
+        {
+          "name": "lower",
+          "frame": 2,
+          "ticks": null
+        }
+      ],
+      "start": "After the L07 clear",
+      "stop": "Next",
+      "repeat": false
+    },
+    {
+      "sheet": "saw",
+      "track": "surgery",
+      "frames": [
+        {
+          "name": "spin_a",
+          "frame": 1,
+          "ticks": 5
+        },
+        {
+          "name": "spin_b",
+          "frame": 2,
+          "ticks": 5
+        },
+        {
+          "name": "spin_a",
+          "frame": 1,
+          "ticks": 5
+        },
+        {
+          "name": "splinter_in_dish",
+          "frame": 3,
+          "ticks": null
+        }
+      ],
+      "start": "Safe inspection walk only",
+      "stop": "Stop motion on pickup; still if busy",
+      "repeat": false
+    },
+    {
+      "sheet": "curtain",
+      "track": "privacy",
+      "frames": [
+        {
+          "name": "apart",
+          "frame": 0,
+          "ticks": 5
+        },
+        {
+          "name": "pull",
+          "frame": 1,
+          "ticks": 7
+        },
+        {
+          "name": "closed",
+          "frame": 2,
+          "ticks": null
+        }
+      ],
+      "start": "L15 after the rescue",
+      "stop": "Hold behind the glass",
+      "repeat": false
+    },
+    {
+      "sheet": "press",
+      "track": "patch",
+      "frames": [
+        {
+          "name": "bow",
+          "frame": 1,
+          "ticks": 7
+        },
+        {
+          "name": "touch",
+          "frame": 2,
+          "ticks": 6
+        },
+        {
+          "name": "plaster",
+          "frame": 3,
+          "ticks": null
+        }
+      ],
+      "start": "Only after L16 landing",
+      "stop": "Address reveal",
+      "repeat": false
+    },
+    {
+      "sheet": "foreman",
+      "track": "signal",
+      "frames": [
+        {
+          "name": "idle",
+          "frame": 0,
+          "ticks": 8
+        },
+        {
+          "name": "check",
+          "frame": 1,
+          "ticks": 7
+        },
+        {
+          "name": "flag",
+          "frame": 2,
+          "ticks": 6
+        },
+        {
+          "name": "thumb",
+          "frame": 3,
+          "ticks": 12
+        },
+        {
+          "name": "lever",
+          "frame": 4,
+          "ticks": 10
+        },
+        {
+          "name": "wince",
+          "frame": 5,
+          "ticks": 7
+        }
+      ],
+      "start": "Signal after L07 win",
+      "stop": "Pipe transfer",
+      "repeat": false
+    },
+    {
+      "sheet": "verge",
+      "track": "wind",
+      "frames": [
+        {
+          "name": "rest",
+          "frame": 0,
+          "ticks": 10
+        },
+        {
+          "name": "sway",
+          "frame": 1,
+          "ticks": 10
+        },
+        {
+          "name": "bend",
+          "frame": 2,
+          "ticks": 10
+        },
+        {
+          "name": "return",
+          "frame": 3,
+          "ticks": 10
+        }
+      ],
+      "start": "Quiet edge of home or alley",
+      "stop": "Stop on approach; use rest for reduced motion",
+      "repeat": true
+    },
+    {
+      "sheet": "dust",
+      "track": "puff",
+      "frames": [
+        {
+          "name": "puff_0",
+          "frame": 0,
+          "ticks": 2
+        },
+        {
+          "name": "puff_1",
+          "frame": 1,
+          "ticks": 2
+        },
+        {
+          "name": "puff_2",
+          "frame": 2,
+          "ticks": 2
+        },
+        {
+          "name": "puff_3",
+          "frame": 3,
+          "ticks": 2
+        },
+        {
+          "name": "puff_4",
+          "frame": 4,
+          "ticks": 2
+        },
+        {
+          "name": "puff_5",
+          "frame": 5,
+          "ticks": 2
+        }
+      ],
+      "start": "Decoration after a confirmed landing",
+      "stop": "Remove immediately if competing with another action",
+      "repeat": false
+    },
+    {
+      "sheet": "twinkle",
+      "track": "glint",
+      "frames": [
+        {
+          "name": "glint_0",
+          "frame": 0,
+          "ticks": 2
+        },
+        {
+          "name": "glint_1",
+          "frame": 1,
+          "ticks": 2
+        },
+        {
+          "name": "glint_2",
+          "frame": 2,
+          "ticks": 2
+        },
+        {
+          "name": "glint_3",
+          "frame": 3,
+          "ticks": 2
+        },
+        {
+          "name": "glint_4",
+          "frame": 4,
+          "ticks": 2
+        }
+      ],
+      "start": "Reveal on a safe story beat",
+      "stop": "Never loop or predict a correct input",
+      "repeat": false
+    }
+  ],
+  "state_examples": {
+    "case": "Use seven.packed at L01, patient behind the ward and seven.patched for the L20 gift. Bind B IDs to levels.jsonl skins, not the artwork in the background.",
+    "ticket": "One shared flag in L11, not one per bay. A regrab empties the carrier but never unpunches the ticket.",
+    "arrival": "An intact delivery gets a loaded sound, empty arrival gets a short stamp, no arrival gets neither. Suppress the entire stamp on the direct L06 save.",
+    "gift": "Preview the requested mark and the actual snap at (72,136). Keep the friend waiting after any wrong recipient. Heart, correction, story break, whistle and farewell only after the gift."
+  }
+}

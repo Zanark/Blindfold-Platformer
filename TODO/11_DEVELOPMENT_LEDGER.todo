@@ -18,6 +18,18 @@ Completion evidence:
   Source history is anchored to 422c71e; later planning documents are local additions.
 
 Completion log:
+  2026-12-30 - BP-14, BP-15 | Keep the kid; hire the knight
+    Action: Produced the standalone art, animation, UI, score and story kit before implementation.
+    Correction: After the first visual study, the creator chose their original hero and the look of the
+      supplied pack. Replaced the provisional character throughout. The knight now works on the crane.
+    Effect: Ten original character drawings survive intact with a one-pixel translation. New acting
+      uses a separate upper body. The story follows the friend's promise through conditional scenes.
+    Evidence: AlphaAssets/hero-source.json, provenance.json, game/bindings.json, review/checks.json,
+      cinema.json and the offline gallery. An isolated headless load checked the actual media.
+    Limits: An extra unlisted generated C++ binding cache prevented a clean whole-cabinet verification.
+      No shared files changed. No game implementation, human review, publishing or release approval.
+    Edition: The living diary and standalone guide extend the earlier frozen book and board.
+
   2026-12-29 - BP-13 | The player can leave the clerk waiting
     Action: Integrated nine parallel planning tracks around one 20-level route and fixed-tick examples.
     Reason: A different model should not need private conversation history to preserve the rescue.

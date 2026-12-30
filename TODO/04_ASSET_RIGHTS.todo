@@ -1,4 +1,4 @@
-Status: READY
+Status: IN_PROGRESS
 Milestone: Decide what can safely appear in future game and documentation releases
 Dependencies: BP-01
 Purpose: Resolve permissions for the actual character, industrial pack, title and lettering before reuse.
@@ -9,7 +9,8 @@ Tasks:
   [ ] Match each asset family to its creator, exact source where available, terms and credit obligations.
   [ ] Distinguish game use, modification, commercial use, document reproduction and raw redistribution.
   [ ] Reconcile the missing industrial-pack terms and conflicting font labels; document any uncertainty.
-  [ ] Decide retain, exclude or seek a cleared replacement. Do not commission or replace art in this review.
+  [x] Record local production choices and exclusions separately from release permission.
+  [ ] Resolve redistribution of the supplied hero, knight and foliage derivatives before publication.
 
 Acceptance criteria:
   Every intended use has supporting evidence or an explicit exclusion. Unresolved material stays out.
@@ -17,10 +18,17 @@ Acceptance criteria:
   No private correspondence or unapproved asset archive is included in the evidence.
 
 Completion evidence:
-  Starting references only: docs/07-sources/README.md, A1-A3. The existing credits and a family
+  Starting references: docs/07-sources/README.md, A1-A3. The existing credits and a family
   listing are not proof of the rights for every file. No clearance or outside contact recorded.
-  docs/alpha/art.json lists all 16 historical PNGs and one OTF and excludes them by default.
-  The proposed replacements and sound.json still require original production and provenance.
+  docs/alpha/art.json describes the earlier default exclusion. The creator subsequently authorized
+  local adaptation of their original hero and the supplied references. AlphaAssets/provenance.json
+  and hero-source.json identify the actual inputs. No jam font, raw weapon GIF or commercial voice
+  license is included. Publication, use in derivative films and raw redistribution remain open.
 
 Completion log:
   2026-12-29 - Split the permission review from future art production so it can proceed alongside BP-03.
+  2026-12-30 - Recorded the creator's correction and 15 supplied media files. The offline voice guide
+    stays separate from the game media. No authority to publish follows from having those files.
+  2026-12-30 - Rechecked https://itch.io/post/1170948 before the Git push. The author permits use
+    in a commercial project. No explicit source-pack or derivative redistribution terms were found.
+    See AlphaAssets/README.md for the boundary between the public files and full local inventory.

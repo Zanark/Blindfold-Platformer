@@ -1,0 +1,70 @@
+[gd_resource type="SpriteFrames" load_steps=6 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/parcel/art/saw.png" id="1_sheet"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 0, 48, 48)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1"]
+atlas = ExtResource("1_sheet")
+region = Rect2(48, 0, 48, 48)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2"]
+atlas = ExtResource("1_sheet")
+region = Rect2(96, 0, 48, 48)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3"]
+atlas = ExtResource("1_sheet")
+region = Rect2(144, 0, 48, 48)
+filter_clip = true
+
+[resource]
+animations = [
+{
+"frames": [
+{"duration": 1.0, "texture": SubResource("AtlasTexture_0")}
+],
+"loop": false,
+"name": &"still",
+"speed": 0.0
+},
+{
+"frames": [
+{"duration": 1.0, "texture": SubResource("AtlasTexture_1")}
+],
+"loop": false,
+"name": &"spin_a",
+"speed": 0.0
+},
+{
+"frames": [
+{"duration": 1.0, "texture": SubResource("AtlasTexture_2")}
+],
+"loop": false,
+"name": &"spin_b",
+"speed": 0.0
+},
+{
+"frames": [
+{"duration": 1.0, "texture": SubResource("AtlasTexture_3")}
+],
+"loop": false,
+"name": &"splinter_in_dish",
+"speed": 0.0
+},
+{
+"frames": [
+{"duration": 5.0, "texture": SubResource("AtlasTexture_1")},
+{"duration": 5.0, "texture": SubResource("AtlasTexture_2")},
+{"duration": 5.0, "texture": SubResource("AtlasTexture_1")},
+{"duration": 1.0, "texture": SubResource("AtlasTexture_3")}
+],
+"loop": false,
+"name": &"seq_surgery",
+"speed": 60.0
+}
+]

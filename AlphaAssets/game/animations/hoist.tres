@@ -1,0 +1,56 @@
+[gd_resource type="SpriteFrames" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/parcel/art/hoist.png" id="1_sheet"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 0, 64, 48)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1"]
+atlas = ExtResource("1_sheet")
+region = Rect2(64, 0, 64, 48)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2"]
+atlas = ExtResource("1_sheet")
+region = Rect2(128, 0, 64, 48)
+filter_clip = true
+
+[resource]
+animations = [
+{
+"frames": [
+{"duration": 1.0, "texture": SubResource("AtlasTexture_0")}
+],
+"loop": false,
+"name": &"waiting",
+"speed": 0.0
+},
+{
+"frames": [
+{"duration": 1.0, "texture": SubResource("AtlasTexture_1")}
+],
+"loop": false,
+"name": &"thumb_reply",
+"speed": 0.0
+},
+{
+"frames": [
+{"duration": 1.0, "texture": SubResource("AtlasTexture_2")}
+],
+"loop": false,
+"name": &"lower",
+"speed": 0.0
+},
+{
+"frames": [
+{"duration": 5.0, "texture": SubResource("AtlasTexture_0")},
+{"duration": 9.0, "texture": SubResource("AtlasTexture_1")},
+{"duration": 1.0, "texture": SubResource("AtlasTexture_2")}
+],
+"loop": false,
+"name": &"seq_transfer",
+"speed": 60.0
+}
+]

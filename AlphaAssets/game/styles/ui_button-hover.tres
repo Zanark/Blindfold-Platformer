@@ -1,0 +1,17 @@
+[gd_resource type="StyleBoxTexture" load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/parcel/art/ui_button.png" id="1_sheet"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1"]
+atlas = ExtResource("1_sheet")
+region = Rect2(32, 0, 32, 20)
+filter_clip = true
+
+[resource]
+texture = SubResource("AtlasTexture_1")
+region_rect = Rect2(0, 0, 32, 20)
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+draw_center = true

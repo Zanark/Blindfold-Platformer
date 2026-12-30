@@ -1,0 +1,34 @@
+Status: DONE
+Milestone: Create the standalone art and audio kit around the creator's own protagonist
+Dependencies: BP-13
+Purpose: Give the next implementer real, editable media, explicit anchors and event bindings without modifying the jam or building a game.
+ID: BP-14
+GitHub issue: Pending (public mirror not yet adopted)
+
+Tasks:
+  [x] Review L01/L05/L06 before expansion. Follow the later creator direction on exact supplied art.
+  [x] Produce the remaining visual sheets, musical stems, short tags, Foley and editable masters.
+  [x] Supply button, slot, panel and status states, animated strips, native data resources and guidance.
+  [x] Bind actual files to all level calls, frame names and audio events. Supply an offline review path.
+  [x] Check the handoff from disk and record the limits on rights, listening, visual review and integration.
+
+Acceptance criteria:
+  Every planned art and audio ID has a produced or adapted file or variant set, with no missing level references.
+  Strips match the native frames, pivots and order. The audio retains the authored lengths and channel layout.
+  Another contributor can inspect and use the files without a previous chat, private tools or the old packs.
+  Offline media production is not the BP-08 in-engine qualification, playtesting, approval or distribution.
+
+Completion evidence:
+  AlphaAssets/index.html, handoff.json, game/bindings.json, motion.json, ui.json and review/checks.json.
+  67 sheets, 324 cells including glyphs, 45 SpriteFrames, 31 named sequences, 10 UI styles,
+  46 runtime sound files across 19 cue families, 67 layered ORAs and nine editable MIDI scores.
+  Twenty room compositions, ten UI studies and four motion examples. No new playable build.
+
+Completion log:
+  2026-12-30 - Owner authorized creative asset production before the model handoff, not gameplay code.
+  2026-12-30 - The first three scene studies covered 28 sheets and 12 cue families. A native audio encoder
+    failed on the default Windows stack; an isolated larger-stack render succeeded and was decoded.
+    The owner requested dedicated UI and animation assets with explicit implementation guidance.
+  2026-12-30 - The creator rejected a new hero. Restored original cells, created additional acting,
+    adapted the supplied knight as a foreman and retuned all six zones. Input sources unmodified.
+    The kit passed the isolated resource-loading check. See BP-04 for remaining permissions.

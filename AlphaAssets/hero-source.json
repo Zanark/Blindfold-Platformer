@@ -1,0 +1,308 @@
+{
+  "source": "GodotSrc\\assets\\sprites\\player\\sprite sheets\\PlayerSpriteSheet.png",
+  "sha256": "9195999ab251b8e2ee47d6c18f9b1f3d5aea69031a24d20b8df0bf2476544f31",
+  "cellSize": [
+    32,
+    32
+  ],
+  "anchor": [
+    16,
+    32
+  ],
+  "coordinates": "Zero-based. origin = source cell top left; offset = integer translation within the output cell. Rows are [start,end).",
+  "registration": "Row 30 becomes row 31. Jump clearance is retained. No color changes, scaling or interpolation; RGB in fully transparent pixels is cleared on compositing.",
+  "sequence": "Player.tscn: Walk 4,5,6,7 in original order. Jump 8 sets up the custom contact, then 9,10,11 are unmodified in flight. Idle 3 duplicates 1.",
+  "palette": {
+    "A": "#222222",
+    "B": "#333333",
+    "J": "#4D4D4D",
+    "E": "#DD4D4D",
+    "F": "#EA5757",
+    "M": "#FF6E6E",
+    "H": "#D9AC8A",
+    "D": "#EFC19C",
+    "L": "#FCCBA3",
+    "I": "#420073",
+    "C": "#7725B3",
+    "G": "#F5FF3C",
+    "K": "#DDB644"
+  },
+  "newDrawingPaletteExtras": {
+    "W": "#FFFFFF",
+    "T": "#4ABCB6",
+    "U": "#246E76",
+    "S": "#526D89",
+    "O": "#FF9F39",
+    "P": "#FFF1CC"
+  },
+  "milo": {
+    "ready": {
+      "cell": 0,
+      "origin": [
+        0,
+        0
+      ],
+      "offset": [
+        0,
+        1
+      ],
+      "sourceRows": [
+        0,
+        32
+      ],
+      "redrawFromRow": null
+    },
+    "breathe": {
+      "cell": 1,
+      "origin": [
+        32,
+        0
+      ],
+      "offset": [
+        0,
+        1
+      ],
+      "sourceRows": [
+        0,
+        32
+      ],
+      "redrawFromRow": null
+    },
+    "wide_a": {
+      "cell": 4,
+      "origin": [
+        128,
+        0
+      ],
+      "offset": [
+        0,
+        1
+      ],
+      "sourceRows": [
+        0,
+        32
+      ],
+      "redrawFromRow": null
+    },
+    "pass_a": {
+      "cell": 5,
+      "origin": [
+        160,
+        0
+      ],
+      "offset": [
+        0,
+        1
+      ],
+      "sourceRows": [
+        0,
+        32
+      ],
+      "redrawFromRow": null
+    },
+    "wide_b": {
+      "cell": 6,
+      "origin": [
+        192,
+        0
+      ],
+      "offset": [
+        0,
+        1
+      ],
+      "sourceRows": [
+        0,
+        32
+      ],
+      "redrawFromRow": null
+    },
+    "pass_b": {
+      "cell": 7,
+      "origin": [
+        224,
+        0
+      ],
+      "offset": [
+        0,
+        1
+      ],
+      "sourceRows": [
+        0,
+        32
+      ],
+      "redrawFromRow": null
+    },
+    "contact": {
+      "cell": 8,
+      "origin": [
+        256,
+        0
+      ],
+      "offset": [
+        0,
+        3
+      ],
+      "sourceRows": [
+        0,
+        22
+      ],
+      "redrawFromRow": 25
+    },
+    "rise": {
+      "cell": 9,
+      "origin": [
+        288,
+        0
+      ],
+      "offset": [
+        0,
+        1
+      ],
+      "sourceRows": [
+        0,
+        32
+      ],
+      "redrawFromRow": null
+    },
+    "tuck": {
+      "cell": 10,
+      "origin": [
+        320,
+        0
+      ],
+      "offset": [
+        0,
+        1
+      ],
+      "sourceRows": [
+        0,
+        32
+      ],
+      "redrawFromRow": null
+    },
+    "drop": {
+      "cell": 11,
+      "origin": [
+        352,
+        0
+      ],
+      "offset": [
+        0,
+        1
+      ],
+      "sourceRows": [
+        0,
+        32
+      ],
+      "redrawFromRow": null
+    },
+    "fall": {
+      "cell": 4,
+      "origin": [
+        128,
+        0
+      ],
+      "offset": [
+        0,
+        1
+      ],
+      "sourceRows": [
+        0,
+        23
+      ],
+      "redrawFromRow": 24
+    },
+    "land": {
+      "cell": 2,
+      "origin": [
+        64,
+        0
+      ],
+      "offset": [
+        0,
+        1
+      ],
+      "sourceRows": [
+        0,
+        24
+      ],
+      "redrawFromRow": 25
+    },
+    "recover": {
+      "cell": 2,
+      "origin": [
+        64,
+        0
+      ],
+      "offset": [
+        0,
+        1
+      ],
+      "sourceRows": [
+        0,
+        32
+      ],
+      "redrawFromRow": null
+    },
+    "stop": {
+      "cell": 0,
+      "origin": [
+        0,
+        0
+      ],
+      "offset": [
+        0,
+        1
+      ],
+      "sourceRows": [
+        0,
+        23
+      ],
+      "redrawFromRow": 24
+    }
+  },
+  "other": "New pixel poses by hand. Acting replaces rows 0 to 25 only. Offer is full-body. AssetPack character GIFs are visual references, not pixel inputs.",
+  "attachments": {
+    "space": "Local cell coordinates; subtract the actor pivot for world offsets.",
+    "mittens": {
+      "anchor": [
+        8,
+        8
+      ],
+      "friend.dangle": [
+        30,
+        21
+      ],
+      "friend.at_sill": [
+        30,
+        21
+      ],
+      "act.reach": [
+        2,
+        21
+      ],
+      "offer.reach": [
+        2,
+        21
+      ],
+      "seam": "At equal sole height, 29 px center spacing misses by one pixel. At 28 px use joined only after the lift."
+    },
+    "offer.nudge": {
+      "thumb": [
+        4,
+        16
+      ]
+    },
+    "ten": {
+      "anchor": [
+        8,
+        16
+      ],
+      "rat.present": [
+        14,
+        9
+      ],
+      "draw": "behind rat"
+    }
+  }
+}

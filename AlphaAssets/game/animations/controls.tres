@@ -1,0 +1,215 @@
+[gd_resource type="SpriteFrames" load_steps=18 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/parcel/art/controls.png" id="1_sheet"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 0, 16, 16)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1"]
+atlas = ExtResource("1_sheet")
+region = Rect2(16, 0, 16, 16)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2"]
+atlas = ExtResource("1_sheet")
+region = Rect2(32, 0, 16, 16)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3"]
+atlas = ExtResource("1_sheet")
+region = Rect2(48, 0, 16, 16)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4"]
+atlas = ExtResource("1_sheet")
+region = Rect2(64, 0, 16, 16)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5"]
+atlas = ExtResource("1_sheet")
+region = Rect2(80, 0, 16, 16)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6"]
+atlas = ExtResource("1_sheet")
+region = Rect2(96, 0, 16, 16)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7"]
+atlas = ExtResource("1_sheet")
+region = Rect2(112, 0, 16, 16)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8"]
+atlas = ExtResource("1_sheet")
+region = Rect2(128, 0, 16, 16)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_9"]
+atlas = ExtResource("1_sheet")
+region = Rect2(144, 0, 16, 16)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_10"]
+atlas = ExtResource("1_sheet")
+region = Rect2(160, 0, 16, 16)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_11"]
+atlas = ExtResource("1_sheet")
+region = Rect2(176, 0, 16, 16)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_12"]
+atlas = ExtResource("1_sheet")
+region = Rect2(192, 0, 16, 16)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_13"]
+atlas = ExtResource("1_sheet")
+region = Rect2(208, 0, 16, 16)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_14"]
+atlas = ExtResource("1_sheet")
+region = Rect2(224, 0, 16, 16)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_15"]
+atlas = ExtResource("1_sheet")
+region = Rect2(240, 0, 16, 16)
+filter_clip = true
+
+[resource]
+animations = [
+{
+"frames": [
+{"duration": 1.0, "texture": SubResource("AtlasTexture_0")}
+],
+"loop": false,
+"name": &"go",
+"speed": 0.0
+},
+{
+"frames": [
+{"duration": 1.0, "texture": SubResource("AtlasTexture_1")}
+],
+"loop": false,
+"name": &"cancel",
+"speed": 0.0
+},
+{
+"frames": [
+{"duration": 1.0, "texture": SubResource("AtlasTexture_2")}
+],
+"loop": false,
+"name": &"pause",
+"speed": 0.0
+},
+{
+"frames": [
+{"duration": 1.0, "texture": SubResource("AtlasTexture_3")}
+],
+"loop": false,
+"name": &"resume",
+"speed": 0.0
+},
+{
+"frames": [
+{"duration": 1.0, "texture": SubResource("AtlasTexture_4")}
+],
+"loop": false,
+"name": &"retry",
+"speed": 0.0
+},
+{
+"frames": [
+{"duration": 1.0, "texture": SubResource("AtlasTexture_5")}
+],
+"loop": false,
+"name": &"leave",
+"speed": 0.0
+},
+{
+"frames": [
+{"duration": 1.0, "texture": SubResource("AtlasTexture_6")}
+],
+"loop": false,
+"name": &"next",
+"speed": 0.0
+},
+{
+"frames": [
+{"duration": 1.0, "texture": SubResource("AtlasTexture_7")}
+],
+"loop": false,
+"name": &"rooms",
+"speed": 0.0
+},
+{
+"frames": [
+{"duration": 1.0, "texture": SubResource("AtlasTexture_8")}
+],
+"loop": false,
+"name": &"mute",
+"speed": 0.0
+},
+{
+"frames": [
+{"duration": 1.0, "texture": SubResource("AtlasTexture_9")}
+],
+"loop": false,
+"name": &"sound",
+"speed": 0.0
+},
+{
+"frames": [
+{"duration": 1.0, "texture": SubResource("AtlasTexture_10")}
+],
+"loop": false,
+"name": &"pace",
+"speed": 0.0
+},
+{
+"frames": [
+{"duration": 1.0, "texture": SubResource("AtlasTexture_11")}
+],
+"loop": false,
+"name": &"motion",
+"speed": 0.0
+},
+{
+"frames": [
+{"duration": 1.0, "texture": SubResource("AtlasTexture_12")}
+],
+"loop": false,
+"name": &"available",
+"speed": 0.0
+},
+{
+"frames": [
+{"duration": 1.0, "texture": SubResource("AtlasTexture_13")}
+],
+"loop": false,
+"name": &"locked",
+"speed": 0.0
+},
+{
+"frames": [
+{"duration": 1.0, "texture": SubResource("AtlasTexture_14")}
+],
+"loop": false,
+"name": &"cleared",
+"speed": 0.0
+},
+{
+"frames": [
+{"duration": 1.0, "texture": SubResource("AtlasTexture_15")}
+],
+"loop": false,
+"name": &"selected",
+"speed": 0.0
+}
+]

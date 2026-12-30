@@ -1,0 +1,16 @@
+# Preserve exact generated receipts and media if a future publication is authorized.
+*.json -text whitespace=cr-at-eol
+*.jsonl text eol=lf
+*.html text eol=lf
+*.tres text eol=lf
+# Preserve the empty separator after the final WebVTT cue in the hashed files.
+*.vtt text eol=lf whitespace=-blank-at-eof
+*.fnt text eol=lf
+*.png binary
+*.ora binary
+*.flac binary
+*.wav binary
+*.ogg binary
+*.ogv binary
+*.mp4 binary
+*.mid binary

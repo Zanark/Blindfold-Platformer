@@ -10,7 +10,7 @@ The repository node ID is `MDEwOlJlcG9zaXRvcnkyNTY2OTIyODg=`. Pair it with each 
 
 ## Initial inventory and mapping
 
-The initial preview covered BP-01 through BP-10. BP-12 adds research and BP-13 adds the twenty-level handoff: **12 workstreams** in the local preview. Include one issue per workstream and one Project item containing that issue. Exclude `00_INDEX.todo` and `11_DEVELOPMENT_LEDGER.todo`; they are navigation and ongoing history. Do not create separate cards for findings, checklist lines or room numbers. The new handoff contains spoilers; do not mirror its full text by default.
+The initial preview covered BP-01 through BP-10. BP-12 adds research, BP-13 the twenty-level handoff, BP-14 the separate asset kit and BP-15 the story films: **14 workstreams** in the local preview as of 30 December. Include one issue per workstream and one Project item containing that issue. Exclude `00_INDEX.todo` and `11_DEVELOPMENT_LEDGER.todo`; they are navigation and ongoing history. Do not create separate cards for findings, checklist lines or room numbers. Do not mirror spoilers, local voice guides, source packs or uncleared artwork.
 
 | Local condition | Issue | Project stage to match after discovery |
 | --- | --- | --- |

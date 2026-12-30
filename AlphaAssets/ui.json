@@ -1,0 +1,357 @@
+{
+  "schema": 1,
+  "scope": "Asset compositions, not active menus. Layout values are examples, never real user data.",
+  "slice_native_px": 6,
+  "focus_outset_native_px": 4,
+  "min_action_css": 48,
+  "gap_css": 8,
+  "text": {
+    "light_face": "#141020",
+    "night_or_disabled": "#FFF1CC"
+  },
+  "note": "Pair controls with names and focus. Use the actual fitted world and outer CSS control rails in docs/alpha/controls.json. Draw UI at presentation resolution. In a real result state only show applicable controls; decorative scenes cannot spend a button press.",
+  "examples": [
+    {
+      "id": "title",
+      "label": "Title / first visit",
+      "file": "review/ui/title.png",
+      "example_size": [
+        640,
+        360
+      ],
+      "buttons": [
+        {
+          "text": "Start",
+          "style": "primary",
+          "focus": true,
+          "center": [
+            320,
+            220
+          ],
+          "hit": [
+            286,
+            48
+          ]
+        },
+        {
+          "text": "Levels",
+          "style": "normal",
+          "focus": false,
+          "center": [
+            245,
+            282
+          ],
+          "hit": [
+            136,
+            48
+          ]
+        },
+        {
+          "text": "Settings",
+          "style": "normal",
+          "focus": false,
+          "center": [
+            395,
+            282
+          ],
+          "hit": [
+            136,
+            48
+          ]
+        }
+      ]
+    },
+    {
+      "id": "select",
+      "label": "Level select / frontier at L11",
+      "file": "review/ui/select.png",
+      "example_size": [
+        640,
+        360
+      ],
+      "buttons": []
+    },
+    {
+      "id": "rails",
+      "label": "Gameplay / 752 x 424 example",
+      "file": "review/ui/rails.png",
+      "example_size": [
+        752,
+        424
+      ],
+      "buttons": []
+    },
+    {
+      "id": "pause",
+      "label": "Pause / no hidden motion",
+      "file": "review/ui/pause.png",
+      "example_size": [
+        640,
+        360
+      ],
+      "buttons": [
+        {
+          "text": "Resume",
+          "style": "primary",
+          "focus": true,
+          "center": [
+            320,
+            123
+          ],
+          "hit": [
+            268,
+            48
+          ]
+        },
+        {
+          "text": "Restart room",
+          "style": "normal",
+          "focus": false,
+          "center": [
+            320,
+            184
+          ],
+          "hit": [
+            268,
+            48
+          ]
+        },
+        {
+          "text": "Settings",
+          "style": "normal",
+          "focus": false,
+          "center": [
+            320,
+            245
+          ],
+          "hit": [
+            268,
+            48
+          ]
+        }
+      ]
+    },
+    {
+      "id": "settings",
+      "label": "Settings / no color-only choices",
+      "file": "review/ui/settings.png",
+      "example_size": [
+        640,
+        360
+      ],
+      "buttons": [
+        {
+          "text": "100%",
+          "style": "primary",
+          "focus": false,
+          "center": [
+            333,
+            200
+          ],
+          "hit": [
+            110,
+            48
+          ]
+        },
+        {
+          "text": "75%",
+          "style": "normal",
+          "focus": false,
+          "center": [
+            461,
+            200
+          ],
+          "hit": [
+            110,
+            48
+          ]
+        },
+        {
+          "text": "Less motion: on",
+          "style": "hover",
+          "focus": true,
+          "center": [
+            320,
+            260
+          ],
+          "hit": [
+            390,
+            48
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hold",
+      "label": "After Resume / reconfirm held wood",
+      "file": "review/ui/hold.png",
+      "example_size": [
+        640,
+        360
+      ],
+      "buttons": [
+        {
+          "text": "Continue with B1",
+          "style": "primary",
+          "focus": true,
+          "center": [
+            320,
+            241
+          ],
+          "hit": [
+            336,
+            48
+          ]
+        }
+      ]
+    },
+    {
+      "id": "miss",
+      "label": "Miss / same-room retry",
+      "file": "review/ui/miss.png",
+      "example_size": [
+        640,
+        360
+      ],
+      "buttons": [
+        {
+          "text": "Retry",
+          "style": "primary",
+          "focus": true,
+          "center": [
+            320,
+            225
+          ],
+          "hit": [
+            328,
+            48
+          ]
+        }
+      ]
+    },
+    {
+      "id": "frontier",
+      "label": "First L19 clear / the visor is not END",
+      "file": "review/ui/frontier.png",
+      "example_size": [
+        640,
+        360
+      ],
+      "buttons": [
+        {
+          "text": "Next: One Step Left",
+          "style": "primary",
+          "focus": true,
+          "center": [
+            320,
+            167
+          ],
+          "hit": [
+            378,
+            48
+          ]
+        },
+        {
+          "text": "Replay",
+          "style": "normal",
+          "focus": false,
+          "center": [
+            220,
+            231
+          ],
+          "hit": [
+            174,
+            48
+          ]
+        },
+        {
+          "text": "Levels",
+          "style": "normal",
+          "focus": false,
+          "center": [
+            420,
+            231
+          ],
+          "hit": [
+            174,
+            48
+          ]
+        }
+      ]
+    },
+    {
+      "id": "save",
+      "label": "Storage unavailable / truthful recovery",
+      "file": "review/ui/save.png",
+      "example_size": [
+        640,
+        360
+      ],
+      "buttons": [
+        {
+          "text": "Retry Save",
+          "style": "primary",
+          "focus": true,
+          "center": [
+            320,
+            207
+          ],
+          "hit": [
+            310,
+            48
+          ]
+        },
+        {
+          "text": "Keep playing",
+          "style": "normal",
+          "focus": false,
+          "center": [
+            320,
+            269
+          ],
+          "hit": [
+            310,
+            48
+          ]
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "label": "Genuine END / after the whistle",
+      "file": "review/ui/end.png",
+      "example_size": [
+        640,
+        360
+      ],
+      "buttons": [
+        {
+          "text": "Levels",
+          "style": "primary",
+          "focus": true,
+          "center": [
+            217,
+            264
+          ],
+          "hit": [
+            174,
+            48
+          ]
+        },
+        {
+          "text": "Replay",
+          "style": "normal",
+          "focus": false,
+          "center": [
+            423,
+            264
+          ],
+          "hit": [
+            174,
+            48
+          ]
+        }
+      ]
+    }
+  ]
+}

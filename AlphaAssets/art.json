@@ -1,0 +1,6344 @@
+{
+  "version": 1,
+  "world": [
+    320,
+    180
+  ],
+  "format": "RGBA PNG 1x; nearest, untrimmed, no mipmaps",
+  "coordinates": "Frames and region = [x,y,width,height] in sheet pixels. Ink bounds are local [left,top,right,bottom), exclusive right/bottom. Pivot is a cell-local pixel boundary; top left = snapped stage position minus pivot.",
+  "palette": {
+    "hero": "Original thirteen-color jam strip, see hero-source.json",
+    "hero_ink": "#222222",
+    "visor": "#333333",
+    "jacket": "#7725b3",
+    "shirt_shadow": "#420073",
+    "sock": "#f5ff3c",
+    "hair": "#ea5757",
+    "industrial_ink": "#141020",
+    "steel": "#4e5371",
+    "stripe": "#fbdf6b",
+    "mesh": "#c42c36",
+    "wood": "#945542",
+    "pipe": "#2e6a42",
+    "paper": "#fff1cc"
+  },
+  "shell": [
+    "wordmark",
+    "app_icon",
+    "letters",
+    "controls",
+    "ui_button",
+    "ui_panel",
+    "ui_slot",
+    "ui_focus",
+    "ui_pip",
+    "ui_slider",
+    "ui_cursor",
+    "ui_badge"
+  ],
+  "extensions": [
+    "foreman",
+    "verge",
+    "dust",
+    "twinkle",
+    "ui_button",
+    "ui_panel",
+    "ui_slot",
+    "ui_focus",
+    "ui_pip",
+    "ui_slider",
+    "ui_cursor",
+    "ui_badge"
+  ],
+  "sheets": [
+    {
+      "id": "milo",
+      "file": "game/art/milo.png",
+      "source": "source/art/milo.ora",
+      "cell": [
+        32,
+        32
+      ],
+      "grid": [
+        14,
+        1
+      ],
+      "pivot": [
+        16,
+        32
+      ],
+      "frames": [
+        {
+          "name": "ready",
+          "region": [
+            0,
+            0,
+            32,
+            32
+          ],
+          "ink_ltrb": [
+            12,
+            13,
+            23,
+            32
+          ]
+        },
+        {
+          "name": "breathe",
+          "region": [
+            32,
+            0,
+            32,
+            32
+          ],
+          "ink_ltrb": [
+            12,
+            14,
+            23,
+            32
+          ]
+        },
+        {
+          "name": "wide_a",
+          "region": [
+            64,
+            0,
+            32,
+            32
+          ],
+          "ink_ltrb": [
+            11,
+            13,
+            23,
+            32
+          ]
+        },
+        {
+          "name": "pass_a",
+          "region": [
+            96,
+            0,
+            32,
+            32
+          ],
+          "ink_ltrb": [
+            11,
+            13,
+            23,
+            32
+          ]
+        },
+        {
+          "name": "wide_b",
+          "region": [
+            128,
+            0,
+            32,
+            32
+          ],
+          "ink_ltrb": [
+            10,
+            14,
+            23,
+            32
+          ]
+        },
+        {
+          "name": "pass_b",
+          "region": [
+            160,
+            0,
+            32,
+            32
+          ],
+          "ink_ltrb": [
+            11,
+            14,
+            23,
+            32
+          ]
+        },
+        {
+          "name": "contact",
+          "region": [
+            192,
+            0,
+            32,
+            32
+          ],
+          "ink_ltrb": [
+            9,
+            14,
+            23,
+            32
+          ]
+        },
+        {
+          "name": "rise",
+          "region": [
+            224,
+            0,
+            32,
+            32
+          ],
+          "ink_ltrb": [
+            9,
+            12,
+            23,
+            30
+          ]
+        },
+        {
+          "name": "tuck",
+          "region": [
+            256,
+            0,
+            32,
+            32
+          ],
+          "ink_ltrb": [
+            8,
+            12,
+            22,
+            29
+          ]
+        },
+        {
+          "name": "drop",
+          "region": [
+            288,
+            0,
+            32,
+            32
+          ],
+          "ink_ltrb": [
+            8,
+            12,
+            22,
+            30
+          ]
+        },
+        {
+          "name": "fall",
+          "region": [
+            320,
+            0,
+            32,
+            32
+          ],
+          "ink_ltrb": [
+            10,
+            13,
+            23,
+            32
+          ]
+        },
+        {
+          "name": "land",
+          "region": [
+            352,
+            0,
+            32,
+            32
+          ],
+          "ink_ltrb": [
+            11,
+            15,
+            23,
+            32
+          ]
+        },
+        {
+          "name": "recover",
+          "region": [
+            384,
+            0,
+            32,
+            32
+          ],
+          "ink_ltrb": [
+            12,
+            15,
+            23,
+            32
+          ]
+        },
+        {
+          "name": "stop",
+          "region": [
+            416,
+            0,
+            32,
+            32
+          ],
+          "ink_ltrb": [
+            12,
+            13,
+            23,
+            32
+          ]
+        }
+      ],
+      "use": "Use ONLY the creator's original red-haired VR protagonist. Native source cells plus new poses; see hero-source.json. Frame registration is to the sole line at [16,32]."
+    },
+    {
+      "id": "act",
+      "file": "game/art/act.png",
+      "source": "source/art/act.ora",
+      "cell": [
+        32,
+        32
+      ],
+      "grid": [
+        7,
+        1
+      ],
+      "pivot": [
+        16,
+        32
+      ],
+      "frames": [
+        {
+          "name": "seat_visor",
+          "region": [
+            0,
+            0,
+            32,
+            32
+          ],
+          "ink_ltrb": [
+            10,
+            13,
+            25,
+            26
+          ]
+        },
+        {
+          "name": "reach",
+          "region": [
+            32,
+            0,
+            32,
+            32
+          ],
+          "ink_ltrb": [
+            5,
+            13,
+            27,
+            26
+          ]
+        },
+        {
+          "name": "nod",
+          "region": [
+            64,
+            0,
+            32,
+            32
+          ],
+          "ink_ltrb": [
+            11,
+            14,
+            24,
+            26
+          ]
+        },
+        {
+          "name": "fold",
+          "region": [
+            96,
+            0,
+            32,
+            32
+          ],
+          "ink_ltrb": [
+            9,
+            16,
+            25,
+            26
+          ]
+        },
+        {
+          "name": "peek",
+          "region": [
+            128,
+            0,
+            32,
+            32
+          ],
+          "ink_ltrb": [
+            10,
+            15,
+            25,
+            26
+          ]
+        },
+        {
+          "name": "straight",
+          "region": [
+            160,
+            0,
+            32,
+            32
+          ],
+          "ink_ltrb": [
+            11,
+            12,
+            23,
+            26
+          ]
+        },
+        {
+          "name": "thumb",
+          "region": [
+            192,
+            0,
+            32,
+            32
+          ],
+          "ink_ltrb": [
+            12,
+            13,
+            29,
+            26
+          ]
+        }
+      ],
+      "use": "Replace rows 0-25 over the current stride, retaining rows 26-31 of the original hero. First look left belongs only to offer in L20."
+    },
+    {
+      "id": "offer",
+      "file": "game/art/offer.png",
+      "source": "source/art/offer.ora",
+      "cell": [
+        32,
+        32
+      ],
+      "grid": [
+        7,
+        1
+      ],
+      "pivot": [
+        16,
+        32
+      ],
+      "frames": [
+        {
+          "name": "touch_rim",
+          "region": [
+            0,
+            0,
+            32,
+            32
+          ],
+          "ink_ltrb": [
+            12,
+            13,
+            23,
+            32
+          ]
+        },
+        {
+          "name": "lift",
+          "region": [
+            32,
+            0,
+            32,
+            32
+          ],
+          "ink_ltrb": [
+            9,
+            9,
+            25,
+            32
+          ]
+        },
+        {
+          "name": "offer_right",
+          "region": [
+            64,
+            0,
+            32,
+            32
+          ],
+          "ink_ltrb": [
+            10,
+            13,
+            32,
+            32
+          ]
+        },
+        {
+          "name": "turn",
+          "region": [
+            96,
+            0,
+            32,
+            32
+          ],
+          "ink_ltrb": [
+            10,
+            13,
+            32,
+            32
+          ]
+        },
+        {
+          "name": "look_left",
+          "region": [
+            128,
+            0,
+            32,
+            32
+          ],
+          "ink_ltrb": [
+            10,
+            13,
+            32,
+            32
+          ]
+        },
+        {
+          "name": "reach",
+          "region": [
+            160,
+            0,
+            32,
+            32
+          ],
+          "ink_ltrb": [
+            5,
+            13,
+            32,
+            32
+          ]
+        },
+        {
+          "name": "nudge",
+          "region": [
+            192,
+            0,
+            32,
+            32
+          ],
+          "ink_ltrb": [
+            3,
+            13,
+            32,
+            32
+          ]
+        }
+      ],
+      "use": "Full-body version of the original hero, not another walker. Use only for L20, with lifted visor and first look left."
+    },
+    {
+      "id": "friend",
+      "file": "game/art/friend.png",
+      "source": "source/art/friend.ora",
+      "cell": [
+        32,
+        32
+      ],
+      "grid": [
+        4,
+        1
+      ],
+      "pivot": [
+        16,
+        32
+      ],
+      "frames": [
+        {
+          "name": "dangle",
+          "region": [
+            0,
+            0,
+            32,
+            32
+          ],
+          "ink_ltrb": [
+            8,
+            12,
+            27,
+            32
+          ]
+        },
+        {
+          "name": "catch",
+          "region": [
+            32,
+            0,
+            32,
+            32
+          ],
+          "ink_ltrb": [
+            7,
+            13,
+            28,
+            32
+          ]
+        },
+        {
+          "name": "rise",
+          "region": [
+            64,
+            0,
+            32,
+            32
+          ],
+          "ink_ltrb": [
+            7,
+            10,
+            26,
+            32
+          ]
+        },
+        {
+          "name": "at_sill",
+          "region": [
+            96,
+            0,
+            32,
+            32
+          ],
+          "ink_ltrb": [
+            10,
+            11,
+            27,
+            32
+          ]
+        }
+      ],
+      "use": "Teal sleeve, paired pale boots with dark soles. Only this pair hangs over the last placement."
+    },
+    {
+      "id": "mittens",
+      "file": "game/art/mittens.png",
+      "source": "source/art/mittens.ora",
+      "cell": [
+        16,
+        16
+      ],
+      "grid": [
+        3,
+        1
+      ],
+      "pivot": [
+        8,
+        8
+      ],
+      "frames": [
+        {
+          "name": "friend_left",
+          "region": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            0,
+            3,
+            8,
+            14
+          ]
+        },
+        {
+          "name": "milo_right",
+          "region": [
+            16,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            8,
+            2,
+            16,
+            14
+          ]
+        },
+        {
+          "name": "joined",
+          "region": [
+            32,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            0,
+            2,
+            16,
+            14
+          ]
+        }
+      ],
+      "use": "Left and right halves of one crooked red heart. Anchor at the seam, offset halves while apart. Join only after the gift."
+    },
+    {
+      "id": "rat",
+      "file": "game/art/rat.png",
+      "source": "source/art/rat.ora",
+      "cell": [
+        16,
+        16
+      ],
+      "grid": [
+        8,
+        1
+      ],
+      "pivot": [
+        8,
+        16
+      ],
+      "frames": [
+        {
+          "name": "wait",
+          "region": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            15,
+            16
+          ]
+        },
+        {
+          "name": "pulse",
+          "region": [
+            16,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            0,
+            3,
+            16,
+            16
+          ]
+        },
+        {
+          "name": "attend",
+          "region": [
+            32,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            15,
+            16
+          ]
+        },
+        {
+          "name": "dab",
+          "region": [
+            48,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        {
+          "name": "pull",
+          "region": [
+            64,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            0,
+            1,
+            16,
+            16
+          ]
+        },
+        {
+          "name": "present",
+          "region": [
+            80,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        {
+          "name": "inhale",
+          "region": [
+            96,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        {
+          "name": "whistle",
+          "region": [
+            112,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      ],
+      "use": "Tiny solemn lifeguard in a huge flotation collar. Reuse attendants behind the ward pane; whistle must read silently."
+    },
+    {
+      "id": "ten",
+      "file": "game/art/ten.png",
+      "source": "source/art/ten.ora",
+      "cell": [
+        16,
+        16
+      ],
+      "grid": [
+        3,
+        1
+      ],
+      "pivot": [
+        8,
+        16
+      ],
+      "frames": [
+        {
+          "name": "back",
+          "region": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            1,
+            0,
+            15,
+            16
+          ]
+        },
+        {
+          "name": "edge",
+          "region": [
+            16,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            6,
+            0,
+            10,
+            16
+          ]
+        },
+        {
+          "name": "ten",
+          "region": [
+            32,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            1,
+            0,
+            15,
+            16
+          ]
+        }
+      ],
+      "use": "Rat's paddle rotates toward the helper, not another visor award."
+    },
+    {
+      "id": "wood",
+      "file": "game/art/wood.png",
+      "source": "source/art/wood.ora",
+      "cell": [
+        16,
+        16
+      ],
+      "grid": [
+        4,
+        1
+      ],
+      "pivot": [
+        8,
+        8
+      ],
+      "frames": [
+        {
+          "name": "whole",
+          "region": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        {
+          "name": "crack",
+          "region": [
+            16,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        {
+          "name": "open",
+          "region": [
+            32,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            0,
+            1,
+            16,
+            16
+          ]
+        },
+        {
+          "name": "chips",
+          "region": [
+            48,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            0,
+            4,
+            16,
+            16
+          ]
+        }
+      ],
+      "use": "Dark braced plank, jam palette. Launch from a committed square only. The moving case splits at the contact, not the pointer."
+    },
+    {
+      "id": "seven",
+      "file": "game/art/seven.png",
+      "source": "source/art/seven.ora",
+      "cell": [
+        16,
+        16
+      ],
+      "grid": [
+        4,
+        1
+      ],
+      "pivot": [
+        8,
+        8
+      ],
+      "frames": [
+        {
+          "name": "packed",
+          "region": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        {
+          "name": "split",
+          "region": [
+            16,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        {
+          "name": "patched",
+          "region": [
+            32,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        {
+          "name": "split_patched",
+          "region": [
+            48,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      ],
+      "use": "Only live marked case. Same lid and grip as wood; crooked yellow star leans left beside a 7, patch on upper right only on the return. Use wood's open and chips after the distinct splits."
+    },
+    {
+      "id": "plank",
+      "file": "game/art/plank.png",
+      "source": "source/art/plank.ora",
+      "cell": [
+        12,
+        6
+      ],
+      "grid": [
+        3,
+        1
+      ],
+      "pivot": [
+        6,
+        3
+      ],
+      "frames": [
+        {
+          "name": "tip",
+          "region": [
+            0,
+            0,
+            12,
+            6
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            12,
+            6
+          ]
+        },
+        {
+          "name": "fall",
+          "region": [
+            12,
+            0,
+            12,
+            6
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            12,
+            6
+          ]
+        },
+        {
+          "name": "rest",
+          "region": [
+            24,
+            0,
+            12,
+            6
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            12,
+            6
+          ]
+        }
+      ],
+      "use": "Single splinter bearing the same tilted star and small 7, linking the drain to the rat and repair belt. No closed box outline."
+    },
+    {
+      "id": "patient",
+      "file": "game/art/patient.png",
+      "source": "source/art/patient.ora",
+      "cell": [
+        12,
+        12
+      ],
+      "grid": [
+        3,
+        1
+      ],
+      "pivot": [
+        6,
+        6
+      ],
+      "frames": [
+        {
+          "name": "rejoined",
+          "region": [
+            0,
+            0,
+            12,
+            12
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            12,
+            12
+          ]
+        },
+        {
+          "name": "patched",
+          "region": [
+            12,
+            0,
+            12,
+            12
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            12,
+            12
+          ]
+        },
+        {
+          "name": "address_7",
+          "region": [
+            24,
+            0,
+            12,
+            12
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            12,
+            12
+          ]
+        }
+      ],
+      "use": "Dim ward or ambulance prop. Same tilted star; no bright rim, grip corners or independent motion outside its carrier."
+    },
+    {
+      "id": "rack",
+      "file": "game/art/rack.png",
+      "source": "source/art/rack.ora",
+      "cell": [
+        20,
+        20
+      ],
+      "grid": [
+        3,
+        1
+      ],
+      "pivot": [
+        10,
+        10
+      ],
+      "frames": [
+        {
+          "name": "open",
+          "region": [
+            0,
+            0,
+            20,
+            20
+          ],
+          "ink_ltrb": [
+            0,
+            6,
+            20,
+            20
+          ]
+        },
+        {
+          "name": "empty",
+          "region": [
+            20,
+            0,
+            20,
+            20
+          ],
+          "ink_ltrb": [
+            0,
+            7,
+            20,
+            19
+          ]
+        },
+        {
+          "name": "reserve",
+          "region": [
+            40,
+            0,
+            20,
+            20
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            20,
+            20
+          ]
+        }
+      ],
+      "use": "Two short side prongs around a real supply, vacant cradle after pickup, offset hatched back edge for a locked reserve at the same center."
+    },
+    {
+      "id": "aim",
+      "file": "game/art/aim.png",
+      "source": "source/art/aim.ora",
+      "cell": [
+        20,
+        20
+      ],
+      "grid": [
+        5,
+        1
+      ],
+      "pivot": [
+        10,
+        10
+      ],
+      "frames": [
+        {
+          "name": "pickup",
+          "region": [
+            0,
+            0,
+            20,
+            20
+          ],
+          "ink_ltrb": [
+            0,
+            3,
+            20,
+            18
+          ]
+        },
+        {
+          "name": "requested_center",
+          "region": [
+            20,
+            0,
+            20,
+            20
+          ],
+          "ink_ltrb": [
+            8,
+            8,
+            13,
+            13
+          ]
+        },
+        {
+          "name": "held",
+          "region": [
+            40,
+            0,
+            20,
+            20
+          ],
+          "ink_ltrb": [
+            2,
+            2,
+            18,
+            18
+          ]
+        },
+        {
+          "name": "blocked",
+          "region": [
+            60,
+            0,
+            20,
+            20
+          ],
+          "ink_ltrb": [
+            2,
+            2,
+            18,
+            18
+          ]
+        },
+        {
+          "name": "placed",
+          "region": [
+            80,
+            0,
+            20,
+            20
+          ],
+          "ink_ltrb": [
+            0,
+            6,
+            20,
+            15
+          ]
+        }
+      ],
+      "use": "Bright grip corners, point marker, dashed hollow 16px square, barred side on rejection, brief outward ticks at actual placement. Keep essential edges inside the square at stage bounds. Never cover the top seam."
+    },
+    {
+      "id": "soles",
+      "file": "game/art/soles.png",
+      "source": "source/art/soles.ora",
+      "cell": [
+        24,
+        6
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "pivot": [
+        12,
+        3
+      ],
+      "frames": [
+        {
+          "name": "brackets",
+          "region": [
+            0,
+            0,
+            24,
+            6
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            24,
+            6
+          ]
+        }
+      ],
+      "use": "Optional higher-contrast shoe brackets at the outside columns only. Stay on the target feet, never predict release time."
+    },
+    {
+      "id": "steel",
+      "file": "game/art/steel.png",
+      "source": "source/art/steel.ora",
+      "cell": [
+        16,
+        16
+      ],
+      "grid": [
+        5,
+        1
+      ],
+      "pivot": [
+        0,
+        0
+      ],
+      "frames": [
+        {
+          "name": "left",
+          "region": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        {
+          "name": "run",
+          "region": [
+            16,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        {
+          "name": "last",
+          "region": [
+            32,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        {
+          "name": "single",
+          "region": [
+            48,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        {
+          "name": "facing",
+          "region": [
+            64,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      ],
+      "use": "Two-pixel caution edge over indigo industrial steel. Use the terminal detail on the last supported tile. No facing stripe through a gap."
+    },
+    {
+      "id": "exit",
+      "file": "game/art/exit.png",
+      "source": "source/art/exit.ora",
+      "cell": [
+        16,
+        16
+      ],
+      "grid": [
+        2,
+        1
+      ],
+      "pivot": [
+        8,
+        16
+      ],
+      "frames": [
+        {
+          "name": "amber_entry",
+          "region": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        {
+          "name": "reached",
+          "region": [
+            16,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      ],
+      "use": "Amber open jamb and right chevron at layout.exit. Only the real exit can light the second jamb; no mark on an upper bypass."
+    },
+    {
+      "id": "pane",
+      "file": "game/art/pane.png",
+      "source": "source/art/pane.ora",
+      "cell": [
+        16,
+        16
+      ],
+      "grid": [
+        4,
+        1
+      ],
+      "pivot": [
+        0,
+        0
+      ],
+      "frames": [
+        {
+          "name": "hand_edge",
+          "region": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            5,
+            16
+          ]
+        },
+        {
+          "name": "corner",
+          "region": [
+            16,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            8,
+            16
+          ]
+        },
+        {
+          "name": "clear",
+          "region": [
+            32,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": null
+        },
+        {
+          "name": "ward_frame",
+          "region": [
+            48,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      ],
+      "use": "Twin vertical seam at glass_x, sparse corner ticks only. Lose grips when the center reaches the seam, not on leading-edge overlap. Keep cargo and legitimate contacts visible. Ward windows use a closed frame, never a lane-wide boundary."
+    },
+    {
+      "id": "pad",
+      "file": "game/art/pad.png",
+      "source": "source/art/pad.ora",
+      "cell": [
+        20,
+        20
+      ],
+      "grid": [
+        2,
+        1
+      ],
+      "pivot": [
+        10,
+        10
+      ],
+      "frames": [
+        {
+          "name": "waiting",
+          "region": [
+            0,
+            0,
+            20,
+            20
+          ],
+          "ink_ltrb": [
+            0,
+            12,
+            20,
+            20
+          ]
+        },
+        {
+          "name": "served",
+          "region": [
+            20,
+            0,
+            20,
+            20
+          ],
+          "ink_ltrb": [
+            1,
+            18,
+            19,
+            20
+          ]
+        }
+      ],
+      "use": "Open lower hooks outside a tray loading center. Flatten the hooks when the shared trip is spent; not another loose box."
+    },
+    {
+      "id": "rail",
+      "file": "game/art/rail.png",
+      "source": "source/art/rail.ora",
+      "cell": [
+        16,
+        8
+      ],
+      "grid": [
+        3,
+        1
+      ],
+      "pivot": [
+        0,
+        0
+      ],
+      "frames": [
+        {
+          "name": "start",
+          "region": [
+            0,
+            0,
+            16,
+            8
+          ],
+          "ink_ltrb": [
+            5,
+            1,
+            16,
+            6
+          ]
+        },
+        {
+          "name": "link",
+          "region": [
+            16,
+            0,
+            16,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            2,
+            16,
+            5
+          ]
+        },
+        {
+          "name": "dock",
+          "region": [
+            32,
+            0,
+            16,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            12,
+            6
+          ]
+        }
+      ],
+      "use": "One dotted line under the mesh links every pad to the same dock. Stop pin latches on intact cargo. No continuous lit floor edge."
+    },
+    {
+      "id": "tray",
+      "file": "game/art/tray.png",
+      "source": "source/art/tray.ora",
+      "cell": [
+        16,
+        8
+      ],
+      "grid": [
+        3,
+        1
+      ],
+      "pivot": [
+        0,
+        0
+      ],
+      "frames": [
+        {
+          "name": "left_lip",
+          "region": [
+            0,
+            0,
+            16,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            16,
+            8
+          ]
+        },
+        {
+          "name": "open_mesh",
+          "region": [
+            16,
+            0,
+            16,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            16,
+            8
+          ]
+        },
+        {
+          "name": "right_lip",
+          "region": [
+            32,
+            0,
+            16,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            16,
+            8
+          ]
+        }
+      ],
+      "use": "Red perforated carrier, tile between end caps to the specified span. Keep the load entirely above the lip; the empty mesh reads through its holes."
+    },
+    {
+      "id": "ticket",
+      "file": "game/art/ticket.png",
+      "source": "source/art/ticket.ora",
+      "cell": [
+        12,
+        8
+      ],
+      "grid": [
+        2,
+        1
+      ],
+      "pivot": [
+        6,
+        4
+      ],
+      "frames": [
+        {
+          "name": "intact",
+          "region": [
+            0,
+            0,
+            12,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            12,
+            8
+          ]
+        },
+        {
+          "name": "punched",
+          "region": [
+            12,
+            0,
+            12,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            12,
+            8
+          ]
+        }
+      ],
+      "use": "One paper stub per shared rail, mounted below the dock. Punch once on departure and retain the hole through retrieval or empty arrival."
+    },
+    {
+      "id": "locker",
+      "file": "game/art/locker.png",
+      "source": "source/art/locker.ora",
+      "cell": [
+        24,
+        24
+      ],
+      "grid": [
+        3,
+        1
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "frames": [
+        {
+          "name": "open",
+          "region": [
+            0,
+            0,
+            24,
+            24
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            24,
+            24
+          ]
+        },
+        {
+          "name": "filed",
+          "region": [
+            24,
+            0,
+            24,
+            24
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            24,
+            24
+          ]
+        },
+        {
+          "name": "empty_stamp",
+          "region": [
+            48,
+            0,
+            24,
+            24
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            24,
+            24
+          ]
+        }
+      ],
+      "use": "Riveted cabinet with a 16px clear opening. Frame the actual cargo or visible empty space. Stamp belongs below the window, not to the exit."
+    },
+    {
+      "id": "clerk",
+      "file": "game/art/clerk.png",
+      "source": "source/art/clerk.ora",
+      "cell": [
+        16,
+        24
+      ],
+      "grid": [
+        3,
+        1
+      ],
+      "pivot": [
+        8,
+        24
+      ],
+      "frames": [
+        {
+          "name": "attention",
+          "region": [
+            0,
+            0,
+            16,
+            24
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            16,
+            24
+          ]
+        },
+        {
+          "name": "stamp",
+          "region": [
+            16,
+            0,
+            16,
+            24
+          ],
+          "ink_ltrb": [
+            0,
+            2,
+            16,
+            24
+          ]
+        },
+        {
+          "name": "salute",
+          "region": [
+            32,
+            0,
+            16,
+            24
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            16,
+            24
+          ]
+        }
+      ],
+      "use": "Mechanical clerk behind the locker or bin. Keep gestures out of the regrab lane; a ceremonial reaction is not a pickup, clear or loss."
+    },
+    {
+      "id": "slip",
+      "file": "game/art/slip.png",
+      "source": "source/art/slip.ora",
+      "cell": [
+        96,
+        12
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "pivot": [
+        48,
+        6
+      ],
+      "frames": [
+        {
+          "name": "receipt",
+          "region": [
+            0,
+            0,
+            96,
+            12
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            96,
+            12
+          ]
+        }
+      ],
+      "use": "Serrated paper, 90px text area. File PARCEL SAFE at the locker or SAMPLE DECLINED at the return bin, only on actual receipt."
+    },
+    {
+      "id": "chute",
+      "file": "game/art/chute.png",
+      "source": "source/art/chute.ora",
+      "cell": [
+        24,
+        24
+      ],
+      "grid": [
+        4,
+        1
+      ],
+      "pivot": [
+        12,
+        24
+      ],
+      "frames": [
+        {
+          "name": "loaded",
+          "region": [
+            0,
+            0,
+            24,
+            24
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            24,
+            23
+          ]
+        },
+        {
+          "name": "pending",
+          "region": [
+            24,
+            0,
+            24,
+            24
+          ],
+          "ink_ltrb": [
+            4,
+            0,
+            20,
+            20
+          ]
+        },
+        {
+          "name": "paired_lights",
+          "region": [
+            48,
+            0,
+            24,
+            24
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            24,
+            23
+          ]
+        },
+        {
+          "name": "empty",
+          "region": [
+            72,
+            0,
+            24,
+            24
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            24,
+            23
+          ]
+        }
+      ],
+      "use": "Dispatch housing with visible supply before release. Use a broken pending silhouette, never a solid or selectable copy. Paired lamps distinguish the plant gift."
+    },
+    {
+      "id": "bin",
+      "file": "game/art/bin.png",
+      "source": "source/art/bin.ora",
+      "cell": [
+        20,
+        20
+      ],
+      "grid": [
+        2,
+        1
+      ],
+      "pivot": [
+        10,
+        10
+      ],
+      "frames": [
+        {
+          "name": "inward",
+          "region": [
+            0,
+            0,
+            20,
+            20
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            20,
+            20
+          ]
+        },
+        {
+          "name": "received",
+          "region": [
+            20,
+            0,
+            20,
+            20
+          ],
+          "ink_ltrb": [
+            0,
+            4,
+            20,
+            20
+          ]
+        }
+      ],
+      "use": "Return bin with inward V and hinged lid, distinct from a pickup cradle. Close only on actual receipt of wood."
+    },
+    {
+      "id": "pipe",
+      "file": "game/art/pipe.png",
+      "source": "source/art/pipe.ora",
+      "cell": [
+        16,
+        16
+      ],
+      "grid": [
+        4,
+        1
+      ],
+      "pivot": [
+        8,
+        8
+      ],
+      "frames": [
+        {
+          "name": "straight",
+          "region": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            0,
+            2,
+            16,
+            14
+          ]
+        },
+        {
+          "name": "bend",
+          "region": [
+            16,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            0,
+            2,
+            14,
+            16
+          ]
+        },
+        {
+          "name": "collar",
+          "region": [
+            32,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        {
+          "name": "in_transit",
+          "region": [
+            48,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            5,
+            5,
+            11,
+            11
+          ]
+        }
+      ],
+      "use": "Green twin-wall conduit. Rotate straight and elbow pieces in quarter turns; clip ends to port centers. Show one moving stud or a static occupied notch, not another parcel."
+    },
+    {
+      "id": "port",
+      "file": "game/art/port.png",
+      "source": "source/art/port.ora",
+      "cell": [
+        24,
+        24
+      ],
+      "grid": [
+        5,
+        1
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "frames": [
+        {
+          "name": "in_one",
+          "region": [
+            0,
+            0,
+            24,
+            24
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            24,
+            24
+          ]
+        },
+        {
+          "name": "out_one",
+          "region": [
+            24,
+            0,
+            24,
+            24
+          ],
+          "ink_ltrb": [
+            2,
+            0,
+            22,
+            8
+          ]
+        },
+        {
+          "name": "in_two",
+          "region": [
+            48,
+            0,
+            24,
+            24
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            24,
+            24
+          ]
+        },
+        {
+          "name": "out_two",
+          "region": [
+            72,
+            0,
+            24,
+            24
+          ],
+          "ink_ltrb": [
+            2,
+            0,
+            22,
+            8
+          ]
+        },
+        {
+          "name": "busy_bar",
+          "region": [
+            96,
+            0,
+            24,
+            24
+          ],
+          "ink_ltrb": [
+            3,
+            7,
+            21,
+            12
+          ]
+        }
+      ],
+      "use": "Flared mouth versus narrow outlet. One or two cuts pair each route independently of color. A short bar marks a busy inlet without covering the cuts. Keep the output center transparent; a rack return uses only the side collar."
+    },
+    {
+      "id": "stripe_gate",
+      "file": "game/art/stripe_gate.png",
+      "source": "source/art/stripe_gate.ora",
+      "cell": [
+        24,
+        24
+      ],
+      "grid": [
+        3,
+        1
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "frames": [
+        {
+          "name": "empty",
+          "region": [
+            0,
+            0,
+            24,
+            24
+          ],
+          "ink_ltrb": [
+            0,
+            6,
+            24,
+            24
+          ]
+        },
+        {
+          "name": "waiting",
+          "region": [
+            24,
+            0,
+            24,
+            24
+          ],
+          "ink_ltrb": [
+            0,
+            6,
+            24,
+            24
+          ]
+        },
+        {
+          "name": "open",
+          "region": [
+            48,
+            0,
+            24,
+            24
+          ],
+          "ink_ltrb": [
+            0,
+            6,
+            24,
+            24
+          ]
+        }
+      ],
+      "use": "Window in low outlet. Match a slanted tab to the last steel stripe. Retain an occupied mark for an early post; open only at the actual release, without a countdown or duplicate wood."
+    },
+    {
+      "id": "home",
+      "file": "game/art/home.png",
+      "source": "source/art/home.ora",
+      "cell": [
+        320,
+        180
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "pivot": [
+        0,
+        0
+      ],
+      "frames": [
+        {
+          "name": "yard",
+          "region": [
+            0,
+            0,
+            320,
+            180
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            320,
+            180
+          ]
+        }
+      ],
+      "use": "Peach doorway, quiet porch and low roof masses. Leave the walking strip plain."
+    },
+    {
+      "id": "works",
+      "file": "game/art/works.png",
+      "source": "source/art/works.ora",
+      "cell": [
+        320,
+        180
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "pivot": [
+        0,
+        0
+      ],
+      "frames": [
+        {
+          "name": "site",
+          "region": [
+            0,
+            0,
+            320,
+            180
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            320,
+            180
+          ]
+        }
+      ],
+      "use": "Cool blue gantries cut into the same peach sky. No bright beam tops behind the fall lane."
+    },
+    {
+      "id": "sewer",
+      "file": "game/art/sewer.png",
+      "source": "source/art/sewer.ora",
+      "cell": [
+        320,
+        180
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "pivot": [
+        0,
+        0
+      ],
+      "frames": [
+        {
+          "name": "tunnel",
+          "region": [
+            0,
+            0,
+            320,
+            180
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            320,
+            180
+          ]
+        }
+      ],
+      "use": "Dark arch perimeter with a lighter quiet mid-band. Reserve green and paired outlines for real routes."
+    },
+    {
+      "id": "plant",
+      "file": "game/art/plant.png",
+      "source": "source/art/plant.ora",
+      "cell": [
+        320,
+        180
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "pivot": [
+        0,
+        0
+      ],
+      "frames": [
+        {
+          "name": "ward",
+          "region": [
+            0,
+            0,
+            320,
+            180
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            320,
+            180
+          ]
+        }
+      ],
+      "use": "Pale treatment tiles around recessed teal windows. Keep machinery inside the recessed plane."
+    },
+    {
+      "id": "alley",
+      "file": "game/art/alley.png",
+      "source": "source/art/alley.ora",
+      "cell": [
+        320,
+        180
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "pivot": [
+        0,
+        0
+      ],
+      "frames": [
+        {
+          "name": "return",
+          "region": [
+            0,
+            0,
+            320,
+            180
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            320,
+            180
+          ]
+        }
+      ],
+      "use": "Restore the peach light, now across a narrow lane; silhouette the familiar rear window and number seven."
+    },
+    {
+      "id": "bedroom",
+      "file": "game/art/bedroom.png",
+      "source": "source/art/bedroom.ora",
+      "cell": [
+        320,
+        180
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "pivot": [
+        0,
+        0
+      ],
+      "frames": [
+        {
+          "name": "sill",
+          "region": [
+            0,
+            0,
+            320,
+            180
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            320,
+            180
+          ]
+        }
+      ],
+      "use": "Reverse the opening peach rectangle. Sill, carpet and a bed corner frame two stationary figures; no gameplay stripes."
+    },
+    {
+      "id": "address",
+      "file": "game/art/address.png",
+      "source": "source/art/address.ora",
+      "cell": [
+        32,
+        48
+      ],
+      "grid": [
+        2,
+        1
+      ],
+      "pivot": [
+        16,
+        48
+      ],
+      "frames": [
+        {
+          "name": "door_7",
+          "region": [
+            0,
+            0,
+            32,
+            48
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            32,
+            48
+          ]
+        },
+        {
+          "name": "drain",
+          "region": [
+            32,
+            0,
+            32,
+            48
+          ],
+          "ink_ltrb": [
+            1,
+            29,
+            31,
+            47
+          ]
+        }
+      ],
+      "use": "Number-seven door and separate low drain grille for the marked fragment; neither is an exit sign."
+    },
+    {
+      "id": "rug",
+      "file": "game/art/rug.png",
+      "source": "source/art/rug.ora",
+      "cell": [
+        32,
+        16
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "pivot": [
+        0,
+        0
+      ],
+      "frames": [
+        {
+          "name": "print",
+          "region": [
+            0,
+            0,
+            32,
+            16
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            32,
+            16
+          ]
+        }
+      ],
+      "use": "Black notch printed on a frayed carpet sample. A folded corner exposes the backing below the intact steel."
+    },
+    {
+      "id": "photo",
+      "file": "game/art/photo.png",
+      "source": "source/art/photo.ora",
+      "cell": [
+        32,
+        24
+      ],
+      "grid": [
+        2,
+        1
+      ],
+      "pivot": [
+        16,
+        12
+      ],
+      "frames": [
+        {
+          "name": "crop",
+          "region": [
+            0,
+            0,
+            32,
+            24
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            31,
+            24
+          ]
+        },
+        {
+          "name": "print",
+          "region": [
+            32,
+            0,
+            32,
+            24
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            31,
+            24
+          ]
+        }
+      ],
+      "use": "Small delivery slip framing only the parcel. No full-screen shutter or flash."
+    },
+    {
+      "id": "hard_hat",
+      "file": "game/art/hard_hat.png",
+      "source": "source/art/hard_hat.ora",
+      "cell": [
+        80,
+        16
+      ],
+      "grid": [
+        2,
+        1
+      ],
+      "pivot": [
+        40,
+        16
+      ],
+      "frames": [
+        {
+          "name": "girder",
+          "region": [
+            0,
+            0,
+            80,
+            16
+          ],
+          "ink_ltrb": [
+            0,
+            5,
+            80,
+            16
+          ]
+        },
+        {
+          "name": "helmeted_cargo",
+          "region": [
+            80,
+            0,
+            80,
+            16
+          ],
+          "ink_ltrb": [
+            32,
+            0,
+            48,
+            16
+          ]
+        }
+      ],
+      "use": "Flat shadow beam tangent to the cowlick at apex; separate tiny hat fitted to a dim freight silhouette."
+    },
+    {
+      "id": "hoist",
+      "file": "game/art/hoist.png",
+      "source": "source/art/hoist.ora",
+      "cell": [
+        64,
+        48
+      ],
+      "grid": [
+        3,
+        1
+      ],
+      "pivot": [
+        32,
+        48
+      ],
+      "frames": [
+        {
+          "name": "waiting",
+          "region": [
+            0,
+            0,
+            64,
+            48
+          ],
+          "ink_ltrb": [
+            1,
+            0,
+            64,
+            47
+          ]
+        },
+        {
+          "name": "thumb_reply",
+          "region": [
+            64,
+            0,
+            64,
+            48
+          ],
+          "ink_ltrb": [
+            1,
+            0,
+            64,
+            47
+          ]
+        },
+        {
+          "name": "lower",
+          "region": [
+            128,
+            0,
+            64,
+            48
+          ],
+          "ink_ltrb": [
+            1,
+            0,
+            64,
+            47
+          ]
+        }
+      ],
+      "use": "Operator, hook and grey suspended concrete tube; no green rim, address cuts or working inlet."
+    },
+    {
+      "id": "belt",
+      "file": "game/art/belt.png",
+      "source": "source/art/belt.ora",
+      "cell": [
+        16,
+        16
+      ],
+      "grid": [
+        2,
+        1
+      ],
+      "pivot": [
+        0,
+        0
+      ],
+      "frames": [
+        {
+          "name": "roller",
+          "region": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            0,
+            8,
+            16,
+            15
+          ]
+        },
+        {
+          "name": "stretcher",
+          "region": [
+            16,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            16,
+            15
+          ]
+        }
+      ],
+      "use": "Muted round recovery rollers and stretcher beneath the distant plank. No bright walk surface or red mesh."
+    },
+    {
+      "id": "sawdust",
+      "file": "game/art/sawdust.png",
+      "source": "source/art/sawdust.ora",
+      "cell": [
+        24,
+        24
+      ],
+      "grid": [
+        2,
+        1
+      ],
+      "pivot": [
+        12,
+        24
+      ],
+      "frames": [
+        {
+          "name": "sit",
+          "region": [
+            0,
+            0,
+            24,
+            24
+          ],
+          "ink_ltrb": [
+            1,
+            0,
+            23,
+            24
+          ]
+        },
+        {
+          "name": "quiver",
+          "region": [
+            24,
+            0,
+            24,
+            24
+          ],
+          "ink_ltrb": [
+            1,
+            0,
+            24,
+            24
+          ]
+        }
+      ],
+      "use": "Nervous sawdust on an absurdly formal waiting-room chair."
+    },
+    {
+      "id": "saw",
+      "file": "game/art/saw.png",
+      "source": "source/art/saw.ora",
+      "cell": [
+        48,
+        48
+      ],
+      "grid": [
+        4,
+        1
+      ],
+      "pivot": [
+        24,
+        24
+      ],
+      "frames": [
+        {
+          "name": "still",
+          "region": [
+            0,
+            0,
+            48,
+            48
+          ],
+          "ink_ltrb": [
+            2,
+            0,
+            46,
+            48
+          ]
+        },
+        {
+          "name": "spin_a",
+          "region": [
+            48,
+            0,
+            48,
+            48
+          ],
+          "ink_ltrb": [
+            2,
+            0,
+            46,
+            48
+          ]
+        },
+        {
+          "name": "spin_b",
+          "region": [
+            96,
+            0,
+            48,
+            48
+          ],
+          "ink_ltrb": [
+            2,
+            0,
+            46,
+            48
+          ]
+        },
+        {
+          "name": "splinter_in_dish",
+          "region": [
+            144,
+            0,
+            48,
+            48
+          ],
+          "ink_ltrb": [
+            2,
+            0,
+            46,
+            48
+          ]
+        }
+      ],
+      "use": "Oversize circular saw and tiny dish in the surgery window. Teeth never protrude into the hand plane."
+    },
+    {
+      "id": "curtain",
+      "file": "game/art/curtain.png",
+      "source": "source/art/curtain.ora",
+      "cell": [
+        48,
+        32
+      ],
+      "grid": [
+        3,
+        1
+      ],
+      "pivot": [
+        24,
+        16
+      ],
+      "frames": [
+        {
+          "name": "apart",
+          "region": [
+            0,
+            0,
+            48,
+            32
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            48,
+            30
+          ]
+        },
+        {
+          "name": "pull",
+          "region": [
+            48,
+            0,
+            48,
+            32
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            48,
+            31
+          ]
+        },
+        {
+          "name": "closed",
+          "region": [
+            96,
+            0,
+            48,
+            32
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            48,
+            30
+          ]
+        }
+      ],
+      "use": "Two little cloth halves around the patient, pulled by six instances of rat."
+    },
+    {
+      "id": "press",
+      "file": "game/art/press.png",
+      "source": "source/art/press.ora",
+      "cell": [
+        64,
+        64
+      ],
+      "grid": [
+        4,
+        1
+      ],
+      "pivot": [
+        32,
+        0
+      ],
+      "frames": [
+        {
+          "name": "raised",
+          "region": [
+            0,
+            0,
+            64,
+            64
+          ],
+          "ink_ltrb": [
+            2,
+            0,
+            62,
+            64
+          ]
+        },
+        {
+          "name": "bow",
+          "region": [
+            64,
+            0,
+            64,
+            64
+          ],
+          "ink_ltrb": [
+            2,
+            0,
+            62,
+            64
+          ]
+        },
+        {
+          "name": "touch",
+          "region": [
+            128,
+            0,
+            64,
+            64
+          ],
+          "ink_ltrb": [
+            2,
+            0,
+            62,
+            64
+          ]
+        },
+        {
+          "name": "plaster",
+          "region": [
+            192,
+            0,
+            64,
+            64
+          ],
+          "ink_ltrb": [
+            2,
+            0,
+            62,
+            64
+          ]
+        }
+      ],
+      "use": "Hydraulic crown replies to the bow; behind the pane the immense die applies a tiny diagonal plaster."
+    },
+    {
+      "id": "shutter",
+      "file": "game/art/shutter.png",
+      "source": "source/art/shutter.ora",
+      "cell": [
+        48,
+        48
+      ],
+      "grid": [
+        2,
+        1
+      ],
+      "pivot": [
+        24,
+        48
+      ],
+      "frames": [
+        {
+          "name": "closed",
+          "region": [
+            0,
+            0,
+            48,
+            48
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            48,
+            48
+          ]
+        },
+        {
+          "name": "house_7",
+          "region": [
+            48,
+            0,
+            48,
+            48
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            48,
+            48
+          ]
+        }
+      ],
+      "use": "Rear roller door reveals the familiar address across the alley without moving the camera."
+    },
+    {
+      "id": "ambulance",
+      "file": "game/art/ambulance.png",
+      "source": "source/art/ambulance.ora",
+      "cell": [
+        64,
+        32
+      ],
+      "grid": [
+        2,
+        1
+      ],
+      "pivot": [
+        32,
+        32
+      ],
+      "frames": [
+        {
+          "name": "escort",
+          "region": [
+            0,
+            0,
+            64,
+            32
+          ],
+          "ink_ltrb": [
+            2,
+            0,
+            63,
+            32
+          ]
+        },
+        {
+          "name": "at_window",
+          "region": [
+            64,
+            0,
+            64,
+            32
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            63,
+            32
+          ]
+        }
+      ],
+      "use": "Recovery van with wooden siren and recessed patient window. No strobe or moving foreground platform."
+    },
+    {
+      "id": "shadow",
+      "file": "game/art/shadow.png",
+      "source": "source/art/shadow.ora",
+      "cell": [
+        48,
+        12
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "pivot": [
+        0,
+        0
+      ],
+      "frames": [
+        {
+          "name": "escort_shadow",
+          "region": [
+            0,
+            0,
+            48,
+            12
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            48,
+            12
+          ]
+        }
+      ],
+      "use": "Soft-edged long dark shape clipped below the opening steel, never a break in its top."
+    },
+    {
+      "id": "lift",
+      "file": "game/art/lift.png",
+      "source": "source/art/lift.ora",
+      "cell": [
+        32,
+        32
+      ],
+      "grid": [
+        2,
+        1
+      ],
+      "pivot": [
+        16,
+        32
+      ],
+      "frames": [
+        {
+          "name": "unload",
+          "region": [
+            0,
+            0,
+            32,
+            32
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "name": "window",
+          "region": [
+            32,
+            0,
+            32,
+            32
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            32,
+            32
+          ]
+        }
+      ],
+      "use": "Lift jambs frame the actual exit. Leave the real steel visible; any rise is a post-clear change of pose."
+    },
+    {
+      "id": "visor_tag",
+      "file": "game/art/visor_tag.png",
+      "source": "source/art/visor_tag.ora",
+      "cell": [
+        128,
+        12
+      ],
+      "grid": [
+        2,
+        1
+      ],
+      "pivot": [
+        0,
+        0
+      ],
+      "frames": [
+        {
+          "name": "tail_left",
+          "region": [
+            0,
+            0,
+            128,
+            12
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            128,
+            12
+          ]
+        },
+        {
+          "name": "tail_right",
+          "region": [
+            128,
+            0,
+            128,
+            12
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            128,
+            12
+          ]
+        }
+      ],
+      "use": "Noninteractive headset-tail strip, 120px text area. Set one visor line at a time from staging.jsonl; crop unused backing. Remove SOLO only after the heart."
+    },
+    {
+      "id": "letters",
+      "file": "game/art/letters.png",
+      "source": "source/art/letters.ora",
+      "cell": [
+        6,
+        8
+      ],
+      "grid": [
+        16,
+        6
+      ],
+      "pivot": [
+        0,
+        7
+      ],
+      "frames": [
+        {
+          "name": "U+0020",
+          "region": [
+            0,
+            0,
+            6,
+            8
+          ],
+          "ink_ltrb": null
+        },
+        {
+          "name": "U+0021",
+          "region": [
+            6,
+            0,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            2,
+            0,
+            3,
+            7
+          ]
+        },
+        {
+          "name": "U+0022",
+          "region": [
+            12,
+            0,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            1,
+            0,
+            4,
+            3
+          ]
+        },
+        {
+          "name": "U+0023",
+          "region": [
+            18,
+            0,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+0024",
+          "region": [
+            24,
+            0,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+0025",
+          "region": [
+            30,
+            0,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+0026",
+          "region": [
+            36,
+            0,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+0027",
+          "region": [
+            42,
+            0,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            2,
+            0,
+            4,
+            3
+          ]
+        },
+        {
+          "name": "U+0028",
+          "region": [
+            48,
+            0,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            1,
+            0,
+            4,
+            7
+          ]
+        },
+        {
+          "name": "U+0029",
+          "region": [
+            54,
+            0,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            1,
+            0,
+            4,
+            7
+          ]
+        },
+        {
+          "name": "U+002A",
+          "region": [
+            60,
+            0,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            1,
+            5,
+            6
+          ]
+        },
+        {
+          "name": "U+002B",
+          "region": [
+            66,
+            0,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            1,
+            5,
+            6
+          ]
+        },
+        {
+          "name": "U+002C",
+          "region": [
+            72,
+            0,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            1,
+            4,
+            4,
+            7
+          ]
+        },
+        {
+          "name": "U+002D",
+          "region": [
+            78,
+            0,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            1,
+            3,
+            4,
+            4
+          ]
+        },
+        {
+          "name": "U+002E",
+          "region": [
+            84,
+            0,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            1,
+            5,
+            3,
+            7
+          ]
+        },
+        {
+          "name": "U+002F",
+          "region": [
+            90,
+            0,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+0030",
+          "region": [
+            0,
+            8,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+0031",
+          "region": [
+            6,
+            8,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+0032",
+          "region": [
+            12,
+            8,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+0033",
+          "region": [
+            18,
+            8,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+0034",
+          "region": [
+            24,
+            8,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+0035",
+          "region": [
+            30,
+            8,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+0036",
+          "region": [
+            36,
+            8,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+0037",
+          "region": [
+            42,
+            8,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+0038",
+          "region": [
+            48,
+            8,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+0039",
+          "region": [
+            54,
+            8,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+003A",
+          "region": [
+            60,
+            8,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            1,
+            1,
+            3,
+            6
+          ]
+        },
+        {
+          "name": "U+003B",
+          "region": [
+            66,
+            8,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            1,
+            1,
+            4,
+            7
+          ]
+        },
+        {
+          "name": "U+003C",
+          "region": [
+            72,
+            8,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            1,
+            1,
+            4,
+            6
+          ]
+        },
+        {
+          "name": "U+003D",
+          "region": [
+            78,
+            8,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            2,
+            5,
+            5
+          ]
+        },
+        {
+          "name": "U+003E",
+          "region": [
+            84,
+            8,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            1,
+            1,
+            4,
+            6
+          ]
+        },
+        {
+          "name": "U+003F",
+          "region": [
+            90,
+            8,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+0040",
+          "region": [
+            0,
+            16,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+0041",
+          "region": [
+            6,
+            16,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+0042",
+          "region": [
+            12,
+            16,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+0043",
+          "region": [
+            18,
+            16,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+0044",
+          "region": [
+            24,
+            16,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+0045",
+          "region": [
+            30,
+            16,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+0046",
+          "region": [
+            36,
+            16,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+0047",
+          "region": [
+            42,
+            16,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+0048",
+          "region": [
+            48,
+            16,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+0049",
+          "region": [
+            54,
+            16,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+004A",
+          "region": [
+            60,
+            16,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+004B",
+          "region": [
+            66,
+            16,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+004C",
+          "region": [
+            72,
+            16,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+004D",
+          "region": [
+            78,
+            16,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+004E",
+          "region": [
+            84,
+            16,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+004F",
+          "region": [
+            90,
+            16,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+0050",
+          "region": [
+            0,
+            24,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+0051",
+          "region": [
+            6,
+            24,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+0052",
+          "region": [
+            12,
+            24,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+0053",
+          "region": [
+            18,
+            24,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+0054",
+          "region": [
+            24,
+            24,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+0055",
+          "region": [
+            30,
+            24,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+0056",
+          "region": [
+            36,
+            24,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+0057",
+          "region": [
+            42,
+            24,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+0058",
+          "region": [
+            48,
+            24,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+0059",
+          "region": [
+            54,
+            24,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+005A",
+          "region": [
+            60,
+            24,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+005B",
+          "region": [
+            66,
+            24,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            1,
+            0,
+            4,
+            7
+          ]
+        },
+        {
+          "name": "U+005C",
+          "region": [
+            72,
+            24,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+005D",
+          "region": [
+            78,
+            24,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            1,
+            0,
+            4,
+            7
+          ]
+        },
+        {
+          "name": "U+005E",
+          "region": [
+            84,
+            24,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            5,
+            3
+          ]
+        },
+        {
+          "name": "U+005F",
+          "region": [
+            90,
+            24,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            6,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+0060",
+          "region": [
+            0,
+            32,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            1,
+            0,
+            3,
+            2
+          ]
+        },
+        {
+          "name": "U+0061",
+          "region": [
+            6,
+            32,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            2,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+0062",
+          "region": [
+            12,
+            32,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+0063",
+          "region": [
+            18,
+            32,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            2,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+0064",
+          "region": [
+            24,
+            32,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+0065",
+          "region": [
+            30,
+            32,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            2,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+0066",
+          "region": [
+            36,
+            32,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            1,
+            0,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+0067",
+          "region": [
+            42,
+            32,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            1,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+0068",
+          "region": [
+            48,
+            32,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+0069",
+          "region": [
+            54,
+            32,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            1,
+            0,
+            4,
+            7
+          ]
+        },
+        {
+          "name": "U+006A",
+          "region": [
+            60,
+            32,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            4,
+            7
+          ]
+        },
+        {
+          "name": "U+006B",
+          "region": [
+            66,
+            32,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            4,
+            7
+          ]
+        },
+        {
+          "name": "U+006C",
+          "region": [
+            72,
+            32,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            1,
+            0,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+006D",
+          "region": [
+            78,
+            32,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            2,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+006E",
+          "region": [
+            84,
+            32,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            2,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+006F",
+          "region": [
+            90,
+            32,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            2,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+0070",
+          "region": [
+            0,
+            40,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            1,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+0071",
+          "region": [
+            6,
+            40,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            1,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+0072",
+          "region": [
+            12,
+            40,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            2,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+0073",
+          "region": [
+            18,
+            40,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            2,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+0074",
+          "region": [
+            24,
+            40,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+0075",
+          "region": [
+            30,
+            40,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            2,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+0076",
+          "region": [
+            36,
+            40,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            2,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+0077",
+          "region": [
+            42,
+            40,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            2,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+0078",
+          "region": [
+            48,
+            40,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            2,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+0079",
+          "region": [
+            54,
+            40,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            1,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+007A",
+          "region": [
+            60,
+            40,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            2,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+007B",
+          "region": [
+            66,
+            40,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            1,
+            0,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "U+007C",
+          "region": [
+            72,
+            40,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            2,
+            0,
+            3,
+            7
+          ]
+        },
+        {
+          "name": "U+007D",
+          "region": [
+            78,
+            40,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            4,
+            7
+          ]
+        },
+        {
+          "name": "U+007E",
+          "region": [
+            84,
+            40,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            2,
+            5,
+            5
+          ]
+        },
+        {
+          "name": "U+2014",
+          "region": [
+            90,
+            40,
+            6,
+            8
+          ],
+          "ink_ltrb": [
+            0,
+            3,
+            5,
+            5
+          ]
+        }
+      ],
+      "use": "Original 5x7 bitmap ink plus spacing; labels, address, receipts and captions. Keep l/I/1 and O/0 distinct. UI may use larger integer scale.",
+      "bmfont": "game/art/letters.fnt",
+      "codepoints": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        8212
+      ]
+    },
+    {
+      "id": "controls",
+      "file": "game/art/controls.png",
+      "source": "source/art/controls.ora",
+      "cell": [
+        16,
+        16
+      ],
+      "grid": [
+        16,
+        1
+      ],
+      "pivot": [
+        8,
+        8
+      ],
+      "frames": [
+        {
+          "name": "go",
+          "region": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            15,
+            15
+          ]
+        },
+        {
+          "name": "cancel",
+          "region": [
+            16,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            1,
+            1,
+            15,
+            15
+          ]
+        },
+        {
+          "name": "pause",
+          "region": [
+            32,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            2,
+            0,
+            14,
+            15
+          ]
+        },
+        {
+          "name": "resume",
+          "region": [
+            48,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            1,
+            1,
+            14,
+            15
+          ]
+        },
+        {
+          "name": "retry",
+          "region": [
+            64,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        {
+          "name": "leave",
+          "region": [
+            80,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        {
+          "name": "next",
+          "region": [
+            96,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            0,
+            1,
+            16,
+            14
+          ]
+        },
+        {
+          "name": "rooms",
+          "region": [
+            112,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            1,
+            1,
+            15,
+            15
+          ]
+        },
+        {
+          "name": "mute",
+          "region": [
+            128,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            16,
+            15
+          ]
+        },
+        {
+          "name": "sound",
+          "region": [
+            144,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            16,
+            15
+          ]
+        },
+        {
+          "name": "pace",
+          "region": [
+            160,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            0,
+            1,
+            16,
+            15
+          ]
+        },
+        {
+          "name": "motion",
+          "region": [
+            176,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            0,
+            1,
+            16,
+            14
+          ]
+        },
+        {
+          "name": "available",
+          "region": [
+            192,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            16,
+            15
+          ]
+        },
+        {
+          "name": "locked",
+          "region": [
+            208,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            1,
+            0,
+            14,
+            15
+          ]
+        },
+        {
+          "name": "cleared",
+          "region": [
+            224,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            0,
+            1,
+            16,
+            14
+          ]
+        },
+        {
+          "name": "selected",
+          "region": [
+            240,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      ],
+      "use": "Real shell symbols paired with text and a visible focus rim. Use labeled controls outside the scene; neither glyph size nor the paper receipt defines a touch target."
+    },
+    {
+      "id": "wordmark",
+      "file": "game/art/wordmark.png",
+      "source": "source/art/wordmark.ora",
+      "cell": [
+        160,
+        40
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "pivot": [
+        80,
+        20
+      ],
+      "frames": [
+        {
+          "name": "title",
+          "region": [
+            0,
+            0,
+            160,
+            40
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            159,
+            40
+          ]
+        }
+      ],
+      "use": "Fresh Blindfold Platformer lettering with a broken-board baseline, no copied title raster."
+    },
+    {
+      "id": "app_icon",
+      "file": "game/art/app_icon.png",
+      "source": "source/art/app_icon.ora",
+      "cell": [
+        128,
+        128
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "pivot": [
+        64,
+        64
+      ],
+      "frames": [
+        {
+          "name": "mark",
+          "region": [
+            0,
+            0,
+            128,
+            128
+          ],
+          "ink_ltrb": [
+            2,
+            2,
+            126,
+            126
+          ]
+        }
+      ],
+      "use": "New launcher badge: two separated mitten notches over a diagonal plank, readable as a small square."
+    },
+    {
+      "id": "farewell",
+      "file": "game/art/farewell.png",
+      "source": "source/art/farewell.ora",
+      "cell": [
+        160,
+        32
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "pivot": [
+        80,
+        16
+      ],
+      "frames": [
+        {
+          "name": "end",
+          "region": [
+            0,
+            0,
+            160,
+            32
+          ],
+          "ink_ltrb": [
+            1,
+            0,
+            159,
+            31
+          ]
+        }
+      ],
+      "use": "Real end plate, not a visor boast. Set THANX FOR PLAYING in letters only after the whistle."
+    },
+    {
+      "id": "foreman",
+      "file": "game/art/foreman.png",
+      "source": "source/art/foreman.ora",
+      "cell": [
+        32,
+        32
+      ],
+      "grid": [
+        8,
+        1
+      ],
+      "pivot": [
+        16,
+        32
+      ],
+      "frames": [
+        {
+          "name": "idle",
+          "region": [
+            0,
+            0,
+            32,
+            32
+          ],
+          "ink_ltrb": [
+            8,
+            10,
+            24,
+            32
+          ]
+        },
+        {
+          "name": "check",
+          "region": [
+            32,
+            0,
+            32,
+            32
+          ],
+          "ink_ltrb": [
+            8,
+            11,
+            25,
+            32
+          ]
+        },
+        {
+          "name": "flag",
+          "region": [
+            64,
+            0,
+            32,
+            32
+          ],
+          "ink_ltrb": [
+            0,
+            9,
+            24,
+            32
+          ]
+        },
+        {
+          "name": "thumb",
+          "region": [
+            96,
+            0,
+            32,
+            32
+          ],
+          "ink_ltrb": [
+            4,
+            10,
+            24,
+            32
+          ]
+        },
+        {
+          "name": "lever",
+          "region": [
+            128,
+            0,
+            32,
+            32
+          ],
+          "ink_ltrb": [
+            3,
+            11,
+            24,
+            32
+          ]
+        },
+        {
+          "name": "wince",
+          "region": [
+            160,
+            0,
+            32,
+            32
+          ],
+          "ink_ltrb": [
+            8,
+            11,
+            24,
+            32
+          ]
+        },
+        {
+          "name": "point",
+          "region": [
+            192,
+            0,
+            32,
+            32
+          ],
+          "ink_ltrb": [
+            0,
+            10,
+            24,
+            32
+          ]
+        },
+        {
+          "name": "salute",
+          "region": [
+            224,
+            0,
+            32,
+            32
+          ],
+          "ink_ltrb": [
+            8,
+            10,
+            24,
+            32
+          ]
+        }
+      ],
+      "use": "Construction worker derived from the supplied knight stance. No new controllable character."
+    },
+    {
+      "id": "verge",
+      "file": "game/art/verge.png",
+      "source": "source/art/verge.ora",
+      "cell": [
+        32,
+        16
+      ],
+      "grid": [
+        4,
+        1
+      ],
+      "pivot": [
+        16,
+        16
+      ],
+      "frames": [
+        {
+          "name": "rest",
+          "region": [
+            0,
+            0,
+            32,
+            16
+          ],
+          "ink_ltrb": [
+            3,
+            5,
+            27,
+            16
+          ]
+        },
+        {
+          "name": "sway",
+          "region": [
+            32,
+            0,
+            32,
+            16
+          ],
+          "ink_ltrb": [
+            3,
+            5,
+            27,
+            16
+          ]
+        },
+        {
+          "name": "bend",
+          "region": [
+            64,
+            0,
+            32,
+            16
+          ],
+          "ink_ltrb": [
+            3,
+            5,
+            28,
+            16
+          ]
+        },
+        {
+          "name": "return",
+          "region": [
+            96,
+            0,
+            32,
+            16
+          ],
+          "ink_ltrb": [
+            3,
+            5,
+            27,
+            16
+          ]
+        }
+      ],
+      "use": "Low garden wind cycle. Keep clear of all approach stripes."
+    },
+    {
+      "id": "dust",
+      "file": "game/art/dust.png",
+      "source": "source/art/dust.ora",
+      "cell": [
+        24,
+        12
+      ],
+      "grid": [
+        6,
+        1
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "frames": [
+        {
+          "name": "puff_0",
+          "region": [
+            0,
+            0,
+            24,
+            12
+          ],
+          "ink_ltrb": [
+            0,
+            9,
+            24,
+            12
+          ]
+        },
+        {
+          "name": "puff_1",
+          "region": [
+            24,
+            0,
+            24,
+            12
+          ],
+          "ink_ltrb": [
+            0,
+            5,
+            24,
+            11
+          ]
+        },
+        {
+          "name": "puff_2",
+          "region": [
+            48,
+            0,
+            24,
+            12
+          ],
+          "ink_ltrb": [
+            0,
+            3,
+            24,
+            9
+          ]
+        },
+        {
+          "name": "puff_3",
+          "region": [
+            72,
+            0,
+            24,
+            12
+          ],
+          "ink_ltrb": [
+            0,
+            1,
+            24,
+            7
+          ]
+        },
+        {
+          "name": "puff_4",
+          "region": [
+            96,
+            0,
+            24,
+            12
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            24,
+            5
+          ]
+        },
+        {
+          "name": "puff_5",
+          "region": [
+            120,
+            0,
+            24,
+            12
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            24,
+            2
+          ]
+        }
+      ],
+      "use": "Dust on landing behind soles, optional and disabled for reduced motion."
+    },
+    {
+      "id": "twinkle",
+      "file": "game/art/twinkle.png",
+      "source": "source/art/twinkle.ora",
+      "cell": [
+        16,
+        16
+      ],
+      "grid": [
+        5,
+        1
+      ],
+      "pivot": [
+        8,
+        8
+      ],
+      "frames": [
+        {
+          "name": "glint_0",
+          "region": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            7,
+            6,
+            9,
+            10
+          ]
+        },
+        {
+          "name": "glint_1",
+          "region": [
+            16,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            5,
+            4,
+            11,
+            12
+          ]
+        },
+        {
+          "name": "glint_2",
+          "region": [
+            32,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            2,
+            1,
+            14,
+            15
+          ]
+        },
+        {
+          "name": "glint_3",
+          "region": [
+            48,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            3,
+            4,
+            13,
+            12
+          ]
+        },
+        {
+          "name": "glint_4",
+          "region": [
+            64,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            6,
+            7,
+            10,
+            9
+          ]
+        }
+      ],
+      "use": "One gold glint only after a reveal. Never a launch or targeting cue."
+    },
+    {
+      "id": "ui_button",
+      "file": "game/art/ui_button.png",
+      "source": "source/art/ui_button.ora",
+      "cell": [
+        32,
+        20
+      ],
+      "grid": [
+        5,
+        1
+      ],
+      "pivot": [
+        0,
+        0
+      ],
+      "frames": [
+        {
+          "name": "normal",
+          "region": [
+            0,
+            0,
+            32,
+            20
+          ],
+          "ink_ltrb": [
+            0,
+            1,
+            32,
+            20
+          ]
+        },
+        {
+          "name": "hover",
+          "region": [
+            32,
+            0,
+            32,
+            20
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            32,
+            20
+          ]
+        },
+        {
+          "name": "pressed",
+          "region": [
+            64,
+            0,
+            32,
+            20
+          ],
+          "ink_ltrb": [
+            0,
+            2,
+            32,
+            20
+          ]
+        },
+        {
+          "name": "disabled",
+          "region": [
+            96,
+            0,
+            32,
+            20
+          ],
+          "ink_ltrb": [
+            1,
+            2,
+            31,
+            18
+          ]
+        },
+        {
+          "name": "primary",
+          "region": [
+            128,
+            0,
+            32,
+            20
+          ],
+          "ink_ltrb": [
+            0,
+            1,
+            32,
+            20
+          ]
+        }
+      ],
+      "use": "Stretch using the 6 px frame; keep centered label separate."
+    },
+    {
+      "id": "ui_panel",
+      "file": "game/art/ui_panel.png",
+      "source": "source/art/ui_panel.ora",
+      "cell": [
+        48,
+        40
+      ],
+      "grid": [
+        4,
+        1
+      ],
+      "pivot": [
+        0,
+        0
+      ],
+      "frames": [
+        {
+          "name": "paper",
+          "region": [
+            0,
+            0,
+            48,
+            40
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            48,
+            40
+          ]
+        },
+        {
+          "name": "night",
+          "region": [
+            48,
+            0,
+            48,
+            40
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            48,
+            40
+          ]
+        },
+        {
+          "name": "pause",
+          "region": [
+            96,
+            0,
+            48,
+            40
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            48,
+            40
+          ]
+        },
+        {
+          "name": "result",
+          "region": [
+            144,
+            0,
+            48,
+            40
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            48,
+            40
+          ]
+        }
+      ],
+      "use": "Nine-slice with 6 px borders. Do not bake text into the panel."
+    },
+    {
+      "id": "ui_slot",
+      "file": "game/art/ui_slot.png",
+      "source": "source/art/ui_slot.ora",
+      "cell": [
+        32,
+        32
+      ],
+      "grid": [
+        5,
+        1
+      ],
+      "pivot": [
+        16,
+        16
+      ],
+      "frames": [
+        {
+          "name": "empty",
+          "region": [
+            0,
+            0,
+            32,
+            32
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "name": "ready",
+          "region": [
+            32,
+            0,
+            32,
+            32
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "name": "selected",
+          "region": [
+            64,
+            0,
+            32,
+            32
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "name": "reserved",
+          "region": [
+            96,
+            0,
+            32,
+            32
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "name": "locked",
+          "region": [
+            128,
+            0,
+            32,
+            32
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            32,
+            32
+          ]
+        }
+      ],
+      "use": "Stable B1/B2 slots. Overlay case and one-letter key after state."
+    },
+    {
+      "id": "ui_focus",
+      "file": "game/art/ui_focus.png",
+      "source": "source/art/ui_focus.ora",
+      "cell": [
+        32,
+        32
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "pivot": [
+        0,
+        0
+      ],
+      "frames": [
+        {
+          "name": "focus",
+          "region": [
+            0,
+            0,
+            32,
+            32
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            32,
+            32
+          ]
+        }
+      ],
+      "use": "Draw above focused widgets, with 6 px borders. Not a mouse hover alias."
+    },
+    {
+      "id": "ui_pip",
+      "file": "game/art/ui_pip.png",
+      "source": "source/art/ui_pip.ora",
+      "cell": [
+        12,
+        12
+      ],
+      "grid": [
+        3,
+        1
+      ],
+      "pivot": [
+        6,
+        6
+      ],
+      "frames": [
+        {
+          "name": "locked",
+          "region": [
+            0,
+            0,
+            12,
+            12
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            11,
+            12
+          ]
+        },
+        {
+          "name": "current",
+          "region": [
+            12,
+            0,
+            12,
+            12
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            12,
+            12
+          ]
+        },
+        {
+          "name": "clear",
+          "region": [
+            24,
+            0,
+            12,
+            12
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            12,
+            11
+          ]
+        }
+      ],
+      "use": "Progress markers: the eligible frontier is not a clear."
+    },
+    {
+      "id": "ui_slider",
+      "file": "game/art/ui_slider.png",
+      "source": "source/art/ui_slider.ora",
+      "cell": [
+        16,
+        16
+      ],
+      "grid": [
+        3,
+        1
+      ],
+      "pivot": [
+        8,
+        8
+      ],
+      "frames": [
+        {
+          "name": "track",
+          "region": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            0,
+            5,
+            16,
+            11
+          ]
+        },
+        {
+          "name": "fill",
+          "region": [
+            16,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            0,
+            4,
+            16,
+            12
+          ]
+        },
+        {
+          "name": "knob",
+          "region": [
+            32,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            1,
+            0,
+            15,
+            16
+          ]
+        }
+      ],
+      "use": "Tile the track and fill, move the knob. Match music and effect settings."
+    },
+    {
+      "id": "ui_cursor",
+      "file": "game/art/ui_cursor.png",
+      "source": "source/art/ui_cursor.ora",
+      "cell": [
+        16,
+        16
+      ],
+      "grid": [
+        4,
+        1
+      ],
+      "pivot": [
+        0,
+        0
+      ],
+      "frames": [
+        {
+          "name": "point",
+          "region": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            11,
+            15
+          ]
+        },
+        {
+          "name": "hold",
+          "region": [
+            16,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        {
+          "name": "drop",
+          "region": [
+            32,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        {
+          "name": "blocked",
+          "region": [
+            48,
+            0,
+            16,
+            16
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      ],
+      "use": "Optional cursor overlay. Never apply a corner offset to world placement."
+    },
+    {
+      "id": "ui_badge",
+      "file": "game/art/ui_badge.png",
+      "source": "source/art/ui_badge.ora",
+      "cell": [
+        24,
+        24
+      ],
+      "grid": [
+        6,
+        1
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "frames": [
+        {
+          "name": "home",
+          "region": [
+            0,
+            0,
+            24,
+            24
+          ],
+          "ink_ltrb": [
+            0,
+            1,
+            24,
+            23
+          ]
+        },
+        {
+          "name": "works",
+          "region": [
+            24,
+            0,
+            24,
+            24
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            24,
+            23
+          ]
+        },
+        {
+          "name": "sewer",
+          "region": [
+            48,
+            0,
+            24,
+            24
+          ],
+          "ink_ltrb": [
+            0,
+            1,
+            23,
+            24
+          ]
+        },
+        {
+          "name": "plant",
+          "region": [
+            72,
+            0,
+            24,
+            24
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            24,
+            24
+          ]
+        },
+        {
+          "name": "return",
+          "region": [
+            96,
+            0,
+            24,
+            24
+          ],
+          "ink_ltrb": [
+            0,
+            0,
+            24,
+            23
+          ]
+        },
+        {
+          "name": "bedroom",
+          "region": [
+            120,
+            0,
+            24,
+            24
+          ],
+          "ink_ltrb": [
+            0,
+            1,
+            24,
+            24
+          ]
+        }
+      ],
+      "use": "Zone markers for the level register; pair with text."
+    }
+  ]
+}

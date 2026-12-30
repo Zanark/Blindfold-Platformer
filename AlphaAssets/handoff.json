@@ -1,0 +1,41 @@
+{
+  "id":"bp14-15-creative-01",
+  "scope":"Art, audio, cinematic and UI files. Not a game, physics implementation, release or new playtest result.",
+  "first":["README.md","provenance.json","hero-source.json","game/bindings.json","motion.json","levels.jsonl","cinema.json"],
+  "precedence":[
+    "Creator correction: only the creator's existing VR protagonist. Use this kit's registered milo, act and offer, not the superseded concept or a redrawn replacement. Keep the original body, black VR bar, palette and 32px registration.",
+    "The creator supplied AssetPack for adaptation. Foreman uses the knight stance and new hard hat and gestures. Verge uses the small grass and flower. This is local production permission, not evidence of third-party redistribution rights.",
+    "The BP-13 snapshot remains a historical design cut. For artwork and files use this kit, for geometry and outcomes use docs/alpha/rules.json and layouts.jsonl. Neither movie playback nor a frame index decides a win."
+  ],
+  "paths":{"package":"AlphaAssets","source_subtree":"game","destination_project":"AlphaGame","destination_subtree":"assets/parcel","godot_root":"res://assets/parcel/","do_not_import":["source","review","AlphaReview","AssetPack","GodotSrc","HTML","executables","release_files",".agent-context"]},
+  "loading":"Only after implementation approval. Copy the contents of game, not game itself, at godot_root. Sheet, audio and movie paths in catalogues start with game/; replace that prefix exactly once. The native TRES files already refer to godot_root. Project any required metadata into the runtime catalogue instead of reading the checkout at runtime.",
+  "render":{"logical":[320,180],"pivot_formula":"Node origin = snapped world anchor. Set centered false and offset = negative pivot. For a centered sprite use half cell size minus pivot, not minus pivot alone.","sample":"nearest, lossless, no mipmaps or region trimming","actor_pivot":[16,32],"case_pivot":[8,8],"layer_order":["plate","distant gag","conduit/dock","steel","carrier","cargo","actor","grip outline","screen UI"],"event_key":["attempt_id","simulation_tick","sequence"],"pause":"Stop world and linked media, flush stale input. Do not re-fire effects on resume or skip."},
+  "bindings":[
+    {"on":"ready","draw":"milo.seq_idle","stop":"TAKE or GO","audio":"No walking yet"},
+    {"on":"supported","draw":"milo.seq_stride","frame":"floor(distance_since_plant_reset_px / 3) % 4. Reset on landing, advance by supported distance only.","audio":"F-STEP on landing then each 6 supported px; do not double tap. Alternate feet and rotate variants."},
+    {"on":"acting_while_walking","draw":"Use rows 0..25 from act and 26..31 from the chosen milo stride frame.","stop":"Drop acting immediately for a launch, fall or interrupted action."},
+    {"on":"selection","draw":"aim.held plus aim.requested_center; no physical wood until accepted.","audio":"F-TAKE once, including a regrab. Never twice for select + reclaim."},
+    {"on":"place","draw":"wood.whole or seven.packed at resolved center. For a routed placement show the machine's occupancy instead.","audio":"F-SET unless split on the same tick. Post uses F-MAIL-in; bin uses F-BIN."},
+    {"on":"board","draw":"One punched ticket. Carrier x-16,y+8 left_lip then x,y+8 right_lip. Wood and carrier are separate. Continue empty after spending or reclaiming.","audio":"F-RAIL-board, then phase-matched loaded/empty wheels until arrival or termination."},
+    {"on":"launch","draw":"Simultaneous milo.seq_jump and wood.seq_break. For seven start with the correct split, then wood.open, chips. Contact outranks boarding. Carry the actual toe/wood seam through the first split.","audio":"F-BREAK once per spent identity. No hold, pause, delivery or release sound can claim it."},
+    {"on":"descending_after_launch","draw":"milo.seq_descent","stop":"Land or actual rescue"},
+    {"on":"unsupported_without_launch","draw":"milo.seq_step_off","stop":"Land, rescue or verdict"},
+    {"on":"land","draw":"milo.seq_recover; optional dust.seq_puff behind the sole.","stop":"Fresh launch wins. A wrong-deck landing is not a clear."},
+    {"on":"dock","draw":"Only a real empty or loaded arrival gets a stamp or receipt; only a filed load gets PARCEL SAFE.","audio":"F-FILE-empty or F-FILE-loaded once. No arrival, no sound."},
+    {"on":"miss","draw":"Retain causal evidence, active retry now. An optional replay insert must never hold input hostage.","audio":"Stop moving tails. Never play a failure fanfare."},
+    {"on":"exit","draw":"Commit first-uncleared credit before the joke. Present one applicable story cut or its in-engine counterpart, never both.","audio":"If using a baked OGV, stop or duck all duplicate cues."},
+    {"on":"gift","draw":"Only a real input inside the half-open box [36,108) x [128,168) can snap to (72,136). Persist the clear once, then play C21.","audio":"Only baked track or matching live timeline. No extra crack at snap."}
+  ],
+  "cuts":{"default":"C00 before first L01. On L01-L19 exit use Cnn for that room, applying the overrides below. Skip never spends an action; Retry never replays the opening. No cutscene is a reward gate.","conditional":[
+    {"when":"L06 miss after filing","then":"C06-filed only as an optional replay; no forced wait"},
+    {"when":"L06 clear after an empty dock arrival","then":"C06"},
+    {"when":"L06 clear without empty arrival","then":"C06-direct"},
+    {"when":"L13 clear after a real sample return","then":"C13-bin; otherwise C13"},
+    {"when":"L18 clear after a real bin receipt","then":"C18-bin; otherwise C18"},
+    {"when":"L19 first clear","then":"C19, show 19/20 and Next, NOT END"},
+    {"when":"deliberate L20 entry","then":"C20, then wait for a real gift. Never chain it to C21."},
+    {"when":"L20 gift accepted","then":"C21 then END. No replay of gesture on a retained clear."}
+  ],"review_only":"R01, R05, R06-miss, R06-save and R20 are illustrated input inserts for the review movie. Do not ship them as auto-play solutions."},
+  "smoke_first":["Import the resource subtree in isolation.","At native scale, play L01 using only the original hero. The ready pose stays still until pickup or Go. Test a miss, a clean rescue and retry.","Run both L06 tray routes and the clean bypass. Prove no stamp or ding in the bypass. Check a pressed vs a released grip at the glass edge.","Check UI on a narrow screen and a landscape screen with muted and reduced-motion variants. Verify distinct 19/20 and 20/20 states. Test a local Web package before claiming browser suitability."],
+  "parallel":"One integration owner for project settings, input routing, imports, catalogue and exports. Independent lanes for presentation, audio, simulation, UI, save lifecycle, disjoint level files and QA. Never run two importing editors on one checkout."
+}

@@ -1,0 +1,84 @@
+[gd_resource type="SpriteFrames" load_steps=7 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/parcel/art/twinkle.png" id="1_sheet"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 0, 16, 16)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1"]
+atlas = ExtResource("1_sheet")
+region = Rect2(16, 0, 16, 16)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2"]
+atlas = ExtResource("1_sheet")
+region = Rect2(32, 0, 16, 16)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3"]
+atlas = ExtResource("1_sheet")
+region = Rect2(48, 0, 16, 16)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4"]
+atlas = ExtResource("1_sheet")
+region = Rect2(64, 0, 16, 16)
+filter_clip = true
+
+[resource]
+animations = [
+{
+"frames": [
+{"duration": 1.0, "texture": SubResource("AtlasTexture_0")}
+],
+"loop": false,
+"name": &"glint_0",
+"speed": 0.0
+},
+{
+"frames": [
+{"duration": 1.0, "texture": SubResource("AtlasTexture_1")}
+],
+"loop": false,
+"name": &"glint_1",
+"speed": 0.0
+},
+{
+"frames": [
+{"duration": 1.0, "texture": SubResource("AtlasTexture_2")}
+],
+"loop": false,
+"name": &"glint_2",
+"speed": 0.0
+},
+{
+"frames": [
+{"duration": 1.0, "texture": SubResource("AtlasTexture_3")}
+],
+"loop": false,
+"name": &"glint_3",
+"speed": 0.0
+},
+{
+"frames": [
+{"duration": 1.0, "texture": SubResource("AtlasTexture_4")}
+],
+"loop": false,
+"name": &"glint_4",
+"speed": 0.0
+},
+{
+"frames": [
+{"duration": 2.0, "texture": SubResource("AtlasTexture_0")},
+{"duration": 2.0, "texture": SubResource("AtlasTexture_1")},
+{"duration": 2.0, "texture": SubResource("AtlasTexture_2")},
+{"duration": 2.0, "texture": SubResource("AtlasTexture_3")},
+{"duration": 2.0, "texture": SubResource("AtlasTexture_4")}
+],
+"loop": false,
+"name": &"seq_glint",
+"speed": 60.0
+}
+]

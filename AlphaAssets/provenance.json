@@ -1,0 +1,196 @@
+{
+  "id": "bp14-15-sources-01",
+  "date": "2026-12-30",
+  "use": "Local creative review and integration inputs. No grant of publication, commercial use, raw redistribution or third-party rights. Keep BP-04 open until intended uses are documented.",
+  "revision": "The creator specifically requested their original VR protagonist, allowed adaptations from the supplied pack and asked for the original pixel language. This supersedes the earlier independent redesign and default exclusion for these local derivatives only.",
+  "hero": {
+    "credited_in_original_readme": "RCXNO",
+    "source_map": "hero-source.json",
+    "registered_unchanged": [
+      "ready",
+      "breathe",
+      "wide_a",
+      "pass_a",
+      "wide_b",
+      "pass_b",
+      "rise",
+      "tuck",
+      "drop",
+      "recover"
+    ],
+    "new_variations": [
+      "contact",
+      "fall",
+      "land",
+      "stop"
+    ],
+    "usage": "Milo is the only playable walker design. Its ten unchanged poses use a one-pixel downward translation without scaling or recoloring. New acting and visor-lift frames extend that same character. Recheck the exact underlying pack terms before wider use."
+  },
+  "supplied_reference": {
+    "directory": "AssetPack",
+    "inputs": [
+      {
+        "filename": "axe.gif",
+        "frame_size": [
+          40,
+          31
+        ],
+        "frame_count": 82,
+        "bytes": 4912,
+        "sha256": "8e48a9528f68ba9e9b78085ade11afc3c8e3eb520c269b31fc67cd3536d11268"
+      },
+      {
+        "filename": "character base.gif",
+        "frame_size": [
+          40,
+          31
+        ],
+        "frame_count": 82,
+        "bytes": 8153,
+        "sha256": "274144ca918492574e96d370b01b4d66da5f9414adcdafd0717e667fdaa734b8"
+      },
+      {
+        "filename": "character dude.gif",
+        "frame_size": [
+          40,
+          31
+        ],
+        "frame_count": 82,
+        "bytes": 10275,
+        "sha256": "c0514b89c239a0a2080f176d673f70ba0cffa40ea0c0b7533de29f4a9ebdd703"
+      },
+      {
+        "filename": "character helmet.gif",
+        "frame_size": [
+          40,
+          31
+        ],
+        "frame_count": 82,
+        "bytes": 9824,
+        "sha256": "6d93a4c08d00a79561618e8db646a3f7f27a7396190d258a8cc8f82b1c443a15"
+      },
+      {
+        "filename": "character knight.gif",
+        "frame_size": [
+          40,
+          31
+        ],
+        "frame_count": 82,
+        "bytes": 10520,
+        "sha256": "738f6dc52739d8aa721a162e58b4375b6b2dc44b4cc528d7d34037dcf2d95b2b"
+      },
+      {
+        "filename": "character orc.gif",
+        "frame_size": [
+          40,
+          31
+        ],
+        "frame_count": 82,
+        "bytes": 10804,
+        "sha256": "93107bebd847bb1e1d106ef5ab829c1e7bd201f89828d21a5c955f37788b66e8"
+      },
+      {
+        "filename": "grass.gif",
+        "frame_size": [
+          29,
+          10
+        ],
+        "frame_count": 37,
+        "bytes": 2636,
+        "sha256": "1554bdbfd1a3dd5b7800609642d27be4a0c95212d8762d90f953b51c0cbbd2eb"
+      },
+      {
+        "filename": "large grass.gif",
+        "frame_size": [
+          25,
+          18
+        ],
+        "frame_count": 1,
+        "bytes": 123,
+        "sha256": "dbd34249ca3a5aebffc5016eb13515e9ddeb2ff6c6e8cb9d9ea7f494ca52634a"
+      },
+      {
+        "filename": "longsword(1).gif",
+        "frame_size": [
+          40,
+          31
+        ],
+        "frame_count": 82,
+        "bytes": 5627,
+        "sha256": "f6d631ae3ef3b0d06e7fab27f69aae40fc4b6c288116bf8a97dcc43e84d688f2"
+      },
+      {
+        "filename": "longsword.gif",
+        "frame_size": [
+          40,
+          31
+        ],
+        "frame_count": 82,
+        "bytes": 5627,
+        "sha256": "f6d631ae3ef3b0d06e7fab27f69aae40fc4b6c288116bf8a97dcc43e84d688f2"
+      },
+      {
+        "filename": "short sword.gif",
+        "frame_size": [
+          40,
+          31
+        ],
+        "frame_count": 82,
+        "bytes": 3825,
+        "sha256": "2f10f3cd76235f002c52b90f78e27084bc564f1338cdcaa9f374f9b771f7736b"
+      },
+      {
+        "filename": "small grass.gif",
+        "frame_size": [
+          32,
+          10
+        ],
+        "frame_count": 37,
+        "bytes": 2394,
+        "sha256": "2d8c9081ea2e3c81815767dcd0b2d67fcf84bcb13474c3d0d41fc80548c0ba0e"
+      },
+      {
+        "filename": "spear.gif",
+        "frame_size": [
+          40,
+          31
+        ],
+        "frame_count": 82,
+        "bytes": 4689,
+        "sha256": "6889ab55966412f153fbcfe6b80ce12905fc824e85666fc46d9b74591d06d6d6"
+      },
+      {
+        "filename": "sprite sheet init.png",
+        "frame_size": [
+          520,
+          3627
+        ],
+        "frame_count": 1,
+        "bytes": 25518,
+        "sha256": "5dff6ae885debb938a9735814aaa545ad53b4837f0495dca8cfff39d02eb880f"
+      },
+      {
+        "filename": "yellow flower.gif",
+        "frame_size": [
+          16,
+          14
+        ],
+        "frame_count": 37,
+        "bytes": 2412,
+        "sha256": "0a763a6956769e82560ca36ce964acbba123468b75eec27bec93d08d5958f896"
+      }
+    ],
+    "usage": {
+      "foreman": "character knight.gif, first stance crop [13,12,24,27), placed at [11,17]. New hard hat, guard, work vest, glove and eight poses.",
+      "verge": "small grass.gif frame zero [3,3,27,9) and yellow flower.gif frame zero [5,4,12,14); cut out, repositioned and animated with per-row wind offsets.",
+      "other": "Reference only. No weapon, fantasy protagonist, unmodified pack sheet or raw GIF is needed in the game folder. No license file was present in these 15 supplied media files."
+    }
+  },
+  "visuals": "The original README credits Just A Cookie for the industrial art. The new environment, steel, wood, machines and signs were drawn for this pass with the old world as a palette and shape reference. The cast, UI and cinematics use a mixture of the named adaptations and new drawings. The rejected replacement hero is absent from the delivery.",
+  "lettering": "Parcel Note bitmap lettering and new wordmark drawn from pixels. No jam font or system font in the game artwork.",
+  "audio": "AI-assisted original compositions and algorithmically synthesized timbres, Foley and nonverbal chirrups. No sampled pack, field recording, microphone or downloaded clip used. The separate local spoken table read is excluded from this pack and must not be published by default.",
+  "release_review": [
+    "Check exact underlying character/pack licenses and permissions for derivatives, public embedding and raw distribution. Preserve credits independently of local file access.",
+    "Clear all included media and required notices. Review the cutscenes and previews as derivatives too. Never package the reference folders or private review voice."
+  ]
+}
