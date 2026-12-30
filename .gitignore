@@ -20,3 +20,16 @@ GodotSrc_OLD/
 
 #releases
 *.zip
+
+# Local Godot 4 playtest and imported media
+/AlphaBuilds/
+/AlphaGame/.godot/
+/AlphaGame/assets/parcel/
+/AlphaGame/export_credentials.cfg
+!/AlphaGame/export_presets.cfg
+/tools/__pycache__/
+
+# Private continuity, reference inputs, and review media
+/.agent-context/
+/AlphaReview/
+/AssetPack/

@@ -1,0 +1,33 @@
+; Engine configuration file.
+config_version=5
+
+[application]
+
+config/name="Blindfold Platformer | Rescue Playtest"
+config/icon="res://assets/parcel/art/app_icon.png"
+run/main_scene="res://app/Main.tscn"
+config/features=PackedStringArray("4.5", "GL Compatibility")
+
+[display]
+
+window/size/viewport_width=1024
+window/size/viewport_height=640
+window/size/window_width_override=1024
+window/size/window_height_override=640
+window/dpi/allow_hidpi=true
+
+[input_devices]
+
+pointing/emulate_mouse_from_touch=true
+pointing/emulate_touch_from_mouse=false
+
+[physics]
+
+common/physics_ticks_per_second=60
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/default_filters/use_nearest_mipmap_filter=false
+environment/defaults/default_clear_color=Color(0.067, 0.051, 0.098, 1)

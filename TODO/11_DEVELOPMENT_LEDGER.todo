@@ -18,6 +18,69 @@ Completion evidence:
   Source history is anchored to 422c71e; later planning documents are local additions.
 
 Completion log:
+  2026-12-30 - BP-18 | Keep the 30-room source checkpoint reproducible without the held asset kit
+    Evidence: The public tree independently passed all 73 campaign model witnesses and nine
+      preset/SDK-stub checks. Media staging stops when the separately held hero is absent.
+    Scope: Source and documentation only. The full playable checkpoint stays local pending BP-04.
+      No export, release, or change to the original jam or media inventory.
+
+  2026-12-30 - BP-07 / BP-18 | Take the long way home without shrinking the controls
+    Action: Integrated L01-L30, including ten new rooms in three new biomes. The former L20 gift
+      moved to L30. Added real room progression, contextual cues, original audio and distinct
+      landscape, SDK-free portrait and hosted portrait source presets.
+    Correction: Native visuals showed text ellipsized despite valid touch geometry. Expanded the
+      copy band, kept primary controls low on phones, and reflowed wide embeds to side rails.
+    Evidence: 73 witnesses, 30 independent clears, 30 contrast misses and a complete native route.
+      Thirteen native UI sections and nine preset/SDK-stub checks passed. Exact scope and sources
+      are in docs/10-thirty-rooms/README.md; no new game exports. Archive and frozen designs unchanged.
+    Edition: Chapter 10 and the editable diary carry the source milestone, not new printed editions.
+    Limits: Native fixtures are not a human pacing study, real-device or browser/YouTube qualification.
+      Owner playtest, asset rights and delivery gates remain open.
+
+  2026-12-30 - BP-17 | Separate the picture tube from the artwork
+    Action: Studied the supplied cabinet and raw/CRT comparisons, then built an original Godot
+      curved tube, staggered RGB slot mask, beam and limited halo plus procedural cabinet.
+    Effect: All 45 staged media files and the rescue world remain byte-identical. The pointer
+      uses the inverse display map, and Off draws the raw nearest-neighbor stage.
+    Correction: Cold shader preparation paused an idle game; prepare behind menus. CSS DPR 3
+      was not a three-times backing texture until enabling Godot HiDPI.
+    Evidence: bp17-crt-82a3bce0a34e passed 26 Edge cases; native flow, UI, mapping and model passed.
+      See docs/09-picture-tube/README.md. Firefox placed B1, but terminal automation timed out.
+    Limits: Local technical and visual review only. No human acceptance, real-phone testing or release.
+
+  2026-12-30 - BP-16 | Give the rescue a television
+    Action: Replaced the prototype shell with illustrated title and room tickets, settings, a
+      TV cabinet, tactile controls and distinct pause/miss/clear cards. Added opt-out CRT glass.
+    Reason: The owner asked for a UI overhaul and then specifically for a retro TV picture and buttons.
+    Effect: Level Select reflects real in-session clears. Paused settings preserve the live hand, and
+      CRT changes only the picture. No room, input adapter, contact rule or stage asset changed.
+    Correction: Godot's bitmap font marked its PNG page as skipped for texture import. Staging
+      separate original-byte paths restores world lettering. Refit paper ink and compact status
+      padding after reviewing browser captures, without shrinking or mapping the stage differently.
+    Evidence: AlphaGame/tests/verify_ui.gd, existing flow/19-model checks and exact Web receipts
+      linked from docs/08-first-rescue/README.md. The previous working extraction stays intact.
+    Limits: Local and muted, emulated touch only. No human acceptance, campaign expansion or release.
+
+  2026-12-30 - BP-05 / BP-06 | The friend gets a playable first rescue
+    Action: Started Godot implementation at the owner's request. Built a separate muted project
+      with L01, L04, L05 and L06, leaving both the jam and frozen design untouched.
+    Effect: Release commits a box; only the soles spend it. Same-room Retry is immediate.
+      An early tray saves the parcel and misses Milo; three different L06 decisions can clear.
+    Breaks caught: Web label bounds hid the title with the measured default font. Fitting actual
+      line height restored it. A fractional browser fixture point after reflow became y115, not
+      y116. The test now uses a representable pointer sample without changing simulation.
+    Evidence: Godot 4.5.1 passed 19 model attempts and shell checks. The byte-verified local
+      Web build bp06-28fcd9b07ffd passed 16 Edge cases; see docs/08-first-rescue/README.md.
+    Limits: Paper/player gates and redistribution remain open. No campaign, persistent save,
+      audio, cutscene integration or public release. The printed design and diary remain historical.
+
+  2026-12-30 - BP-04, BP-14, BP-15 | Separate the public tree from the complete local set
+    Public master: 537b97e654cdf319c3e6a5881b31344a27d93370, 453 changed files. Verified the exact
+      GitHub commit and tree, parent and both Zanark identities. The original game remains unchanged.
+    The remaining kit and supplied reference inputs stay local. The full manifest covers the
+      complete delivery, not the public subset.
+    Keep the local guide voices and context store out of both Git histories.
+
   2026-12-30 - BP-14, BP-15 | Keep the kid; hire the knight
     Action: Produced the standalone art, animation, UI, score and story kit before implementation.
     Correction: After the first visual study, the creator chose their original hero and the look of the

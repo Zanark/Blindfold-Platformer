@@ -1,4 +1,4 @@
-Status: NOT_STARTED
+Status: IN_PROGRESS
 Milestone: Prove one legible rescue and a local retry
 Dependencies: BP-03
 Purpose: Establish a fair, repeatable interaction before designing a trick around it.
@@ -6,11 +6,11 @@ ID: BP-05
 GitHub issue: Pending (public mirror not yet adopted)
 
 Tasks:
-  [ ] After authorization, record the original behavior separately from the candidate.
-  [ ] Try L01, then L04 with pointer, two taps and keyboard using permitted placeholders only.
-  [ ] Check a muted isolated Web slice against docs/alpha/handoff.json first_slice and export.json.
-  [ ] Exercise an early placement, late catch, missed drop, cancellation, interruption and retry.
-  [ ] Record the chosen behavior and repeatable evidence; update the relevant chapters and diary.
+  [x] After authorization, record the original behavior separately from the candidate.
+  [x] Verify L01 and L04 with drag, two taps and keyboard; keep the creator's prepared hero in the local slice only.
+  [x] Export the muted isolated Web slice; compare the exact extracted payload and test L01 in Edge.
+  [x] Reconcile early and late placements, a missed drop, cancellation, interruption and retry in the final slice.
+  [ ] Complete the separately authorized P1A player observation before promoting the candidate.
 
 Acceptance criteria:
   The friend can make a deliberate catch without steering the child. A single box gives one rescue.
@@ -18,8 +18,12 @@ Acceptance criteria:
   Record tested devices and exclusions; distinguish a mouse simulation from an actual touch session.
 
 Completion evidence:
-  No candidate or run. docs/01-vision/README.md describes proposals, not evidence of this milestone.
-  Keep the jam untouched. BP-13 supplies candidate rules, not a substitute for the BP-03 decision.
+  AlphaGame is an isolated local playable project. The first 2-room extraction passed L01 in Edge.
+  The exact 4-room extraction at bp06-28fcd9b07ffd passed 16 Edge cases, including all three
+  paths for L01 and L04. Portrait DPR 3 input was emulated, not a physical phone.
+  See docs/08-first-rescue/README.md for provenance, controls and reproducible checks.
+  The original jam is unchanged. BP-03 is deferred, not passed, and BP-04 still forbids redistribution.
 
 Completion log:
   2026-12-29 - Deferred all game changes. A paper decision and separate implementation request come first.
+  2026-12-30 - Owner started the implementation phase. Built the provisional first rescue using the prepared local hero instead of a replacement. Exact L01/L04 traces and retry/pace checks passed in Godot 4.5.1.

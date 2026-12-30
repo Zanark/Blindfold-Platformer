@@ -49,7 +49,12 @@ Keep the wood in hand until the last yellow stripe passes under his shoes. Relea
 
 ### The improvised save
 
-If you released early, snatch the box back **before** the glass. The empty tray keeps going. Drop the wood directly under the falling shoes. You just made a trickier save with the same hand. Both routes count. The player who understood it immediately gets the empty-tray joke too. [Return to the setup](#call-the-shot).
+If you released early, snatch the box back **before** the glass. The empty tray keeps going. Drop the wood directly under the falling shoes. You just made a trickier save with the same hand. Both routes count.
+
+There is a third save: if you skirt the tray entirely, a direct catch earns the
+same clear. The clerk has nothing to stamp because nothing arrived. See [the
+Godot slice](../08-first-rescue/README.md); the picture above is still the paper
+pitch, not a capture of that playable room. [Return to the setup](#call-the-shot).
 
 ### Where to cut
 

@@ -1,14 +1,14 @@
-Status: NOT_STARTED
+Status: IN_PROGRESS
 Milestone: Make a complete route with a middle crest and a gentle ending
 Dependencies: BP-06
-Purpose: Build only the accepted route around what the smaller rescue trial teaches.
+Purpose: Build the complete route and separate its mechanical proof from the owner's effort and readability review.
 ID: BP-07
 GitHub issue: Pending (public mirror not yet adopted)
 
 Tasks:
-  [ ] Review the 20 entries in docs/alpha/route.jsonl against their lessons, staging and playable data.
-  [ ] Connect home, construction, sewers and the next hazardous area through playable transitions.
-  [ ] Exercise both L10/L11 peaks, L18 without a jump, retained L19 and only a player-triggered L20 ending.
+  [x] Integrate the frozen proposal's L01-L19 definitions and preserve its old L20 as the new L30.
+  [x] Connect all nine zones, including the ten rooms added at L20-L29, through playable transitions.
+  [x] Exercise L10/L11, the no-jump L18 route, retained L19, ordinary L29 and the real player-triggered L30 gift.
   [ ] Compare observed effort on the way up and down, including repeated attempts and the final handoff.
   [ ] Revise outliers and update the route, decision notes and development diary against the actual build.
 
@@ -18,9 +18,12 @@ Acceptance criteria:
   Compare observations to the proposed curve; the target numbers alone are not a pass.
 
 Completion evidence:
-  No campaign evidence. docs/00-story/README.md and docs/05-rooms/README.md are the earlier pitch.
-  BP-13 expands it to 20 candidate levels. Follow route.from for the 12 recuts and eight additions.
-  The book, proposed names, settings and target effort values are not measured or approved behavior.
+  Native verification in BP-18 proves 30 reachable clears and a real final handoff.
+  docs/10-thirty-rooms/README.md describes the active route and its test evidence.
+  The intended effort curve is not a measured ranking. Owner playtesting and revisions based on
+  their observations remain pending; do not treat native witnesses as acceptance.
 
 Completion log:
+  2026-12-30 - Implemented and verified the expanded 30-room route at the owner's request.
+    Preserve the BP-13 proposal unchanged; the former L20 is L30 in runtime source.
   2026-12-29 - Reserved the full route for after the signature experience has been demonstrated.

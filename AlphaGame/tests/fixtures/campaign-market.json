@@ -1,0 +1,69 @@
+[
+  {
+    "id": "L20",
+    "case": "reroute-the-preplaced-crate",
+    "commands": [[0, "TAKE", "B1"], [64, "PLACE", 52, 48]],
+    "phase": "clear",
+    "tick": 576
+  },
+  {
+    "id": "L20",
+    "case": "untouched-crate-jumps-to-awning",
+    "commands": [[0, "GO"]],
+    "phase": "miss",
+    "tick": 252,
+    "reason": "bypass"
+  },
+  {
+    "id": "L20",
+    "case": "holding-skips-awning-but-not-second-gap",
+    "commands": [[0, "TAKE", "B1"]],
+    "phase": "miss",
+    "tick": 444,
+    "reason": "fall"
+  },
+  {
+    "id": "L21",
+    "case": "rest-on-the-counter",
+    "commands": [[0, "TAKE", "B1"], [140, "PLACE", 200, 120]],
+    "phase": "clear",
+    "tick": 568
+  },
+  {
+    "id": "L21",
+    "case": "reclaim-before-glass",
+    "commands": [[0, "TAKE", "B1"], [140, "PLACE", 194, 92], [184, "TAKE", "B1"], [236, "PLACE", 200, 120]],
+    "phase": "clear",
+    "tick": 568
+  },
+  {
+    "id": "L21",
+    "case": "overhead-tray-files-crate",
+    "commands": [[0, "TAKE", "B1"], [140, "PLACE", 194, 92]],
+    "phase": "miss",
+    "tick": 472,
+    "reason": "fall"
+  },
+  {
+    "id": "L22",
+    "case": "bin-then-hold-no-boost",
+    "commands": [[0, "TAKE", "B1"], [64, "PLACE", 62, 56], [208, "TAKE", "B2"]],
+    "phase": "clear",
+    "tick": 576
+  },
+  {
+    "id": "L22",
+    "case": "earlier-boost-skips-the-second-crate",
+    "commands": [[0, "TAKE", "B1"], [64, "PLACE", 104, 96]],
+    "phase": "clear",
+    "tick": 576
+  },
+  {
+    "id": "L22",
+    "case": "binning-first-alone-still-jumps-to-awning",
+    "commands": [[0, "TAKE", "B1"], [64, "PLACE", 62, 56]],
+    "phase": "miss",
+    "tick": 371,
+    "reason": "bypass"
+  }
+]

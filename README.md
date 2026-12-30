@@ -26,12 +26,25 @@ These are proposals for a return to the game, not changes to the original jam bu
 
 ## Creative pass
 
-The [creative pass](AlphaAssets/README.md) includes original pixel art, music, sound effects, interface studies and animation resources. The public checkout omits the reference downloads and media containing adapted character and foliage art pending redistribution clearance. The full local gallery is `AlphaAssets\index.html`. These are **media assets, not a playable build**.
+The [creative pass](AlphaAssets/README.md) includes original pixel art, music,
+sound effects and interface studies. The public checkout omits the supplied
+reference downloads and affected art pending redistribution clearance.
+The media set is not a playable build.
 
 ## Development
 
-For the proposed **20-level game**, start with the [AI handoff](docs/alpha/handoff.json) and [current media map](AlphaAssets/handoff.json). They connect the [route](docs/alpha/route.jsonl), [design research](docs/research/report.json) and [paper examples](docs/alpha/verification.json). The design book is the earlier 12-room pitch.
+**Godot campaign:** [Read the 30-room guide and run the source checks](docs/10-thirty-rooms/README.md).
+`AlphaGame` takes the original VR kid through Lantern Market, Rooftop Relay
+and Quiet Conservatory on his way home. Both layouts use the same rooms,
+original clean pixels, runtime [CRT display](docs/09-picture-tube/README.md)
+and sound. The separate YouTube Playables preset is source-only; no campaign
+Web package was created. A public clone has the campaign source and tests,
+but needs the separately held hero art and animation resources to run the game.
 
-See the [workstream index](TODO/00_INDEX.todo) and [contributor guide](AGENTS.md). The next design exercise is a [paper playtest](TODO/03_PAPER_RESCUES.todo); the [asset rights review](TODO/04_ASSET_RIGHTS.todo) can proceed independently.
+The [first four-room playtest](docs/08-first-rescue/README.md), [20-room design handoff](docs/alpha/handoff.json)
+and [design research](docs/research/report.json) are earlier milestones.
+The printed design book is the earlier 12-room pitch.
+
+See the [workstream index](TODO/00_INDEX.todo) and [contributor guide](AGENTS.md). The [paper playtest](TODO/03_PAPER_RESCUES.todo) and [asset rights review](TODO/04_ASSET_RIGHTS.todo) are still open.
 
 `GodotSrc` is the original game. `HTML`, `executables` and `release_files` are historical exports, not proof that the proposed game is playable or published.

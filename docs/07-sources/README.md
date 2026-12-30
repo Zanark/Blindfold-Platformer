@@ -66,4 +66,14 @@ There is an important boundary between a joke and a broken promise. In a [demo d
 
 [The comedy interviews](https://www.avclub.com/how-to-make-games-funny-three-designers-discuss-co), [dragging guidance](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html) and [assistance study](https://doi.org/10.3389/fcomp.2020.00017) inform creative choices, not predictions of enjoyment. [itch.io](https://itch.io/docs/creators/html5), [YouTube design](https://developers.google.com/youtube/gaming/playables/certification/requirements_design), [audience and rights](https://developers.google.com/youtube/gaming/playables/certification/requirements_trustsafety) and [Apple review](https://developer.apple.com/app-store/review/guidelines/#minimum-functionality) inform future presentation only.
 
+### P18 / Portrait implementation follow-up (30 December 2026)
+
+[Chapter 10](../10-thirty-rooms/README.md#make-the-phone-layout-not-a-smaller-tv)
+records what came from Google's requirements versus best practices, what
+the grip study actually measured, and why the separate two-tap pointer path
+matters. Its [evidence table](../10-thirty-rooms/README.md#evidence-and-limits)
+points to the changed source and executed native and SDK-stub checks. This
+addendum does not change the creative edition's cutoff or supply browser,
+human or publication evidence.
+
 [Back to the design desk](../README.md) · [Return to number seven](../00-story/README.md)

@@ -1,0 +1,91 @@
+[
+  {
+    "id": "L23",
+    "case": "catch while both are falling",
+    "commands": [[0, "TAKE", "B1"], [218, "PLACE", 152, 124]],
+    "phase": "clear",
+    "tick": 576
+  },
+  {
+    "id": "L23",
+    "case": "recover after landing on the awning",
+    "commands": [[0, "TAKE", "B1"], [286, "PLACE", 152, 136]],
+    "phase": "clear",
+    "tick": 576
+  },
+  {
+    "id": "L23",
+    "case": "the first roof boost cannot reach",
+    "commands": [[0, "TAKE", "B1"], [80, "PLACE", 101, 96]],
+    "phase": "miss",
+    "tick": 343,
+    "reason": "fall"
+  },
+  {
+    "id": "L24",
+    "case": "jump past the lookout to the lower gate",
+    "commands": [[0, "TAKE", "B1"], [82, "PLACE", 136, 104]],
+    "phase": "clear",
+    "tick": 576
+  },
+  {
+    "id": "L24",
+    "case": "earlier launch lands at the lookout",
+    "commands": [[0, "TAKE", "B1"], [82, "PLACE", 116, 104]],
+    "phase": "miss",
+    "tick": 306,
+    "reason": "bypass"
+  },
+  {
+    "id": "L25",
+    "case": "loose wood boards the slow shuttle",
+    "commands": [[0, "TAKE", "B1"], [72, "PLACE", 160, 78]],
+    "phase": "clear",
+    "tick": 576
+  },
+  {
+    "id": "L25",
+    "case": "reclaim the load and wait for the late boost",
+    "commands": [[0, "TAKE", "B1"], [72, "PLACE", 160, 78], [120, "TAKE", "B1"], [328, "PLACE", 172, 104]],
+    "phase": "clear",
+    "tick": 576
+  },
+  {
+    "id": "L25",
+    "case": "the punched ticket cannot board wood again",
+    "commands": [[0, "TAKE", "B1"], [72, "PLACE", 160, 78], [120, "TAKE", "B1"], [124, "PLACE", 160, 78]],
+    "phase": "miss",
+    "tick": 457,
+    "reason": "fall"
+  },
+  {
+    "id": "L25",
+    "case": "flush wood does not board",
+    "commands": [[0, "TAKE", "B1"], [72, "PLACE", 160, 104]],
+    "phase": "miss",
+    "tick": 457,
+    "reason": "fall"
+  },
+  {
+    "id": "L26",
+    "case": "withhold the first boost while the second crate drops",
+    "commands": [[0, "TAKE", "B1"]],
+    "phase": "clear",
+    "tick": 576
+  },
+  {
+    "id": "L26",
+    "case": "move the first boost back and use both crates",
+    "commands": [[0, "TAKE", "B1"], [48, "PLACE", 80, 88]],
+    "phase": "clear",
+    "tick": 576
+  },
+  {
+    "id": "L26",
+    "case": "untouched booster overflies the transfer",
+    "commands": [[0, "GO"]],
+    "phase": "miss",
+    "tick": 385,
+    "reason": "fall"
+  }
+]

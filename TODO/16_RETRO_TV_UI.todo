@@ -1,0 +1,30 @@
+Status: DONE
+Milestone: Make the local Godot playtest look and feel like a small retro TV game
+Dependencies: BP-05, BP-06, BP-14
+Purpose: Replace the prototype shell without changing Milo, the four playable rooms or their rescue rules. Uses the provisional local BP-05/BP-06 runtime; it does not close either player-observation gate.
+ID: BP-16
+GitHub issue: Pending (public mirror not yet adopted)
+
+Tasks:
+  [x] Reuse the prepared logo, panel and control art for a real title, room select and settings.
+  [x] Separate TV controls, the glass effect and the 320 x 180 fitted world.
+  [x] Give pause, held-box confirmation, misses and clears distinct, readable states.
+  [x] Validate keyboard, pointer, emulated touch, responsive layout and CRT on/off in the new exact Web export.
+  [x] Update the working chapter and development diary; leave frozen editions and the staged baseline intact.
+
+Acceptance criteria:
+  Portrait and compact landscape keep the whole stage, labeled controls and a visible focus indicator.
+  CRT does not move, blur, hide or create a gameplay target. It is optional and does not flicker.
+  Only a real clear unlocks the next room. Replay, pause settings and CRT changes do not consume an action.
+  The original jam, the previous Web build and the creative checkpoint stay unchanged. Local-only.
+
+Completion evidence:
+  Six native UI sections, original pause/retry flow and 19 rule attempts passed. Exact local Web build
+  bp16-ui-ec21f9d58d05 passed 23 Edge checks. On/off captures changed the stage but not the held input,
+  clock, geometry or five exterior buttons. The compact cards show dark ink inside the frame.
+  Original jam, local asset sources and previous working Web ZIP were preserved. Physical touch,
+  player acceptance, full campaign, redistribution and publication were not part of this milestone.
+
+Completion log:
+  2026-12-30 - Owner asked for a UI overhaul, then added CRT styling and TV-like buttons.
+  2026-12-30 - Verified the adjusted compact heading, CRT bypass and the unchanged playable four rooms.

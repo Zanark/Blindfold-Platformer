@@ -15,9 +15,9 @@ Workstreams:
   BP-02 | 02_REPOSITORY_SETUP.todo      | DONE        | BP-01
   BP-03 | 03_PAPER_RESCUES.todo         | READY       | BP-01
   BP-04 | 04_ASSET_RIGHTS.todo          | IN_PROGRESS | BP-01
-  BP-05 | 05_FIRST_RESCUE.todo          | NOT_STARTED | BP-03
-  BP-06 | 06_TRAY_SEQUENCE.todo         | NOT_STARTED | BP-05
-  BP-07 | 07_CAMPAIGN.todo              | NOT_STARTED | BP-06
+  BP-05 | 05_FIRST_RESCUE.todo          | IN_PROGRESS | BP-03
+  BP-06 | 06_TRAY_SEQUENCE.todo         | IN_PROGRESS | BP-05
+  BP-07 | 07_CAMPAIGN.todo              | IN_PROGRESS | BP-06
   BP-08 | 08_CHIBI_PRESENTATION.todo    | NOT_STARTED | BP-04, BP-06
   BP-09 | 09_BROWSER_QUALIFICATION.todo | NOT_STARTED | BP-07, BP-08
   BP-10 | 10_ITCH_DELIVERY.todo         | NOT_STARTED | BP-09
@@ -25,13 +25,18 @@ Workstreams:
   BP-13 | 13_ALPHA_HANDOFF.todo         | DONE        | BP-01, BP-12
   BP-14 | 14_ORIGINAL_ASSETS.todo       | DONE        | BP-13
   BP-15 | 15_STORY_FILMS.todo           | DONE        | BP-13
+  BP-16 | 16_RETRO_TV_UI.todo           | DONE        | BP-05, BP-06, BP-14
+  BP-17 | 17_RUNTIME_CRT.todo           | DONE        | BP-16
+  BP-18 | 18_CAMPAIGN_PORTRAIT.todo      | DONE        | BP-07, BP-14, BP-17
 
 Reading the queue:
   READY means the prerequisites are available, not that work or publication is authorized.
   NOT_STARTED = deferred; IN_PROGRESS = active; BLOCKED = named prerequisite missing.
   DONE applies only to the stated acceptance criteria. It does not imply a public release.
   BP-14 and BP-15 are separately authorized offline creative production. BP-03 and BP-04 remain open.
-  BP-05 through BP-10 still require their own decisions and observed evidence.
+  BP-05 and BP-06 are provisional local implementation. BP-03 and player evidence are deferred, not passed.
+  BP-07 through BP-10 remain separate promotion decisions and checks.
+  BP-18 completes the native campaign/portrait source. BP-07's player balancing and BP-09's candidate proof are not done.
   Do not schedule YouTube Playables or an App Store version from this list.
 
 Navigation:
@@ -40,8 +45,10 @@ Navigation:
   docs/research/index.json - AI lookup for BP-12; report.json lists the decisions.
   docs/alpha/handoff.json - BP-13 twenty-level proposal; not an export or approval.
   AlphaAssets/handoff.json - actual media, creator's character and handoff to implementation.
+  docs/08-first-rescue/README.md - historical four-room playtest and technical evidence.
+  docs/10-thirty-rooms/README.md - current local game, portrait research and native evidence.
   docs/GITHUB-TRACKING.md - preview only; no live mirror yet.
-  Append new work at 16 or higher. The ledger keeps number 11.
+  Append new work at 19 or higher. The ledger keeps number 11.
 
 Acceptance criteria:
   Each real file appears once with its stable ID, exact status and direct prerequisites.
@@ -49,10 +56,14 @@ Acceptance criteria:
   The index and ledger stay outside the issue inventory.
 
 Completion evidence:
-  Fourteen unique workstreams and two continuing records. BP-02 records the original ten-workstream cut.
+  Seventeen unique workstreams and two continuing records. BP-02 records the original ten-workstream cut.
   The public issue and Project mirror is pending, not a prerequisite for local paper work.
 
 Completion log:
   2026-12-29 - Created a separate workstream list for the revival, not one issue per proposed room.
   2026-12-29 - BP-12 research and BP-13 handoff recorded. BP-03 and BP-04 still need separate evidence.
   2026-12-30 - BP-14 and BP-15 local media delivered. BP-04 now includes the supplied derivatives.
+  2026-12-30 - Began BP-05 and BP-06 in the new local-only AlphaGame project without changing the jam.
+  2026-12-30 - BP-16 delivered a local CRT TV UI over the provisional four-room playtest.
+  2026-12-30 - BP-17 added the reference-led Godot tube, clean art contract and mapped pointer input.
+  2026-12-30 - BP-18 completed the thirty-room native source and separate portrait configuration.

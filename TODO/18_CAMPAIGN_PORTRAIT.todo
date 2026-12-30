@@ -1,0 +1,34 @@
+Status: DONE
+Milestone: Thirty playable rooms and a separately selectable portrait-first source edition
+Dependencies: BP-07, BP-14, BP-17
+Purpose: Complete the rescue route and use phone space for touch play without rewriting the simulation for each edition.
+ID: BP-18
+GitHub issue: Pending (public mirror not yet adopted)
+
+Tasks:
+  [x] Research YouTube Playables design, input and SDK requirements.
+  [x] Integrate the authored rooms, mechanics, three new biomes, original hero and game audio.
+  [x] Give portrait play a tap alternative, large controls, unclipped state guidance at tested sizes and reflow without losing a decision.
+  [x] Verify all 30 clears and the handoff, the native shell, saves and both layout paths.
+  [x] Verify the edition presets and SDK contract from source; leave export and manual playtest to later.
+
+Acceptance criteria:
+  One ordered, validated set of 30 real playable room IDs, no placeholder scenes or debug unlock.
+  Each level has a reachable clear. L29 shows completion of that room, not End; the only finale clear is a real L30 gift.
+  Desktop and portrait share world/rules, not save namespace. Phone layouts put primary actions below
+  the picture, wide embeds reflow to side rails, and a resize preserves the live hand and clock.
+  Original archive, clean art sources and previous exports remain untouched. No new export, upload or publishing claim.
+
+Completion evidence:
+  Godot 4.5.1 passed 73 witnesses, 30 independent clears, 30 contrast misses and the full shell route.
+  Thirteen UI sections passed (including 48 CSS px targets, 8 px spacing, full copy at three review sizes,
+  9:32, 1:1, 16:9 and 32:9). Both native entry points, save, Flow and CRT checks passed.
+  All 74 staged files matched the allowed runtime bytes. Nine source/preset/SDK-stub checks passed.
+  See docs/10-thirty-rooms/README.md. BP-07's human pacing review, BP-04 rights and BP-09's browser gate
+  remain separate. No candidate export or portal operations.
+  Public source and local playable checkpoint are distinct: the four held hero resources stay local.
+
+Completion log:
+  2026-12-30 - Native visual review found clipped text; resized the room card and reflowed wide embeds.
+    Verified the corrected source, including a held touch through reflow. The user will playtest later.
+  2026-12-30 - Owner expanded the route to 30 and requested a separate vertical version. Later asked for research and friendly vertical UI, explicitly deferring exports.

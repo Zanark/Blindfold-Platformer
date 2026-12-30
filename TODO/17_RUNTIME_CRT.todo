@@ -1,0 +1,33 @@
+Status: DONE
+Milestone: Make the TV a convincing display without altering the stage artwork
+Dependencies: BP-16
+Purpose: Replace the scanline tint with a curved, phosphor-based Godot presentation and a consumer TV cabinet. Retain the playable four-room slice.
+ID: BP-17
+GitHub issue: Pending (public mirror not yet adopted)
+
+Tasks:
+  [x] Read the four supplied references and compare real CRT emulation techniques.
+  [x] Apply tube geometry, phosphors, beam shape and limited light spread after the Godot world render.
+  [x] Integrate the wood-and-metal cabinet with real native hit areas.
+  [x] Keep source asset bytes clean, match physical aim to the curved picture, and retain a true CRT bypass.
+  [x] Test the exact native and Web builds; compare on/off states and review the living book and diary.
+
+Acceptance criteria:
+  Source artwork, animation atlases and the gameplay model are unchanged. Only Godot adds the display.
+  Glass bows at the edges and has an RGB phosphor pattern, with no flicker or animated interference.
+  On or off, a click or tap hits the intended crate or drop point. Rounded borders and the cabinet are not targets.
+  The smallest tested landscape and portrait views fit the room and accessible TV controls.
+  The prior local Web build remains usable. No external reference art is packaged and no release is implied.
+
+Completion evidence:
+  Exact local Web build bp17-crt-82a3bce0a34e passed 26 Edge checks. Native Godot passed four
+  CRT/input profiles, six UI sections, shell flow and 19 rule attempts. All 45 original runtime
+  art files, original stage, room data and attempt model match the preceding build exactly.
+  Captures show real native 3x backing and five-pixel RGB triads only with CRT on. Confirmed
+  rolled edges, stable frozen frames, unchanged controls, and logical aim through both modes.
+  Firefox reached and placed in L01 but did not complete automation. Touch was emulated.
+  Source links, visual rationale and test paths: docs/09-picture-tube/README.md.
+
+Completion log:
+  2026-12-30 - Creator clarified that artwork must be clean and designed for a runtime CRT, and supplied a consumer TV and three close-up comparisons. BP-16's unwarped scanline treatment is the baseline, not the accepted match.
+  2026-12-30 - Corrected cold shader preparation and enabled Godot HiDPI after evidence identified a CSS-only upscale. Verified the final exact extraction and preserved the original media and prior playable ZIP.

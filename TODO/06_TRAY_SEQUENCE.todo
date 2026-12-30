@@ -1,4 +1,4 @@
-Status: NOT_STARTED
+Status: IN_PROGRESS
 Milestone: Establish the signature joke in a two-room trial
 Dependencies: BP-05
 Purpose: See whether a useful delivery can become a funny betrayal without making the controls feel broken.
@@ -6,9 +6,9 @@ ID: BP-06
 GitHub issue: Pending (public mirror not yet adopted)
 
 Tasks:
-  [ ] Contrast assisted L05 with player-timed L06 (book 03 and 04, not jam scenes).
-  [ ] Try the early loss, timed bounce and last-second retrieval with the same tray behavior.
-  [ ] Verify a direct catch without boarding earns a clear without a fictitious arrival or stamp.
+  [x] Implement the assisted L05 and player-timed L06 (book 03 and 04, not jam scenes).
+  [x] Play the early loss, timed bounce and retrieval through the exact Web payload.
+  [x] Observe a direct catch without boarding through the same controls and verify that no stamp appears.
   [ ] Observe whether a returning player can outsmart the machine and whether the joke works muted.
   [ ] Record the decision to keep, revise or retire the pair before expanding the route.
 
@@ -18,8 +18,12 @@ Acceptance criteria:
   If the concept fails, record the failure rather than calling a rejected gag a finished feature.
 
 Completion evidence:
-  None in a build. docs/04-the-save/README.md gives the two intended solutions;
-  docs/alpha/verification.json adds the unexpected third case. All remain proposals.
+  AlphaGame/tests/verify_slice.gd passes the tray traces, including the x231.5/x232 glass
+  edge and the tray-free counterexample in docs/alpha/verification.json. This is mechanical evidence;
+  neither human understanding of the receipt nor the difficulty of the retrieval has been assessed.
+  Local Edge passed the L05 assisted delivery and the L06 loaded miss and three clears. The exact
+  package has distinct loaded, empty and unused-tray outcomes; see docs/08-first-rescue/README.md.
 
 Completion log:
   2026-12-29 - Isolated the tray from the rest of the campaign so one comparison can change the plan.
+  2026-12-30 - After the first L01 Web gate, enabled the L05/L06 pair in the same four-room local slice.

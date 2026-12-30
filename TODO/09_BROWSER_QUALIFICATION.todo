@@ -8,8 +8,8 @@ GitHub issue: Pending (public mirror not yet adopted)
 Tasks:
   [ ] Identify the exact candidate and intended devices. Keep the historical HTML export separate.
   [ ] Exercise first visit, muted start, pointer and real touch, small view, resize, focus loss and recovery.
-  [ ] Follow actual miss/retry paths and separately finish an uncut L01-L20 run on the same candidate.
-  [ ] Verify the same bytes after extraction, saved and tab-only play, 75% pace and L19's boast vs L20's ending.
+  [ ] Follow actual miss/retry paths and separately finish an uncut L01-L30 run on the same candidate.
+  [ ] Verify the same bytes after extraction, saved and tab-only play, 75% pace, L19 and L29's ordinary clears and L30's actual gift.
   [ ] Record environments, failures, successful retests and untested cases in the release evidence.
 
 Acceptance criteria:
@@ -18,8 +18,10 @@ Acceptance criteria:
   Results identify the tested artifact and distinguish local browser checks from a hosted itch.io session.
 
 Completion evidence:
-  No candidate qualified. The historical HTML directory is not a current browser report.
-  docs/alpha/export.json, gameplay-qa.json, visual-qa.json and playtest.json specify separate checks.
+  No campaign candidate exported or qualified. The original HTML and four-room Web receipts are historical.
+  tools/verify_campaign_web.py is prepared but not run against a campaign package. BP-18's native and SDK-stub
+  results do not replace browser, physical-device, exact-artifact or hosted qualification.
 
 Completion log:
+  2026-12-30 - Updated the future browser route to thirty rooms. Owner explicitly deferred new exports.
   2026-12-29 - Created an independent browser gate; future distribution channels are not part of this check.

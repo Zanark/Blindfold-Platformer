@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=auto">
+    <title>$GODOT_PROJECT_NAME</title>
+    <!-- The hosted preset supplies the blocking Playables SDK here. The preview leaves it empty. -->
+    $GODOT_HEAD_INCLUDE
+    <style>
+        html, body { height: 100%; margin: 0; overflow: hidden; background: #110d19; }
+        #canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+        #status {
+            position: fixed;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            padding: 1rem;
+            padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right))
+                     max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+            background: #110d19;
+            color: #fff3dc;
+            font: 1rem system-ui, sans-serif;
+            text-align: center;
+            overflow-wrap: anywhere;
+        }
+        #status[hidden] { display: none; }
+        #status-progress { width: min(60vw, 14rem); accent-color: #fac676; }
+    </style>
+</head>
+<body>
+    <canvas id="canvas">This game requires canvas support.</canvas>
+    <div id="status" role="status">
+        <div>
+            <p id="status-message">Loading game...</p>
+            <progress id="status-progress" aria-label="Game download"></progress>
+            <noscript><p>JavaScript is required to start the game.</p></noscript>
+        </div>
+    </div>
+    <script>
+        (() => {
+            "use strict";
+
+            const canvas = document.getElementById("canvas");
+            const status = document.getElementById("status");
+            const message = document.getElementById("status-message");
+            const progress = document.getElementById("status-progress");
+            const sdk = typeof ytgame !== "undefined" && ytgame?.IN_PLAYABLES_ENV === true ? ytgame : null;
+
+            function fail(text) {
+                message.textContent = text;
+                progress.hidden = true;
+                status.hidden = false;
+            }
+
+            if (!sdk) {
+                const loopback = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
+                const preview = new URLSearchParams(location.search).get("preview") === "1";
+                if (!["http:", "https:"].includes(location.protocol) || (!loopback && !preview)) {
+                    fail("Open this build in YouTube Playables or serve a portrait preview on localhost.");
+                    return;
+                }
+                document.title += " | Portrait preview";
+                message.textContent = "Portrait preview: loading game...";
+            }
+
+            let receiver;
+            let bound = false;
+            let enabled = !sdk;
+            let paused = false;
+            let audioChangedWhilePaused = false;
+            let pauseFlush = false;
+            let resumeStartup;
+            let loadResult = sdk ? null : { type: "loaded", ok: true, data: "" };
+            let loadDelivered = false;
+            const savedWhilePaused = [];
+            let engine;
+            let engineStarted = false;
+            let interactive = false;
+            let gameShown = false;
+            let revealPending = false;
+
+            function emit(event) {
+                receiver?.(JSON.stringify(event));
+            }
+
+            function deliverLoad() {
+                if (receiver && !paused && loadResult && !loadDelivered) {
+                    loadDelivered = true;
+                    emit(loadResult);
+                }
+            }
+
+            async function loadCloud() {
+                try {
+                    const data = await sdk.game.loadData();
+                    loadResult = typeof data === "string"
+                        ? { type: "loaded", ok: true, data }
+                        : { type: "loaded", ok: false, data: "" };
+                } catch {
+                    loadResult = { type: "loaded", ok: false, data: "" };
+                }
+                deliverLoad();
+            }
+
+            async function save(data, request) {
+                if (!Number.isSafeInteger(request)) return;
+                let ok = false;
+                if (sdk && loadDelivered && loadResult.ok && typeof data === "string" && (!paused || pauseFlush)) {
+                    try {
+                        await sdk.game.saveData(data);
+                        ok = true;
+                    } catch {
+                        // A cloud error is not permission to write a different progress store.
+                    }
+                }
+                queueMicrotask(() => {
+                    const result = { type: "saved", ok, request };
+                    if (paused) savedWhilePaused.push(result);
+                    else emit(result);
+                });
+            }
+
+            const afterPaint = () => new Promise(resolve =>
+                requestAnimationFrame(() => requestAnimationFrame(resolve)));
+
+            function reveal() {
+                if (!engineStarted || (sdk && !interactive) || paused || gameShown || revealPending) return;
+                revealPending = true;
+                afterPaint().then(() => {
+                    revealPending = false;
+                    if (paused) return;
+                    gameShown = true;
+                    status.hidden = true;
+                    sdk?.game.gameReady();
+                }).catch(() => fail("Could not notify YouTube that the game is ready."));
+            }
+
+            window.ParcelPlayables = Object.freeze({
+                get mode() { return sdk ? "youtube" : "preview"; },
+                get paused() { return paused; },
+                bind(callback) {
+                    if (bound || typeof callback !== "function") return;
+                    bound = true;
+                    // Godot receives a single JSON string as args[0]. Do not reenter its bind call.
+                    queueMicrotask(() => {
+                        receiver = callback;
+                        emit({ type: "audio", enabled });
+                        if (paused) emit({ type: "paused" });
+                        deliverLoad();
+                    });
+                },
+                ready() {
+                    interactive = true;
+                    reveal();
+                },
+                save,
+            });
+
+            function registerHost() {
+                enabled = sdk.system.isAudioEnabled() === true;
+                sdk.system.onAudioEnabledChange(value => {
+                    if (typeof value !== "boolean" || enabled === value) return;
+                    enabled = value;
+                    if (paused) audioChangedWhilePaused = true;
+                    else emit({ type: "audio", enabled });
+                });
+                sdk.system.onPause(() => {
+                    if (paused) return;
+                    paused = true;
+                    canvas.inert = true;
+                    // Only the synchronous pause handler can initiate a best-effort exit save.
+                    pauseFlush = true;
+                    try {
+                        emit({ type: "paused" });
+                    } finally {
+                        pauseFlush = false;
+                        if (engineStarted) engine.rtenv?.pauseMainLoop();
+                    }
+                });
+                sdk.system.onResume(() => {
+                    if (!paused) return;
+                    paused = false;
+                    canvas.inert = false;
+                    if (audioChangedWhilePaused) {
+                        audioChangedWhilePaused = false;
+                        emit({ type: "audio", enabled });
+                    }
+                    emit({ type: "resumed" });
+                    if (engineStarted) engine.rtenv?.resumeMainLoop();
+                    resumeStartup?.();
+                    resumeStartup = undefined;
+                    deliverLoad();
+                    for (const result of savedWhilePaused.splice(0)) emit(result);
+                    reveal();
+                });
+            }
+
+            async function waitForResume() {
+                while (paused) await new Promise(resolve => { resumeStartup = resolve; });
+            }
+
+            function loadEngine() {
+                return new Promise((resolve, reject) => {
+                    const script = document.createElement("script");
+                    script.src = "$GODOT_URL";
+                    script.onload = resolve;
+                    script.onerror = () => reject(new Error("Could not load the game engine."));
+                    document.head.appendChild(script);
+                });
+            }
+
+            async function start() {
+                if ($GODOT_THREADS_ENABLED) throw new Error("This edition requires single-threaded Web export.");
+                if (sdk) registerHost();
+                await afterPaint();
+                await waitForResume();
+                if (sdk) {
+                    sdk.game.firstFrameReady();
+                    await waitForResume();
+                    void loadCloud();
+                }
+                await loadEngine();
+                await waitForResume();
+
+                const missing = Engine.getMissingFeatures({ threads: false });
+                if (missing.length) throw new Error(missing.join("; "));
+                const config = $GODOT_CONFIG;
+                engine = new Engine({
+                    ...config,
+                    canvas,
+                    ...(sdk ? { persistentPaths: [], locale: "en" } : {}),
+                    onProgress(current, total) {
+                        if (paused || total <= 0) return;
+                        progress.max = total;
+                        progress.value = current;
+                    },
+                });
+                if (sdk) {
+                    const pack = config.mainPack || `${config.executable}.pck`;
+                    await Promise.all([engine.init(config.executable), engine.preloadFile(pack, pack)]);
+                    // This is the pinned single-threaded Godot 4.5.1 Emscripten module, not a public Engine API.
+                    if (typeof engine.rtenv?.pauseMainLoop !== "function" ||
+                        typeof engine.rtenv?.resumeMainLoop !== "function") {
+                        throw new Error("This engine does not support the Playables pause lifecycle.");
+                    }
+                    await waitForResume();
+                    await engine.start({ args: ["--main-pack", pack, ...(config.args || [])] });
+                } else {
+                    await engine.startGame();
+                }
+                engineStarted = true;
+                if (paused) engine.rtenv?.pauseMainLoop();
+                reveal();
+            }
+
+            start().catch(error => fail(error instanceof Error ? error.message : "The game could not start."));
+        })();
+    </script>
+</body>
+</html>

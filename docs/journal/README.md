@@ -4,6 +4,124 @@
 
 This is the editable, newest-first story. Times are UTC+05:30. The December creative entry covers a day, not a known instant. The older times are commit dates, not recollections of a playthrough.
 
+## The way home takes ten more rooms
+
+**30 December 2026, 15:14:00** (campaign request) · `thirty-rooms-portrait`
+
+In the twenty-room plan, the final lift took Milo practically to his bedroom.
+The creator asked for thirty rooms and a separate vertical version. The lift
+still works, but the way home now runs through a market, over the roofs and
+down through a conservatory. At the lookout there's a respectable sign over
+the wrong way. Near the end, it's the low path by the mint that matters.
+
+The smallest portrait review left the entire picture on screen. Every button
+fitted. It looked like the hard part was over until the instructions stopped
+mid-sentence, and the pause card couldn't even fit the word *paused*. Instead
+of shrinking the type, I gave the objective more room and moved the controls
+beside the picture in a wide, short window. On a tall phone-shaped window the
+crate shelf stays beneath the glass. One rooftop instruction still lost its
+last words: the ticket stays punched even after you take the crate back.
+The short version keeps the punchline where you can read it. Pick up a box,
+turn the play area and your hand is still accounted for. It takes a fresh,
+deliberate release to let go.
+
+The route still ends with no hurry. Put the repaired case down in the wrong
+part of the bedroom and it comes back. Give it to the friend and the counter
+finally reads thirty. **Finish** waits on the receipt. The little paired
+musical answer belongs to the handoff, not to the act of opening the room.
+
+The rescues and the last gift went through the native game in order. That
+proves that the way home exists; it doesn't tell us which mistake will make a
+person laugh or which catch they'll want to try twice. The creator will test
+that part. The separate portrait source is ready for that local trial; there
+isn't a new browser package to mistake for it.
+
+## What the television does to a clean sprite
+
+**30 December 2026, 12:39:47** (reference correction) · `real-picture-tube`
+
+The creator brought four pictures to explain what the earlier scanlines had
+missed. There was a whole television around the game in one of them: wood,
+metal, a recessed face and a dial. In the others, a character's flat blocks
+turned into tiny colored lights. That difference belonged to the television.
+The kid in the sprite sheet wasn't supposed to come pre-striped.
+
+The same game texture now has two ways to reach the player. In one it stays
+flat and sharp. In the other a Godot shader bends the picture, spaces the
+colored phosphors and lets a little light spread from bright edges. Changing
+the way the picture bends also changed where the mouse had to look. The game
+now uses that same bend backwards when it translates a click. Looking at a
+case and actually grabbing it are two tests, not one.
+
+The first Web export produced a surprise at the quietest possible moment:
+Play opened L01 and the game paused at tick zero while the browser compiled
+the new tube. There was no moving attempt to protect yet. Preparing the tube
+behind the menu and keeping an idle Ready screen stationary preserved the
+real interruption guard for a held input or running game. The raw art and the
+four rooms stayed where they were.
+
+One enlarged browser capture looked like evidence of a fine mask until we
+checked the canvas itself. The browser reported three device pixels per CSS
+pixel; Godot was still drawing only one. Enabling native high-DPI output
+gives the shader a real raster for its colored slots. That is a display
+setting, not a reason to double the size of Milo's sprite.
+
+## The picture tube
+
+**30 December 2026, 09:27:32** (UI request) · `dispatch-tv`
+
+The first rescue worked. Its menus still looked like the buttons around a test
+rig. The creator asked for an overhaul and then named the object it should
+feel like: a CRT television, with buttons from the same cabinet.
+
+The prepared title art came off the shelf. The sunset and the little kid under
+the headset were still there; this time there was a proper title over them and
+a counter that issued four room tickets. The blank ones are locked because the
+next rescue hasn't been made, not because a preset photograph says so.
+
+Putting the shop's bitmap lettering inside Godot exposed a small collision of
+its own. The font importer took over the PNG the locker already used to spell
+out its receipt. With a separate, byte-identical copy beside the menu font,
+the locker could keep its letters. The art did not need to be drawn twice.
+
+The television glass belongs on the picture only. Turn the scanlines off
+while a crate is parked in the hand and you are still looking at the same
+decision. The TV can look old; it cannot start lying about where you let go.
+
+On the first browser proof, the paper pause card had inherited pale ink
+from the dark HUD. Dark letters fixed that, until the narrow landscape
+capture showed their top edge colliding with the frame. Giving the message
+its own inset and keeping the room and progress to either side made it
+possible to read the result without making the picture smaller.
+
+## The box waits for the shoe
+
+**30 December 2026, 08:47:40** (request) · `first-playable-rescue`
+
+The owner switched models and asked the next one to start building. There was
+now a short film in which a perfect catch could happen on cue. This time,
+nothing could be allowed to happen until somebody let go of the box.
+
+I kept the old jam where it was and opened a separate 320-by-180 stage. A little
+past the door of number seven, the outline and the solid case finally meant
+different things. Hovering over Milo's feet did nothing. Setting the case on
+the steel didn't make him jump, either. He reached it several steps later. That
+was the moment for the split. Miss him and Retry put the case back on its rack.
+
+The first browser screenshots gave away a different kind of miss: there was a
+Play button and a subtitle but no title. A row just shorter than the actual
+font was enough to make it disappear. The next layout gave the letters their
+measured height. In the tray room, a test click landed one pixel above its
+intended spot after a resize. The parcel still filed correctly. The coordinate
+test was wrong, not the clerk.
+
+The clerk now gets three chances to be very sure of himself. Send the case
+early and the locker says **PARCEL SAFE** while Milo falls past it. Catch Milo
+on the way and the clerk stamps an empty tray. Catch him without sending the
+tray out at all and the clerk has nothing to stamp. All three scenes happened
+inside the exported game, not in the reel. The four-room slice is still silent;
+we've proved the controls can produce the joke, not that anybody has laughed.
+
 ## The wrong kid
 
 **30 December 2026** · `same-kid`
@@ -124,6 +242,10 @@ Before there was a right place to put a box, there was already a reason to reach
 
 | Entry | Record and limits |
 | --- | --- |
+| `thirty-rooms-portrait` | [Current campaign, portrait research and native evidence](../10-thirty-rooms/README.md), [campaign verification](../../AlphaGame/tests/verify_campaign.gd), [UI verification](../../AlphaGame/tests/verify_ui.gd) and [BP-18](../../TODO/18_CAMPAIGN_PORTRAIT.todo). The timestamp marks the request; capture and scripted replays are not human/device playtesting or browser qualification. |
+| `real-picture-tube` | [Runtime picture and art rules](../09-picture-tube/README.md), [native mapping checks](../../AlphaGame/tests/verify_tube.gd) and BP-17. This is a local reference-led implementation, not a replica or observed human preference for a finished look. |
+| `dispatch-tv` | [Local Godot chapter](../08-first-rescue/README.md), [CRT material](../../AlphaGame/ui/CrtScreen.gdshader), [native UI checks](../../AlphaGame/tests/verify_ui.gd) and BP-16. No participant or public release. |
+| `first-playable-rescue` | [Implemented rescue and local Web evidence](../08-first-rescue/README.md), [Godot replay](../../AlphaGame/tests/verify_slice.gd), and BP-05/BP-06. Time marks the implementation request. Browser evidence is automated; no participant observation or release. |
 | `same-kid` | [Registered source frames](../../AlphaAssets/hero-source.json), [study availability](../../AlphaAssets/README.md), [cut and caption map](../../AlphaAssets/cinema.json) and [asset review](../../AlphaAssets/review/checks.json). Creative production, not an observed playthrough or release. |
 | `unused-ticket` | [Handoff](../alpha/handoff.json), [counterexamples](../alpha/verification.json) and [acting](../alpha/staging.jsonl), L06 and L11. Time marks the manuscript checkpoint. These are predicted rescues, not a recorded player or working build. |
 | `research-before-prototype` | [Research milestone](../research/manifest.json), [decision report](../research/report.json) and [trial plan](../research/trial-plan.json). Time marks the research snapshot. Both players are hypothetical. |

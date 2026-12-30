@@ -6,7 +6,12 @@
 
 **AI-first research:** [Decision report](research/report.json) · [Evidence index](research/index.json) · [Room records](research/rooms.jsonl) · [Trial plan](research/trial-plan.json). This research supplement is not in the frozen PDFs.
 
-**Twenty-level proposal:** [Start here](alpha/handoff.json) · [Route](alpha/route.jsonl) · [Teaching sequence](alpha/lessons.jsonl) · [Paper predictions and limits](alpha/verification.json) · [Snapshot](alpha/manifest.json). No new playable export exists.
+**Twenty-level proposal:** [Start here](alpha/handoff.json) · [Route](alpha/route.jsonl) · [Teaching sequence](alpha/lessons.jsonl) · [Paper predictions and limits](alpha/verification.json) · [Snapshot](alpha/manifest.json). This is the frozen pre-production contract.
+
+**Local Godot playtest:** [Play the 30-room campaign](10-thirty-rooms/README.md)
+in landscape or portrait. This source milestone adds ten rooms, three biomes and
+a real handoff ending. The [first rescue](08-first-rescue/README.md) documents
+the earlier four-room slice.
 
 **Creative pass 01 · 30 December 2026:** [Public and local asset inventory](../AlphaAssets/README.md) · [Story sample](../AlphaAssets/review/story/C13.mp4) · [Source map](../AlphaAssets/provenance.json). The full offline gallery and story film are local pending redistribution clearance. These are not a revision to the old books or an in-game recording.
 
@@ -36,6 +41,9 @@ The house, construction site, sewer progression, later danger, bell-shaped diffi
 | [05 / The route](05-rooms/README.md) | How do three reworked rooms and nine new ones climb to a peak and come back down? |
 | [06 / Acting and audience](06-audience/README.md) | How do tiny pixels, movement and sound sell the joke, even on a phone? |
 | [07 / The evidence](07-sources/README.md) | Which observations, credits and outside sources support the choices? |
+| [08 / The first rescue](08-first-rescue/README.md) | What actually spends the box in the Godot playtest? |
+| [09 / The picture tube](09-picture-tube/README.md) | Which parts belong to the CRT, and how does the curved picture keep its aim? |
+| [10 / Thirty rooms, one board](10-thirty-rooms/README.md) | How can a phone and a TV tell the same joke without changing the timing or losing the held case? |
 
 **First creative edition · 29 December 2026.** The original game is the Ludum Dare 46 project at `422c71e`. This is a design proposal, not a new build. The board arranges existing pixels; later staging, sounds, captions and room layouts are described on paper. No new game art, playtest results or distribution approvals are implied.
 
@@ -47,13 +55,13 @@ Keep three numbers separate. The jam's `Level3` is its last room. The book's `03
 
 The tray moves half a pixel per tick from x184. At tick 215 its cargo center is x231.5. At 216 it reaches the glass at x232. Only the first grab works, even if the drawings look identical. Now skip the tray: a well-placed freehand catch can still save Milo. The [expected events](alpha/paper-results.jsonl) describe examples, not a list of permitted solutions.
 
-For that same room, line 6 also connects [acting and copy](alpha/staging.jsonl), [art calls](alpha/art-calls.jsonl) and [sound calls](alpha/sound-calls.jsonl). The [gameplay](alpha/gameplay-qa.json), [visual](alpha/visual-qa.json) and [player](alpha/playtest.json) reviews require different evidence. None has run.
+For that same room, line 6 also connects [acting and copy](alpha/staging.jsonl), [art calls](alpha/art-calls.jsonl) and [sound calls](alpha/sound-calls.jsonl). The [gameplay](alpha/gameplay-qa.json), [visual](alpha/visual-qa.json) and [player](alpha/playtest.json) plans require different evidence. The [local playtest chapter](08-first-rescue/README.md) covers the implementation; it is not evidence that the campaign or human reviews ran.
 
 ## The clerk's third ending
 
 What does a clerk stamp if the tray never moves? In the miss study, the clerk has an intact parcel. In the moving rescue, the clerk receives air. In a third, legal rescue the player never uses the machine. That clerk waits. The [three cases](../AlphaAssets/README.md#let-the-machine-be-wrong-never-the-controls) show why a clear alone cannot tell the animator which ending to use.
 
-The [media guide](../AlphaAssets/README.md) works through the first foot contact, the two halves of the greeting, the mixer and the gap between 19/20 and the real ending. The [twenty-room calls](../AlphaAssets/levels.jsonl) and [cutscene triggers](../AlphaAssets/cinema.json) map those decisions to real resources. The [review receipt](../AlphaAssets/review/checks.json) separates loading assets from testing the game.
+The [media guide](../AlphaAssets/README.md) works through the first foot contact, the two halves of the greeting, the mixer and the original proposal's gap between 19/20 and the real ending. The [twenty-room calls](../AlphaAssets/levels.jsonl) and [cutscene triggers](../AlphaAssets/cinema.json) belong to that creative pass. In the [runtime campaign](10-thirty-rooms/README.md), L19 and L29 are ordinary clears, and only the untimed gift in L30 completes the run. The separate story films remain outside the game.
 
 ## Maintaining the editions
 
@@ -61,12 +69,14 @@ For current work, use the [index](../TODO/00_INDEX.todo), [ledger](../TODO/11_DE
 
 | Source | Reviewed reading copy | Update when |
 | --- | --- | --- |
-| Chapters 00–07 above | [Design book, edition 01](Game-Design.pdf), 38 pages | A design decision or observed behavior changes. Keep chapters 02 and 07 explicit about what is implemented. |
+| Chapters 00–10 above | [Design book, edition 01](Game-Design.pdf), 38 pages; predates the runtime chapters | A design decision or observed behavior changes. Keep chapters 02 and 07 explicit about what is implemented. |
 | Original pixels and chapters 01, 05, 06 | [Vision board, edition 01](Vision-Board.pdf), 3 plates | The premise, effort curve or acting direction changes. Preserve the original sprites and attribution. |
 | [Living diary and evidence map](journal/README.md) | [Project diary, edition 03](journal/Development-Journal-03.pdf), 8 pages | A significant decision, failed attempt, correction or capability changes the story. [Edition 02](Development-Journal.pdf) preserves the earlier design cutoff. |
 
-Diary edition 03, print `the-friend-03b`, includes the planning milestone through 29 December 2026, 20:02:59 UTC+05:30. The editable diary continues through the research, alpha handoff and creative pass. The design book and board retain the twelve-room creative edition. No refreshed PDF is claimed.
+Diary edition 03, print `the-friend-03b`, includes the planning milestone through 29 December 2026, 20:02:59 UTC+05:30. The editable diary continues through the first rescue, CRT and thirty-room portrait milestone. The printed design book and board retain the twelve-room creative edition. No refreshed PDF is claimed.
 
-The design book covers the existing jam and the proposed revival. It does not document a future implementation. At the first authorized playable milestone, extend the book from actual source, including the observed rescue and retry paths, a worked miss and its correction. Do not replace the old game with the pitch in the historical chapters.
+Chapters 08-10 follow the runtime from four rooms to the complete local
+campaign. They belong in the next reviewed reading edition and do not rewrite
+the jam or the older pitch.
 
 Keep editable sources current and render a new numbered edition at a meaningful handoff. Preserve older copies, record the exact source cutoff, inspect native pages and navigation, and keep private production receipts out of the public mirror. Editorial review, a player's reaction, permission to redistribute and a live release require different evidence.

@@ -1,0 +1,60 @@
+[
+  {
+    "id": "L27",
+    "case": "borrow-before-glass",
+    "commands": [[0, "GO"], [128, "TAKE", "B1"], [168, "PLACE", 136, 96]],
+    "phase": "clear",
+    "tick": 560
+  },
+  {
+    "id": "L27",
+    "case": "leave-the-return-to-the-shelf",
+    "commands": [[0, "GO"]],
+    "phase": "miss",
+    "tick": 347,
+    "reason": "fall"
+  },
+  {
+    "id": "L28",
+    "case": "hold-the-bad-boost",
+    "commands": [[0, "TAKE", "B1"]],
+    "phase": "clear",
+    "tick": 560
+  },
+  {
+    "id": "L28",
+    "case": "trellis-bypass",
+    "commands": [[0, "GO"]],
+    "phase": "miss",
+    "tick": 324,
+    "reason": "bypass"
+  },
+  {
+    "id": "L28",
+    "case": "reuse-the-boost-on-the-low-path",
+    "commands": [[0, "TAKE", "B1"], [96, "PLACE", 224, 120]],
+    "phase": "clear",
+    "tick": 560
+  },
+  {
+    "id": "L29",
+    "case": "load-early",
+    "commands": [[0, "TAKE", "B1"], [24, "PLACE", 150, 126]],
+    "phase": "clear",
+    "tick": 560
+  },
+  {
+    "id": "L29",
+    "case": "load-at-the-lip",
+    "commands": [[0, "TAKE", "B1"], [240, "PLACE", 150, 126]],
+    "phase": "clear",
+    "tick": 560
+  },
+  {
+    "id": "L29",
+    "case": "skip-the-tray",
+    "commands": [[0, "TAKE", "B1"], [284, "PLACE", 174, 126]],
+    "phase": "clear",
+    "tick": 560
+  }
+]

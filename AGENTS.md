@@ -1,5 +1,7 @@
 # Working on Blindfold Platformer
 
+**Public source checkpoint.** The supplied reference pack and uncleared adapted artwork are held outside this branch under BP-04. Do not merge a private creative branch or its ancestry into this branch. Transfer reviewed source explicitly and keep the held assets and generated runtime media out of Git.
+
 Read the [design desk](docs/README.md), [workstream index](TODO/00_INDEX.todo) and the relevant numbered workstream before starting. Read the [ledger](TODO/11_DEVELOPMENT_LEDGER.todo) for the last decision and its evidence. Check the current working tree and preserve unrelated edits.
 
 For the twenty-level proposal, start with [the model handoff](docs/alpha/handoff.json). Verify the [snapshot](docs/alpha/manifest.json) against this working copy. For one level read the same numbered line in its eight JSONL tables, check the `id`, then follow only its contracts and QA cases. For the reasoning, use [the research report](docs/research/report.json) and [lookup index](docs/research/index.json). Research is not evidence that the game has been played or a change approved.
@@ -13,7 +15,7 @@ For the twenty-level proposal, start with [the model handoff](docs/alpha/handoff
 - **Earlier pitch:** the [story](docs/00-story/README.md), [twelve room cards](docs/05-rooms/README.md) and BP-12 research use `01` through `12`. For example, book `03` becomes `L05`, not `L03`. Never renumber the older sources.
 - **Proposed alpha:** use [route.from](docs/alpha/route.jsonl) to join the old pitch; null means new. The [rules](docs/alpha/rules.json), not an example solution, decide a win. Preserve legal improvisations. The [paper calculations](docs/alpha/verification.json) are neither engine results nor player evidence.
 
-The owner authorized offline assets, cutscenes, sound and integration guidance, not a gameplay implementation, player study or deployment. A backlog entry or a model change is not permission. After authorization use a separate `AlphaGame` project and the [isolated Web plan](docs/alpha/export.json), never migrate the jam in place. Verify the first rescue and retry before expanding the campaign. Parallelize independent tasks with one writer per path and one integration/import owner per project tree.
+The [local campaign](docs/10-thirty-rooms/README.md) uses `AlphaGame/data/CampaignCatalog.gd`, not the frozen proposal or the four-room `SliceCatalog`. Keep L01-L19 as stable room identities, L20-L29 as the inserted route and L30 as the real stationary gift. Both layouts share the same model. Keep the creator's prepared hero in the local game, not a replacement. BP-03's human paper gate is deferred, not passed. For BP-18, verify natively and leave new exports deferred. When explicitly authorized later, use a frozen runtime source snapshot for Web checks; never migrate the jam in place. No player study, campaign release or public asset redistribution was authorized. Parallelize independent tasks with one writer per path and one integration/import owner per project tree.
 
 Never package `AlphaReview`, `AssetPack`, private context, test profiles or the authoring/review trees with the game. The optional spoken guide is local-only. Source and derivative permissions remain a separate gate before publishing **any** pack or film. Check [provenance](AlphaAssets/provenance.json) and BP-04.
 
