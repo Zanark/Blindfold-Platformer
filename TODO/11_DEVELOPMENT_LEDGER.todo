@@ -18,6 +18,18 @@ Completion evidence:
   Source history is anchored to 422c71e; later planning documents are local additions.
 
 Completion log:
+  2027-01-01 - BP-30 / BP-31 | Walk through the door
+    Evidence: Public child ddfaa13182a1bff0f46b31f43fbac31c296a3a16 on
+      853b88b. Run 53046205118 deployed to Pages (8994483474). All 16
+      hosted files matched the artifact. Both Edge 159 runs went from the
+      first lesson to the second, and from a fall to a new attempt, with
+      no result input. See docs/19-pages/README.md, Eight-floor release.
+    Local proof: 60 story and 62 mix clears per rehearsal, 1,464 duets
+      in the music run and 400 second-bridge omission falls. A Dummy bus
+      silence assertion failed once uncapped and passed at 60 fps. Its
+      cause is unconfirmed. Emulated touch and scripted play, not a
+      device, listener or player study. HTML_Export stayed at c96062e.
+
   2027-01-01 - BP-30 / BP-31 | The boy can't hear the crane
     Correction: Remove two-way banter, put the heel beats before Kai's
       taps and give Milo his own balloon only once the headset is off.

@@ -1,4 +1,4 @@
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Walk through the door and build a new Endless run
 Dependencies: BP-30
 Purpose: Make the rescue continuous. Stop for a real upgrade choice, not
@@ -12,8 +12,8 @@ Tasks:
   [x] Rehearse fresh movement and preview the chosen moves before play.
   [x] Add an automatic exit, fall recovery, practice and homecoming.
   [x] Offer five Endless upgrades with three ranks each, scoped to one run.
-  [ ] Check both complete routes, the drafts, losses, controls and browser game.
-  [ ] Reconcile the guide, diary and verified Pages revision.
+  [x] Check both complete routes, the drafts, losses, controls and browser game.
+  [x] Reconcile the guide, diary and verified Pages revision.
 
 Acceptance criteria:
   Eight meaningful crossings on the wide route, sixteen on the tower.
@@ -28,7 +28,14 @@ Completion evidence:
   The external native fixture exercises all fifteen upgrades per seed,
   invalid/replayed choices, shield charges, repair credit and beat windows.
   See MachineGame/tests/verify_powers.gd and docs/19-pages/README.md.
+  Native controller: 60 story and 62 Endless clears, 720 and 744 gesture
+  releases respectively. A second run completed 1,464 safe duets and four
+  changed checkpoints. Pages run 53046205118, deployment 8994483474:
+  all 16 served files matched. Hosted Edge checked the lesson door, automatic
+  recovery, two save balances and Endless entry. Touch was emulated.
 
 Completion log:
   2027-01-01 - Replaced the manual results proposal with a walk through
     the exit, preloaded next room and a separate run-only power draft.
+  2027-01-01 - Published the selected source as ddfaa13 and verified the
+    Pages deployment. No separate release, store or platform submission.

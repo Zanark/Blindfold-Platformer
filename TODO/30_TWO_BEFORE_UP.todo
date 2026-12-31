@@ -1,4 +1,4 @@
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Two bridges before every climb, with the result in the scene
 Dependencies: BP-29
 Purpose: Keep the harbor visible after a clear. Give Milo more than one
@@ -10,8 +10,8 @@ Tasks:
   [x] Put compact dialogue by the actual speaker and replace the solid result deck.
   [x] Join two separately steered beams on each tower row in story and Endless.
   [x] Give the belt, ladder, pulley and lift real travel and visible support.
-  [ ] Check the new controls, timing, profiles, both routes and public build.
-  [ ] Update the guide, diary and deployment record.
+  [x] Check the new controls, timing, profiles, both routes and public build.
+  [x] Update the guide, diary and deployment record.
 
 Acceptance criteria:
   Both bridges must carry Milo on a rehearsed tower row before any change
@@ -24,9 +24,13 @@ Completion evidence:
   Baseline: BP-29, including the three large result rows on the phone.
   The native rehearsal withheld all 400 second bridges across 30 tower
   rooms and 20 seeded mixes. Each omission fell before the exit or shaft.
+  1,180 result layouts, the full two-route native playthrough and isolated
+  save reloads passed. The five character sheets are identical to BP-29.
+  See docs/19-pages/README.md, Eight-floor release. No handset qualification.
 
 Completion log:
   2027-01-01 - Creator requested more than one platform before travelling up
     and smaller dialogue by Kai instead of solid boxes covering the walk.
   2027-01-01 - Corrected the one-way feed. Use the actual camera to place
     Milo's first line back on the rug. No call and response through earphones.
+  2027-01-01 - Shipped with BP-31 in ddfaa13. Confirmed both hosted layouts.

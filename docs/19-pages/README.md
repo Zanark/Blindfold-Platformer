@@ -240,6 +240,26 @@ the `index.pck` response and the `application/wasm` type. A workflow file,
 a successful upload and a running game are three different observations.
 Browser touch emulation is not evidence about a particular physical phone.
 
+## Eight-floor release
+
+[Run 53046205118](https://github.com/Zanark/Blindfold-Platformer/actions/runs/53046205118)
+deployed [ddfaa13](https://github.com/Zanark/Blindfold-Platformer/commit/ddfaa13182a1bff0f46b31f43fbac31c296a3a16).
+On 1 January 2027 all 16 hosted files matched its artifact. Edge 159
+cleared the first robot exercise and entered the next without pressing
+anything on the result. The same was true of a story fall and the
+automatic retry. Separate mouse and emulated-touch runs checked both
+menu directions, reload, the saved life balance, pause on resize and
+entry to Endless.
+
+The native run is a different kind of evidence. It cleared all 30
+story rooms and 31 mixes per layout with scripted gestures. The
+[duet run](../../MachineGame/tests/verify_duet.gd) also reached every
+power rank, spent the three nets, recovered a life and continued
+without a draft once all ranks were full. A separate director pass
+admitted 100 routes with 1,200 crossings. Missing the second bridge on
+all 400 tested tower rows led to a fall before the climb or exit.
+Neither a human difficulty verdict nor a physical phone test is implied.
+
 ## First live cut
 
 [Run 53030406222](https://github.com/Zanark/Blindfold-Platformer/actions/runs/53030406222)
