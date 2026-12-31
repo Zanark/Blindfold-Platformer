@@ -28,7 +28,7 @@ Workstreams:
   BP-16 | 16_RETRO_TV_UI.todo           | DONE        | BP-05, BP-06, BP-14
   BP-17 | 17_RUNTIME_CRT.todo           | DONE        | BP-16
   BP-18 | 18_CAMPAIGN_PORTRAIT.todo      | DONE        | BP-07, BP-14, BP-17
-  BP-29 | 29_GITHUB_PAGES.todo          | IN_PROGRESS | BP-18
+  BP-29 | 29_GITHUB_PAGES.todo          | DONE        | BP-18
 
 Reading the queue:
   READY means the prerequisites are available, not that work or publication is authorized.
@@ -70,4 +70,4 @@ Completion log:
   2026-12-30 - BP-16 delivered a local CRT TV UI over the provisional four-room playtest.
   2026-12-30 - BP-17 added the reference-led Godot tube, clean art contract and mapped pointer input.
   2026-12-30 - BP-18 completed the thirty-room native source and separate portrait configuration.
-  2027-01-01 - BP-29 introduces a separate public build of the brothers campaign.
+  2027-01-01 - BP-29 deployed the brothers campaign to Pages and verified both modes.

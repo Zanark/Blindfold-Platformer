@@ -4,6 +4,23 @@
 
 This is the editable, newest-first story. Times are UTC+05:30. The December creative entry covers a day, not a known instant. The older times are commit dates, not recollections of a playthrough.
 
+## The life that came home
+
+**1 January 2027, 01:39:59** (hosted play check) · `the-life-that-came-home`
+
+The first time I changed courses, everything looked right except a
+little line saying the game wouldn’t remember me.
+
+The browser knew how to save. The game had asked for the piece that
+could do it and got nothing back. I gave that piece a name the game
+could look up. Then I let Milo fall.
+
+Two lives on the tower. Three on the wide route. Back to the tower:
+two. Much better evidence than a button changing its name.
+
+On the live site I took a little more care of the robot. One drag and
+a lift on the computer, two taps on the phone layout. Both got across.
+
 ## The wrong game at the right address
 
 **1 January 2027, 01:08:52** (site inspection) · `the-old-address`
@@ -258,6 +275,7 @@ Before there was a right place to put a box, there was already a reason to reach
 
 | Entry | Record and limits |
 | --- | --- |
+| `the-life-that-came-home` | [Named save adapter](../../AlphaGame/save/CampaignProgress.gd), [browser input](../../tools/verify_pages.py) and [hosted evidence](../19-pages/README.md#first-live-cut). The course comparison was local. The two tutorial clears were hosted. Touch was emulated. |
 | `the-old-address` | [Pages guide](../19-pages/README.md), [controller](../../MachineGame/app/Brothers.gd), [build](../../tools/build_pages.py). The site check identified the original export before the switch, not an end-user playtest. |
 | `thirty-rooms-portrait` | [Current campaign, portrait research and native evidence](../10-thirty-rooms/README.md), [campaign verification](../../AlphaGame/tests/verify_campaign.gd), [UI verification](../../AlphaGame/tests/verify_ui.gd) and [BP-18](../../TODO/18_CAMPAIGN_PORTRAIT.todo). The timestamp marks the request; capture and scripted replays are not human/device playtesting or browser qualification. |
 | `real-picture-tube` | [Runtime picture and art rules](../09-picture-tube/README.md), [native mapping checks](../../AlphaGame/tests/verify_tube.gd) and BP-17. This is a local reference-led implementation, not a replica or observed human preference for a finished look. |

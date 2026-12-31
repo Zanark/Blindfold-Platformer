@@ -119,4 +119,22 @@ the `index.pck` response and the `application/wasm` type. A workflow file,
 a successful upload and a running game are three different observations.
 Browser touch emulation is not evidence about a particular physical phone.
 
+## First live cut
+
+[Run 53030406222](https://github.com/Zanark/Blindfold-Platformer/actions/runs/53030406222)
+built and deployed [f293ab4](https://github.com/Zanark/Blindfold-Platformer/commit/f293ab4e32eca01a88aed09ddc8cc13047108693).
+At the 1 January 2027 check, all 16 hosted files matched its Pages
+artifact. The 15 game and notice files matched the local Windows export
+too. Only `build.json` differed: the hosted one records the commit.
+Later documentation-only commits do not redeploy the game.
+
+Windows Edge 159 opened the public project URL at 1024 by 640 with a
+mouse and at 390 by 844 with touch emulation and a 2x backing surface.
+Both switched in the bedroom, refreshed, entered the story, lost a life,
+retried and paused on resize. Each entered Endless on the other course.
+The first robot rescue also cleared on both direct links: drag and lift
+on desktop, tap to aim and tap to release on the tower. These were
+scripted browser inputs, not a full campaign run in a browser, a physical
+phone test or a listening study.
+
 [Godot Web export requirements](https://docs.godotengine.org/en/4.5/tutorials/export/exporting_for_web.html) · [GitHub Pages custom workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)

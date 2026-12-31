@@ -1,4 +1,4 @@
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Play the brothers campaign on GitHub Pages
 Dependencies: BP-18
 Purpose: Build a static version of the current game from a public checkout.
@@ -10,7 +10,7 @@ Tasks:
   [x] Provide a source-only build with an explicit runtime inventory.
   [x] Add a main-menu course switch only for the GitHub Pages preset.
   [x] Prepare the Actions build and a separate Pages deployment job.
-  [ ] Verify the exact hosted build with mouse and simulated touch.
+  [x] Verify the exact hosted build with mouse and simulated touch.
 
 Acceptance criteria:
   One URL opens the game. Both routes work and retain separate saves.
@@ -23,8 +23,13 @@ Completion evidence:
   Local Windows release ZIP, SHA-256 f2ba4db6fbc0c14a03702a1d92bf82f61c7327c8d1dc97ce25f34f3814d1c8a9:
   Edge 159 at the project subpath, mouse and emulated touch. Switched both
   ways, refreshed, fell, retried, rotated and started the other course's
-  Endless mode. Only the active save lost a life. Hosted verification pending.
+  Endless mode. Only the active save lost a life.
+  Hosted: https://zanark.github.io/Blindfold-Platformer/ on source f293ab4.
+  All 16 files matched the Actions artifact. Both direct links cleared the
+  first robot lesson with browser input. No claim of physical phone testing.
 
 Completion log:
   2027-01-01 - Kept the archived Web branch separate. Prepared a new Pages
     build from the current campaign with the creator's existing sprites.
+  2027-01-01 - Run 53030406222 built and deployed the site; verified the
+    hosted files and both browser modes. See docs/19-pages, First live cut.

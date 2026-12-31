@@ -18,6 +18,13 @@ Completion evidence:
   Source history is anchored to 422c71e; later planning documents are local additions.
 
 Completion log:
+  2027-01-01 - BP-29 | The game behind the link
+    Evidence: Commit f293ab4e32eca01a88aed09ddc8cc13047108693, GitHub Actions
+      run 53030406222 and Pages deployment 8992600888. The 16 hosted files
+      matched the artifact. Both direct links cleared the first robot rescue
+      in Edge with independent mouse and emulated touch input. The branch
+      HTML_Export remains at c96062e. No physical phone or portal test.
+
   2027-01-01 - BP-29 | A new walk at the old address
     Action: Added the brothers campaign and a Pages-only mode switch. The
       public build preserves the original game sprites and keeps the saves apart.
