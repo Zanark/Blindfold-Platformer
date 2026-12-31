@@ -5,6 +5,8 @@
 vertical courses, eight floors, automatic doors, the five
 [Endless powers](19-pages/README.md#build-an-endless-run) and the Pages build.
 
+[Watch the rescue](../README.md) · [Desktop jump](showcase/jump.gif) · [Tower climb](showcase/tower.gif) · [Endless draft](showcase/endless.gif)
+
 ## Earlier design / The perfect solo run
 
 **He thinks he's playing solo.** Your best friend has walked out of his house in VR. You keep putting boxes under his feet to save him. The city keeps saving the boxes.

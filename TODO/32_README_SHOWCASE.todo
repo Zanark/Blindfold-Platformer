@@ -1,0 +1,35 @@
+Status: DONE
+Milestone: Show the live rescue in the repository
+Dependencies: BP-31
+Purpose: Let a visitor see the brothers, the crane and the choice at the
+  end of a mix before opening either course.
+ID: BP-32
+GitHub issue: Pending (public mirror not yet adopted)
+
+Tasks:
+  [x] Capture the current public game without changing its code or artwork.
+  [x] Choose readable, lightweight loops and still alternatives.
+  [x] Update the README and keep play links, controls and credits accessible.
+  [x] Check the decoded GIFs and rendered README before the public push.
+
+Acceptance criteria:
+  Each animation illustrates a different part of the game. The README
+  works without motion and has direct links to both courses. No reference
+  packs, private review material, runtime changes or private Git history.
+
+Completion evidence:
+  All 42 inputs matched the ddfaa13 runtime before and after capture.
+  Godot 4.5.1, scripted native play, CRT off. The bedroom is a title
+  crop. The other clips show desktop L01, tower L07 and Endless 8 into 9.
+  Timing is edited; the GIFs are not a study of live reaction times.
+  Four GIFs, 3,531,622 bytes and 544 frames. Each decode matched the
+  palette-mapped captures. Independent Pillow and OpenCV decodes agreed.
+  Four still frames total 91,649 bytes. GitHub Markdown output in a local
+  Edge preview used GIFs at 320 and 1024 pixels, and stills with reduced
+  motion at 390 and 900 pixels. This is not a phone hardware test.
+
+Completion log:
+  2027-01-01 - The creator requested a README with game GIFs and a push.
+  2027-01-01 - Selected the matching bedroom bounce and held the three
+    upgrade choices long enough to read. Checked the rendered captions,
+    archived credits, branch-safe media and play destinations.

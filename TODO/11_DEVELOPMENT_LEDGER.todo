@@ -18,6 +18,13 @@ Completion evidence:
   Source history is anchored to 422c71e; later planning documents are local additions.
 
 Completion log:
+  2027-01-01 - BP-32 | Let the shoes explain it
+    Decision: Show the title, a real two-gap rescue, both hooks before
+      the ladder and one earned power choice. Give each loop a still.
+    Evidence: README.md and docs/showcase. Scripted Godot captures from
+      the public ddfaa13 runtime; 544 decoded frames checked. No change
+      to the game, artwork, saved progress, Pages build or workflow.
+
   2027-01-01 - BP-30 / BP-31 | Walk through the door
     Evidence: Public child ddfaa13182a1bff0f46b31f43fbac31c296a3a16 on
       853b88b. Run 53046205118 deployed to Pages (8994483474). All 16

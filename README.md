@@ -1,20 +1,80 @@
-# Blindfold-Platformer
+<h1 align="center">
+  <a href="https://zanark.github.io/Blindfold-Platformer/">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="docs/showcase/bedroom.png">
+      <img src="docs/showcase/bedroom.gif" width="960" alt="Blindfold Platformer — Kai watches Milo dance in VR in their bedroom above the harbor">
+    </picture>
+  </a>
+</h1>
 
-**[Play Blindfold Platformer in your browser](https://zanark.github.io/Blindfold-Platformer/)** · [Desktop](https://zanark.github.io/Blindfold-Platformer/?mode=desktop) · [Vertical phone](https://zanark.github.io/Blindfold-Platformer/?mode=phone)
+<p align="center">
+  <strong>Milo plays the platformer. You build it under his feet.</strong>
+</p>
+<p align="center">
+  <a href="https://zanark.github.io/Blindfold-Platformer/"><strong>Play in your browser</strong></a>
+  &nbsp; · &nbsp; <a href="https://zanark.github.io/Blindfold-Platformer/?mode=desktop">Desktop</a>
+  &nbsp; · &nbsp; <a href="https://zanark.github.io/Blindfold-Platformer/?mode=phone">Phone</a>
+</p>
 
-Milo walks out of the bedroom in a VR headset. With his earphones in
-he can't hear his older brother. Kai can see the next move, but the
-drawbridge is up. Steer the crane, lift your finger to drop a bridge
-and get him home through 30 rooms.
+Milo thinks he's still dancing on the rug. He's halfway across the harbor.
+The drawbridge is up, his earphones are in, and his big brother Kai has a
+crane and a tiny spectator feed. Get him home through **30 rooms**.
 
-Choose **Phone mode** or **Desktop mode** on the bedroom menu to change
-courses. The layouts have separate saves. Try the robot tutorial first.
-Each level has eight desktop bays or eight tower floors. On the tower,
-take the belt to a second hook on the same floor. Both bridges come
-before the ladder, pulley or lift. The last door takes you straight
-through. **Endless** adds five run-only powers with three ranks each.
+## Which gap gets the beam?
+
+<p align="center">
+  <a href="https://zanark.github.io/Blindfold-Platformer/?mode=desktop">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="docs/showcase/jump.png">
+      <img src="docs/showcase/jump.gif" width="800" alt="Kai swings a wooden beam over the second gap. Milo jumps the first gap and runs across the beam.">
+    </picture>
+  </a>
+</p>
+
+*One Hop Out · Desktop.* Watch the yellow shoes. Milo clears the first
+gap himself this time. On a retry, he might need the beam there instead.
+
+**Drag the hook or beam, then let go to drop it.** On a keyboard, steer
+with the arrows or WASD and release Space. After the drop, tap along
+with the music or hold to hurry. Try **Tutorial** for a risk-free run
+with two robots.
+
+## Two bridges and a safety net
+
+<p align="center">
+  <a href="https://zanark.github.io/Blindfold-Platformer/?mode=phone">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="docs/showcase/tower.png">
+      <img src="docs/showcase/tower.gif" width="360" alt="On the tower, Milo crosses a beam, rides a belt to another crane, doubles back and climbs a ladder after the second crossing.">
+    </picture>
+  </a>
+  <a href="docs/19-pages/README.md#build-an-endless-run">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="docs/showcase/endless.png">
+      <img src="docs/showcase/endless.gif" width="360" alt="In Endless, Milo reaches the lit door. Kai picks Safety Net II and the next room opens with two shields.">
+    </picture>
+  </a>
+</p>
+
+**The tower · Room 7.** The belt goes sideways. The ladder goes up.
+Between them is another gap and a fresh hook. Each room has eight
+two-bridge floors on phone or eight connected bays on desktop.
+
+**Endless · Mix 8.** Safety Net II catches the first two falls in each
+room. It's one of [five powers with three ranks each](docs/19-pages/README.md#build-an-endless-run).
+Pick one after a clear. Lose the run and the powers go with it.
+
+Switch courses in the bedroom. Each has its own save. The lit door takes
+Milo straight through, no **Next** button required.
 
 [Controls and build guide](docs/19-pages/README.md) · [Pages builds](https://github.com/Zanark/Blindfold-Platformer/actions/workflows/pages.yml)
+
+<sub>Silent clips from scripted play in the <a href="https://github.com/Zanark/Blindfold-Platformer/commit/ddfaa13182a1bff0f46b31f43fbac31c296a3a16">current Godot build</a>, edited for timing. Still frames: <a href="docs/showcase/bedroom.png">Bedroom</a> · <a href="docs/showcase/jump.png">Jump</a> · <a href="docs/showcase/tower.png">Tower</a> · <a href="docs/showcase/endless.png">Endless</a>.</sub>
+
+---
+
+<details>
+<summary><strong>Original jam entry and asset credits</strong></summary>
 
 ## Original jam
 
@@ -36,6 +96,11 @@ The main character to be saved is actually a kid who just got his new VR headset
 
 **Character Assets** : [RCXNO](https://rcxno.itch.io/pixel-character-animations-and-more)
 
+</details>
+
+<details>
+<summary><strong>Design book, creative pass and earlier prototypes</strong></summary>
+
 ## Game design
 
 [Vision board](docs/Vision-Board.pdf) · [One Step Left: the story](docs/00-story/README.md) · [Design book](docs/Game-Design.pdf) · [All design notes](docs/README.md)
@@ -48,6 +113,8 @@ The [creative pass](AlphaAssets/README.md) includes original pixel art, music,
 sound effects and interface studies. The public checkout includes the five
 character sheets for the game, not the reference downloads or full art kit.
 The media set is not a playable build.
+
+</details>
 
 ## Development
 

@@ -31,6 +31,7 @@ Workstreams:
   BP-29 | 29_GITHUB_PAGES.todo          | DONE        | BP-18
   BP-30 | 30_TWO_BEFORE_UP.todo         | DONE        | BP-29
   BP-31 | 31_DOORS_AND_DRAFTS.todo      | DONE        | BP-30
+  BP-32 | 32_README_SHOWCASE.todo       | DONE        | BP-31
 
 Reading the queue:
   READY means the prerequisites are available, not that work or publication is authorized.
@@ -53,7 +54,7 @@ Navigation:
   docs/GITHUB-TRACKING.md - preview only; no live mirror yet.
   docs/19-pages/README.md - current Pages edition, build pipeline and controls.
   BP-19 through BP-28 are reserved milestones outside this public index.
-  Append new work at 32 or higher. The ledger keeps number 11.
+  Append new work at 33 or higher. The ledger keeps number 11.
 
 Acceptance criteria:
   Each real file appears once with its stable ID, exact status and direct prerequisites.
@@ -61,7 +62,7 @@ Acceptance criteria:
   The index and ledger stay outside the issue inventory.
 
 Completion evidence:
-  Twenty public workstreams and two continuing records. BP-02 records the original ten-workstream cut.
+  Twenty-one public workstreams and two continuing records. BP-02 records the original ten-workstream cut.
   The public issue and Project mirror is pending, not a prerequisite for local paper work.
 
 Completion log:
@@ -74,3 +75,4 @@ Completion log:
   2026-12-30 - BP-18 completed the thirty-room native source and separate portrait configuration.
   2027-01-01 - BP-29 deployed the brothers campaign to Pages and verified both modes.
   2027-01-01 - BP-30 and BP-31 shipped the eight-floor game and Endless power draft on Pages.
+  2027-01-01 - BP-32 illustrated the README with four gameplay loops and still alternatives.

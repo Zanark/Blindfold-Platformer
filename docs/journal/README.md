@@ -4,6 +4,20 @@
 
 This is the editable, newest-first story. Times are UTC+05:30. The December creative entry covers a day, not a known instant. The older times are commit dates, not recollections of a playthrough.
 
+## The gap he didn't need
+
+**1 January 2027, 04:19:13** (README preview) · `the-gap-he-didnt-need`
+
+In a still picture it looks as though I've put the bridge in the wrong
+place. There's a perfectly good hole right in front of Milo, and the
+wood is hanging over the next one.
+
+Give him a second. The little yellow shoes go straight over the first
+hole. That's the bit I wanted on the front page.
+
+I kept the crane moving in the desktop clip. For the still version I
+picked the instant both shoes are in the air.
+
 ## The button I kept
 
 **1 January 2027, 03:28:32** (duet run) · `the-button-i-kept`
@@ -328,6 +342,7 @@ Before there was a right place to put a box, there was already a reason to reach
 
 | Entry | Record and limits |
 | --- | --- |
+| `the-gap-he-didnt-need` | [The jump](../showcase/jump.gif) and [its still](../showcase/jump.png). Scripted L01 gameplay from the eight-floor build. The clip is edited for timing; a retry can change the jump. |
 | `the-button-i-kept` | [Door and run controller](../../MachineGame/app/Brothers.gd), [upgrade deck](../../MachineGame/campaign/PowerDeck.gd) and [duet replay](../../MachineGame/tests/verify_duet.gd). The losses and repairs were injected in a native rehearsal, not observed player behavior. |
 | `the-earphones` | [Two sources of sound and the pipe](../../MachineGame/audio/BrothersAudio.gd), [moving faces](../../MachineGame/cinema/Bedroom.gd) and [dialogue checks](../../MachineGame/tests/verify_results.gd). The earlier editable draft retains a different order. |
 | `the-second-hook` | [Last robot exercise](../../MachineGame/campaign/Practice.gd), [travel model](../../MachineGame/simulation/DeckPath.gd) and [controls](../19-pages/README.md). The rehearsal used the practice geometry under three shaft choices. The normal lesson uses the ladder. |
