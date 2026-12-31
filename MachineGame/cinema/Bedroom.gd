@@ -261,6 +261,13 @@ func _frame(at: Vector3, height: float, yaw: float, pitch: float, screen_y: floa
 	_camera.position = at + _camera.basis.z * 360 + _camera.basis.y * (screen_y - 0.5) * height
 
 
+func dialogue_anchors() -> Dictionary:
+	var size := get_viewport().get_visible_rect().size
+	var kai := _kai.to_global(Vector3.UP * 3 * _kai.pixel_size)
+	var milo := _milo.to_global(Vector3.UP * 3 * _milo.pixel_size)
+	return {"kai": _camera.unproject_position(kai) / size, "milo": _camera.unproject_position(milo) / size}
+
+
 func _actor(actor: Sprite3D, feet: Vector3, pose: String, step: int, left := false, lean := 0.0) -> void:
 	actor.texture = _people.frame("kai" if actor == _kai else "milo", pose, step % 4)
 	actor.flip_h = left

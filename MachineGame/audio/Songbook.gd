@@ -32,7 +32,7 @@ const SONGS := [
 	["Big Swing", 30, 67, Voice.HORN, Voice.WOOD, SHUFFLE,
 		[67, 76, 74, 71, 67], [4, 3, 2, 3, 4]],
 
-	# The pipe first answers by itself; a third tap changes the conversation.
+	# Two echoes from the pipe, then the three heel taps Kai recognizes.
 	["Slosh", 32, 65, Voice.PIPE, Voice.RUBBER, SWELL,
 		[77, 74, 72, 69, 72, 65], [4, 2, 2, 3, 3, 2]],
 	["Tin Talk", 28, 62, Voice.GLASS, Voice.PIPE, RATCHET,

@@ -66,6 +66,11 @@ func _run() -> void:
 		_game._process(0.2)
 		process_frame.connect(_watch_exit)
 		return
+	for card: Array in Route.STORY.values():
+		_kai_line(card[2])
+	for zone: Array in Brothers.Director.Mix.BANTER.values():
+		for line: String in zone:
+			_kai_line(line)
 	for phone in [false, true]:
 		_open(phone)
 		await _menu()
@@ -82,6 +87,10 @@ func _run() -> void:
 	print("Brothers: %d rooms, %d gesture releases, %d rides, %d camera samples, %d failures."
 		% [_clears, _drops, _rides, _poses, _failures])
 	quit(int(_failures > 0))
+
+
+func _kai_line(line: String) -> void:
+	_check(line.begins_with("Kai: ") and line.count(":") == 1, "Milo cannot hear the harbor: " + line)
 
 
 func _watch_exit() -> void:
@@ -241,7 +250,7 @@ func _training() -> void:
 	_check(_game._state.tick == tick + 3, "75% clock")
 	_wait_for_fall()
 	_check(_game._screen == "lesson_fall" and _game._save.lives == 3, "practice is free")
-	_press("RETRY")
+	_advance()
 	_key(KEY_ESCAPE, true)
 	_key(KEY_ESCAPE, false)
 	_press("SETTINGS")
@@ -261,23 +270,28 @@ func _training() -> void:
 		[[[0, Vector2(124, 36 + rise)], [157, "RELEASE"]]],
 	]
 	if _phone:
-		lessons.back().append(first)
+		lessons.back().append_array([
+			[[0, Vector2(153, 59)], [155, "RELEASE"]], first,
+			[[0, Vector2(136, 59)], [155, "RELEASE"]],
+		])
 	for i in lessons.size():
 		if i > 0:
-			_press("LESSON")
+			_advance()
+			_check(_game._lesson == i, "wrong automatic lesson")
 		await _snap("robots-%d" % (i + 1))
 		await _replay(lessons[i], true)
 		if not _check(_game._screen == "lesson_done", "robot lesson %d did not finish" % (i + 1)):
 			return
 		_check(_game._save.cleared.is_empty() and _game._save.lives == 3, "tutorial wrote progress")
-	_press("MENU")
-	_game._process(0.3)
+	_advance("menu")
 
 
 func _play() -> void:
 	_press("START")
 	for i in 28:
 		_game._process(0.49)
+		_kai_line(_game._subtitle)
+		_speaker("kai")
 		await _snap("start-%02d" % i)
 	_check(_game._screen == "moving" and _game._bedroom._west.rotation.z > 1.0, "raised bridge")
 	_complete("ready")
@@ -287,15 +301,15 @@ func _play() -> void:
 		for css in [Vector2i(320, 568), Vector2i(390, 844), Vector2i(640, 360), Vector2i(960, 270)]:
 			_fit(css, 3 if css.y > css.x else 1)
 			_press("RESUME")
-			_targets(["PAUSE", "RETRY"])
+			_targets(["PAUSE"])
 			_visor(true)
 			_check(_game._hud.geometry().stage.size == Vector2(_view.size), "stage is not full bleed")
 			_check(_game._hud._available(_game._hud.geometry().beam.get_center()), "beam behind UI")
 		_fit(initial_size)
 		_press("RESUME")
-	_targets(["PAUSE", "RETRY"])
+	_targets(["PAUSE"])
 	_visor(true)
-	_check(_game._hud.geometry().buttons.size() == 2, "no drop panel")
+	_check(_game._hud.geometry().buttons.size() == 1, "only pause belongs over the game")
 	_interrupt()
 	await _lives()
 	for index in (3 if _sample else Route.IDS.size()):
@@ -316,40 +330,58 @@ func _play() -> void:
 			_check(_game._world.get_texture().get_image().get_data() == pixels, "CRT changed the source")
 			_game._save.set_setting("crt", true)
 		_expected += _game._layout.floors.size()
+		_check(_game._layout.floors.size() == (16 if _phone else 8), "incomplete level " + id)
 		await _replay(_game._director.inputs, false)
 		if not _check(_game._save.cleared.size() == index + 1 and _game._save.lives == 3, id + " credit"):
 			return
 		_clears += 1
 		if _sample and index == 2:
-			_press("MENU")
+			_advance()
+			_to_menu()
 			return
 		if index < 29:
 			_check(_game._screen == "clear" and _game._subtitle == _game._layout.line, id + " missing story")
 			if index in [5, 8, 9, 10, 23, 27]:
-				var expected := 0 if index in [5, 8] else (2 if index == 9 else 3)
+				var heels := index in [10, 23, 27]
 				_game._process(0.4)
-				_check(_game._stage._taps == Vector2i(2, 0), "missing first knock")
+				_check(_game._stage._taps == (Vector3i(0, 3, 0) if heels else Vector3i(2, 0, 0)),
+					"earphones: Kai must follow Milo's feet")
 				_game._process(0.52)
-				_check(_game._stage._taps == Vector2i(2, expected), "wrong answer to the knock")
+				_check(_game._stage._taps == Vector3i(2, 3 if heels else 0, 2 if index == 9 else 0),
+					"wrong source for a tap")
 			if index in [0, 10, 18, 23, 27, 28]:
 				await _snap(id + "-clear")
 			if index == 0:
-				_press("MENU")
-				_game._process(0.3)
+				_game._process(1.38)
+				_check(_game._stage._entry > 0 and _game._stage._entry < 1, "Milo skipped the door")
+				await _snap("L01-enter")
+				_game._process(Brothers.HOLD["clear"] - 1.38 + Brothers.DOOR_TIME * 0.5)
+				_check(_game._shutter.visible and is_equal_approx(_game._shutter._amount, 0.5),
+					"door transition did not close smoothly")
+				await _snap("L01-shutter")
+			_advance()
+			_check(_game._layout.id == Route.IDS[index + 1] and _game._state.tick == 0,
+				"wrong room or live clock behind the door")
+			if index == 0:
+				_to_menu()
 				_title()
 				await _snap("menu-continue")
 				_press("CONTINUE")
 				_complete("ready")
-			else:
-				_press("NEXT")
+	_advance("moving")
 	_check(_game._screen == "moving" and _game._shot == "home", "only L30 earns homecoming")
 	for i in 17:
 		_game._process(0.5)
+		if not _game._subtitle.is_empty():
+			_speaker("kai")
 		await _snap("home-%02d" % i)
 	_complete("end")
+	_speaker("milo")
+	_check(_game._subtitle.begins_with("Milo: ") and _game._bedroom._milo.texture in [
+		_game._bedroom._people.frame("milo", "dance", 0), _game._bedroom._people.frame("milo", "dance", 1)],
+		"Milo spoke before the headset was off")
 	await _snap("end")
-	_press("MENU")
-	_game._process(0.3)
+	_advance("menu")
 	_press("LEVELS")
 	_complete("levels")
 	_check(_game._page == 4, "last unlocked page")
@@ -368,7 +400,7 @@ func _endless() -> void:
 		return
 	var original := _game._director.blueprint.duplicate(true)
 	var first := _game._layout.duplicate(true)
-	_press("RETRY")
+	_retry()
 	_check(_game._director.blueprint == original and _game._layout != first,
 		"retry should change Milo's steps, not the site")
 	for i in (2 if _sample else 31):
@@ -386,34 +418,114 @@ func _endless() -> void:
 		_check(_game._screen == "clear", "score farming through a clear replay")
 		if i in [0, 29, 30]:
 			await _snap("mix-%02d-clear" % (i+1))
-		_press("NEXT")
+		await _choose_power(i + 1)
 	var saved_best := _game._score
 	var site := _game._director.blueprint.duplicate(true)
+	var deck := _game._powers
+	var shields := deck.shields
+	if not _sample:
+		for id: String in Brothers.PowerDeck.NAMES:
+			_check(deck.rank(id) == 3, "run did not finish the " + id + " upgrade path")
+	for i in shields:
+		_omit()
+		_check(_game._lives() == 3 and _game._protected and deck.shields == shields - i - 1
+			and _game._fall.accessibility_name == "Safe", "net did not take the fall")
+		if i == 0:
+			await _snap("net")
+		_advance()
+		_check(deck.shields == shields - i - 1, "checkpoint refreshed the net")
 	for n in range(2, -1, -1):
-		var point := Vector2(_view.size) * Vector2(0.55, 0.48)
-		_key(KEY_LEFT, true)
-		_key(KEY_LEFT, false)
-		if not _game._queued.is_empty():
-			_game._tick_once()
-		if _game._screen == "ready":
-			_pointer(point, true)
-			_pointer(point, false)
-		_wait_for_fall()
+		_omit()
 		if not _check(_game._screen == "death" and _game._run_lives == n, "endless life %d" % n):
 			return
 		_game._process(1.35)
 		if n == 0:
 			_no_refund()
 			await _snap("mix-over")
-		_press("RETRY")
+		_advance()
 		if n > 0:
-			_check(_game._director.blueprint == site and _game._score == saved_best, "endless retry")
-	_check(_game._score == 0 and _game._run_lives == 3 and _game._save.best == saved_best,
+			_check(_game._director.blueprint == site and _game._score == saved_best and _game._powers == deck,
+				"endless retry lost the run")
+	_check(_game._score == 0 and _game._run_lives == 3 and _game._save.best == saved_best \
+		and _game._powers != deck and _game._powers.summary().is_empty() and _game._powers.shields == 0,
 		"new run or high score")
-	_press("PAUSE")
-	_press("MENU")
+	_to_menu()
 	_check(not _game._endless and _game._save.cleared == campaign and _game._save.lives == lives,
 		"endless changed the story")
+
+
+func _speaker(who: String) -> void:
+	var ui := _game._hud.geometry()
+	var actors := _game._bedroom.dialogue_anchors()
+	var face: Vector2 = actors[who] * ui.viewport
+	var other: Vector2 = actors["kai" if who == "milo" else "milo"] * ui.viewport
+	_check(ui.bubble.has_area() and Rect2(Vector2.ZERO, ui.viewport).encloses(ui.bubble)
+		and not ui.bubble.has_point(face) and not ui.bubble.has_point(other)
+		and ui.bubble_tip.distance_to(face) < ui.bubble_tip.distance_to(other),
+		"speech detached from " + who + " at " + str(_game._elapsed))
+
+
+func _retry() -> void:
+	var last: Array = _game._layout.floors[0].moves
+	_press("PAUSE")
+	_press("RETRY")
+	_check(_game._layout.floors[0].moves != last, "pause retry repeated the opening dance")
+
+
+func _to_menu() -> void:
+	_press("PAUSE")
+	_press("MENU")
+	_game._process(0.3)
+
+
+func _omit() -> void:
+	_key(KEY_LEFT, true)
+	_key(KEY_LEFT, false)
+	_game._tick_once()
+	_wait_for_fall()
+
+
+func _advance(expected := "ready") -> void:
+	_check(_game._hud.geometry().buttons.is_empty(), "a result still requires a button")
+	# Simulated gameplay steps do not run the background preparation clock.
+	if _game._standby != null:
+		_game._standby.advance(0)
+	_game._process(5.0)
+	_settle()
+	_check(_game._screen == expected, "automatic transition expected " + expected + ", got " + _game._screen)
+
+
+func _choose_power(cleared: int) -> void:
+	if cleared > 15:
+		_advance()
+		return
+	_advance("draft")
+	if not _check(not _game._offers.is_empty(), "no powers after a clear"):
+		return
+	var cards := _game._offers.duplicate(true)
+	_targets(Brothers.PICKS.slice(0, cards.size()))
+	var tick: int = _game._state.tick
+	_game._act("NEXT")
+	_game._act("PICK_3")
+	_game._process(6.0)
+	_game._tick_once()
+	_check(_game._state.tick == tick and _game._offers == cards and _game._screen == "draft",
+		"draft advanced or rerolled by itself")
+	if cleared in [1, 8, 15]:
+		await _snap("draft-%02d" % cleared)
+	var slot := (cleared - 1) % cards.size()
+	var card: Dictionary = cards[slot]
+	if cleared == 1 and not _phone:
+		_key(KEY_ENTER, true)
+		_key(KEY_ENTER, false)
+	else:
+		_press(Brothers.PICKS[slot])
+	_game._act("PICK_0")
+	_check(_game._powers.rank(card.id) == card.rank and _game._offers.is_empty(),
+		"power did not apply exactly once")
+	_advance()
+	_check(_game._powers.shields == _game._powers.rank("net") and _game._state.tick == 0,
+		"next room did not start fresh")
 
 
 func _clock() -> void:
@@ -422,7 +534,7 @@ func _clock() -> void:
 	_press("SKIP")
 	_game._process(0.3)
 	_game.set_physics_process(true)
-	for i in 3000:
+	for i in 14000:
 		if not _game._live():
 			break
 		var state := _game._state
@@ -476,7 +588,7 @@ func _interrupt() -> void:
 	_key(KEY_RIGHT, false)
 	_key(KEY_UP, false)
 	_check(_game._state.pivot.x > held.pivot.x and _game._state.cable < held.cable, "held steering keys")
-	_press("RETRY")
+	_retry()
 	_check(_game._screen == "ready" and _game._save.lives == 3, "voluntary retry")
 	var point := Vector2(_view.size) * Vector2(0.64, 0.74)
 	_pointer(point, true)
@@ -484,7 +596,7 @@ func _interrupt() -> void:
 	_game._tick_once()
 	_check(_game._state.block == "hooked" and _game._state.target.x > _game._state.pivot.x,
 		"tap outside the beam aims only")
-	_press("RETRY")
+	_retry()
 
 
 func _lives() -> void:
@@ -511,7 +623,9 @@ func _lives() -> void:
 		_check(_game._save.lives == n - 1 and _game._save.cleared.is_empty(), "duplicate fall")
 		if n == 1:
 			_no_refund()
-		_press("RETRY")
+		var moves: Array = _game._layout.floors[_game._state.floor_index].moves
+		_advance()
+		_check(_game._layout.floors[_game._state.floor_index].moves != moves, "fall replayed the failed dance")
 		_check(_game._screen == "ready" and _game._save.lives == (3 if n == 1 else n - 1),
 			"life balance on retry")
 
@@ -558,14 +672,16 @@ func _replay(inputs: Array, training: bool) -> void:
 			if not training and not endless:
 				_rides += 1
 				_check(_game._save.cleared.size() == _game._room_index, id + " premature lift credit")
-		if not training and not endless and id == "L01" and state.riding and state.floor_index == 0 \
-				and state.lift == 0.5:
+		if not training and not endless and id == "L01" and state.riding \
+				and state.floor_index == (1 if _phone else 0) and is_equal_approx(state.lift, 0.5):
 			_rotate_lift(before)
 		if not training and not endless and not _frames.is_empty():
 			if (id == "L01" or id == "L04") and frame % 12 == 0:
 				await _snap("%s-motion-%03d" % [id, frame / 12])
 			if state.floor_index != 0 and state.local_tick == 0:
 				await _snap("%s-floor-%d" % [id, state.floor_index + 1])
+			if _phone and state.riding and id in ["L01", "L02"] and is_equal_approx(state.lift, 0.5):
+				await _snap("%s-%s-%d" % [id, state.vehicle, state.floor_index])
 			var landing: Dictionary = _game._layout.floors[state.floor_index]
 			if id == "L25" and landing.has("hatch") and state.local_tick == landing.hatch + 13:
 				await _snap("L25-hatch-%d" % (state.floor_index + 1))
@@ -606,7 +722,8 @@ func _visor(at_start: bool) -> void:
 		_check(screen.size.x > old * ratio, "feed not larger than the previous HUD")
 		if _phone and css.y >= css.x * 1.5 and state.floor_count > 1:
 			var deck := stage._floor_origin(state.floor_index).y + Brothers.Stage.DECK
-			if state.floor_index + 1 < state.floor_count:
+			var row_size := 2 if _game._layout.get("paired", false) else 1
+			if state.floor_index < state.floor_count - row_size:
 				var receiving: int = deck + _game._layout.pitch
 				_check(receiving >= 32 and (receiving + 10.0) / hud._field_scale.y < screen.position.y,
 					"receiving deck outside play or hidden by visor")
@@ -616,8 +733,7 @@ func _visor(at_start: bool) -> void:
 					"last ride looks past the end of the tower")
 	_check(not screen.intersects(hud._runner) and (not hud._clearance.has_area() or
 		not screen.intersects(hud._clearance)), "feed hides walker, hook or beam")
-	for action in ["PAUSE", "RETRY"]:
-		_check(not screen.intersects(hud._buttons[action].get_rect()), "feed overlaps " + action)
+	_check(not screen.intersects(hud._buttons.PAUSE.get_rect()), "feed overlaps Pause")
 
 
 func _gesture(command: Variant, state: Dictionary) -> void:
@@ -663,6 +779,8 @@ func _rotate_lift(before: Array[Vector2]) -> void:
 	var old_size := _view.size
 	var current := _depth_positions()
 	if _phone:
+		_check(state.floor_index == 1 and state.vehicle == "ladder" and state.travel_y == _game._layout.pitch * 0.5,
+			"the first climb should follow the second beam")
 		_check(current[4].y - before[4].y > current[1].y - before[1].y and current[1].y != before[1].y,
 			"vertical differential motion")
 	else:
@@ -708,11 +826,14 @@ func _press(action: String) -> void:
 
 
 func _settle() -> void:
-	if _game._screen == "tuning":
+	for roll in 3:
+		if _game._screen != "tuning":
+			break
 		_game._rehearse(0)
-		_check(_game._screen == "ready", "admission failure: " + _game._director.last_rejection)
-	if _game._screen == "ready" and _game._fade > 0.0:
-		_game._process(0.3)
+	if _game._screen in ["tuning", "unavailable"]:
+		_check(false, "admission failure: " + _game._director.last_rejection)
+	if _game._screen == "ready" and (_game._fade > 0.0 or _game._reveal > 0.0):
+		_game._process(0.5)
 
 
 func _key(code: Key, down: bool, device := 0) -> void:
@@ -770,7 +891,7 @@ func _snap(label: String) -> void:
 func _saves(isolation: String) -> void:
 	var home := OS.get_user_data_dir().replace("\\", "/").simplify_path()
 	var prefix := isolation.simplify_path().replace("\\", "/").trim_suffix("/") + "/"
-	var old_path := "user://bp20-machines-v1-landscape.json"
+	var old_path := "user://%s-landscape.json" % Previous.NAMESPACE
 	if not _check(isolation.is_absolute_path() and home.begins_with(prefix)
 			and not FileAccess.file_exists(old_path) and "--transient" not in OS.get_cmdline_user_args(),
 			"new isolated profile required"):
@@ -786,6 +907,8 @@ func _saves(isolation: String) -> void:
 	legacy.record_clear("L01")
 	legacy.free()
 	var bytes := FileAccess.get_file_as_bytes(old_path)
+	if not _check(not bytes.is_empty(), "legacy save not written"):
+		return
 	var store := _load_family(false)
 	_check(store.cleared.is_empty() and not store.record_clear("L30"), "legacy or unearned unlock")
 	store.record_clear("L01")
@@ -819,9 +942,9 @@ func _saves(isolation: String) -> void:
 	store = _load_family(false)
 	_check(store.best == 17 and store.best_duets == 7 and store.duets == {"L01": 2}
 		and store.mix == Vector2i(50, 0) and store.lives == 2, "song records or levels did not survive reload")
-	for invalid in [store._payload(["L01"], store.settings, 2, 1, {"L01": 3}),
+	for invalid in [store._payload(["L01"], store.settings, 2, 1, {"L01": 9}),
 			store._payload(["L01"], store.settings, 2, 1, {"L02": 1}),
-			store._payload(["L01"], store.settings, 2, 1, {}, 5),
+			store._payload(["L01"], store.settings, 2, 1, {}, 9),
 			store._payload([], store.settings, 2, 1, {}, 0, Vector2i(57, 50))]:
 		_check(store._decode(invalid).is_empty(), "impossible music record accepted")
 	_check(store._decode(bytes.get_string_from_utf8()).is_empty()
@@ -830,10 +953,16 @@ func _saves(isolation: String) -> void:
 	store = _load_family(true)
 	_check(store.lives == 0 and store.cleared.is_empty() and store.best == 0 and store.duets.is_empty()
 		and store.best_duets == 0 and store.mix == Vector2i(100, 100), "last life reload and song isolation")
+	var old := store._payload(["L01"], store.settings, 2, 1, {"L01": 3}, 3)
+	_check(store._decode(old).get("duets", {}) == {"L01": 3}, "pre-pair record lost or inflated")
+	store.record_mix(1, 16)
+	store.record_mix(1, 17)
 	store.restart_run()
 	store.free()
 	for phone in [false, true]:
 		store = _load_family(phone)
+		if phone:
+			_check(store.best_duets == 16, "a full eight-row mix failed to reload or over-counted")
 		var complete := {}
 		for i in Route.IDS.size():
 			var count := store.crossings(i)
@@ -846,7 +975,7 @@ func _saves(isolation: String) -> void:
 			and store._native_primary.to_utf8_buffer().size() <= Family.MAX_SAVE_BYTES,
 			"full duet map refused on reload")
 		store.free()
-	_check(not bytes.is_empty() and bytes == FileAccess.get_file_as_bytes(old_path), "previous save changed")
+	_check(bytes == FileAccess.get_file_as_bytes(old_path), "previous save changed")
 
 
 func _load_family(phone: bool) -> Family:

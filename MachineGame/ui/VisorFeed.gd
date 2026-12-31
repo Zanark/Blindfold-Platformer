@@ -78,6 +78,8 @@ func present(state: Dictionary, reduced: bool, robots := false, pace := 100) -> 
 	var tint: Color = LIGHTS.get(action, CYAN)
 	var duet: Dictionary = state.get("duet", {}) if phase == "running" else {}
 	var playing := not duet.is_empty()
+	var scout: Array = state.get("scout", [])
+	var grace := ceili(int(state.get("grace", 0)) / TICKS_PER_TENTH)
 	var stage := [live, action, direction, power, later, later_direction, later_power, robots, playing]
 
 	# WAIT is a scheduled beat. Once it lands, only the tapping feet are waiting;
@@ -91,7 +93,7 @@ func present(state: Dictionary, reduced: bool, robots := false, pace := 100) -> 
 	var beat := 0
 	if live and phase == "running" and not reduced:
 		beat = (int(state.get("tick", 0)) >> 2) % 8
-	var frame := [fill, tenths, beat, tapping, reduced]
+	var frame := [fill, tenths, beat, tapping, reduced, scout, grace]
 	if playing:
 		frame.append_array([duet.fast, duet.complete, duet.hit, duet.total, duet.window,
 			duet.result if duet.flash > 0 else ""])
@@ -118,7 +120,19 @@ func present(state: Dictionary, reduced: bool, robots := false, pace := 100) -> 
 		_shoes(beat, robots, playing)
 	if playing:
 		_duet(duet, reduced)
-	_clock(fill, tenths, tint)
+	elif not scout.is_empty():
+		_box(3, 52, 130, 13, INK)
+		_text("LATER", 11, 55, 1, LILAC)
+		for i in scout.size():
+			var move: Dictionary = scout[i]
+			_symbol(61 + i * 26, 53, 1, move.action, _direction(move.action, move),
+				_power(move.action, move), LIGHTS[move.action])
+	if grace > 0:
+		_box(5, 67, BAR_WIDTH + 2, 8, INK)
+		_text("AIM", 42, 67, 1, CYAN)
+		_clock(-1, grace, CYAN)
+	else:
+		_clock(fill, tenths, tint)
 	if _texture == null:
 		_texture = ImageTexture.create_from_image(_pixels)
 		queue_redraw()

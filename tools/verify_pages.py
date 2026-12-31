@@ -97,6 +97,8 @@ def story_drop(page, mode, touch):
     box = wait(page, "moving", mode)
     press(page, box, box["width"] - 54, 37, touch)
     box = wait(page, "ready", mode)
+    hooks = 16 if mode == "phone" else 8
+    assert f"Hook 1 of {hooks}" in page.locator("#canvas").get_attribute("aria-label")
     w, h = box["width"], box["height"]
     # The first release is deliberately too early. Use the actual hook, not a game API.
     if mode == "phone":
@@ -110,6 +112,32 @@ def story_drop(page, mode, touch):
     press(page, box, x, y, touch)
     wait(page, "running", mode)
     return wait(page, "death", mode)
+
+
+def tutorial(page, mode, touch, out):
+    menu(page, mode, "tutorial", touch)
+    wait(page, "ready", mode)
+    # First lesson, aim at the middle of the gap and let the swing settle.
+    if touch:
+        page.touchscreen.tap(186, 399)
+        page.wait_for_timeout(2490)
+        page.touchscreen.tap(186, 399)
+    else:
+        page.mouse.move(349, 282)
+        page.mouse.down()
+        page.mouse.move(496, 282, steps=4)
+        page.wait_for_timeout(2390)
+        page.mouse.up()
+    wait(page, "lesson_done", mode)
+    assert "Milo:" not in page.locator("#canvas").get_attribute("aria-label")
+    page.screenshot(path=out / f"{mode}-result.png")
+    # No Enter, tap, or Next button: leave the door entirely to the walker.
+    wait(page, "ready", mode)
+    assert "Clear the post" in page.locator("#canvas").get_attribute("aria-label")
+    page.keyboard.press("p")
+    box = wait(page, "paused", mode)
+    press(page, box, box["width"] / 2 + 53, box["height"] / 2 + 89, touch)
+    wait(page, "menu", mode)
 
 
 def saved(page):
@@ -162,15 +190,15 @@ def exercise(browser, url, out, touch):
         page.reload(wait_until="domcontentloaded")
         wait(page, "menu", other)
         menu(page, other, "switch", touch)
-        box = story_drop(page, mode, touch)
+        tutorial(page, mode, touch, out)
+        story_drop(page, mode, touch)
         capture("fall")
         key = "portrait" if touch else "landscape"
         assert saved(page) == {key: 2}, saved(page)
-        w, h = box["width"], box["height"]
-        margin = min(24, max(8, int(min(w, h) * .035)))
-        press(page, box, w / 2 - min(538, w - 2 * margin) * .375, h - margin - 24, touch)
+        # The reaction scene spends one life and returns to a rerolled hook.
         wait(page, "ready", mode)
         capture("retry")
+        assert saved(page) == {key: 2}
         page.set_viewport_size({"width": 844, "height": 390} if touch else {"width": 1100, "height": 700})
         box = wait(page, "paused", mode)
         capture("paused")
@@ -181,13 +209,15 @@ def exercise(browser, url, out, touch):
         wait(page, "menu", other)
         menu(page, other, "endless", touch)
         wait(page, "ready", other)
-        assert "Bedroom Mix 1" in page.locator("#canvas").get_attribute("aria-label")
+        label = page.locator("#canvas").get_attribute("aria-label")
+        assert "Bedroom Mix 1" in label and f"Hook 1 of {8 if touch else 16}" in label, label
         capture("endless")
         assert saved(page) == {key: 2}
         assert all(responses.get(PREFIX + f) == 200 for f in
                    ["index.wasm", "index.pck", "index.js", "pages.js", "pages.css"]), responses
         assert not errors, errors
-        return {"input": device, "opened": mode, "endless": other, "savedLives": saved(page)}
+        return {"input": device, "opened": mode, "endless": other, "savedLives": saved(page),
+                "autoLesson": "Clear the post", "autoRetry": True}
     except Exception:
         capture("failure")
         print(device, page.url, page.locator("canvas").get_attribute("aria-label"), errors[:5], flush=True)

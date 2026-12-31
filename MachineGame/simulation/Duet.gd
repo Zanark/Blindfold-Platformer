@@ -12,6 +12,7 @@ var touch_tick := -1
 var played := false
 var targets: Array[int] = []
 var _song: Dictionary
+var _window: int
 var _index := 0
 var _station := 0
 var _hit := 0
@@ -22,8 +23,9 @@ var _result := ""
 var _banked := false
 
 
-func _init(song: Dictionary) -> void:
+func _init(song: Dictionary, bonus_ticks := 0) -> void:
 	_song = song
+	_window = WINDOW + clampi(bonus_ticks, 0, 3)
 
 
 func reset_floor(station: int) -> void:
@@ -45,7 +47,7 @@ func _schedule(tick: int, finish: int) -> void:
 	_note = _station * 2
 	# The rehearsed exit is a musical horizon only. A late drop can leave
 	# room for a shorter reply; never extend the walk to fit a note.
-	while next + WINDOW < finish and targets.size() < 6:
+	while next + _window < finish and targets.size() < 6:
 		targets.append(next)
 		var space: int = gaps[(_station + targets.size() - 1) % gaps.size()]
 		next += space * (beat >> 1)
@@ -68,7 +70,7 @@ func advance(state: Dictionary, events: Array, finish_tick: int) -> void:
 					# Finishing the melody isn't a rescue. Confirm it on the lift.
 					_flash(state.tick, "safe", 2 * FLASH)
 				_banked = true
-	while _index < targets.size() and state.tick > targets[_index] + WINDOW:
+	while _index < targets.size() and state.tick > targets[_index] + _window:
 		_index += 1
 		if _pressed >= 0 and not _banked:
 			_flash(state.tick, "pass")
@@ -82,19 +84,19 @@ func tap(tick: int) -> Dictionary:
 	if _banked or targets.is_empty() or complete():
 		return {}
 	# An immediate hold to hurry is not a mistimed attempt at the first note.
-	if tick < targets.front() - 2 * WINDOW or tick > targets.back() + 2 * WINDOW:
+	if tick < targets.front() - 2 * _window or tick > targets.back() + 2 * _window:
 		return {}
 	played = true
 	var previous := _pressed
 	_pressed = tick
 	if tick - previous < MIN_INTERVAL:
 		return {}
-	if _index >= targets.size() or tick < targets[_index] - WINDOW:
-		var late := _index > 0 and tick - targets[_index - 1] <= WINDOW * 2
+	if _index >= targets.size() or tick < targets[_index] - _window:
+		var late := _index > 0 and tick - targets[_index - 1] <= _window * 2
 		_flash(tick, "late" if late else "early")
 		return {}
 	var error := absi(tick - targets[_index])
-	if error > WINDOW:
+	if error > _window:
 		return {}
 	var pitch: int = _song.notes[(_index + _note) % _song.notes.size()]
 	_index += 1
@@ -118,6 +120,6 @@ func snapshot(tick: int, fast: bool) -> Dictionary:
 	if not fast:
 		for i in range(_index, targets.size()):
 			upcoming.append(targets[i] - tick)
-	return {"upcoming": upcoming, "window": WINDOW, "hit": _hit, "total": targets.size(),
+	return {"upcoming": upcoming, "window": _window, "hit": _hit, "total": targets.size(),
 		"flash": maxi(0, _flash_end - tick), "result": _result if tick < _flash_end else "",
 		"fast": fast, "complete": complete()}

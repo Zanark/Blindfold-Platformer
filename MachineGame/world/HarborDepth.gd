@@ -1,5 +1,7 @@
 extends Node2D
 
+const Path = preload("res://simulation/DeckPath.gd")
+
 # The sky through the near bank live below the stage. Only the edge cutouts
 # cross the playing plane. Wind and wake ride their parents, not a second clock.
 enum Layer { SKY, HEADLAND, TOWN, DISTRICT, BANK, EDGE, WIND, WAKE, BASCULE }
@@ -64,8 +66,7 @@ func present(room: Dictionary, state: Dictionary, extent: Vector2i, origin: Vect
 		camera: Vector2i, reduced: bool) -> void:
 	var number := str(room.id).to_int()
 	var zone := str(room.zone)
-	var step := Vector2i(room.get("run", 0), room.get("pitch", 0))
-	var last := step * maxi(0, room.get("floors", []).size() - 1)
+	var last := Path.extent(room)
 	# Cache enough coastline for the entire journey, not just the first bay.
 	var bleed := ceili(absi(last.x) * SPEED[Layer.BANK].x / 4.0) * 4
 	var west := -PAD - (bleed if last.x < 0 else 0)
@@ -545,11 +546,10 @@ func _frame(room: Dictionary, state: Dictionary, camera: Vector2i, edge: Vector2
 	_planes[Layer.EDGE].z_index = 0 if reduced else 2
 	if not reduced:
 		var floors: Array = room.get("floors", [])
-		var step := Vector2i(room.get("run", 0), room.get("pitch", 0))
 		var travel := Vector2(state.get("travel_x", 0.0), state.get("travel_y", 0.0))
 		var anchor := camera + Vector2i(travel.round())
 		low = anchor.y + 154
-		var last := step * maxi(0, floors.size() - 1)
+		var last := Path.extent(room)
 		margin.x = clampi(camera.x + mini(0, last.x) - 38, 0, 44)
 		margin.y = clampi(_extent.x - camera.x - maxi(0, last.x) - 320 - 38, 0, 44)
 		var foot := anchor + Vector2i((state.get("foot", Vector2.ZERO) - travel).round())
@@ -559,17 +559,19 @@ func _frame(room: Dictionary, state: Dictionary, camera: Vector2i, edge: Vector2
 		var departed: Array = state.get("departed", [])
 		for i in floors.size():
 			var landing: Dictionary = floors[i]
-			var at := camera + step * i
+			var at := camera + Path.offset(room, i)
 			for key in ["gap", "leap", "tray"]:
 				if landing.has(key):
 					var span: Vector2 = landing[key]
 					space = _reserve(space, at.x + floori(span.x) - 5, at.x + ceili(span.y) + 5)
 			for cut: Vector2 in landing.get("cuts", []):
 				space = _reserve(space, at.x + floori(cut.x) - 5, at.x + ceili(cut.y) + 5)
-			if step.y != 0 and i < floors.size() - 1 and maxi(at.y, at.y + step.y) + 136 >= low:
+			if room.pitch != 0 and i < floors.size() - 1:
+				var next := camera + Path.offset(room, i + 1)
 				var a := at.x + int(landing.exit)
-				var b := at.x + roundi(floors[i + 1].start.x)
-				space = _reserve(space, mini(a, b) - 18, maxi(a, b) + 18)
+				var b := next.x + roundi(floors[i + 1].start.x)
+				if maxi(at.y, next.y) + 136 >= low:
+					space = _reserve(space, mini(a, b) - 18, maxi(a, b) + 18)
 			var live: Dictionary = state if i == state.get("floor_index", 0) else \
 				(departed[i] if i < departed.size() else {})
 			if live.has("center") and live.get("block") != "lost":
@@ -586,8 +588,8 @@ func _frame(room: Dictionary, state: Dictionary, camera: Vector2i, edge: Vector2
 		# Visit every landing from the top down, including off-focus rigs.
 		# Only use the air between a deck's braces and the next mast head.
 		for j in floors.size():
-			var index := j if step.y >= 0 else floors.size() - j - 1
-			var y := camera.y + index * step.y
+			var index := j if room.pitch >= 0 else floors.size() - j - 1
+			var y := camera.y + Path.offset(room, index).y
 			_window(windows, space, low, mini(y - 54, _extent.y))
 			low = maxi(low, y + 154)
 	_window(windows, space, low, _extent.y)

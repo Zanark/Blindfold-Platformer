@@ -2,16 +2,22 @@
 
 [Play on GitHub Pages](https://zanark.github.io/Blindfold-Platformer/) · [Desktop](https://zanark.github.io/Blindfold-Platformer/?mode=desktop) · [Vertical phone](https://zanark.github.io/Blindfold-Platformer/?mode=phone) · [Build history](https://github.com/Zanark/Blindfold-Platformer/actions/workflows/pages.yml)
 
-Milo is dancing in a VR headset. Kai can see the next move but cannot
-reach his little brother across the water. You run the crane. Get Milo
-home through 30 rooms, or play **Endless** on the brothers' handheld.
+Milo is dancing in a VR headset. With his earphones in, he can't hear
+his older brother. Kai's spectator screen shows the next move but won't
+let him stop it. You run the crane. Get Milo home through 30 rooms, or
+build a run in **Endless** on the brothers' handheld.
 
 Open the link in a browser with WebAssembly and WebGL 2. The first visit
 uses the shape of the window. On the bedroom menu choose **Phone mode**
 to climb the tower or **Desktop mode** to cross the wide bays. The button
 names the destination. Both options run on a computer or a phone.
 
-The first room has two crossings on desktop and three on the tower.
+Each room has **eight bays** on desktop or **eight floors** on the tower.
+On a phone, follow the rolling belt to a second hook on the same floor.
+Only after crossing both bridges can Milo change height. The little marks
+under Pause come in pairs. Two lit marks in the same row mean you have
+reached its second crane, not that the floor is safe.
+
 These are different routes, not a stretched picture. On a wide monitor
 the phone course occupies a tall, centered strip. The margins aren't
 controls. Resizing during play pauses the game without changing the route.
@@ -26,11 +32,123 @@ Or tap an empty spot to aim and tap the rig to drop. Look for the yellow
 takeoff marks: Milo may jump over the gap you were going to cover.
 
 Once the beam is free, tap on the beat to play along, hold to hurry or
-just watch. Only a real fall costs a life. **Retry here** keeps earlier
-crossings. **Shuffle** lets Milo change the dance. On a keyboard use
-arrows or WASD, release Space to drop, press Space for notes, and P to
-pause. Settings includes a slower pace, reduced motion and separate
-controls for music and effects.
+just watch. On a keyboard use arrows or WASD, release Space to drop,
+press Space for notes, and P to pause. **Pause → Retry** or R restarts
+the room with a new dance. Settings includes a slower pace, reduced
+motion and separate controls for music and effects.
+
+**Look for the light over the door.** At the last exit Milo steps inside.
+The picture closes on the doorway and opens at the next landing. There
+is no Next button. The first crane waits for your normal input. Robot
+practice also advances by itself and returns to the bedroom after the
+last lesson. A successful L30 brings the brothers home instead of
+starting another level.
+
+Kai's words follow his cab. Watch L11 with the sound off: three little
+marks by the shoes, then two by the controls. Kai is following Milo,
+not the other way around. The earlier echo belongs to a pipe. Only
+once the headset is up does Milo speak, with his own bubble back on
+the rug. The small numbers at the top record duets, not lives.
+
+## A second hook, then a climb
+
+On the tower, start by reading across. The next hook belongs to this
+height, even if you can see a platform above. The belt carries Milo to
+the second opening. Drop another beam there. Now read up or down:
+some shafts have rungs, some a counterweight and some a lift car.
+The cabin stays in view while the camera follows his shoes.
+
+**Try changing your mind.** Miss the second bridge. With a life left,
+watch the reaction and let the checkpoint bring you back. You keep the
+first beam and its duet. The gaps stay put but Milo changes his steps.
+Read the visor again. Neither a checkpoint nor a voluntary Retry
+refunds a life. After the last life, story restarts the current room.
+The first five robot exercises teach individual moves; the last phone
+lesson lets you practice a pair on either side of a climb for free.
+
+### Where does the next hook go?
+
+```mermaid
+flowchart TB
+  A["First bridge on this row"] -->|Sideways belt| B["Second beam, new hook"]
+  B -->|Across safely| decision{"More rows?"}
+  decision -->|Yes| shaft["Climb a ladder or take a pulley or lift"]
+  shaft -->|Reverse direction| A
+  decision -->|No| clear["Walk through the lit door"]
+  B -->|Fall with lives left| retry["Keep the first beam"]
+  retry -->|New dance| B
+```
+
+*The short loop goes back to the second hook. It is not a second
+chance to collect the first duet.*
+
+The two cranes occupy adjacent bays. Number the hooks from zero.
+The row is the hook number divided by two, rounded down. Across the first
+six hooks the columns are **0, 1, 1, 0, 0, 1**. The tower can start towards
+either bank. Each belt travels sideways for 68 simulation ticks. A shaft
+takes 112. On a ladder Milo steps from rung to rung. On a pulley the
+counterweight travels the other way. In every case his landing position
+comes from the same coordinates as the drawing.
+
+**Predict the camera.** L01 goes up 274 world pixels between rows. It
+starts towards the right. At hook 1, how far up has the camera travelled?
+What about hook 2? [Check the answer](#two-hooks-answer).
+
+The director tests each beam, withholds it to check for a genuine fall
+and finally replays the whole path. The linked test matters: both hooks
+could work alone while the belt delivers Milo to the wrong side.
+The rehearsed route demonstrates a solution, not the only legal one.
+
+**Random does not mean changing his mind in midair.** At the same
+gate Milo might shuffle backwards, stop short or do a little jump.
+The movement roll considers the previous opening on retry. The director
+rejects identical schedules, failed jumps and routes with no time to
+play a note. It never rewrites a move after showing it. A fixed seed
+can reproduce a test without making live retries identical.
+
+<a id="two-hooks-answer"></a>
+**Answer:** at hook 1, none. The camera has moved 208 pixels to the
+right. Hook 2 is in the same column as hook 1, but 274 pixels higher.
+The belt and climb are two different moves. [Back to the question](#where-does-the-next-hook-go).
+
+## Build an Endless run
+
+The first room starts with three lives and no powers. After a clear,
+choose one of up to three cards. On a keyboard, Tab moves the highlight
+and Enter takes the card. There is no second confirmation. A card says
+which rank you will get, **not** how many charges are left.
+
+| Power | Rank I | Rank II | Rank III |
+| --- | --- | --- | --- |
+| Safety Net | Protect the first fall each room | First two | First three |
+| Breather | Up to 1 second to read a new hook | 2 seconds | 3 seconds |
+| Scout | Show 1 extra move on the visor | 2 moves | 3 moves |
+| Beat Pad | Allow 1 extra tick either side | 2 ticks | 3 ticks |
+| Patch Kit | Heal 1 life every 5 duets | Every 4 | Every 3 |
+
+Breather ends as soon as you steer. Scout's **LATER** strip leaves
+room for the note lane when you drop the beam. Beat Pad widens the
+ordinary tap window from nine ticks on either side to at most twelve
+at 60 ticks a second. It doesn't widen the three-tick perfect band.
+Patch Kit needs completed phrases **and** safe crossings. Three lives
+is still the limit. Pause shows the ranks you've collected.
+
+**A choice worth trying.** With one life and a gusty room coming up,
+Safety Net protects a miss right away. Beat Pad helps a player who has
+already taken Patch Kit, but the life comes back only on a safe duet.
+What if you restart the room after using the net?
+[Check the answer](#net-answer).
+
+Ranks stop at III. Maxed cards leave the pool. With all fifteen upgrades
+earned, the door continues automatically instead of offering a useless
+card. Losing the last life starts a fresh run with a new harbor and no
+powers. Returning to the bedroom also ends the run. Personal bests stay
+in the selected course's save; upgrades never carry into the story.
+
+<a id="net-answer"></a>
+**Answer:** Retry changes Milo's moves but doesn't recharge a spent
+net. The next room does. A duetted hook can't be farmed for a second
+repair by replaying it either. [Back to the choice](#build-an-endless-run).
 
 ## Which save comes back?
 
@@ -71,9 +189,12 @@ The game does not reload the engine or download another game pack.
 | --- | --- |
 | Site only | [Pages preset](../../Pages/export_presets.cfg) adds `github_pages` and uses the non-threaded Web template. [The shell](../../Pages/pages.js) sizes the actual canvas, including pixel density. The browser does not need cross-origin isolation headers. |
 | Game | [Brothers](../../MachineGame/app/Brothers.gd) binds the page bridge only for Web **and** the Pages feature. [RescueHUD](../../MachineGame/ui/RescueHUD.gd) places the switch only on the main menu. Other exports do not inherit it. |
-| Gameplay | [Director](../../MachineGame/campaign/Director.gd) admits a playable route. [Attempt](../../MachineGame/simulation/Attempt.gd) handles the transfers. [RescueProgress](../../MachineGame/campaign/RescueProgress.gd) separates the saves. |
+| Gameplay | [PairedDeck](../../MachineGame/campaign/PairedDeck.gd) adds the second opening. [Director](../../MachineGame/campaign/Director.gd) rehearses both, then the connected run. [DeckPath](../../MachineGame/simulation/DeckPath.gd) gives the walker, camera and foreground one route. [RescueProgress](../../MachineGame/campaign/RescueProgress.gd) separates the saves. |
 | Art | The five character sheets used by [People](../../MachineGame/art/People.gd) are the same bytes used for native play. The builder checks their hashes, with no redrawing or fallback. It needs no reference downloads, jam background pack, old font or review recordings. See [credits](../../Pages/credits.txt). |
-| Package | [Builder](../../tools/build_pages.py) freezes named sources only. It imports a fresh project, runs a controller smoke test, exports `index.html` and checks the flat ZIP against the site. `build.json` records the engine, source revision on Actions and content hashes. |
+| Movement | [Dance](../../MachineGame/campaign/Dance.gd) rolls an opening. [Attempt](../../MachineGame/simulation/Attempt.gd) retains the landed prefix on a fall. [Stage](../../MachineGame/world/Stage.gd) draws the final threshold. [Doorway](../../MachineGame/ui/Doorway.gd) closes and opens around the actual actor. |
+| Speech | [Bedroom](../../MachineGame/cinema/Bedroom.gd) projects the two faces. [Route](../../MachineGame/campaign/Route.gd) and [Mix](../../MachineGame/campaign/Mix.gd) keep the rescue one-way. [Audio](../../MachineGame/audio/BrothersAudio.gd) places the three heel beats before Kai's two. |
+| Run | [PowerDeck](../../MachineGame/campaign/PowerDeck.gd) draws without replacement from nonmaxed cards. The controller spends charges, waits at the hook and credits each repair once. [Duet](../../MachineGame/simulation/Duet.gd) judges the beats. [VisorFeed](../../MachineGame/ui/VisorFeed.gd) shows the extra cues and time. |
+| Package | [Builder](../../tools/build_pages.py) freezes named sources only. It imports a fresh project, runs the [course checks](../../MachineGame/tests/verify_director.gd), [power checks](../../MachineGame/tests/verify_powers.gd), [layout checks](../../MachineGame/tests/verify_results.gd) and [controller smoke](../../MachineGame/tests/verify_brothers.gd), exports `index.html` and checks the flat ZIP against the site. `build.json` records the engine, source revision on Actions and content hashes. |
 | Deployment | [GitHub Actions](../../.github/workflows/pages.yml) runs for relevant pushes to `master` or **Run workflow** on `master`. A read-only build job prepares the pinned editor and templates. Only the separate deployment job gets Pages and identity-token write permissions. |
 
 The site uses relative URLs so the game works below `/Blindfold-Platformer/`.

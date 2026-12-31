@@ -2,7 +2,8 @@
 
 **[Play the current game](https://zanark.github.io/Blindfold-Platformer/)** ·
 [One address, two walks](19-pages/README.md) explains the desktop and
-vertical courses, the main-menu selector, the music and the Pages build.
+vertical courses, eight floors, automatic doors, the five
+[Endless powers](19-pages/README.md#build-an-endless-run) and the Pages build.
 
 ## Earlier design / The perfect solo run
 

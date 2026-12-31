@@ -131,8 +131,11 @@ const CHARTS := {
 const TWO := [[0, BANJO, 62, 62, 83, 0.88], [193, BANJO, 69, 69, 91, 0.81]]
 const ANSWER := [TWO[0], TWO[1], [545, HORN, 71, 71, 80, 0.75], [675, HORN, 69, 69, 83, 0.72],
 	[805, HORN, 74, 74, 140, 0.83]]
+const HEELS := [[0, HORN, 71, 71, 80, 0.75], [130, HORN, 69, 69, 83, 0.72],
+	[260, HORN, 74, 74, 140, 0.83]]
 const CUES := {
 	"knock": TWO, "answer": ANSWER, "start": ANSWER,
+	"follow": [HEELS[0], HEELS[1], HEELS[2], [545, BANJO, 62, 62, 83, 0.88], [738, BANJO, 69, 69, 91, 0.81]],
 	"echo": [TWO[0], TWO[1], [545, PIPE, 62, 62, 84, 0.45], [738, PIPE, 69, 69, 97, 0.40]],
 	"tutorial": [[0, WOOD, 65, 58, 44, 0.78], [60, RUBBER, 59, 74, 144, 0.71]],
 	"levels": [[0, BANJO, 62, 62, 56, 0.85], [62, BANJO, 66, 66, 60, 0.77],

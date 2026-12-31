@@ -1,0 +1,32 @@
+Status: IN_PROGRESS
+Milestone: Two bridges before every climb, with the result in the scene
+Dependencies: BP-29
+Purpose: Keep the harbor visible after a clear. Give Milo more than one
+  bridge on each walk before he changes height.
+ID: BP-30
+GitHub issue: Pending (public mirror not yet adopted)
+
+Tasks:
+  [x] Put compact dialogue by the actual speaker and replace the solid result deck.
+  [x] Join two separately steered beams on each tower row in story and Endless.
+  [x] Give the belt, ladder, pulley and lift real travel and visible support.
+  [ ] Check the new controls, timing, profiles, both routes and public build.
+  [ ] Update the guide, diary and deployment record.
+
+Acceptance criteria:
+  Both bridges must carry Milo on a rehearsed tower row before any change
+  in height. Keep physical failure, handoff warnings, optional music,
+  checkpoint progress, original sprites and previous records. Kai follows
+  the heels, never the reverse. Milo speaks only once his earphones are off.
+  BP-31 supersedes the initial floating result controls with automatic doors.
+
+Completion evidence:
+  Baseline: BP-29, including the three large result rows on the phone.
+  The native rehearsal withheld all 400 second bridges across 30 tower
+  rooms and 20 seeded mixes. Each omission fell before the exit or shaft.
+
+Completion log:
+  2027-01-01 - Creator requested more than one platform before travelling up
+    and smaller dialogue by Kai instead of solid boxes covering the walk.
+  2027-01-01 - Corrected the one-way feed. Use the actual camera to place
+    Milo's first line back on the rug. No call and response through earphones.

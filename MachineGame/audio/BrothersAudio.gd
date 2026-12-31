@@ -2,8 +2,8 @@ extends Node
 
 const Score = preload("res://audio/ComedyScore.gd")
 const KNOCKS := {
-	"L06": "knock", "L09": "knock", "L10": "echo", "L11": "answer",
-	"L24": "answer", "L28": "answer",
+	"L06": "knock", "L09": "knock", "L10": "echo", "L11": "follow",
+	"L24": "follow", "L28": "follow",
 }
 enum { BASS, LEAD, MILO, WORKER, RIG, CONTACT, SCENE, NOTE }
 const PARTS := ["Bass", "Lead", "Milo", "Worker", "Rig", "Contact", "Scene", "Note"]
@@ -39,13 +39,20 @@ var _dip := 0.0
 var _hold := 0.0
 
 
-static func taps(id: String, seconds: float) -> Vector2i:
-	var count := Vector2i.ZERO
-	if KNOCKS.has(id):
-		var notes: Array = Score.CUES[KNOCKS[id]]
-		for i in notes.size():
-			if seconds * 1000.0 >= notes[i][0]:
-				count[0 if i < Score.TWO.size() else 1] += 1
+# Kai, Milo's heels, the pipe. While the earphones are in, Kai follows Milo.
+static func taps(id: String, seconds: float) -> Vector3i:
+	var count := Vector3i.ZERO
+	var cue: String = KNOCKS.get(id, "")
+	var notes: Array = Score.CUES.get(cue, [])
+	for i in notes.size():
+		if seconds * 1000.0 < notes[i][0]:
+			break
+		if cue == "follow" and i < Score.HEELS.size():
+			count.y += 1
+		elif cue == "echo" and i >= Score.TWO.size():
+			count.z += 1
+		else:
+			count.x += 1
 	return count
 
 
@@ -213,7 +220,14 @@ func observe(events: Array, phase: String) -> void:
 					_hit(RIG, kind, 7.0)
 			"gate_call", "gate_open":
 				_hit(WORKER, kind, 13.0)
-			"hatch", "lift":
+			"lift":
+				var sound := "lift"
+				if event.get("vehicle") == "belt":
+					sound = "drive"
+				elif event.get("vehicle") == "ladder":
+					sound = "step"
+				_hit(RIG, sound, 10.0)
+			"hatch":
 				_hit(RIG, kind, 10.0)
 			"release", "tray":
 				_hit(RIG, kind, 16.0 if kind == "release" else 8.0)

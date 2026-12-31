@@ -12,12 +12,13 @@ const KEYS := {
 }
 const IDLE_POINTER := Vector3i.ZERO
 const FEED_ASPECT := 1.74
+const SPEECH_PAD := Vector2(12, 7)
 const OUTTAKES := [
-	"Milo: Was the floor optional?",
+	"Kai: The floor missed its cue.",
 	"Kai: Great jump. Wrong postcode.",
-	"Milo: I added a step.   Kai: I noticed.",
-	"Kai: The bridge was for your feet, not the dramatic effect.",
-	"Milo: I nailed the beat.   Kai: You missed the street.",
+	"Kai: One step too many.",
+	"Kai: That bridge looked longer from here.",
+	"Kai: Right beat. Wrong street.",
 	"Kai: That's one way to get downstairs.",
 ]
 
@@ -26,6 +27,14 @@ var _slot := Rect2()
 var _runner := Rect2()
 var _clearance := Rect2()
 var _marquee := Rect2()
+var _bubble := Rect2()
+var _bubble_text := ""
+var _tip := Vector2.ZERO
+var _score := Rect2()
+var _speech := TextParagraph.new()
+var _counts := TextParagraph.new()
+var _ticks: Array[Rect2] = []
+var _shields := Rect2()
 var _hook := Vector2.ZERO
 var _beam := Rect2()
 var _pickup := Rect2()
@@ -114,6 +123,7 @@ func _place_feed() -> void:
 func present(view: Dictionary) -> void:
 	if (_view.get("hooked", false) and not view.get("hooked", false)) \
 			or _view.get("hands_free", false) != view.get("hands_free", false) \
+			or _view.get("offers") != view.get("offers") \
 			or _view.get("station_token") != view.get("station_token"):
 		cancel()
 	super.present(view)
@@ -122,6 +132,12 @@ func present(view: Dictionary) -> void:
 func geometry() -> Dictionary:
 	var data := super.geometry()
 	data["wordmark"] = _marquee
+	data["bubble"] = _bubble
+	data["bubble_text"] = _bubble_text
+	data["bubble_tip"] = _tip
+	data["score"] = _score
+	data["ticks"] = _ticks.duplicate()
+	data["shields"] = _shields
 	data["visor"] = _visor.get_rect() if _visor.visible else Rect2()
 	data["beam"] = _beam
 	data["pickup"] = _pickup
@@ -139,7 +155,15 @@ func _refresh(refocus: bool) -> void:
 	_primary = ""
 	_visor.hide()
 	_marquee = Rect2()
+	_bubble = Rect2()
+	_bubble_text = ""
+	_tip = Vector2.ZERO
+	_score = Rect2()
+	_shields = Rect2()
+	_ticks.clear()
 	_title = _line("title", "Blindfold Platformer")
+	accessibility_description = "Your brother plays VR. You build his way home." if _screen() == "menu" \
+		else _line("subtitle", _line("lesson_hint"))
 	var area := _canvas()
 	if area.has_area():
 		var margin := clampf(floorf(minf(area.size.x, area.size.y) * 0.035), 8, 24)
@@ -147,21 +171,20 @@ func _refresh(refocus: bool) -> void:
 		match _screen():
 			"menu": _menu(safe)
 			"moving":
-				if not _line("subtitle").is_empty():
-					_subtitle(safe, _line("subtitle"))
 				if _view.get("skip", false):
 					_key("SKIP", "Skip", Rect2(safe.end.x - 70, safe.position.y, 70, TARGET))
+				if not _line("subtitle").is_empty():
+					if _line("speaker") in ["kai", "milo"]:
+						_dialogue(_physical(safe), _line("subtitle"))
+					else:
+						_subtitle(safe, _line("subtitle"))
 			"levels": _map(safe)
 			"settings": _settings_ui(safe)
 			"ready", "running": _playing(safe)
 			"paused": _pause_ui(safe)
 			"death": _loss(safe)
-			"lesson_done", "lesson_fall": _lesson_result(safe)
-			"clear": _clear_ui(safe)
-			"end":
-				_duet_result(safe)
-				_subtitle(safe, "Milo: Now you do the big finish.", TARGET + GAP)
-				_row(safe, [["MENU", "Menu"], ["LEVELS", "Levels"], ["REPLAY", "Replay"]])
+			"lesson_done", "lesson_fall", "clear", "end": _result_ui(safe)
+			"draft": _draft(safe)
 			"sleep": _row(safe, [["MENU", "Wake up"]])
 			"tuning": _subtitle(safe, "Milo is picking the next beat...")
 			"unavailable":
@@ -169,14 +192,11 @@ func _refresh(refocus: bool) -> void:
 				_row(safe, [["REMIX", "Remix"], ["MENU", "Menu"]])
 			"loading": _subtitle(safe, "Opening the bedroom…")
 	accessibility_name = _title
-	accessibility_description = "Your brother plays VR. You build his way home." if _screen() == "menu" \
-		else _line("subtitle", _line("lesson_hint"))
 	_apply_buttons(refocus)
-	for action in ["PAUSE", "RETRY"]:
-		if _specs.has(action) and not _buttons[action].has_meta("draw_icon"):
-			var button: Button = _buttons[action]
-			button.draw.connect(_icon.bind(button, action))
-			button.set_meta("draw_icon", true)
+	if _specs.has("PAUSE") and not _buttons.PAUSE.has_meta("draw_icon"):
+		var pause: Button = _buttons.PAUSE
+		pause.draw.connect(_pause_icon.bind(pause))
+		pause.set_meta("draw_icon", true)
 	queue_redraw()
 
 
@@ -284,14 +304,12 @@ func _playing(safe: Rect2) -> void:
 	_place_feed()
 	_visor.show()
 	var pause := Rect2(safe.end.x - TARGET, safe.position.y, TARGET, TARGET)
-	var retry := Rect2(pause.position - Vector2(TARGET + GAP, 0), pause.size)
 	_key("PAUSE", "", pause, "normal", true, "Pause")
-	_key("RETRY", "", retry, "normal", true, "Retry")
 	if _view.practice:
 		var hint := Rect2(rect.end.x + 10, rect.position.y, safe.end.x - rect.end.x - 10, rect.size.y)
 		if tall and safe.size.y >= 1.55 * safe.size.x:
 			hint = _slice(safe, 0, 108)
-			hint.size.x = retry.position.x - GAP - safe.position.x
+			hint.size.x = pause.position.x - GAP - safe.position.x
 		else:
 			hint = _bottom(hint, minf(100, maxf(60, hint.size.y)))
 		_fill(hint, DARK)
@@ -301,19 +319,48 @@ func _playing(safe: Rect2) -> void:
 			var tag := Rect2(safe.position, Vector2(95, 28))
 			_fill(tag, DARK)
 			_text("Mix %d" % (_view.score + 1), tag, 15, GOLD, false, HORIZONTAL_ALIGNMENT_CENTER)
+			_shields = _physical(Rect2(pause.position + Vector2(-70, 4), Vector2(30, 18)))
+			var count := clampi(_view.get("shields", 0), 0, 3)
+			_paint.append(_shield_count.bind(count))
+			accessibility_description = "Mix %d. %d lives. %d shields." % [_view.score + 1, _view.lives, count]
 		for i in 3:
-			var x := retry.position.x - 14 - 9 * (2 - i)
-			var indicator := Rect2(x, retry.position.y + 7, 6, 12)
+			var x := pause.position.x - 14 - 9 * (2 - i)
+			var indicator := Rect2(x, pause.position.y + 7, 6, 12)
 			_fill(indicator.grow(1), INK)
 			_fill(indicator, GOLD if i < _view.lives else LINE)
-		if int(_view.floors) > 1:
-			for i in int(_view.floors):
-				_fill(Rect2(safe.end.x - 6, pause.end.y + 11 + i * 10, 6, 6),
-					MINT if i <= _view.floor_index else INK)
+	var paired: bool = _view.get("paired", false)
+	if int(_view.floors) > 1 and (not _view.practice or paired):
+		for i in int(_view.floors):
+			var cell := Vector2(i % 2 - 1, i >> 1) if paired else Vector2(0, i)
+			var tick := Rect2(Vector2(safe.end.x - 6, pause.end.y + 11) + cell * 10, Vector2(6, 6))
+			_ticks.append(_physical(tick))
+			_fill(tick, MINT if i <= _view.floor_index else INK)
+
+
+func _shield_count(count: int) -> void:
+	var p := _shields.position + Vector2(8, 9) * _unit
+	var shield := PackedVector2Array()
+	for corner: Vector2 in [Vector2(0, -7), Vector2(6, -5), Vector2(5, 3),
+			Vector2(0, 7), Vector2(-5, 3), Vector2(-6, -5)]:
+		shield.append(p + corner * _unit)
+	draw_colored_polygon(shield, MINT if count else SOFT)
+	shield.append(shield[0])
+	draw_polyline(shield, INK, 1.5 * _unit, true)
+	_outlined(str(count), _shields.get_center() + Vector2(7, 0) * _unit, 13, PAPER)
+
+
+func _outlined(line: String, center: Vector2, size_px: int, color: Color) -> void:
+	var font := ThemeDB.fallback_font
+	var px := maxi(1, roundi(size_px * _unit))
+	var extent := font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, px)
+	var baseline := (center - extent * 0.5 + Vector2(0, font.get_ascent(px))).round()
+	draw_string_outline(font, baseline, line, HORIZONTAL_ALIGNMENT_LEFT, -1, px, maxi(1, roundi(3 * _unit)), INK)
+	draw_string(font, baseline, line, HORIZONTAL_ALIGNMENT_LEFT, -1, px, color)
 
 
 func _pause_ui(safe: Rect2) -> void:
-	var box := _centered(safe, Vector2(406, 246))
+	var powers := _line("powers")
+	var box := _centered(safe, Vector2(406, 246 if powers.is_empty() else 286))
 	_fill(box, DARK)
 	var inner := box.grow(-10)
 	var heading := "Mix %d    /    Best %d" % [_view.score + 1, _view.best] if _view.endless else _title
@@ -323,69 +370,145 @@ func _pause_ui(safe: Rect2) -> void:
 		track = _line("act") + "  /  " + track
 	_text(track, _slice(inner, 28, 21), 14, GOLD, false, HORIZONTAL_ALIGNMENT_CENTER)
 	_text(_line("trick", _line("lesson_hint")), _slice(inner, 52, 37), 14, PAPER, true, HORIZONTAL_ALIGNMENT_CENTER)
-	_text("After drop: tap on beat or hold to hurry", _slice(inner, 89, 20), 13, MINT, false, HORIZONTAL_ALIGNMENT_CENTER)
 	var keys := _bottom(inner, TARGET * 2 + GAP)
+	var info := _slice(inner, 89, keys.position.y - inner.position.y - 89)
+	if powers.is_empty() or info.size.y >= 54:
+		_text("After drop: tap on beat or hold to hurry", _slice(info, 0, 20), 13, MINT, false, HORIZONTAL_ALIGNMENT_CENTER)
+		info = _slice(info, 22, info.size.y - 22)
+	if not powers.is_empty():
+		_text(powers, info, 12, GOLD, true, HORIZONTAL_ALIGNMENT_CENTER)
+		accessibility_description = powers
 	_key("RESUME", "Resume", _cell(keys, 2, 2, 0), "primary")
 	_key("SETTINGS", "Settings", _cell(keys, 2, 2, 1))
 	_key("RETRY", "Retry", _cell(keys, 2, 2, 2))
 	_key("MENU", "Menu", _cell(keys, 2, 2, 3))
 
 
-func _lesson_result(safe: Rect2) -> void:
-	var passed := _screen() == "lesson_done"
-	var last: bool = _view.last_lesson
-	_subtitle(safe, _view.lesson_result, TARGET + GAP)
-	if passed:
-		_row(safe, [["START" if last else "LESSON", "Start game" if last else "Next"],
-			["RETRY", "Practice"], ["MENU", "Menu"]])
-	else:
-		_row(safe, [["RETRY", "Try again"], ["MENU", "Menu"]])
-
-
-func _duet_result(safe: Rect2) -> void:
-	if _view.get("bars", 0) > 0 or _view.get("played", false):
-		var top := _bottom(_centered(safe, Vector2(450, safe.size.y)), 27)
-		top.position.y -= TARGET + GAP + (62 if safe.size.x < 390 else 46)
-		var line := "Duets %d/%d" % [_view.bars, _view.floors]
+func _result_ui(safe: Rect2) -> void:
+	var line := _line("lesson_result")
+	var tally := ""
+	if _screen() in ["clear", "end"]:
+		line = _line("subtitle")
 		if _view.endless:
-			line += "    Run %d    Best %d" % [_view.run_duets, _view.best_duets]
+			tally = "%d cleared" % _view.score
+			line = line.trim_prefix(tally + "   /   ")
+	if _view.get("bars", 0) > 0 or _view.get("played", false):
+		var duets := "Duets %d/%d" % [_view.bars, _view.floors]
+		if _view.endless:
+			tally += "   ·   %s\nRun %d   ·   Best %d" % [duets, _view.run_duets, _view.best_duets]
 		else:
-			line += "    Best %d/%d" % [_view.record, _view.floors]
-		_fill(top, DARK)
-		_text(line, top, 15, MINT, false, HORIZONTAL_ALIGNMENT_CENTER)
+			var separator := "\n" if _screen() == "end" and safe.size.x < 400 else "   ·   "
+			tally = "%s%sBest %d/%d" % [duets, separator, _view.record, _view.floors]
+	accessibility_description = line if tally.is_empty() else line + "\n" + tally
+	if not tally.is_empty():
+		_counter(_physical(safe), tally)
+	_dialogue(_physical(safe), line)
 
 
-func _clear_ui(safe: Rect2) -> void:
-	_duet_result(safe)
-	_subtitle(safe, _line("subtitle"), TARGET + GAP)
-	if _view.endless:
-		_row(safe, [["NEXT", "Next mix"], ["MENU", "Menu"]])
+func _counter(safe: Rect2, tally: String) -> void:
+	var edge := maxi(1, roundi(3 * _unit))
+	_counts.clear()
+	_counts.alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_counts.width = -1
+	_counts.add_string(tally, ThemeDB.fallback_font, maxi(1, roundi(12 * _unit)))
+	var extent := _counts.get_size().ceil()
+	_counts.width = extent.x
+	var origin := Vector2(safe.end.x - extent.x - edge, safe.position.y + edge).round()
+	_score = Rect2(origin, extent).grow(edge)
+	_paint.append(func() -> void:
+		_counts.draw_outline(get_canvas_item(), origin, edge, INK)
+		_counts.draw(get_canvas_item(), origin, MINT))
+
+
+func _dialogue(safe: Rect2, line: String) -> void:
+	if line.is_empty():
+		return
+	var kai: Vector2 = _view.get("kai", Vector2(0.81, 0.25)) * _area
+	var milo: Vector2 = _view.get("milo", Vector2(0.5, 0.62)) * _area
+	var film := _screen() in ["moving", "end"]
+	var speaker := _line("speaker", "kai")
+	var pad := SPEECH_PAD * _unit
+	var right := safe.end.x if film else kai.x - 22 * _unit
+	if not film and safe.size.y < 320 * _unit and milo.x > right - 36 * _unit:
+		right = minf(right, milo.x - 16 * _unit)
+	var limit := minf((210 if film else 188) * _unit, right - safe.position.x - 2 * pad.x)
+	var prefix := speaker.capitalize() + ": "
+	if film and not line.begins_with(prefix):
+		accessibility_description = prefix + accessibility_description
+	_bubble_text = line.trim_prefix(prefix)
+	_speech.clear()
+	_speech.break_flags = TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND \
+		| TextServer.BREAK_ADAPTIVE | TextServer.BREAK_TRIM_EDGE_SPACES
+	_speech.width = floorf(limit)
+	_speech.add_string(_bubble_text, ThemeDB.fallback_font, maxi(1, roundi(13 * _unit)))
+	var extent := _speech.get_size().ceil() + 2 * pad
+	var at := Vector2(right - extent.x, kai.y - extent.y * 0.5)
+	if film:
+		# Only the bedroom camera supplies two face anchors. Keep the tail on the
+		# speaker's side even as the camera closes in on the joined hands.
+		var face := milo if speaker == "milo" else kai
+		var scale := minf(_area.x, _area.y)
+		var reserve := scale * 0.08
+		var offset := 14 * _unit
+		at.x = clampf(face.x - extent.x * 0.55, safe.position.x, right - extent.x)
+		at.y = minf(kai.y, milo.y) - reserve - offset - extent.y
+		_tip = Vector2(face.x, face.y - reserve)
+		var blocker: Rect2 = _specs.SKIP.rect if _specs.has("SKIP") else _score
+		var space := Rect2(at, extent).expand(_tip).grow(GAP * _unit)
+		if at.y < 3 * _unit or (blocker.has_area() and space.intersects(blocker)):
+			at.y = minf(maxf(kai.y, milo.y) + scale * 0.40 + offset, safe.end.y - extent.y)
+			_tip.y = at.y - offset
 	else:
-		_row(safe, [["NEXT", "Next"], ["RETRY", "Replay"], ["MENU", "Menu"]])
+		var ceiling := safe.position.y
+		# The last tower ride reframes the deck. Reserve the walker's upper body too.
+		var bottom := lerpf(kai.y, milo.y, 0.42)
+		if _score.has_area() and right > _score.position.x - GAP * _unit:
+			var below := _score.end.y + GAP * _unit
+			var left := _score.position.x - GAP * _unit - extent.x
+			if below + extent.y > bottom and left >= safe.position.x:
+				at.x = left
+			else:
+				ceiling = below
+		at.y = maxf(ceiling, minf(at.y, bottom - extent.y))
+		_tip = kai + Vector2(-4, 3) * _unit
+	_bubble = Rect2(at.round(), extent)
+	_paint.append(_balloon.bind(film))
+
+
+func _balloon(film: bool) -> void:
+	var rim := maxi(1, roundi(2 * _unit))
+	var paper := StyleBoxFlat.new()
+	paper.bg_color = PAPER
+	paper.border_color = INK
+	paper.set_border_width_all(rim)
+	paper.set_corner_radius_all(roundi(9 * _unit))
+	paper.shadow_color = Color(WELL, 0.36)
+	paper.shadow_size = roundi(2 * _unit)
+	paper.shadow_offset = Vector2(0, 2) * _unit
+	draw_style_box(paper, _bubble)
+	var join := _bubble.get_center()
+	var span := Vector2(0, 6) * _unit
+	if film:
+		join.x = clampf(_tip.x - 12 * _unit, _bubble.position.x + 15 * _unit, _bubble.end.x - 15 * _unit)
+		join.y = _bubble.end.y - rim if _tip.y > join.y else _bubble.position.y + rim
+		span = Vector2(6, 0) * _unit
+	else:
+		join.x = _bubble.end.x - rim
+		join.y = clampf(_tip.y - 6 * _unit, _bubble.position.y + 15 * _unit, _bubble.end.y - 15 * _unit)
+	var tail := PackedVector2Array([join - span, _tip, join + span])
+	draw_colored_polygon(tail, PAPER)
+	draw_polyline(tail, INK, rim, true)
+	_speech.draw(get_canvas_item(), (_bubble.position + SPEECH_PAD * _unit).round(), INK)
 
 
 func _loss(safe: Rect2) -> void:
-	var again := "Retry" if _view.lives > 0 else "Continue"
 	var quip: String = OUTTAKES[(_view.index + 3 - _view.lives) % OUTTAKES.size()]
 	if _view.get("bridge_left", false):
-		quip = "Milo: Perfect landing!    Kai: For the beam."
-	var choices := []
-	if _view.lives > 0:
-		choices.append(["HERE", "Here" if safe.size.x < 330 else "Retry here"])
-		again = "Shuffle"
-	elif _view.endless:
-		again = "New run"
-	choices.append(["RETRY", again])
+		quip = "Kai: At least the beam landed."
 	if _view.endless:
 		quip = "Mixes %d  /  Best %d     Duets %d" % [_view.score, _view.best, _view.run_duets]
-	else:
-		choices.append(["LEVELS", "Levels"])
-	choices.append(["MENU", "Menu"])
-	_row(safe, choices, 0, 538)
-	var room := safe.size.y * 0.26 - TARGET - GAP
-	if room >= 24:
-		var line := _slice(safe, safe.size.y * 0.74, minf(room, 44.0))
-		_text(quip, line, 15, INK, true, HORIZONTAL_ALIGNMENT_CENTER)
+	accessibility_description = quip
+	_text(quip, _slice(safe, safe.size.y * 0.75, 44), 14, INK, true, HORIZONTAL_ALIGNMENT_CENTER)
 
 
 func _row(safe: Rect2, items: Array, offset := 0.0, maximum := 458.0) -> void:
@@ -404,17 +527,88 @@ func _subtitle(safe: Rect2, line: String, offset := 0.0) -> void:
 	_text(line, strip.grow(-5), 15, PAPER, true, HORIZONTAL_ALIGNMENT_CENTER)
 
 
-func _icon(button: Button, action: String) -> void:
-	if not button.text.is_empty():
+func _draft(safe: Rect2) -> void:
+	if not _view.get("endless", false):
 		return
+	var offers: Array = _view.offers
+	_title = "Choose an upgrade"
+	var across := safe.size.x >= offers.size() * (208 + GAP) - GAP
+	var columns := offers.size() if across else 1
+	var rows := 1 if across else offers.size()
+	var width := columns * (222 + GAP) - GAP if across else 306.0
+	var height := (90 if across else 74) * rows + GAP * (rows - 1)
+	var box := _centered(safe, Vector2(width, height + 30))
+	_paint.append(_outlined.bind(_title, _physical(_slice(box, 0, 22)).get_center(), 16, PAPER))
+	var cards := _slice(box, 30, box.size.y - 30)
+	for i in offers.size():
+		var offer: Dictionary = offers[i]
+		var action := "PICK_%d" % i
+		var rect := _cell(cards, columns, rows, i)
+		var label := "%s, rank %d of 3. %s" % [offer.name, offer.rank, offer.description]
+		_key(action, "", rect, "upgrade", true, label)
+		var button := _button(action)
+		var inner := Rect2(12, 5, rect.size.x - 24, rect.size.y - 12)
+		var header := _slice(inner, 0, 20 if inner.size.y < 60 else 26)
+		header.size.x -= 44
+		var rank := Rect2(header.end.x + 4, header.position.y, 40, header.size.y)
+		var effect := _slice(inner, header.size.y, inner.size.y - header.size.y)
+		_card_label(button, "Title", offer.name, header, 14 if header.size.y < 24 else 15, GOLD)
+		_card_label(button, "Rank", "%d / 3" % offer.rank, rank, 12, MINT)
+		_card_label(button, "Effect", offer.description, effect, 12 if effect.size.y < 40 else 13, PAPER)
+
+
+func _style_button(button: Button, tone: String, extent: Vector2) -> void:
+	if tone != "upgrade":
+		super._style_button(button, tone, extent)
+		return
+	if button.get_meta("upgrade_scale", 0.0) == _unit:
+		return
+	for state in ["normal", "hover", "pressed", "hover_pressed", "focus"]:
+		var frame := StyleBoxFlat.new()
+		frame.set_corner_radius_all(roundi(10 * _unit))
+		frame.set_border_width_all(maxi(1, roundi((2 if state == "focus" else 1) * _unit)))
+		frame.border_color = GOLD if state == "focus" else Color("#8199ae")
+		frame.draw_center = state != "focus"
+		frame.bg_color = DARK
+		if state == "hover":
+			frame.bg_color = Color("#283853")
+		elif state in ["pressed", "hover_pressed"]:
+			frame.bg_color = Color("#215354")
+		button.add_theme_stylebox_override(state, frame)
+	button.set_meta("upgrade_scale", _unit)
+
+
+func _card_label(button: Button, field: String, text: String, rect: Rect2, css_size: int, color: Color) -> void:
+	var label := button.get_node_or_null(field) as Label
+	if label == null:
+		label = Label.new()
+		label.name = field
+		label.mouse_filter = MOUSE_FILTER_IGNORE
+		label.clip_text = true
+		label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		label.add_theme_color_override("font_color", color)
+		if field == "Effect":
+			label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		elif field == "Rank":
+			label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		button.add_child(label)
+	var area := _physical(rect)
+	var px := maxi(1, roundi(css_size * _unit))
+	var font := label.get_theme_font("font")
+	while field == "Title" and px > 10 * _unit \
+			and font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > area.size.x:
+		px -= 1
+	label.add_theme_font_size_override("font_size", px)
+	label.text = text
+	label.update_minimum_size()
+	label.position = area.position
+	label.size = area.size
+
+
+func _pause_icon(button: Button) -> void:
 	var p := button.size * 0.5 - Vector2(0, 1) * _unit
-	if action == "PAUSE":
-		for x in [-8, 3]:
-			button.draw_rect(Rect2(p + Vector2(x, -9) * _unit, Vector2(5, 18) * _unit), PAPER)
-	else:
-		button.draw_arc(p, 9 * _unit, -PI * 0.75, PI, 24, PAPER, 3 * _unit, true)
-		button.draw_colored_polygon(PackedVector2Array([p + Vector2(-9, -12) * _unit,
-			p + Vector2(-9, -2) * _unit, p + Vector2(1, -2) * _unit]), PAPER)
+	for x in [-8, 3]:
+		button.draw_rect(Rect2(p + Vector2(x, -9) * _unit, Vector2(5, 18) * _unit), PAPER)
 
 
 func _draw() -> void:
@@ -514,7 +708,7 @@ func _keyboard(event: InputEventKey, live: bool) -> bool:
 		if code in [KEY_P, KEY_ESCAPE] and (live or _screen() == "paused"):
 			invoked.emit("PAUSE" if live else "RESUME")
 			return true
-		if code == KEY_R and (live or _screen() in ["death", "lesson_fall"]):
+		if code == KEY_R and live:
 			invoked.emit("RETRY")
 			return true
 		if code == KEY_ESCAPE and _screen() in ["settings", "levels"]:

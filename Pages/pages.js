@@ -28,11 +28,12 @@ window.BlindfoldPages = (() => {
     window.addEventListener("resize", fit);
     return {
         get phone() { return phone; },
-        describe(screen, title) {
+        describe(screen, title, detail) {
             const canvas = document.getElementById("canvas");
             canvas.dataset.screen = screen;
             const layout = phone ? "vertical phone" : "desktop";
-            canvas.setAttribute("aria-label", `${title}, ${layout} mode, ${screen.replaceAll("_", " ")}`);
+            const label = `${title}, ${layout} mode, ${screen.replaceAll("_", " ")}`;
+            canvas.setAttribute("aria-label", detail ? `${label}. ${detail}` : label);
         },
         setMode(vertical) {
             phone = vertical;

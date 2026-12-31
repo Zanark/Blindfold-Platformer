@@ -4,6 +4,8 @@ const Rig = preload("res://simulation/TowerRig.gd")
 const Flight = preload("res://simulation/Flight.gd")
 const Rhythm = preload("res://campaign/RoomRhythm.gd")
 const TAKES := 7
+const MIN_REST := 20
+const MAX_PACE := 1.55
 
 var _rng := RandomNumberGenerator.new()
 var _time := 0
@@ -35,7 +37,8 @@ static func twin(landing: Dictionary) -> Vector2:
 	return Vector2.ZERO
 
 
-func arrange(source: Dictionary, inputs: Array, take: int, lead: int, margin: int) -> Dictionary:
+func arrange(source: Dictionary, inputs: Array, take: int, lead: int, margin: int,
+		previous: Array = []) -> Dictionary:
 	var landing := source.duplicate(true)
 	var path := inputs.duplicate(true)
 	var extra := twin(source) if lead == Rhythm.FORK else Vector2.ZERO
@@ -49,16 +52,14 @@ func arrange(source: Dictionary, inputs: Array, take: int, lead: int, margin: in
 	_moves = []
 	var original: Array = landing.moves
 	var first := int(original[0][0])
+	var opening := _opening(landing, lead, marker, margin, take, previous)
 	var rest := _rng.randi_range(23, 30) + margin / 5
 	if lead in [Rhythm.GATE, Rhythm.FORK]:
 		rest += 14
-	elif lead == Rhythm.FLOW:
+	elif opening == Rhythm.FLOW:
 		rest = 0
-	elif take >= 4:
-		lead = Rhythm.HOLD
 	var preserve := take == TAKES - 1 and extra == Vector2.ZERO
-	if preserve:
-		rest = mini(rest, first - 1)
+	var inserted := 0
 	for i in original.size():
 		var row: Array = original[i]
 		var action: String = row[1]
@@ -69,7 +70,7 @@ func arrange(source: Dictionary, inputs: Array, take: int, lead: int, margin: in
 			if take < 4 and steps > 12:
 				# Retiming the run must not move the next takeoff.
 				var pace := absf(speed) * _rng.randf_range(0.99, 1.19)
-				pace = clampf(pace, 1.18 if last else 0.87, 1.55)
+				pace = clampf(pace, 1.18 if last else 0.87, MAX_PACE)
 				if landing.has("tray"):
 					var lead_in: float = landing.tray.x - landing.plate.x if speed > 0 \
 						else landing.plate.y - landing.tray.y
@@ -79,7 +80,8 @@ func arrange(source: Dictionary, inputs: Array, take: int, lead: int, margin: in
 				speed *= float(steps) / ticks
 				steps = ticks
 			if i == 0 and rest > 0:
-				_approach(landing, lead, marker, speed, steps, rest)
+				_approach(landing, lead, opening, marker, speed, steps, rest, first if preserve else 0)
+				inserted = _time - steps
 			else:
 				_segment(action, speed, steps)
 			continue
@@ -93,12 +95,11 @@ func arrange(source: Dictionary, inputs: Array, take: int, lead: int, margin: in
 		else:
 			_segment(action, speed, steps, impulse)
 
-	# Keep close spring ledges together. If needed the last take restores
-	# the authored schedule, borrowing its rest from the initial run-up.
-	var start := first - rest if preserve else _start_tick(landing, path, margin)
+	# Borrow the whole flourish, not just its rest, from the initial run-up.
+	var start := maxi(1, first - inserted) if preserve else _start_tick(landing, path, margin)
 	if not preserve and landing.get("hatch", 0) >= path.back()[0] - 8:
 		# He crosses this cover *before* the drop, then doubles back.
-		start = maxi(24, first - rest)
+		start = maxi(24, first - inserted)
 	for move: Array in _moves:
 		move[0] += start
 	landing.moves = _moves
@@ -192,33 +193,91 @@ func _marker(landing: Dictionary) -> float:
 	return absf(speed) * ticks if ticks >= 7 else 0.0
 
 
-func _approach(landing: Dictionary, lead: int, marker: float, speed: float, steps: int, rest: int) -> void:
+# Compare what the visor shows, not the exact clock, speed or jump height.
+static func _gesture(moves: Array, facing: int) -> int:
+	if moves.is_empty():
+		return -1
+	if moves[0][1] == "JUMP":
+		return Rhythm.SKIP if moves[0][2] * facing > 0 else Rhythm.ECHO
+	if moves[0][2] * facing < 0:
+		return Rhythm.BACKSTEP
+	if moves[0][1] == "WAIT" or (moves.size() > 1 and moves[1][1] == "WAIT"):
+		return Rhythm.HOLD
+	return Rhythm.ECHO if moves.any(func(m: Array): return m[1] == "WAIT") else Rhythm.FLOW
+
+
+func _opening(landing: Dictionary, lead: int, marker: float, margin: int, take: int, previous: Array) -> int:
+	var facing := int(signf(landing.moves[0][2]))
+	var last := _gesture(previous, facing)
+	var calm: bool = margin >= Rhythm.SETS[Rhythm.EASY][0]
+	var back := not calm and _runway(landing, -facing) >= 13
+	var choices := [Rhythm.HOLD]
+	if lead == Rhythm.FLOW:
+		choices.push_front(Rhythm.FLOW)
+	elif lead not in [Rhythm.GATE, Rhythm.FORK] and (lead != Rhythm.HOLD or take >= 4):
+		choices.append(Rhythm.FLOW)
+	if back:
+		choices.append(Rhythm.BACKSTEP)
+	if take < 4:
+		# Leave the fork's yellow marks on the decisive jump. Walk over plates.
+		if marker >= 8 and lead != Rhythm.FORK and not landing.has("tray"):
+			choices.append(Rhythm.SKIP)
+		if not calm and (marker >= 8 or (back and lead != Rhythm.FORK)):
+			choices.append(Rhythm.ECHO)
+	choices.erase(last)
+	if choices.is_empty():
+		return Rhythm.HOLD if lead in [Rhythm.GATE, Rhythm.FORK] else Rhythm.FLOW
+	if take >= 4:
+		return choices.front()
+	if lead in choices:
+		choices.append(lead)
+	return choices[_rng.randi_range(0, choices.size() - 1)]
+
+
+func _approach(landing: Dictionary, lead: int, opening: int, marker: float, speed: float, steps: int,
+		rest: int, budget: int) -> void:
 	var facing := int(signf(speed))
-	var remaining := speed * steps
-	if lead == Rhythm.BACKSTEP:
-		var back := minf(_runway(landing, -facing) - 3, _rng.randi_range(13, 24))
-		if back > 6:
-			_segment(_direction(-speed), -facing * back / 20.0, 20)
-			remaining += facing * back
-			steps += roundi(back / absf(speed))
-	elif lead == Rhythm.ECHO:
-		var out := minf(_runway(landing, facing) - 4, _rng.randi_range(15, 26))
-		if out > 7:
-			_segment(_direction(speed), facing * out / 20.0, 20)
-			_segment("JUMP", -facing * out / 34.0, 34, _rng.randi_range(85, 101))
-	elif marker > 0:
-		var approach := clampi(roundi(marker / absf(speed)), 1, steps - 1)
-		if lead == Rhythm.SKIP:
-			_segment("JUMP", facing * marker / 35.0, 35, _rng.randi_range(89, 107))
+	var gate := lead in [Rhythm.GATE, Rhythm.FORK]
+	var approach := clampi(roundi(marker / absf(speed)), 0, steps - 1)
+	var to_stop := approach
+	var back := 0.0
+	if opening == Rhythm.BACKSTEP or (opening == Rhythm.ECHO and marker < 8):
+		back = minf(_runway(landing, -facing) - 3, _rng.randi_range(13, 21))
+		to_stop += roundi(back / absf(speed))
+		if opening == Rhythm.BACKSTEP:
+			var away := 20
+			if budget > 0:
+				# Even a short final take can fit a grounded turn before the gate.
+				var available := budget - 1 - MIN_REST + approach
+				away = clampi(floori((available - marker / MAX_PACE) * 0.5), 1, away)
+				back = minf(back, away * MAX_PACE)
+				to_stop = mini(to_stop, available - away)
+			_segment(_direction(-speed), -facing * back / away, away)
 		else:
-			_segment(_direction(speed), facing * marker / approach, approach)
-		remaining -= facing * marker
-		steps -= approach
-	if lead in [Rhythm.GATE, Rhythm.FORK]:
-		landing.gate = {"x": landing.start.x + facing * (marker + 8.0), "y": landing.start.y,
+			_segment("JUMP", -facing * back / 34.0, 34, _rng.randi_range(85, 101))
+	elif opening == Rhythm.ECHO:
+		_segment(_direction(speed), facing * marker / 20.0, 20)
+		if lead == Rhythm.FORK:
+			_segment(_direction(-speed), -facing * marker / 20.0, 20)
+		else:
+			_segment("JUMP", -facing * marker / 34.0, 34, _rng.randi_range(85, 101))
+		if not gate:
+			marker = 0.0
+			approach = 0
+			to_stop = 0
+
+	# Rejoin the authored line at the same stop and the same next takeoff.
+	if opening == Rhythm.SKIP:
+		_segment("JUMP", facing * marker / 35.0, 35, _rng.randi_range(89, 107))
+	elif to_stop > 0:
+		_segment(_direction(speed), facing * (marker + back) / to_stop, to_stop)
+	if budget > 0:
+		rest = clampi(budget - 1 - (_time - approach), MIN_REST, rest)
+	if gate:
+		landing.gate = {"x": landing.start.x + facing * (marker + Flight.GATE_CLEARANCE), "y": landing.start.y,
 			"facing": facing, "start": _time, "finish": _time + rest}
 	_segment("WAIT", 0.0, rest)
-	_segment(_direction(speed), remaining / steps, steps)
+	_segment(_direction(speed), (speed * steps - facing * marker) / (steps - approach), steps - approach)
 
 
 func _start_tick(landing: Dictionary, path: Array, margin: int) -> int:

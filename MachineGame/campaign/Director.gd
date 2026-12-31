@@ -4,6 +4,7 @@ const Campaign = preload("res://campaign/Campaign.gd")
 const Mix = preload("res://campaign/Mix.gd")
 const Dance = preload("res://campaign/Dance.gd")
 const Rhythm = preload("res://campaign/RoomRhythm.gd")
+const PairedDeck = preload("res://campaign/PairedDeck.gd")
 const Rehearsal = preload("res://simulation/Rehearsal.gd")
 const MIX_TRIES := 7
 # Dispatch is observed one tick after the command. Even on a 32-tick beat,
@@ -26,6 +27,7 @@ var _phone: bool
 var _endless: bool
 var _seed: int
 var _fixed: bool
+var _prior: Dictionary
 var _dance: Dance
 var _rhythm: Rhythm
 var _proposal: Dictionary
@@ -38,12 +40,13 @@ var _test := Test.WALK
 
 
 func _init(number: int, portrait: bool, endless: bool, geometry_seed: int,
-		dance_seed: int, repeat: Dictionary = {}) -> void:
+		dance_seed: int, repeat: Dictionary = {}, prior: Dictionary = {}) -> void:
 	_number = number
 	_phone = portrait
 	_endless = endless
 	_seed = geometry_seed
 	_fixed = not repeat.is_empty()
+	_prior = prior
 	_dance = Dance.new(dance_seed)
 	blueprint = repeat
 	if number < 1 or (not endless and number > 30):
@@ -65,6 +68,8 @@ func _choose() -> void:
 			or blueprint.room.floors.size() != blueprint.inputs.size():
 		_next_layout("empty proposal")
 		return
+	if not _fixed:
+		PairedDeck.expand(blueprint, _seed, _number)
 	_proposal = blueprint.room.duplicate()
 	_proposal.act = blueprint.room.get("act", "")
 	_rhythm = Rhythm.new(_proposal.id, _phone, _proposal.act)
@@ -78,7 +83,12 @@ func _choose() -> void:
 func _roll() -> void:
 	var i := _paths.size()
 	var landing: Dictionary = blueprint.room.floors[i]
-	_part = _dance.arrange(landing, blueprint.inputs[i], _take, _rhythm.leads[i], _rhythm.margin)
+	var paired: bool = _proposal.get("paired", false)
+	var row := i >> 1 if paired else i
+	var authored: bool = row < _proposal.get("original_count", _rhythm.leads.size()) and (not paired or i % 2 == 0)
+	var lead: int = _rhythm.leads[row] if authored else PairedDeck.lead(landing)
+	var previous: Array = [] if _prior.is_empty() else _prior.floors[i].moves
+	_part = _dance.arrange(landing, blueprint.inputs[i], _take, lead, _rhythm.margin, previous)
 	_take += 1
 	tries += 1
 	_test = Test.WALK
@@ -113,11 +123,13 @@ func advance(budget_usec := 4000) -> void:
 
 func _resolve() -> void:
 	var short: bool = _test == Test.WALK and _check.passed \
-		and _check.ticks - _part.inputs.back()[0] < MIN_REPLY_TICKS
-	if not _check.passed or short:
+		and _check.ticks - _part.inputs.back()[0] < MIN_REPLY_TICKS + (3 if _endless else 0)
+	var repeated: bool = _test == Test.WALK and not _prior.is_empty() \
+		and _part.floor.moves == _prior.floors[_paths.size()].moves
+	if not _check.passed or short or repeated:
 		rejected += 1
 		short_replies += int(short)
-		last_rejection = "short reply" if short else _check.reason
+		last_rejection = "repeated dance" if repeated else ("short reply" if short else _check.reason)
 		if _test == Test.LINKED or _take == Dance.TAKES:
 			_next_layout(last_rejection)
 		else:
@@ -145,3 +157,13 @@ func _resolve() -> void:
 				"ticks": _check.ticks, "jumps": _check.jumps, "doors": _check.doors,
 				"rescues": _paths.size()}
 			finished = true
+
+
+# The lifts reset all local clocks. Keep the paid-for prefix of a retry,
+# including its old exit times, and use the newly rehearsed suffix only.
+func keep_crossings(previous, count: int) -> void:
+	for i in count:
+		var earlier: Dictionary = previous.room.floors[i]
+		summary.ticks += earlier.finish_tick - room.floors[i].finish_tick
+		room.floors[i] = earlier
+		inputs[i] = previous.inputs[i]

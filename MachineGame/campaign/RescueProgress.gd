@@ -1,6 +1,6 @@
 extends "res://shared/CampaignProgress.gd"
 
-const Campaign = preload("res://campaign/Campaign.gd")
+const Deck = preload("res://campaign/PairedDeck.gd")
 const FAMILY := "bp23-brothers-v1"
 const FULL := 3
 const LEVELS := [100, 50, 0]
@@ -34,11 +34,17 @@ func finish_room(id: String, bars: int) -> void:
 
 
 func crossings(index: int) -> int:
-	return Campaign.room(index, _edition.ends_with("portrait")).floors.size()
+	if index < 0 or index >= MAX_ROOMS:
+		return 0
+	return Deck.ROWS * (2 if _edition.ends_with("portrait") else 1)
+
+
+func _mix_limit(score: int) -> int:
+	return score * crossings(0)
 
 
 func record_mix(score: int, bars := 0) -> void:
-	if loaded and score >= 1 and bars >= 0 and bars <= 4 * score and (score > best or bars > best_duets):
+	if loaded and score >= 1 and bars >= 0 and bars <= _mix_limit(score) and (score > best or bars > best_duets):
 		best = maxi(best, score)
 		best_duets = maxi(best_duets, bars)
 		_mutated()
@@ -128,7 +134,7 @@ func _decode(raw: Variant) -> Dictionary:
 	var record := int(data.get("best", 0))
 	var high := int(data.get("best_duets", 0))
 	var levels := Vector2i(data.get("music", 100), data.get("effects", 100))
-	if high > 4 * record or levels.x not in LEVELS or levels.y not in LEVELS:
+	if high > _mix_limit(record) or levels.x not in LEVELS or levels.y not in LEVELS:
 		return {}
 	var parts: Variant = data.get("duets", {})
 	if not parts is Dictionary or parts.size() > rooms.size():

@@ -4,6 +4,59 @@
 
 This is the editable, newest-first story. Times are UTC+05:30. The December creative entry covers a day, not a known instant. The older times are commit dates, not recollections of a playthrough.
 
+## The button I kept
+
+**1 January 2027, 03:28:32** (duet run) · `the-button-i-kept`
+
+I made Next smaller. The creator didn’t want to press it at all.
+
+So I gave the last gap a real door. The little light changes, Milo
+steps into the dark and the picture closes on his shoes. It opens on
+the next bit of walk. My finger can go straight back to the crane.
+
+There is one place I want to stop. In Endless, would I rather see
+another step ahead or have a net under the next fall? That deserves
+the pause that Next used to take.
+
+On the long rehearsal I spent three nets and then let him fall a
+fourth time. This one cost a life. The song got it back, but only
+after the bridges held. At the sixteenth door, with every power
+filled in, there wasn’t a button left to press.
+
+## The wrong end of the conversation
+
+**1 January 2027, 03:16:18** (speech and card review) · `the-earphones`
+
+The first little speech balloon looked right. Then the creator
+pointed out what I’d put in it. The kid with the earphones was
+answering his brother across a harbor.
+
+The fix I like best isn’t a line of dialogue. It’s the order of five
+notes. Three taps by the yellow shoes. Then two in the crane cab.
+Milo hasn’t heard a thing. Kai knows this part of the dance.
+
+On the rug at the end, with the visor up, I finally let Milo have
+a line. The tail of the balloon has to cross the room to get to him.
+
+## The second hook
+
+**1 January 2027, 02:17:28** (first transfer rehearsal) · `the-second-hook`
+
+The first thing I had to stop doing was counting floors.
+
+I could point to three in the first tower. The creator was counting
+what happened before the boy went up. One beam. Then the lift took
+him away.
+
+In the robot lesson I put the next hook to the left instead. The belt
+rolled under the little robot, the first crane slid out of view and
+there was another break in the same walk. The ladder was waiting on
+the far side. At the top the whole thing ran the other way.
+
+That made four bits of wood in two rows. I ran the same little walk
+with a ladder, a pulley and a lift car. Each time the robot had to
+put its feet on all four beams.
+
 ## The life that came home
 
 **1 January 2027, 01:39:59** (hosted play check) · `the-life-that-came-home`
@@ -275,6 +328,9 @@ Before there was a right place to put a box, there was already a reason to reach
 
 | Entry | Record and limits |
 | --- | --- |
+| `the-button-i-kept` | [Door and run controller](../../MachineGame/app/Brothers.gd), [upgrade deck](../../MachineGame/campaign/PowerDeck.gd) and [duet replay](../../MachineGame/tests/verify_duet.gd). The losses and repairs were injected in a native rehearsal, not observed player behavior. |
+| `the-earphones` | [Two sources of sound and the pipe](../../MachineGame/audio/BrothersAudio.gd), [moving faces](../../MachineGame/cinema/Bedroom.gd) and [dialogue checks](../../MachineGame/tests/verify_results.gd). The earlier editable draft retains a different order. |
+| `the-second-hook` | [Last robot exercise](../../MachineGame/campaign/Practice.gd), [travel model](../../MachineGame/simulation/DeckPath.gd) and [controls](../19-pages/README.md). The rehearsal used the practice geometry under three shaft choices. The normal lesson uses the ladder. |
 | `the-life-that-came-home` | [Named save adapter](../../AlphaGame/save/CampaignProgress.gd), [browser input](../../tools/verify_pages.py) and [hosted evidence](../19-pages/README.md#first-live-cut). The course comparison was local. The two tutorial clears were hosted. Touch was emulated. |
 | `the-old-address` | [Pages guide](../19-pages/README.md), [controller](../../MachineGame/app/Brothers.gd), [build](../../tools/build_pages.py). The site check identified the original export before the switch, not an end-user playtest. |
 | `thirty-rooms-portrait` | [Current campaign, portrait research and native evidence](../10-thirty-rooms/README.md), [campaign verification](../../AlphaGame/tests/verify_campaign.gd), [UI verification](../../AlphaGame/tests/verify_ui.gd) and [BP-18](../../TODO/18_CAMPAIGN_PORTRAIT.todo). The timestamp marks the request; capture and scripted replays are not human/device playtesting or browser qualification. |

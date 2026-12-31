@@ -2,13 +2,18 @@
 
 **[Play Blindfold Platformer in your browser](https://zanark.github.io/Blindfold-Platformer/)** · [Desktop](https://zanark.github.io/Blindfold-Platformer/?mode=desktop) · [Vertical phone](https://zanark.github.io/Blindfold-Platformer/?mode=phone)
 
-Milo walks out of the bedroom in a VR headset. His older brother Kai
-can see the next move, but the drawbridge is up. Steer the crane, lift
-your finger to drop a bridge and get him home through 30 rooms. Or
-remix the harbor in **Endless**.
+Milo walks out of the bedroom in a VR headset. With his earphones in
+he can't hear his older brother. Kai can see the next move, but the
+drawbridge is up. Steer the crane, lift your finger to drop a bridge
+and get him home through 30 rooms.
 
 Choose **Phone mode** or **Desktop mode** on the bedroom menu to change
 courses. The layouts have separate saves. Try the robot tutorial first.
+Each level has eight desktop bays or eight tower floors. On the tower,
+take the belt to a second hook on the same floor. Both bridges come
+before the ladder, pulley or lift. The last door takes you straight
+through. **Endless** adds five run-only powers with three ranks each.
+
 [Controls and build guide](docs/19-pages/README.md) · [Pages builds](https://github.com/Zanark/Blindfold-Platformer/actions/workflows/pages.yml)
 
 ## Original jam

@@ -22,11 +22,12 @@ RUNTIME = (
     "art/People.gd", "art/Title.svg", "art/visor.svg", "cinema/Bedroom.gd",
     "audio/BrothersAudio.gd", "audio/ComedyScore.gd", "audio/Songbook.gd",
     "campaign/Campaign.gd", "campaign/Dance.gd", "campaign/Director.gd",
-    "campaign/Mix.gd", "campaign/Practice.gd", "campaign/RescueProgress.gd",
+    "campaign/Mix.gd", "campaign/PairedDeck.gd", "campaign/PowerDeck.gd",
+    "campaign/Practice.gd", "campaign/RescueProgress.gd",
     "campaign/RoomRhythm.gd", "campaign/Route.gd",
-    "simulation/Attempt.gd", "simulation/Duet.gd", "simulation/Flight.gd",
+    "simulation/Attempt.gd", "simulation/DeckPath.gd", "simulation/Duet.gd", "simulation/Flight.gd",
     "simulation/Rehearsal.gd", "simulation/TowerRig.gd",
-    "ui/FallScene.gd", "ui/MachineHUD.gd", "ui/RescueHUD.gd", "ui/VisorFeed.gd",
+    "ui/Doorway.gd", "ui/FallScene.gd", "ui/MachineHUD.gd", "ui/RescueHUD.gd", "ui/VisorFeed.gd",
     "world/HarborDepth.gd", "world/Stage.gd",
 )
 SHARED = {
@@ -99,7 +100,7 @@ def engine_command(args, run):
 def invoke(command, log, *flags):
     with log.open("xb") as output:
         proc = subprocess.run([*command, *flags], stdout=output, stderr=subprocess.STDOUT,
-                              timeout=300, check=False)
+                              timeout=480 if log.name == "courses.log" else 300, check=False)
     text = log.read_text(encoding="utf-8", errors="replace")
     if proc.returncode or re.search(r"(?m)^\s*(?:ERROR|SCRIPT ERROR|FATAL):", text):
         print(text[-4000:], file=sys.stderr)
@@ -159,10 +160,20 @@ def main():
         raise ValueError(f"Expected {VERSION}.")
     invoke(command, run / "import.log", "--headless", "--editor", "--import")
     # Run against the frozen game's resources, without putting a test driver in the pack.
-    test = ROOT / "MachineGame" / "tests" / "verify_brothers.gd"
+    tests = ROOT / "MachineGame" / "tests"
+    admission = invoke(command, run / "courses.log", "--headless", "--script", str(tests / "verify_director.gd"))
+    if "Director: 100 admitted" not in admission or not admission.endswith("0 failures."):
+        raise ValueError(f"Course verification did not finish:\n{admission[-1200:]}")
+    for fixture in ("powers", "results"):
+        checks = invoke(command, run / f"{fixture}.log", "--headless", "--script",
+                        str(tests / f"verify_{fixture}.gd"), "--", "--transient")
+        if fixture.capitalize() not in checks or not checks.endswith("0 failures."):
+            raise ValueError(f"{fixture} checks did not finish:\n{checks[-1200:]}")
+    test = tests / "verify_brothers.gd"
     result = invoke(command, run / "smoke.log", "--headless", "--script", str(test),
                     "--", "--transient", "--sample")
-    if not re.search(r"Brothers: 6 rooms, .* 0 failures\.", result) or "Endless: 4 clears" not in result:
+    if not re.search(r"Brothers: 6 rooms, 72 gesture releases, 66 rides, .* 0 failures\.", result) \
+            or "Endless: 4 clears, 48 gesture releases" not in result:
         raise ValueError(f"Controller smoke did not finish:\n{result[-1200:]}")
     (run / "web").mkdir()
     invoke(command, run / "export.log", "--headless", "--export-release", PRESET,

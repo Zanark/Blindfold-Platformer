@@ -2,6 +2,7 @@ extends "res://app/PlaySession.gd"
 
 const Route = preload("res://campaign/Route.gd")
 const Director = preload("res://campaign/Director.gd")
+const PowerDeck = preload("res://campaign/PowerDeck.gd")
 const Practice = preload("res://campaign/Practice.gd")
 const RescueProgress = preload("res://campaign/RescueProgress.gd")
 const Attempt = preload("res://simulation/Attempt.gd")
@@ -10,6 +11,7 @@ const Songbook = preload("res://audio/Songbook.gd")
 const Stage = preload("res://world/Stage.gd")
 const Bedroom = preload("res://cinema/Bedroom.gd")
 const Fall = preload("res://ui/FallScene.gd")
+const Doorway = preload("res://ui/Doorway.gd")
 const HUD = preload("res://ui/RescueHUD.gd")
 const Sound = preload("res://audio/BrothersAudio.gd")
 const Glass = preload("res://shared/CrtScreen.gdshader")
@@ -17,22 +19,25 @@ const Glass = preload("res://shared/CrtScreen.gdshader")
 const DRIVE := ["LEFT", "RIGHT", "UP", "DOWN", "STOP_X", "STOP_Y", "RELEASE"]
 const HOLD_TICKS := 16
 const HURRY_STEPS := 3
+const DOOR_TIME := 0.42
+const HOLD := {"clear": 2.25, "lesson_done": 4.0, "lesson_fall": 2.0, "death": 2.15, "end": 2.8}
+const PICKS := ["PICK_0", "PICK_1", "PICK_2"]
 const DURATIONS := {"start": 14.0, "home": 9.0, "tutorial": 1.45, "levels": 1.0,
 	"settings": 0.9, "exit": 3.6}
 const OPENING := [
-	[0.0, "Milo: Big brother! Watch my feet."],
+	[0.0, "Kai: He needs a bigger rug."],
 	[2.3, "Kai: Milo! That's the door!"],
-	[4.6, "Kai: He can't hear me. My screen only shows his next move."],
-	[7.5, "Kai: The gate's locked! Milo's across the water!"],
-	[10.4, "Foreman: Traffic stopped. You work the beams. I'll hold the cutoff."],
+	[4.3, "Kai: His earphones! He can't hear me."],
+	[6.7, "Kai: The gate locked behind him!"],
+	[8.9, "Kai: I can see his steps. I can't pause them."],
+	[11.4, "Kai: Foreman's stopped traffic. I've got the crane."],
 ]
 const HOMECOMING := [
-	[0.0, "Milo: Kai?"],
-	[1.8, "Kai: Got you."],
-	[3.2, "Milo: Did I go all that way?"],
-	[5.3, "Kai: We did."],
-	[6.7, "Milo: I kept leaving you a space."],
+	[2.16, "Kai: Got you."],
+	[4.3, "Kai: Back on the rug."],
+	[6.4, "Kai: You only used half of it."],
 ]
+const REUNION := "Milo: I saved you a spot."
 
 var _save := RescueProgress.new()
 var _other_save: RescueProgress
@@ -42,6 +47,8 @@ var _hud := HUD.new()
 var _stage := Stage.new()
 var _bedroom := Bedroom.new()
 var _fall := Fall.new()
+var _shutter := Doorway.new()
+var _reveal := 0.0
 var _audio := Sound.new()
 var _world := SubViewport.new()
 var _theatre := SubViewport.new()
@@ -53,17 +60,25 @@ var _attempt: Attempt
 var _director: Director
 var _previous: Director
 var _standby: Director
+var _upcoming: Director
 var _standby_key := ""
 var _rng := RandomNumberGenerator.new()
 var _endless := false
 var _mix_seed := 0
 var _score := 0
 var _run_lives := RescueProgress.FULL
+var _powers: PowerDeck
+var _offers: Array = []
+var _protected := false
+var _healing_credit := {}
+var _grace := 0
 var _run_duets := 0
 var _duet: Duet
 var _song := {}
 var _hurry_at := -1
 var _retrying := false
+var _checkpoint := false
+var _rerolls := 0
 var _attempt_id := 0
 var _layout: Dictionary = {}
 var _state: Dictionary = {}
@@ -112,7 +127,7 @@ func _ready() -> void:
 	_shade.mouse_filter = MOUSE_FILTER_IGNORE
 	_shade.color = Color("#18172c")
 	_shade.hide()
-	for node in [_surface, _fall, _shade, _hud, _audio, _progress]:
+	for node in [_surface, _fall, _shade, _hud, _shutter, _audio, _progress]:
 		add_child(node)
 	_hud.invoked.connect(_act)
 	_hud.aimed.connect(_aim)
@@ -154,6 +169,7 @@ func _fit() -> void:
 	_stage_rect = _hud.fit(_window_size, _pixel_ratio, _portrait)
 	_surface.size = _window_size
 	_shade.size = _window_size
+	_shutter.size = _window_size
 	_glass.set_shader_parameter("pixel_density", _pixel_ratio)
 	if not _stage_rect.has_area():
 		_pause("Hidden")
@@ -235,6 +251,18 @@ func _aim(target: Vector2) -> void:
 func _act(action: String) -> void:
 	if _host_frozen or _screen == "loading" or not _stage_rect.has_area():
 		return
+	if _screen == "draft":
+		var slot := PICKS.find(action)
+		if slot >= 0 and _powers.pick(_score, slot):
+			_offers = []
+			_screen = "clear"
+			_subtitle = ""
+			_elapsed = HOLD["clear"]
+			_audio.cue("next")
+			_refresh()
+		return
+	if HOLD.has(_screen):
+		return
 	if action == "BEAT":
 		_respond()
 		return
@@ -269,7 +297,7 @@ func _act(action: String) -> void:
 			if _screen == "menu":
 				_move("tutorial", "endless")
 		"START":
-			if _screen in ["menu", "lesson_done"]:
+			if _screen == "menu":
 				_move("start", "new")
 		"CONTINUE":
 			if _screen == "menu":
@@ -284,7 +312,7 @@ func _act(action: String) -> void:
 			if _screen == "menu":
 				_move("exit", "sleep")
 		"LEVELS":
-			if not _endless and _screen in ["menu", "death", "end"]:
+			if _screen == "menu":
 				_page = mini(4, _save.cleared.size() / 6)
 				_move("levels", "levels")
 		"PREV", "MORE":
@@ -312,40 +340,28 @@ func _act(action: String) -> void:
 			elif _screen in ["levels", "settings"]:
 				_move(_screen, "menu", true)
 		"MENU":
-			if _screen in ["death", "sleep", "paused", "end", "lesson_done", "lesson_fall", "clear"]:
+			if _screen in ["sleep", "paused"]:
 				_menu()
 		"PAUSE": _pause("Paused")
 		"RESUME": _resume()
-		"HERE":
-			if _screen == "death" and _lives() > 0 and _attempt.retry_here():
-				_retrying = true
-				_duet.reset_floor(_attempt.station())
-				_ready_hook()
 		"RETRY":
-			if _endless and _screen == "death" and _run_lives == 0:
-				_start_mix()
-				return
-			if _attempt != null and _screen in ["ready", "running", "paused", "death",
-					"clear", "lesson_done", "lesson_fall"] and not (_endless and _screen == "clear"):
+			if _attempt != null and (_live() or _screen == "paused"):
 				_begin(_room_index, _lesson, true)
-		"LESSON":
-			if _screen == "lesson_done" and _lesson + 1 < Practice.LESSONS.size():
-				_begin(0, _lesson + 1)
-		"NEXT":
-			if _screen == "clear" and _endless:
-				_begin(_score % Route.IDS.size())
-			elif _screen == "clear" and _room_index + 1 < Route.IDS.size():
-				_begin(_room_index + 1)
-		"REPLAY":
-			if _screen == "end" and _save.cleared.size() == Route.IDS.size():
-				_begin(Route.IDS.size() - 1)
 
 
 func _menu() -> void:
+	_shutter.hide()
+	_reveal = 0.0
 	_attempt = null
 	_director = null
 	_previous = null
 	_standby = null
+	_upcoming = null
+	_powers = null
+	_offers = []
+	_healing_credit.clear()
+	_protected = false
+	_grace = 0
 	_endless = false
 	_score = 0
 	_run_duets = 0
@@ -391,8 +407,6 @@ func _duration() -> float:
 
 
 func _dialogue() -> String:
-	if _destination == "endless":
-		return "Back home, Kai rebuilt the walk on his handheld. Milo remixes every run."
 	var words := ""
 	for line: Array in OPENING if _shot == "start" else (HOMECOMING if _shot == "home" else []):
 		if _elapsed >= line[0]:
@@ -413,6 +427,10 @@ func _finish_move() -> void:
 			_start_mix(false)
 		"practice":
 			_begin(0, 0)
+		"end":
+			_screen = "end"
+			_subtitle = REUNION
+			_refresh()
 		"menu":
 			_shot = "idle"
 			_screen = "menu"
@@ -435,6 +453,8 @@ func _start_mix(fresh_seed := true) -> void:
 	_run_lives = RescueProgress.FULL
 	if fresh_seed:
 		_mix_seed = _rng.randi()
+	_powers = PowerDeck.new(_mix_seed)
+	_offers = []
 	_begin(0)
 
 
@@ -442,22 +462,30 @@ func _lives() -> int:
 	return _run_lives if _endless else _save.lives
 
 
+func _request_key(number: int, endless: bool, retry: bool) -> String:
+	return "%d:%d:%d:%d" % [number, int(endless), _mix_seed, _attempt_id if retry else -1]
+
+
 func _line_up(number: int, endless: bool, retry := false) -> void:
-	var key := "%d:%d:%d:%d" % [number, int(endless), _mix_seed, _attempt_id if retry else -1]
+	var key := _request_key(number, endless, retry)
 	if _standby != null and _standby_key == key:
 		return
 	var repeat := _director.blueprint if retry and _director != null else {}
-	_standby = Director.new(number, _portrait, endless, _mix_seed, _rng.randi(), repeat)
+	_standby = Director.new(number, _portrait, endless, _mix_seed, _rng.randi(), repeat, _layout if retry else {})
 	_standby_key = key
 
 
-func _begin(index: int, lesson := -1, retry := false) -> void:
+func _begin(index: int, lesson := -1, retry := false, checkpoint := false) -> void:
 	if index < 0 or index >= Route.IDS.size() or (not _endless and index > _save.cleared.size()):
 		return
 	_hud.cancel()
 	_queued.clear()
 	_audio.stop_all()
 	_retrying = retry
+	_checkpoint = checkpoint
+	_rerolls = 0
+	_protected = false
+	_grace = 0
 	_lesson = lesson
 	_room_index = index
 	if lesson >= 0:
@@ -465,6 +493,11 @@ func _begin(index: int, lesson := -1, retry := false) -> void:
 		return
 	if not _endless and _save.lives == 0:
 		_save.restart_run()
+	if not retry:
+		_upcoming = null
+		_healing_credit.clear()
+		if _endless:
+			_powers.begin_room()
 	_previous = _director if retry else null
 	var number := _score + 1 if _endless else index + 1
 	_line_up(number, _endless, retry)
@@ -473,7 +506,8 @@ func _begin(index: int, lesson := -1, retry := false) -> void:
 	_screen = "tuning"
 	_subtitle = ""
 	_fall.hide()
-	_present_hud()
+	if not _director.finished:
+		_present_hud()
 	_rehearse()
 
 
@@ -481,13 +515,25 @@ func _rehearse(budget := 4000) -> void:
 	_director.advance(budget)
 	if not _director.finished:
 		return
-	# A retry keeps its geometry even if every fresh dance was rejected.
-	if _director.room.is_empty() and _previous != null:
-		_director = _previous
+	if _director.room.is_empty() and _previous != null and _rerolls < 2:
+		# Never silently reuse the failed dance. Try another independently
+		# rehearsed roll on the same site before declaring it unavailable.
+		_rerolls += 1
+		_director = Director.new(_score + 1 if _endless else _room_index + 1, _portrait,
+			_endless, _mix_seed, _rng.randi(), _previous.blueprint, _layout)
+		return
+	if _checkpoint and not _director.room.is_empty():
+		_director.keep_crossings(_previous, _attempt.station())
 	_previous = null
 	if _director.room.is_empty():
+		_shutter.hide()
 		_screen = "unavailable"
 		_present_hud()
+		return
+	if _checkpoint and _attempt.retry_here(_director.room):
+		_layout = _director.room
+		_duet.reset_floor(_attempt.station())
+		_ready_hook()
 		return
 	_launch(_director.room)
 
@@ -497,7 +543,7 @@ func _launch(room: Dictionary) -> void:
 	_world.size = Stage.field_size(_window_size, _portrait, room.pitch)
 	_attempt = Attempt.new(_layout)
 	_song = Songbook.track(_score + 1 if _endless else _room_index + 1, _endless, _mix_seed)
-	_duet = Duet.new(_song)
+	_duet = Duet.new(_song, _powers.rank("beat") if _endless else 0)
 	_ready_hook()
 
 
@@ -519,10 +565,16 @@ func _ready_hook() -> void:
 	_audio.transport(_state.tick, _pace, false)
 	_refresh()
 	if _lesson < 0:
-		_line_up(_score + 1 if _endless else _room_index + 1, _endless, true)
+		var number := _score + 1 if _endless else _room_index + 1
+		_line_up(number, _endless, true)
+		if _upcoming == null and (_endless or number < Route.IDS.size()):
+			_upcoming = Director.new(number + 1, _portrait, _endless, _mix_seed, _rng.randi())
 	if _retrying:
 		_audio.cue("reset")
-	else:
+	if _shutter.visible:
+		_reveal = 1.0
+		_shutter.frame(1, _stage.doorway_center())
+	elif not _retrying:
 		_fade_in()
 
 
@@ -540,6 +592,12 @@ func _physics_process(_delta: float) -> void:
 func _tick_once() -> void:
 	if not _live() or _host_frozen or (_screen == "ready" and _queued.is_empty()):
 		return
+	if _grace > 0:
+		if _queued.is_empty():
+			_grace -= 1
+			_refresh()
+			return
+		_grace = 0
 	if _screen == "running":
 		_quarter += 3 if _pace == 75 else 4
 		if _quarter < 4:
@@ -553,25 +611,35 @@ func _tick_once() -> void:
 		_queued.clear()
 		_state = _attempt.snapshot()
 		var landing: Dictionary = _layout.floors[_state.floor_index]
+		var before := _duet.bars
 		_duet.advance(_state, events, landing.get("finish_tick", 0))
 		_screen = _state.phase
+		if _endless:
+			if _state.local_tick == 0 and not _state.riding:
+				_grace = _powers.rank("breath") * 60
+			if _duet.bars > before and not _healing_credit.has(_state.floor_index):
+				_healing_credit[_state.floor_index] = true
+				if _powers.bank_duet():
+					_run_lives = mini(RescueProgress.FULL, _run_lives + 1)
 		_audio.transport(_state.tick, _pace, fast)
-		_audio.observe(events, _screen)
+		_audio.observe(events, "ready" if _grace > 0 else _screen)
 		if not _hurry():
 			break
 	_state.duet = _duet.snapshot(_state.tick, _hurry())
 	_state.touch_tick = _duet.touch_tick
 	if _screen == "miss":
+		_elapsed = 0
 		if _lesson >= 0:
 			_screen = "lesson_fall"
 		else:
 			_screen = "death"
-			_elapsed = 0
 			if _endless:
-				_run_lives -= 1
+				_protected = _powers.absorb()
+				if not _protected:
+					_run_lives -= 1
 			else:
 				_save.lose_life()
-			_audio.cue("fall")
+			_audio.cue("reset" if _protected else "fall")
 	elif _screen == "clear":
 		_elapsed = 0
 		if _lesson >= 0:
@@ -580,40 +648,40 @@ func _tick_once() -> void:
 			_score += 1
 			_run_duets += _duet.bars
 			_subtitle = _layout.line
+			_offers = _powers.draft(_score)
 			_save.record_mix(_score, _run_duets)
 		else:
 			_subtitle = _layout.line
 			_save.finish_room(_layout.id, _duet.bars)
-			if _room_index == Route.IDS.size() - 1:
-				_move("home", "end")
-				_fade_in()
-				return
 		_audio.cue("encore" if _endless and _score % 30 == 0 else Sound.KNOCKS.get(_layout.id, "next"))
-		if _lesson < 0:
-			_line_up(_score + 1 if _endless else _room_index + 2, _endless)
+		if _lesson < 0 and _upcoming != null:
+			_standby = _upcoming
+			_standby_key = _request_key(_score + 1 if _endless else _room_index + 2, _endless, false)
+			_upcoming = null
 	_refresh()
 
 
 func _process(delta: float) -> void:
 	if _host_frozen or not _stage_rect.has_area():
 		return
-	# Hide rehearsal behind the camera move, the current attempt or the result.
-	# At most one unplayed score exists. The live simulation never consumes it.
-	if _standby != null and not _standby.finished and _screen in ["moving", "ready", "running", "clear", "death"]:
-		_standby.advance(900 if _live() else 3500)
+	# Rehearse the retry first, then the next room. A door never admits an
+	# unchecked course, even when a slow device runs out of spare frames.
+	if _standby != null and not _standby.finished and _screen in ["moving", "ready", "running", "clear", "death", "draft"]:
+		_standby.advance(1200 if _live() else 4500)
+	elif _live() and _upcoming != null and not _upcoming.finished:
+		_upcoming.advance(1200)
 	_seconds += delta
+	if _reveal > 0:
+		_reveal = maxf(0.0, _reveal - delta / DOOR_TIME)
+		_shutter.frame(_reveal, _stage.doorway_center())
 	if _fade > 0:
 		_fade = maxf(0.0, _fade - delta * 4.5)
 		_shade.modulate.a = _fade
 		_shade.visible = _fade > 0
 	if _screen == "tuning":
 		_rehearse()
-	elif _screen == "death":
-		_elapsed += delta
-		_fall.present(_window_size, _pixel_ratio, _elapsed, _lives(), _reduced_motion())
-	elif _screen == "clear" and Sound.KNOCKS.has(_layout.id) and _elapsed < 1.0:
-		_elapsed += delta
-		_show_taps()
+	elif HOLD.has(_screen):
+		_transition(delta)
 	elif _screen == "moving":
 		var previous := _elapsed
 		_elapsed += delta
@@ -622,18 +690,70 @@ func _process(delta: float) -> void:
 			return
 		if _shot == "home" and previous < 2.16 and _elapsed >= 2.16:
 			_audio.cue("answer")
-		var line := _dialogue()
-		if line != _subtitle:
-			_subtitle = line
+		_film()
+		_subtitle = _dialogue()
+		if _shot in ["start", "home"]:
 			_present_hud()
-		_film()
-	elif _screen in ["menu", "end"] and not _reduced_motion():
+	elif _screen == "menu" and not _reduced_motion():
 		_film()
 
 
-func _show_taps() -> void:
-	_stage.answer(Sound.taps(_layout.id, 1.0 if _reduced_motion() else _elapsed))
+func _show_door() -> void:
+	var taps := Sound.taps(_layout.id, 1.0 if _reduced_motion() else _elapsed)
+	var step := smoothstep(0.95, 1.85, _elapsed)
+	_stage.through_door(step, taps if _lesson < 0 else Vector3i.ZERO)
 	_world.render_target_update_mode = SubViewport.UPDATE_ONCE
+
+
+func _transition(delta: float) -> void:
+	_elapsed += delta
+	var hold: float = HOLD[_screen]
+	var exit := _screen in ["clear", "lesson_done"]
+	if exit:
+		_show_door()
+		if _elapsed >= hold and not _offers.is_empty():
+			_screen = "draft"
+			_refresh()
+			return
+	elif _screen == "death":
+		_fall.present(_window_size, _pixel_ratio, _elapsed, _lives(), _reduced_motion(), _protected)
+	elif _screen == "end" and not _reduced_motion():
+		_film()
+	if _elapsed < hold:
+		return
+	if not _reduced_motion():
+		var focus := _stage.doorway_center() if exit else Vector2(0.5, 0.5)
+		_shutter.frame((_elapsed - hold) / DOOR_TIME, focus)
+		if _elapsed < hold + DOOR_TIME:
+			return
+	if _standby != null and not _standby.finished and _screen in ["clear", "death"]:
+		return
+	match _screen:
+		"lesson_done":
+			if _lesson + 1 < Practice.LESSONS.size():
+				_begin(0, _lesson + 1)
+			else:
+				_shutter.hide()
+				_menu()
+		"lesson_fall":
+			_begin(0, _lesson, true)
+		"death":
+			if _endless and _run_lives == 0:
+				_start_mix()
+			else:
+				_begin(_room_index, -1, true, _lives() > 0)
+		"clear":
+			if _endless:
+				_begin(_score % Route.IDS.size())
+			elif _room_index + 1 < Route.IDS.size():
+				_begin(_room_index + 1)
+			else:
+				_shutter.hide()
+				_move("home", "end")
+				_fade_in()
+		"end":
+			_shutter.hide()
+			_menu()
 
 
 func _fade_in() -> void:
@@ -665,21 +785,24 @@ func _refresh() -> void:
 	if not _stage_rect.has_area():
 		return
 	_gate_audio()
-	var field := _live() or _screen in ["paused", "lesson_done", "lesson_fall", "clear"] \
+	var field := _live() or _screen in ["paused", "lesson_done", "lesson_fall", "clear", "draft"] \
 		or (_screen == "settings" and _settings_from == "paused")
 	_fall.visible = _screen == "death"
 	_surface.visible = not _fall.visible
 	if _fall.visible:
-		_fall.present(_window_size, _pixel_ratio, _elapsed, _lives(), _reduced_motion())
+		_fall.present(_window_size, _pixel_ratio, _elapsed, _lives(), _reduced_motion(), _protected)
 	elif field:
 		_surface.texture = _world.get_texture()
 		_surface.material = _glass if _save.settings.crt else null
 		var origin := _stage.present(_layout, _state, _reduced_motion(), _lesson >= 0)
 		_world.render_target_update_mode = SubViewport.UPDATE_ONCE
-		if _screen == "clear" and Sound.KNOCKS.has(_layout.id):
-			_show_taps()
+		if _screen in ["clear", "lesson_done", "draft"]:
+			_show_door()
 		if _live():
 			var landing: Dictionary = _layout.floors[_state.floor_index]
+			if _endless:
+				_state.grace = _grace
+				_state.scout = _attempt.scout(_powers.rank("scout"))
 			_hud.bind_rig(_state, _world.size, origin,
 				_stage.hook_on_field(), _stage.beam_on_field(), landing.crane.width, _reduced_motion(), _lesson >= 0, _pace)
 	else:
@@ -691,9 +814,6 @@ func _refresh() -> void:
 
 
 func _present_hud() -> void:
-	if _pages != null and _screen != _pages_screen:
-		_pages_screen = _screen
-		_pages.describe(_screen, _layout.get("title", "Blindfold Platformer"))
 	var model := _save.settings
 	model.merge({
 		"screen": _screen, "page": _page, "cleared": _save.cleared.size(), "lives": _lives(),
@@ -703,11 +823,24 @@ func _present_hud() -> void:
 		"save_status": _save.status, "hosted": _save.hosted, "title": _layout.get("title", "Blindfold Platformer"),
 		"unconfirmed": _save.status in [ProgressStore.SESSION_ONLY, ProgressStore.SAVE_UNCONFIRMED] \
 			and "--transient" not in OS.get_cmdline_user_args(),
-		"subtitle": _subtitle, "skip": _shot in ["start", "home"],
+		"subtitle": _subtitle, "skip": _shot == "start",
 		"hooked": _controllable(), "practice": _lesson >= 0, "floors": _state.get("floor_count", 1),
+		"paired": _layout.get("paired", false),
 		"floor_index": _state.get("floor_index", 0),
 		"station_token": "%d:%d" % [_attempt_id, _state.get("floor_index", 0)],
 	})
+	if _screen in ["clear", "lesson_done", "lesson_fall"]:
+		model.merge(_stage.dialogue_anchors())
+	elif _screen in ["moving", "end"] and not _subtitle.is_empty():
+		model.merge(_bedroom.dialogue_anchors())
+		model.speaker = "milo" if _screen == "end" else "kai"
+	if _endless:
+		model.shields = _powers.shields
+		model.protected = _protected
+		if _screen == "draft":
+			model.offers = _offers
+		if _screen == "paused":
+			model.powers = _powers.summary()
 	if _screen == "levels":
 		model.rooms = []
 		for i in range(_page * 6, _page * 6 + 6):
@@ -732,9 +865,32 @@ func _present_hud() -> void:
 		var card: Dictionary = Practice.LESSONS[_lesson]
 		model.last_lesson = _lesson == Practice.LESSONS.size() - 1
 		model.lesson_hint = card.touch if _touch else card.keys
-		if _state.riding or _state.floor_index > 0:
-			model.lesson_hint = "The lift leads to another hook. Bridge the upper gap to finish."
+		if _state.riding:
+			model.lesson_hint = "Follow the belt to the next hook." if _state.vehicle == "belt" \
+				else "Two bridges down. Up the ladder!"
+		elif _state.floor_index > 0 and not _hands_free():
+			model.lesson_hint = "Two bridges on this floor. Watch the dots in pairs." if _state.floor_index == 2 \
+				else "New beam. Cover the second gap."
 		elif _hands_free():
 			model.lesson_hint = "Tap anywhere when the note crosses the box. Or hold to hurry. Both are optional."
 		model.lesson_result = "Practice is free. Try that crossing again." if _screen == "lesson_fall" else card.result
 	_hud.present(model)
+	if _pages != null:
+		_describe_page()
+
+
+func _describe_page() -> void:
+	var title: String = _layout.get("title", "Blindfold Platformer")
+	var detail := _hud.accessibility_description
+	if _live():
+		detail = "Hook %d of %d" % [_state.floor_index + 1, _state.floor_count]
+		if _state.riding:
+			detail += ", " + _state.vehicle
+	elif _screen == "draft":
+		detail = "Choose one upgrade."
+		for offer: Dictionary in _offers:
+			detail += " %s %d of 3. %s" % [offer.name, offer.rank, offer.description]
+	var key := _screen + title + detail
+	if key != _pages_screen:
+		_pages_screen = key
+		_pages.describe(_screen, title, detail)

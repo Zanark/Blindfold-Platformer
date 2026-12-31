@@ -1,0 +1,34 @@
+Status: IN_PROGRESS
+Milestone: Walk through the door and build a new Endless run
+Dependencies: BP-30
+Purpose: Make the rescue continuous. Stop for a real upgrade choice, not
+  for a Next button. Let retries surprise the player without moving a gap
+  or undoing an earlier rescue.
+ID: BP-31
+GitHub issue: Pending (public mirror not yet adopted)
+
+Tasks:
+  [x] Extend every playable level to eight tower rows or eight wide bays.
+  [x] Rehearse fresh movement and preview the chosen moves before play.
+  [x] Add an automatic exit, fall recovery, practice and homecoming.
+  [x] Offer five Endless upgrades with three ranks each, scoped to one run.
+  [ ] Check both complete routes, the drafts, losses, controls and browser game.
+  [ ] Reconcile the guide, diary and verified Pages revision.
+
+Acceptance criteria:
+  Eight meaningful crossings on the wide route, sixteen on the tower.
+  The final door leads to another playable level without a confirmation.
+  On a fall the next attempt changes Milo's moves. Completed hooks survive
+  while lives remain. A voluntary Retry is available from pause.
+  In Endless, one choice per earned draft, no fourth rank, no permanent
+  powers and no forced choice when the deck is full. The best scores,
+  original sprites, story progress and separate course saves survive.
+
+Completion evidence:
+  The external native fixture exercises all fifteen upgrades per seed,
+  invalid/replayed choices, shield charges, repair credit and beat windows.
+  See MachineGame/tests/verify_powers.gd and docs/19-pages/README.md.
+
+Completion log:
+  2027-01-01 - Replaced the manual results proposal with a walk through
+    the exit, preloaded next room and a separate run-only power draft.

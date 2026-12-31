@@ -1,6 +1,7 @@
 extends Node2D
 
 const Rig = preload("res://simulation/TowerRig.gd")
+const Path = preload("res://simulation/DeckPath.gd")
 const SIZE := Vector2i(320, 200)
 const PHONE_FIELD := Vector2i(214, 244)
 const DECK := int(Rig.DECK)
@@ -37,8 +38,10 @@ var _still := false
 var _robots := false
 var _foreman := false
 var _beat := 0
-var _taps := Vector2i.ZERO
+var _taps := Vector3i.ZERO
+var _entry := 0.0
 var _mast := 0
+var _booth := Vector2i.ZERO
 var _paint := GOLD
 
 
@@ -86,7 +89,8 @@ func present(room: Dictionary, state: Dictionary, reduced: bool, robots := false
 	_still = reduced
 	_beat = 0 if reduced else (int(state.tick) >> 4) % 2
 	if state.phase != "clear":
-		_taps = Vector2i.ZERO
+		_taps = Vector3i.ZERO
+		_entry = 0.0
 	_paint = ENAMEL[room.zone]
 	_mast = 256 if _tower else 295
 	_extent = Vector2i(get_viewport_rect().size) if is_inside_tree() else (PHONE_FIELD if _tower else SIZE)
@@ -94,9 +98,9 @@ func present(room: Dictionary, state: Dictionary, reduced: bool, robots := false
 	_origin = anchor
 	# Ease the last ride back toward the deck we just left. There is no
 	# next floor to frame, and looking past the tower wastes half the screen.
-	var last: int = room.floors.size() - 1
-	if _tower and last > 0 and state.floor_index >= last - 1:
-		var weight: float = 1.0 if state.floor_index == last else state.lift
+	var last_row: int = room.floors.size() - (2 if room.get("paired", false) else 1)
+	if _tower and last_row > 0 and state.floor_index >= last_row - 1:
+		var weight: float = 1.0 if state.floor_index >= last_row else state.lift
 		_origin.y = roundi(lerpf(anchor.y, field_origin(_extent, -room.pitch).y, weight))
 	_step = Vector2i(room.get("run", 0), room.pitch)
 	var travel := Vector2(state.get("travel_x", 0.0), state.travel_y)
@@ -104,6 +108,11 @@ func present(room: Dictionary, state: Dictionary, reduced: bool, robots := false
 	_camera = _origin - pan
 	# Snap the relative motion once, so rider and car never judder against the pan.
 	_foot = pan + Vector2i((state.foot - travel).round())
+	var next := mini(state.floor_index + 1, room.floors.size() - 1)
+	var rail_y := roundi(lerpf(state.pivot.y, _waiting[next].pivot.y, state.lift))
+	_booth = Vector2i(_mast - (7 if _tower else 17), rail_y + 28)
+	if _step.x != 0 and not _still:
+		_booth.x -= signi(_step.x) * roundi(8 * sin(TAU * state.lift))
 	_depth.present(room, state, _extent, anchor, _camera, reduced)
 	queue_redraw()
 	return _origin
@@ -111,7 +120,13 @@ func present(room: Dictionary, state: Dictionary, reduced: bool, robots := false
 
 # The walker is in world space. Cable and beam coordinates belong to their landing.
 func _floor_origin(index: int) -> Vector2i:
-	return _camera + _step * index
+	return _camera + Path.offset(_room, index)
+
+
+func dialogue_anchors() -> Dictionary:
+	var size := Vector2(_extent)
+	return {"kai": Vector2(_origin + _booth + Vector2i(-18, -16)) / size,
+		"milo": Vector2(_camera + _foot) / size}
 
 
 func _live(index: int) -> Dictionary:
@@ -128,10 +143,14 @@ func beam_on_field() -> Vector2:
 	return Vector2(_floor_origin(_state.floor_index)) + _state.center
 
 
-func answer(count: Vector2i) -> void:
-	if count != _taps:
-		_taps = count
-		queue_redraw()
+func through_door(progress: float, taps: Vector3i) -> void:
+	_entry = progress
+	_taps = taps
+	queue_redraw()
+
+
+func doorway_center() -> Vector2:
+	return Vector2(_camera + _foot - Vector2i(0, 15)) / Vector2(_extent)
 
 
 func _draw() -> void:
@@ -143,14 +162,21 @@ func _draw() -> void:
 	_story_details()
 	_at(_camera)
 	if _tower:
-		_column(_mast, -_camera.y, _extent.y - _camera.y)
-		_box(57, -_camera.y, 3, _extent.y, SHADE)
-		_box(59, -_camera.y, 1, _extent.y, STEEL)
+		var spans := [0]
+		if _room.get("paired", false):
+			spans.append(Path.span(_room))
+		for column: int in spans:
+			_column(column + _mast, -_camera.y, _extent.y - _camera.y)
+			_box(column + 57, -_camera.y, 3, _extent.y, SHADE)
+			_box(column + 59, -_camera.y, 1, _extent.y, STEEL)
 		for i in range(floors.size() - 1):
-			_lift_track(i, floors[i], floors[i + 1])
+			if Path.link(_room, i) != "belt":
+				_lift_track(i, floors[i], floors[i + 1])
 	elif _step.x != 0:
 		for i in range(floors.size() - 1):
-			_join_jibs(maxi(i * _step.x, (i + 1) * _step.x))
+			var seam := maxi(i * _step.x, (i + 1) * _step.x)
+			if seam + _camera.x >= -72 and seam + _camera.x < _extent.x + 72:
+				_join_jibs(seam)
 	for i in floors.size():
 		var at := _floor_origin(i)
 		if at.y < -190 or at.y > _extent.y + 72 or at.x < -SIZE.x - 32 or at.x > _extent.x + 32:
@@ -165,18 +191,15 @@ func _draw() -> void:
 		if i == floors.size() - 1:
 			_exit(int(landing.exit), live.get("phase") == "clear")
 		_walk(landing, live)
-		if _tower and i < floors.size() - 1 and i >= focus and not (i == focus and _state.riding):
-			_lift_car(Vector2i(landing.exit, DECK))
+		if _tower and i >= focus and not (i == focus and _state.riding) \
+				and Path.link(_room, i) in ["lift", "pulley"]:
+			_lift_car(Vector2i(landing.exit, DECK), 1 if landing.exit > 160 else -1)
 		if i != focus or _state.riding:
 			_rigging(landing, live, false)
 	# A single control carriage passes the idle hardware, behind the playable rig.
 	_at(_origin)
-	var next := mini(focus + 1, floors.size() - 1)
-	var rail_y := roundi(lerpf(_state.pivot.y, _waiting[next].pivot.y, _state.lift))
-	var cab_x := _mast - (7 if _tower else 17)
-	if _step.x != 0 and not _still:
-		cab_x -= signi(_step.x) * roundi(8 * sin(TAU * _state.lift))
-	_cab(cab_x, rail_y + 28)
+	var rail_y := _booth.y - 28
+	_cab(_booth.x, _booth.y)
 	if _foreman:
 		if _room.id == "L18" and not _tower:
 			_line(Vector2i(JIB.x, rail_y - 6), Vector2i(34, rail_y - 10), INK, 3)
@@ -187,8 +210,12 @@ func _draw() -> void:
 	if _step.x != 0:
 		for i in range(floors.size() - 1):
 			_transfer(i, floors[i], floors[i + 1])
-	elif _state.riding:
-		_lift_car(_foot)
+	elif _tower:
+		if _room.get("paired", false):
+			for i in range(0, floors.size() - 1, 2):
+				_belt(i, floors[i], floors[i + 1])
+		if _state.riding and _state.vehicle in ["lift", "pulley"]:
+			_lift_car(_foot, 1 if floors[focus].exit > 160 else -1)
 	if not _state.riding:
 		_at(_floor_origin(focus))
 		if not _state.get("takeoff", {}).is_empty():
@@ -196,10 +223,12 @@ func _draw() -> void:
 		_rigging(floors[focus], _state, true)
 	_at(_camera)
 	_runner()
-	if _taps != Vector2i.ZERO:
-		_sounds(_foot.x, _foot.y - 31, _taps.y, GOLD)
+	if _taps != Vector3i.ZERO:
+		var side := 1 if _camera.x + _foot.x < _extent.x / 2 else -1
+		_sounds(_foot.x + 20 * side, _foot.y, _taps.y, GOLD)
 		_at(_origin)
-		_sounds(cab_x - 19, rail_y + 15, _taps.x, MINT)
+		_sounds(_booth.x - 19, rail_y + 15, _taps.x, MINT)
+		_sounds(_booth.x - 8, _booth.y + 28, _taps.z, STEEL)
 	_at(Vector2i.ZERO)
 
 
@@ -273,6 +302,24 @@ func _runner() -> void:
 	if _state.motion == "fallen":
 		return
 	var foot := _foot
+	if _entry > 0.0 and not _still:
+		var step := floori(8 * _entry)
+		var size := 1.0 - _entry * 0.42
+		var recess := Vector2(0, -_entry * 6 - absf(sin(_entry * TAU * 2)))
+		draw_set_transform(Vector2(_offset + foot) + recess, 0, Vector2(_state.facing, 1) * size)
+		draw_texture(_people.frame("runner" if _robots else "milo", "walk", step),
+			Vector2(-16, -32), Color(1, 1, 1, 1.0 - smoothstep(0.4, 0.95, _entry)))
+		draw_set_transform(Vector2(_offset))
+		return
+	if _state.riding and _state.vehicle == "ladder":
+		var rung := floori(_state.lift * Path.rungs(_room, _state.floor_index))
+		var hand := 1 if rung % 2 or _still else -1
+		_actor("runner" if _robots else "milo", "walk", foot, _state.facing, 0 if _still else rung % 4)
+		for side in [-1, 1]:
+			var y := foot.y - (21 if side == hand else 15)
+			_box(foot.x + side * 8 - 2, y, 5, 5, INK)
+			_box(foot.x + side * 8 - 1, y + 1, 3, 3, LIGHT)
+		return
 	var touch := _accent_age("touch_tick")
 	if touch >= 0 and _state.support == "beam":
 		var spread := touch >> 2
@@ -287,6 +334,9 @@ func _runner() -> void:
 	var step := 0
 	var pose := "idle"
 	match _state.motion:
+		"belt":
+			pose = "walk"
+			step = 0 if _still else int(_state.tick / 5) % 4
 		"fall", "drop":
 			pose = "fall"
 			step = int(_state.vertical > 80 and not _still)
@@ -369,6 +419,8 @@ func _join_jibs(seam: int) -> void:
 func _transfer(index: int, landing: Dictionary, upcoming: Dictionary) -> void:
 	var a := _step * index + Vector2i(landing.exit, DECK)
 	var b := _step * (index + 1) + Vector2i(upcoming.start.round())
+	if maxi(a.x, b.x) + _camera.x < -30 or mini(a.x, b.x) + _camera.x > _extent.x + 30:
+		return
 	_tram_track(a, b)
 	var parked: bool = index < _state.floor_index
 	var car := b if parked else a
@@ -378,9 +430,29 @@ func _transfer(index: int, landing: Dictionary, upcoming: Dictionary) -> void:
 
 
 func _lift_track(index: int, landing: Dictionary, upcoming: Dictionary) -> void:
-	var a := _step * index + Vector2i(landing.exit, DECK)
-	var b := _step * (index + 1) + Vector2i(upcoming.start.round())
-	var side := 1 if a.x > 160 else -1
+	var a := Path.offset(_room, index) + Vector2i(landing.exit, DECK)
+	var b := Path.offset(_room, index + 1) + Vector2i(upcoming.start.round())
+	if maxi(a.y, b.y) + _camera.y < -24 or mini(a.y, b.y) + _camera.y > _extent.y + 56:
+		return
+	var side := 1 if landing.exit > 160 else -1
+	var kind := Path.link(_room, index)
+	if kind == "ladder":
+		var count := Path.rungs(_room, index)
+		for edge in [-8, 8]:
+			var x := Vector2i(edge, 0)
+			_line(a + x, b + x, INK, 4)
+			_line(a + x, b + x, _paint, 2)
+		for j in count + 1:
+			var pin := Vector2i(Vector2(a).lerp(Vector2(b), float(j) / count).round())
+			_box(pin.x - 8, pin.y, 17, 4, INK)
+			_box(pin.x - 7, pin.y, 15, 2, LIGHT if j % 3 == 0 else STEEL)
+		return
+	if kind == "pulley":
+		var car := b if index < _state.floor_index else a
+		if index == _state.floor_index and _state.riding:
+			car = _foot
+		_pulley(a, b, car, side)
+		return
 	var shift := Vector2i(12 * side, 0)
 	_line(a + shift, b + shift, SHADE, 3)
 	_line(a + shift, b + shift, EDGE)
@@ -388,6 +460,42 @@ func _lift_track(index: int, landing: Dictionary, upcoming: Dictionary) -> void:
 	for j in joints + 1:
 		var pin := Vector2i(Vector2(a + shift).lerp(Vector2(b + shift), float(j) / joints).round())
 		_box(pin.x - 2, pin.y - 1, 5, 2, SHADE)
+
+
+func _belt(index: int, landing: Dictionary, upcoming: Dictionary) -> void:
+	var a := Path.offset(_room, index) + Vector2i(landing.exit, DECK)
+	if a.y + _camera.y < -10 or a.y + _camera.y > _extent.y:
+		return
+	var b := Path.offset(_room, index + 1) + Vector2i(upcoming.start.round())
+	var side := signi(b.x - a.x)
+	var left := mini(a.x, b.x)
+	var width := absi(b.x - a.x)
+	var moving: bool = _state.riding and _state.floor_index == index
+	var travel := 0 if _still or not moving else (_foot.x - a.x)
+	var tint := MINT if moving else _paint
+	_box(left - 3, a.y, width + 7, 10, INK)
+	_box(left, a.y, width, 2, STEEL)
+	for i in range(6, width - 6, 10):
+		var x := left + 6 + posmod(i - 6 + travel, width - 12)
+		_box(x, a.y + 3, 2, 2, tint)
+		_box(x + side * 2, a.y + 5, 2, 1, tint)
+		_box(x, a.y + 6, 2, 2, tint)
+	for x in [a.x, b.x]:
+		_roller(x, a.y + 5, travel)
+
+
+func _pulley(a: Vector2i, b: Vector2i, car: Vector2i, side: int) -> void:
+	var top := mini(a.y, b.y) - 40
+	var hub := Vector2i(a.x + 10 * side, top)
+	var counter := Vector2i(a.x + 20 * side, a.y + b.y - car.y - 20)
+	_box(hub.x - 13, top - 10, 27, 5, INK)
+	_box(hub.x - 12, top - 9, 25, 2, _paint)
+	for end in [car + Vector2i(0, -26), counter]:
+		var pin := Vector2i(end.x, top)
+		_line(pin, end, INK, 3)
+		_line(pin, end, LIGHT)
+	_wheel(hub, _paint, 0 if _still else car.y - a.y)
+	_stripes(counter - Vector2i(4, 7), Vector2i(9, 14))
 
 
 func _tram_track(a: Vector2i, b: Vector2i) -> void:
@@ -439,8 +547,7 @@ func _tram(at: Vector2i, a: Vector2i, b: Vector2i, parked: bool) -> void:
 	_box(at.x - 6, at.y + 3, 13, 1, STEEL if parked else GOLD)
 
 
-func _lift_car(at: Vector2i) -> void:
-	var side := 1 if at.x > 160 else -1
+func _lift_car(at: Vector2i, side: int) -> void:
 	_box(at.x + side * 10 - 1, at.y - 27, 3, 29, INK)
 	_box(at.x - 11, at.y - 28, 23, 4, INK)
 	_box(at.x - 10, at.y - 27, 21, 2, MINT)
@@ -454,6 +561,8 @@ func _inner_bank(rail_y: int) -> void:
 	# The crane runs on the fenced, far quay. The broken walk is in front of the channel.
 	var start := _mast - 37
 	var end := SIZE.x if _step.x != 0 else _extent.x - _offset.x
+	if _room.get("paired", false):
+		end = mini(end, _mast + 9)
 	if _room.zone in ["works", "sewer", "plant", "garden"]:
 		var top := rail_y - 4
 		_box(start, top, 2, 90 - top, STEEL)
@@ -779,12 +888,26 @@ func _exit(x: int, open: bool) -> void:
 		_box(sill - 1, DECK - 12, 24, 3, INK)
 		_box(sill - 1, DECK - 12, 24, 1, _paint)
 		return
-	_box(x - 11, DECK - 31, 23, 31, SHADE)
-	_box(x - 9, DECK - 28, 19, 28, INK)
-	_box(x - 9, DECK - 26, 1, 25, STEEL)
-	_box(x - 13, DECK - 32, 27, 4, INK)
-	_box(x - 12, DECK - 32, 25, 2, _paint)
-	_box(x - 4, DECK - 29, 9, 2, MINT if open else LIGHT)
+	# The final doorway is distinct from the small stop gates along the walk.
+	var approach := 0.0
+	if _state.floor_index == _room.floors.size() - 1 and not _still:
+		approach = 1.0 - smoothstep(10, 42, absf(_state.foot.x - _state.travel_x - x))
+	var light := MINT if open or approach > 0.5 else GOLD
+	_box(x - 15, DECK - 37, 31, 37, INK)
+	_box(x - 13, DECK - 35, 27, 35, _paint)
+	_box(x - 11, DECK - 32, 23, 32, INK)
+	_box(x - 9, DECK - 30, 19, 30, SHADE)
+	_box(x - 7, DECK - 28, 15, 28, Color("#11162c") if open else INK)
+	for side in [-1, 1]:
+		_box(x + side * 12 - 1, DECK - 31, 2, 30, light)
+		var panel := 0 if open else roundi(10 * (1.0 - approach))
+		_box(x - 10 if side < 0 else x + 11 - panel, DECK - 32, panel, 32, STEEL)
+	_box(x - 17, DECK - 40, 35, 5, INK)
+	_box(x - 15, DECK - 39, 31, 2, light)
+	_box(x - 7, DECK - 45, 15, 12, INK)
+	for i in 5:
+		_box(x - i, DECK - 44 + i, 2 * i + 1, 1, light)
+	_box(x - 1, DECK - 39, 3, 4, light)
 
 
 func _walk(landing: Dictionary, live: Dictionary) -> void:

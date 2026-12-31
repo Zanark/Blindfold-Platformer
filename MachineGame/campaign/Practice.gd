@@ -51,7 +51,7 @@ const LESSONS := [
 		"title": "The return trip",
 		"touch": "The red plate raises its own bridge. Cover the left gap for the turn back.",
 		"keys": "The red plate raises its own bridge. Cover the left gap for the turn back.",
-		"result": "Only a fall costs a life. Pause or retry at the top right, or press P or R.",
+		"result": "Only a fall costs a life. Pause to retry, or press R for a new dance.",
 		"start": Vector2(154, 128), "exit": 82, "gap": Vector2(110, 138),
 		"crane": {"x": 192, "width": 48, "cable": 36},
 		"tray": Vector2(194, 214), "plate": Vector2(162, 188),
@@ -63,7 +63,17 @@ const LESSONS := [
 static func room(index: int, portrait: bool) -> Dictionary:
 	var floors := [LESSONS[index].duplicate(true)]
 	if portrait and index == LESSONS.size() - 1:
-		floors.append(LESSONS[0].duplicate(true))
+		var left := {
+			"start": Vector2(224, 128), "exit": 82, "gap": Vector2(141, 165),
+			"crane": {"x": 197, "width": 58, "cable": 34},
+			"moves": [[160, "LEFT", -0.62]],
+		}
+		var last := {
+			"start": Vector2(82, 128), "exit": 224, "gap": Vector2(124, 148),
+			"crane": {"x": 185, "width": 56, "cable": 34},
+			"moves": [[160, "RIGHT", 0.62]],
+		}
+		floors.append_array([left, LESSONS[0].duplicate(true), last])
 	for landing: Dictionary in floors:
 		landing.merge({"zone": "home", "id": "L01", "hint": "", "robots": true})
 		if portrait:
@@ -72,4 +82,5 @@ static func room(index: int, portrait: bool) -> Dictionary:
 	return {
 		"id": "L01", "zone": "home", "title": LESSONS[index].title, "line": "",
 		"pitch": -264 if floors.size() > 1 else 0, "floors": floors, "robots": true,
+		"paired": floors.size() > 1,
 	}

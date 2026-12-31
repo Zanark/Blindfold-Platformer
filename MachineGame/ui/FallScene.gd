@@ -15,6 +15,8 @@ const TYPE := {
 	" ": [2],
 	"L": [6, 48, 48, 48, 48, 48, 48, 48, 63, 63],
 	"O": [7, 62, 127, 99, 99, 99, 99, 99, 127, 62],
+	"S": [6, 31, 48, 48, 48, 30, 3, 3, 3, 62],
+	"a": [5, 0, 0, 14, 1, 15, 17, 17, 17, 15],
 	"e": [6, 0, 0, 0, 30, 51, 63, 48, 51, 30],
 	"f": [5, 7, 15, 12, 31, 31, 12, 12, 12, 12],
 	"i": [2, 3, 3, 0, 3, 3, 3, 3, 3, 3],
@@ -30,6 +32,7 @@ var _people := People.new()
 var _title: Texture2D
 var _beat := 0
 var _left := -1
+var _caught := false
 var _density := 1.0
 
 
@@ -38,20 +41,21 @@ func _init() -> void:
 	texture_filter = TEXTURE_FILTER_NEAREST
 
 
-func present(area: Vector2, ratio: float, elapsed: float, lives: int, reduced: bool) -> void:
+func present(area: Vector2, ratio: float, elapsed: float, lives: int, reduced: bool, caught := false) -> void:
 	var bounds := area.max(Vector2.ZERO) if area.is_finite() else Vector2.ZERO
 	var density := ratio if is_finite(ratio) and ratio > 0 else 1.0
 	var left := clampi(lives, 0, 3)
 	# Sample the caller's clock. Resizing, pausing or retrying never restarts a tween.
 	var beat := 28 if reduced else floori(maxf(0.0, elapsed) * 12.0)
-	if size == bounds and density == _density and beat == _beat and left == _left:
+	if size == bounds and density == _density and beat == _beat and left == _left and caught == _caught:
 		return
-	if left != _left:
-		var heading := "Out of lives" if left == 0 else "Life lost"
-		if _title == null or (left == 0) != (_left == 0):
+	if left != _left or caught != _caught:
+		var heading := "Safe" if caught else ("Out of lives" if left == 0 else "Life lost")
+		if _title == null or (left == 0) != (_left == 0) or caught != _caught:
 			_title = _lettering(heading)
 		accessibility_name = heading
 		accessibility_description = "%d of 3 lives remaining." % left
+	_caught = caught
 	size = bounds
 	_density = density
 	_beat = beat
@@ -194,7 +198,7 @@ func _status() -> void:
 
 
 func _pip(x: int, index: int) -> void:
-	var rim := INK if index < _left else (CORAL if index == _left else FADED)
+	var rim := INK if index < _left else (CORAL if index == _left and not _caught else FADED)
 	var fill := MUSTARD if index < _left else PAPER
 	_bar(x + 2, -4, 5, 9, rim)
 	_bar(x + 1, -3, 7, 7, rim)
@@ -204,7 +208,7 @@ func _pip(x: int, index: int) -> void:
 	if index < _left:
 		_bar(x + 2, -2, 3, 1, PAPER)
 		_bar(x + 2, 3, 5, 1, CORAL)
-	elif index == _left:
+	elif index == _left and not _caught:
 		for n in mini(_beat + 2, 8):
 			_bar(x + 7 - n, n - 4, 2, 2, CORAL)
 
