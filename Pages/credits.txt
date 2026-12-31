@@ -1,0 +1,17 @@
+Blindfold Platformer | Watch My Feet
+Game by Zanark. Built with Godot 4.5.1.
+
+The GitHub Pages edition uses the same character sprites, procedural
+scenery and synthesized music as the native brothers campaign.
+
+Original jam acknowledgements:
+Character reference: RCXNO / COLEVID-19
+https://rcxno.itch.io/pixel-character-animations-and-more
+Industrial art reference: Just A Cookie
+https://just-a-cookie.itch.io/idnustrial-platformer-asset-pack
+
+The reference downloads, jam font, old exports and review material are
+not included in this edition.
+
+Godot Engine license: GODOT-LICENSE.txt
+Godot third-party notices: GODOT-COPYRIGHT.txt

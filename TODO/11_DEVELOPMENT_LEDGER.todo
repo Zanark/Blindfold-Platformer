@@ -18,6 +18,16 @@ Completion evidence:
   Source history is anchored to 422c71e; later planning documents are local additions.
 
 Completion log:
+  2027-01-01 - BP-29 | A new walk at the old address
+    Action: Added the brothers campaign and a Pages-only mode switch. The
+      public build preserves the original game sprites and keeps the saves apart.
+    Correction: The engine's script evaluator did not return a JavaScript
+      object handle. A named adapter restored real IndexedDB writes. The
+      browser test checks the saved lives, not just the button caption.
+    Evidence: tools/build_pages.py, Pages/export_presets.cfg and docs/19-pages.
+      The original HTML_Export branch is a rollback source, not a build input.
+    Limit: The workflow definition alone is not a successful deployment.
+
   2026-12-30 - BP-18 | Keep the 30-room source checkpoint reproducible without the held asset kit
     Evidence: The public tree independently passed all 73 campaign model witnesses and nine
       preset/SDK-stub checks. Media staging stops when the separately held hero is absent.

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="184" height="62" viewBox="0 0 184 62" shape-rendering="crispEdges">
+  <title>Blindfold Platformer</title>
+  <desc>A VR visor suspends the word Platformer over a gap on two cables.</desc>
+  <defs>
+    <g id="blindfold" fill-rule="evenodd">
+      <path d="M9 0h13v1h2v2h1v5h-1v1h-2v2h2v1h1v5h-1v2h-2v1H9z M14 4v4h5V7h1V5h-1V4z M14 12v4h5v-1h1v-2h-1v-1z"/>
+      <path d="M28 0h5v15h9v5H28z M45 0h12v4h-4v12h4v4H45v-4h4V4h-4z"/>
+      <path d="M60 20V0h5v3h2v3h2v3h2V0h5v20h-5v-3h-2v-3h-2v-3h-2v9z"/>
+      <path id="d" d="M79 0h12v1h2v2h2v14h-2v2h-2v1H79z M84 4v12h4v-1h2V5h-2V4z"/>
+      <path d="M98 0h14v5h-9v3h7v4h-7v8h-5z"/>
+      <path d="M119 0h10v1h2v2h2v14h-2v2h-2v1h-10v-1h-2v-2h-2V3h2V1h2z M120 4v1h-1v10h1v1h8v-1h1V5h-1V4z"/>
+      <path d="M136 0h5v15h9v5h-14z"/>
+      <use xlink:href="#d" x="74"/>
+    </g>
+    <g id="platformer" fill-rule="evenodd">
+      <path d="M31 0h7v1h2v5h-2v1h-4v4h-3z M34 2v3h3V2z M43 0h3v9h5v2h-8z"/>
+      <path d="M54 11V2h2V0h5v2h2v9h-3V8h-3v3z M57 3v3h3V3z"/>
+      <path d="M66 0h9v2h-3v9h-3V2h-3z M78 0h8v2h-5v3h4v2h-4v4h-3z"/>
+      <path d="M91 0h5v1h2v9h-2v1h-5v-1h-2V1h2z M92 2v7h3V2z"/>
+      <path id="r" d="M101 0h7v1h2v5h-2v2h2v3h-3V9h-1V7h-2v4h-3z M104 2v3h3V2z"/>
+      <path d="M113 11V0h3v2h1v2h3V2h1V0h3v11h-3V5h-1v2h-3V5h-1v6z M127 0h8v2h-5v2h4v2h-4v3h5v2h-8z"/>
+      <use xlink:href="#r" x="37"/>
+    </g>
+  </defs>
+  <path fill="#17152e" d="M12 0h160v2h4v4h2v4h4v2h2v10h-2v2h-4v4h-2v3h-4v2h-68v-2h-4v-2H84v2h-4v2H12v-2H8v-3H6v-4H2v-2H0V12h2v-2h4V6h2V2h4z"/>
+  <use xlink:href="#blindfold" x="3" y="6" fill="#fff3d3"/>
+  <path fill="#67e7db" d="M123 14h8v4h-2v-1h-4v1h-2z"/>
+  <path fill="#17152e" d="M23 32h4v10h-4z M157 32h4v10h-4z M18 40h148v2h2v18h-2v2H18v-2h-2V42h2z"/>
+  <path fill="#ffd079" d="M19 43h146v16H19z"/>
+  <use xlink:href="#platformer" x="3" y="45" fill="#17152e"/>
+</svg>

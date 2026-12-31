@@ -10,7 +10,8 @@ Tasks:
   [ ] Distinguish game use, modification, commercial use, document reproduction and raw redistribution.
   [ ] Reconcile the missing industrial-pack terms and conflicting font labels; document any uncertainty.
   [x] Record local production choices and exclusions separately from release permission.
-  [ ] Resolve redistribution of the supplied hero, knight and foliage derivatives before publication.
+  [x] Record the creator's authorization for the five game character sheets in BP-29.
+  [ ] Resolve any other derivatives, foliage, raw packs and films before publication.
 
 Acceptance criteria:
   Every intended use has supporting evidence or an explicit exclusion. Unresolved material stays out.
@@ -32,3 +33,7 @@ Completion log:
   2026-12-30 - Rechecked https://itch.io/post/1170948 before the Git push. The author permits use
     in a commercial project. No explicit source-pack or derivative redistribution terms were found.
     See AlphaAssets/README.md for the boundary between the public files and full local inventory.
+  2027-01-01 - The game creator confirmed ownership and redistribution rights for the existing
+    character sprites and requested them unchanged. BP-29 uses milo, act, offer, friend and
+    foreman from AlphaAssets/game/art. Verify the exact identities against the approved game
+    and build pins. This is owner confirmation, not independent clearance for any other file.

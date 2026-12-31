@@ -1,4 +1,10 @@
-# Blindfold Platformer / The perfect solo run
+# Blindfold Platformer / Watch My Feet
+
+**[Play the current game](https://zanark.github.io/Blindfold-Platformer/)** ·
+[One address, two walks](19-pages/README.md) explains the desktop and
+vertical courses, the main-menu selector, the music and the Pages build.
+
+## Earlier design / The perfect solo run
 
 **He thinks he's playing solo.** Your best friend has walked out of his house in VR. You keep putting boxes under his feet to save him. The city keeps saving the boxes.
 
@@ -44,6 +50,7 @@ The house, construction site, sewer progression, later danger, bell-shaped diffi
 | [08 / The first rescue](08-first-rescue/README.md) | What actually spends the box in the Godot playtest? |
 | [09 / The picture tube](09-picture-tube/README.md) | Which parts belong to the CRT, and how does the curved picture keep its aim? |
 | [10 / Thirty rooms, one board](10-thirty-rooms/README.md) | How can a phone and a TV tell the same joke without changing the timing or losing the held case? |
+| [19 / One address, two walks](19-pages/README.md) | How can one static game switch between two courses without mixing up their saves? |
 
 **First creative edition · 29 December 2026.** The original game is the Ludum Dare 46 project at `422c71e`. This is a design proposal, not a new build. The board arranges existing pixels; later staging, sounds, captions and room layouts are described on paper. No new game art, playtest results or distribution approvals are implied.
 

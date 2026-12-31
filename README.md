@@ -1,5 +1,18 @@
 # Blindfold-Platformer
 
+**[Play Blindfold Platformer in your browser](https://zanark.github.io/Blindfold-Platformer/)** · [Desktop](https://zanark.github.io/Blindfold-Platformer/?mode=desktop) · [Vertical phone](https://zanark.github.io/Blindfold-Platformer/?mode=phone)
+
+Milo walks out of the bedroom in a VR headset. His older brother Kai
+can see the next move, but the drawbridge is up. Steer the crane, lift
+your finger to drop a bridge and get him home through 30 rooms. Or
+remix the harbor in **Endless**.
+
+Choose **Phone mode** or **Desktop mode** on the bedroom menu to change
+courses. The layouts have separate saves. Try the robot tutorial first.
+[Controls and build guide](docs/19-pages/README.md) · [Pages builds](https://github.com/Zanark/Blindfold-Platformer/actions/workflows/pages.yml)
+
+## Original jam
+
 *Game entry for Ludum Dare 46*
 
 **Theme: Keep It Alive**
@@ -8,7 +21,7 @@
 
 To make a platformer where the player has to save a character from falling to their death.
 
-## Story
+## Original story
 
 The main character to be saved is actually a kid who just got his new VR headsets and is playing a VR game. Unbeknowst to him, he has actually left his room and headed outside while playing the game. So technically he is blind now and cant hear anything because his headphones have 100% noise cancelation. You are his best friend and your job is to save this guy from dying.
 
@@ -27,19 +40,23 @@ These are proposals for a return to the game, not changes to the original jam bu
 ## Creative pass
 
 The [creative pass](AlphaAssets/README.md) includes original pixel art, music,
-sound effects and interface studies. The public checkout omits the supplied
-reference downloads and affected art pending redistribution clearance.
+sound effects and interface studies. The public checkout includes the five
+character sheets for the game, not the reference downloads or full art kit.
 The media set is not a playable build.
 
 ## Development
 
-**Godot campaign:** [Read the 30-room guide and run the source checks](docs/10-thirty-rooms/README.md).
+**Current game:** use the [Pages builder](tools/build_pages.py) to prepare
+the runnable `MachineGame` snapshot. It uses the existing character
+sprites and needs no private asset folder.
+
+**Earlier Godot campaign:** [Read the 30-room guide and run the source checks](docs/10-thirty-rooms/README.md).
 `AlphaGame` takes the original VR kid through Lantern Market, Rooftop Relay
 and Quiet Conservatory on his way home. Both layouts use the same rooms,
 original clean pixels, runtime [CRT display](docs/09-picture-tube/README.md)
 and sound. The separate YouTube Playables preset is source-only; no campaign
 Web package was created. A public clone has the campaign source and tests,
-but needs the separately held hero art and animation resources to run the game.
+but needs separately held animation resources to run that earlier edition.
 
 The [first four-room playtest](docs/08-first-rescue/README.md), [20-room design handoff](docs/alpha/handoff.json)
 and [design research](docs/research/report.json) are earlier milestones.

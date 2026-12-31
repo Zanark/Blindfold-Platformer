@@ -27,6 +27,11 @@ GodotSrc_OLD/
 /AlphaGame/assets/parcel/
 /AlphaGame/export_credentials.cfg
 !/AlphaGame/export_presets.cfg
+/MachineGame/.godot/
+/MachineGame/assets/parcel/
+/MachineGame/shared/
+/MachineGame/export_credentials.cfg
+!/Pages/export_presets.cfg
 /tools/__pycache__/
 
 # Private continuity, reference inputs, and review media

@@ -2,9 +2,11 @@
 
 **Public checkout:** this is a partial media set, not a playable build. Start with the [score](audio.json), [UI study](review/ui/select.png) or [waiting-room clip](review/story/C13.mp4). The file lists, counts and [checks](review/checks.json) describe the complete local set. Do not import the public subset as a complete campaign.
 
-The [pack author's reply](https://itch.io/post/1170948) covers commercial project use, not expressly redistribution of the source pack or adapted sheets. Pending [BP-04](../TODO/04_ASSET_RIGHTS.todo), the original reference downloads and the following parts of the local delivery are not included in the public checkout:
+**Pages update, 1 January 2027.** The game creator confirmed redistribution rights for the existing character sprites. The [Pages edition](../docs/19-pages/README.md) uses the same `milo`, `act`, `offer`, `friend` and `foreman` PNGs as the native game. This supersedes the earlier exclusion of those sheets only.
 
-- `milo`, `act`, `offer`, `foreman` and `verge` sheets, their layered masters and dependent animation resources.
+The [pack author's reply](https://itch.io/post/1170948) covers commercial project use, not expressly redistribution of the source pack. Pending [BP-04](../TODO/04_ASSET_RIGHTS.todo), the original reference downloads and the following parts of the local delivery are not included in the public checkout:
+
+- The `verge` sheet, the held layered masters and dependent animation resources.
 - Scenes and clean plates containing those drawings. The public scenes are C08, C09, C13, C13-bin, C14, C15, C16 and C17.
 - The full gallery and reel, the poster, actor and contact sheets, all stage and motion studies, the title and gameplay UI examples, and the C06-direct and C18 review clips.
 

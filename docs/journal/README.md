@@ -4,6 +4,22 @@
 
 This is the editable, newest-first story. Times are UTC+05:30. The December creative entry covers a day, not a known instant. The older times are commit dates, not recollections of a playthrough.
 
+## The wrong game at the right address
+
+**1 January 2027, 01:08:52** (site inspection) · `the-old-address`
+
+There was already a game at the address. It was the one from the jam.
+The old export had been sitting on a branch of its own.
+
+The new game needed a decision before Milo even left the bedroom.
+On a monitor he crosses the harbor sideways. On a phone the next
+platform can be a whole storey up. A narrow picture of the wide course
+would still have sent him sideways.
+
+So the button goes in the bedroom. There, you can change your mind
+without moving a hook that somebody is holding. Once the walk starts,
+turning the phone pauses the action and leaves Milo on the same floor.
+
 ## The way home takes ten more rooms
 
 **30 December 2026, 15:14:00** (campaign request) · `thirty-rooms-portrait`
@@ -242,6 +258,7 @@ Before there was a right place to put a box, there was already a reason to reach
 
 | Entry | Record and limits |
 | --- | --- |
+| `the-old-address` | [Pages guide](../19-pages/README.md), [controller](../../MachineGame/app/Brothers.gd), [build](../../tools/build_pages.py). The site check identified the original export before the switch, not an end-user playtest. |
 | `thirty-rooms-portrait` | [Current campaign, portrait research and native evidence](../10-thirty-rooms/README.md), [campaign verification](../../AlphaGame/tests/verify_campaign.gd), [UI verification](../../AlphaGame/tests/verify_ui.gd) and [BP-18](../../TODO/18_CAMPAIGN_PORTRAIT.todo). The timestamp marks the request; capture and scripted replays are not human/device playtesting or browser qualification. |
 | `real-picture-tube` | [Runtime picture and art rules](../09-picture-tube/README.md), [native mapping checks](../../AlphaGame/tests/verify_tube.gd) and BP-17. This is a local reference-led implementation, not a replica or observed human preference for a finished look. |
 | `dispatch-tv` | [Local Godot chapter](../08-first-rescue/README.md), [CRT material](../../AlphaGame/ui/CrtScreen.gdshader), [native UI checks](../../AlphaGame/tests/verify_ui.gd) and BP-16. No participant or public release. |

@@ -1,0 +1,31 @@
+body {
+    background: #17152e;
+    overscroll-behavior: none;
+}
+
+#canvas {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    touch-action: none;
+}
+
+#status {
+    background: #17152e;
+}
+
+#status-splash {
+    display: none;
+}
+
+#status::before {
+    content: "";
+    width: min(75vw, 52vh, 460px);
+    aspect-ratio: 184 / 62;
+    background: url("title.svg") center / contain no-repeat;
+}
+
+#status-progress {
+    accent-color: #ffd079;
+    width: min(65vw, 420px);
+}

@@ -270,7 +270,9 @@ func _start_web() -> void:
 	if hosted:
 		_bridge.bind(_callback)
 	else:
-		_browser = JavaScriptBridge.eval(BROWSER_STORAGE)
+		# eval returns primitives or buffers, not an object handle. Bind the static adapter by name.
+		JavaScriptBridge.eval("window.BlindfoldSave = " + BROWSER_STORAGE)
+		_browser = JavaScriptBridge.get_interface("BlindfoldSave")
 		if _browser == null:
 			_finish_load(false, {})
 		else:

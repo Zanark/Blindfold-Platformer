@@ -1,0 +1,30 @@
+Status: IN_PROGRESS
+Milestone: Play the brothers campaign on GitHub Pages
+Dependencies: BP-18
+Purpose: Build a static version of the current game from a public checkout.
+  Keep the earlier shared save and display sources but separate the new game.
+ID: BP-29
+GitHub issue: Pending (public mirror not yet adopted)
+
+Tasks:
+  [x] Provide a source-only build with an explicit runtime inventory.
+  [x] Add a main-menu course switch only for the GitHub Pages preset.
+  [x] Prepare the Actions build and a separate Pages deployment job.
+  [ ] Verify the exact hosted build with mouse and simulated touch.
+
+Acceptance criteria:
+  One URL opens the game. Both routes work and retain separate saves.
+  The package includes no held art, tests, review materials or local profiles.
+  Hosting is confirmed against the deployed revision, not inferred from a ZIP.
+
+Completion evidence:
+  See docs/19-pages/README.md and tools/verify_pages.py. The build verifies
+  the five original character sheets and stages only the listed runtime inputs.
+  Local Windows release ZIP, SHA-256 f2ba4db6fbc0c14a03702a1d92bf82f61c7327c8d1dc97ce25f34f3814d1c8a9:
+  Edge 159 at the project subpath, mouse and emulated touch. Switched both
+  ways, refreshed, fell, retried, rotated and started the other course's
+  Endless mode. Only the active save lost a life. Hosted verification pending.
+
+Completion log:
+  2027-01-01 - Kept the archived Web branch separate. Prepared a new Pages
+    build from the current campaign with the creator's existing sprites.
