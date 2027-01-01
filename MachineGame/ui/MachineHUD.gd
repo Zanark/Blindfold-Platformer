@@ -777,7 +777,7 @@ func _texture(id: String, rect: Rect2, source := Rect2()) -> void:
 
 
 func _text(value: String, rect: Rect2, css_size: int, color: Color, wrap := false,
-		align := HORIZONTAL_ALIGNMENT_LEFT) -> void:
+		align := HORIZONTAL_ALIGNMENT_LEFT, outline := 0.0) -> void:
 	if value.is_empty() or not rect.has_area():
 		return
 	var box := _physical(rect)
@@ -809,7 +809,10 @@ func _text(value: String, rect: Rect2, css_size: int, color: Color, wrap := fals
 	if lines > 0:
 		paragraph.max_lines_visible = lines
 		var origin := box.position + Vector2(0, maxf(0.0, (box.size.y - height) * 0.5) if not wrap else 0.0)
-		_paint.append(func() -> void: paragraph.draw(get_canvas_item(), origin, color))
+		_paint.append(func() -> void:
+			if outline > 0.0:
+				paragraph.draw_outline(get_canvas_item(), origin, maxi(1, roundi(outline * _unit)), INK)
+			paragraph.draw(get_canvas_item(), origin, color))
 
 
 func _draw() -> void:

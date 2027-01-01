@@ -4,6 +4,18 @@
 
 This is the editable, newest-first story. Times are UTC+05:30. The December creative entry covers a day, not a known instant. The older times are commit dates, not recollections of a playthrough.
 
+## Leave the landing in view
+
+**1 January 2027, 18:45:43** (HUD check) · `leave-the-landing-in-view`
+
+The creator circled the dark strip below the rescue. Kai was right
+there in his cab. His words were all the way down at the bottom.
+
+I moved the line back to the cab. The other thing the creator spotted
+was the big rescue badge up by Pause. A tiny hook can say what the
+whole word said. The number beside it tells me when I'm about to run
+out. On Easy, the hook just sits there with an infinity sign.
+
 ## The other crane
 
 **1 January 2027, 18:19:20** (integration review) · `the-other-crane`

@@ -67,6 +67,10 @@ func _easy() -> void:
 		if not _check(_game._screen == "rescue" and _game._rescues() == -1 and _game._save.lives == 2
 				and not _game._hud._view.show_lives and not _game._fall.visible, "Easy spent a crane or a life"):
 			return
+		var speech := _game._hud.geometry()
+		var kai: Vector2 = _game._stage.dialogue_anchors().kai * speech.viewport
+		_check(speech.bubble.has_area() and speech.bubble_tip.distance_to(kai) < 10 * _game._hud._unit,
+			"live rescue did not put the line on Kai's cab")
 		var lost := _game._state.duplicate(true)
 		_game._process(0.42)
 		_press("PAUSE")

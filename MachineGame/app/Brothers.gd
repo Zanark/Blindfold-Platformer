@@ -917,7 +917,7 @@ func _present_hud() -> void:
 		"floor_index": _state.get("floor_index", 0),
 		"station_token": "%d:%d" % [_attempt_id, _state.get("floor_index", 0)],
 	})
-	if _screen in ["clear", "lesson_done", "lesson_fall"]:
+	if _screen in ["clear", "lesson_done", "lesson_fall", "rescue"]:
 		model.merge(_stage.dialogue_anchors())
 	elif _screen in ["moving", "end"] and not _subtitle.is_empty():
 		model.merge(_bedroom.dialogue_anchors())
@@ -962,7 +962,7 @@ func _present_hud() -> void:
 				else "New beam. Cover the second gap."
 		elif _hands_free():
 			model.lesson_hint = "Tap anywhere when the note crosses the box. Or hold to hurry. Both are optional."
-			model.lesson_result = ("%d practice %s left. Retrying the lesson." %
+		model.lesson_result = ("%d practice %s left. Retrying the lesson." %
 				[_practice_lives, "life" if _practice_lives == 1 else "lives"]) if _screen == "lesson_fall" else card.result
 	_hud.present(model)
 	if _pages != null:

@@ -1,0 +1,31 @@
+Status: DONE
+Milestone: Keep dialogue off the bottom and make rescues glanceable
+Dependencies: BP-34
+Purpose: Preserve the view of Milo, the moving rig and the next landing.
+ID: BP-35
+GitHub issue: Pending (public mirror not yet adopted)
+
+Tasks:
+  [x] Put the rescue line beside Kai instead of in a footer.
+  [x] Replace boxed tutorial hints and transient notices with plain text.
+  [x] Put a small hook and rescue count in the existing Pause row.
+  [x] Verify the HUD and rescue controls on both layouts.
+
+Acceptance criteria:
+  Gameplay has no bottom dialogue strip. Rescue speech belongs to Kai;
+  when it cannot fit safely, use plain text away from the foot of the
+  screen. Robot instructions remain available without a solid panel.
+  Easy shows a hook and infinity, Normal shows the remaining count,
+  and Hard has no hook or count. Life pips, shields and Pause stay clear.
+  Fall policy, saves, input ownership and automatic retry are unchanged.
+
+Completion evidence:
+  Godot passed 1,200 layout checks, including 20 rescue placements,
+  plus the existing touch and difficulty fixtures. The same 43-input
+  package rendered the compact HUD on desktop and emulated phone in
+  Edge 159. Both layouts showed a cab-side bubble and no bottom strip.
+
+Completion log:
+  2027-01-01 - The creator flagged the rescue footer and oversized badge.
+  2027-01-01 - Checked both packaged layouts; the existing saves,
+    difficulty rules, artwork and crane physics are unchanged.

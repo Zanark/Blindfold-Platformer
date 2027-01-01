@@ -34,6 +34,7 @@ func _run() -> void:
 			_losses()
 			_controls()
 			_difficulty_controls()
+			_rescue_layout()
 			_upgrade_cards()
 			if size == normal:
 				await _snap("draft-fixture")
@@ -193,6 +194,11 @@ func _difficulty_controls() -> void:
 				"practice lives or live controls")
 			_check(ui.rescue_meter.has_area() == (mode != "Hard")
 				and not ui.rescue_meter.intersects(ui.buttons.PAUSE), "rescue meter visibility or overlap")
+			if ui.rescue_meter.has_area():
+				_check(ui.rescue_meter.size.x <= 30 * hud._unit
+					and ui.buttons.PAUSE.position.y <= ui.rescue_meter.position.y
+					and ui.rescue_meter.end.y <= ui.buttons.PAUSE.end.y,
+					"rescue indicator took a second HUD row")
 			for tick: Rect2 in ui.life_ticks:
 				_check(not tick.intersects(ui.rescue_meter), "rescue meter covers life marks")
 			var detail: String = hud.accessibility_description
@@ -222,6 +228,36 @@ func _difficulty_controls() -> void:
 	hud.present(model)
 	_targets(["RESUME", "SETTINGS", "MENU"])
 	_check(not hud.geometry().buttons.has("RETRY"), "rescue pause offered Retry")
+
+
+func _rescue_layout() -> void:
+	var hud := _game._hud
+	for anchor in [Vector2(0.81, 0.25), Vector2(0.91, 0.57)]:
+		_checks += 1
+		var model := {"screen": "rescue", "subtitle": "Kai: Hold on. I've got you.",
+			"kai": anchor, "milo": Vector2(0.49, 0.69), "difficulty": "Normal",
+			"show_lives": true, "lives": 3, "rescues": 1, "endless": true, "shields": 2}
+		hud.present(model)
+		var ui := hud.geometry()
+		var face: Vector2 = anchor * ui.viewport
+		var box: Rect2 = ui.bubble
+		var speech := box.expand(ui.bubble_tip)
+		_check(box.has_area() and Rect2(Vector2.ZERO, ui.viewport).encloses(speech)
+			and box.size.x <= 172 * hud._unit and box.end.y < ui.viewport.y * 0.8
+			and ui.bubble_tip.distance_to(face) < 10 * hud._unit,
+			"rescue speech left Kai or became a footer")
+		_check(not speech.intersects(ui.buttons.PAUSE) and not speech.intersects(ui.rescue_meter)
+			and not speech.intersects(ui.shields) and ui.bubble_text == "Hold on. I've got you.",
+			"rescue speech overlaps the HUD or lost its line")
+		_check(ui.shields.has_area() and not ui.shields.intersects(ui.rescue_meter),
+			"shield and rescue counts overlap")
+		for tick: Rect2 in ui.life_ticks:
+			_check(not speech.intersects(tick), "rescue speech overlaps the life pips")
+		model.practice = true
+		model.subtitle = "Rescue crane at work."
+		hud.present(model)
+		_check(not hud.geometry().bubble.has_area() and hud.accessibility_description.begins_with(model.subtitle),
+			"practice rescue should use a notice, not give Milo dialogue")
 
 
 func _upgrade_cards() -> void:

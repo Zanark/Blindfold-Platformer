@@ -54,11 +54,12 @@ practice also advances by itself and returns to the bedroom after the
 last lesson. A successful L30 brings the brothers home instead of
 starting another level.
 
-Kai's words follow his cab. Watch L11 with the sound off: three little
-marks by the shoes, then two by the controls. Kai is following Milo,
-not the other way around. The earlier echo belongs to a pipe. Only
-once the headset is up does Milo speak, with his own bubble back on
-the rug. The small numbers at the top record duets, not lives.
+Kai's words follow his cab, including when the rescue crane is out.
+There is no dialogue strip at the bottom. Robot instructions are
+unboxed near the top. Watch L11 with the sound off: three little marks
+by the shoes, then two by the controls. Kai is following Milo, not the
+other way around. Only once the headset is up does Milo speak, with
+his own bubble back on the rug.
 
 ## Choose a difficulty
 
@@ -72,6 +73,10 @@ with that layout's save. Existing saves begin on Normal.
 | Easy | A separate crane carries him back every time. No lives to lose. |
 | Normal | The rescue crane starts with three uses. When it runs out, a fall costs a life unless an Endless Safety Net catches it. |
 | Hard | No rescue crane or Safety Net. Each fall costs a life. |
+
+A small hook next to Pause shows the remaining rescues. Easy shows
+infinity, Normal shows a number, and Hard has no hook. The gold life
+pips and the Endless Safety Net shield stay separate.
 
 A rescue does not clear a bridge for you. The crane lifts Milo back to
 the same hook. Earlier bridges and their duets stay put; the missed

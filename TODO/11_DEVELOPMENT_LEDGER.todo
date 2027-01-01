@@ -18,6 +18,15 @@ Completion evidence:
   Source history is anchored to 422c71e; later planning documents are local additions.
 
 Completion log:
+  2027-01-01 - BP-35 | Keep the bottom clear
+    Feedback: The dark rescue dialogue strip covered the field and
+      the long rescue badge did not match the small life indicators.
+    Decision: Put the line at Kai's cab and draw the hook beside Pause.
+      Leave practice hints and status messages as unboxed text.
+    Evidence: 1,200 native layouts checked, including compact rescue
+      speech, visible counts, shield clearance and the Pause target.
+      The living chapter and editable diary describe the change.
+
   2027-01-01 - BP-34 | The other crane
     Live c6b14aa: run 53141571677, deployment 9005271053. All 16 hosted
       files matched. Both Edge 159 mouse and emulated touch paths

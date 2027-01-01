@@ -196,23 +196,27 @@ func _refresh(refocus: bool) -> void:
 					if _line("speaker") in ["kai", "milo"]:
 						_dialogue(_physical(safe), _line("subtitle"))
 					else:
-						_subtitle(safe, _line("subtitle"))
+						_notice(safe, _line("subtitle"))
 			"levels": _map(safe)
 			"settings": _settings_ui(safe)
 			"ready", "running": _playing(safe)
 			"rescue":
-				_play_status(safe, _pause_key(safe))
-				_subtitle(safe, _line("subtitle"))
+				var pause := _pause_key(safe)
+				_play_status(safe, pause)
+				if _view.get("practice", false):
+					_play_note(safe, pause, _line("subtitle"))
+				else:
+					_dialogue(_physical(safe), _line("subtitle"))
 			"paused": _pause_ui(safe)
 			"death": _loss(safe)
 			"lesson_done", "lesson_fall", "clear", "end": _result_ui(safe)
 			"draft": _draft(safe)
 			"sleep": _row(safe, [["MENU", "Wake up"]])
-			"tuning": _subtitle(safe, "Milo is picking the next beat...")
+			"tuning": _notice(safe, "Milo is picking the next beat...")
 			"unavailable":
-				_subtitle(safe, "No safe route this time. Lives unchanged.", TARGET + GAP)
+				_notice(safe, "No safe route this time. Lives unchanged.")
 				_row(safe, [["REMIX", "Remix"], ["MENU", "Menu"]])
-			"loading": _subtitle(safe, "Opening the bedroom…")
+			"loading": _notice(safe, "Opening the bedroom…")
 	accessibility_name = _title
 	_apply_buttons(refocus)
 	if _specs.has("PAUSE") and not _buttons.PAUSE.has_meta("draw_icon"):
@@ -234,13 +238,12 @@ func _menu(safe: Rect2) -> void:
 		keys.append(["LAYOUT", "Desktop mode" if _portrait else "Phone mode"])
 	if int(_view.cleared) > 0 or _view.lives < 3:
 		keys.insert(0, ["CONTINUE", "Homecoming" if _view.cleared == 30 else "Continue"])
-	var rows := 1
 	if safe.size.x >= keys.size() * 86:
 		_row(safe, keys, 0, 940)
 	else:
 		var compact := switchable and safe.size.y < 350
 		var cols := 4 if keys.size() > 6 and (safe.size.x >= 336 or compact) else 3
-		rows = ceili(float(keys.size()) / cols)
+		var rows := ceili(float(keys.size()) / cols)
 		var bounds := _bottom(safe, rows * (TARGET + GAP) - GAP)
 		for i in keys.size():
 			var rect := _cell(bounds, cols, rows, i)
@@ -251,7 +254,8 @@ func _menu(safe: Rect2) -> void:
 				caption = "Home" if caption == "Homecoming" else caption.replace(" ", "\n")
 			_key(keys[i][0], caption, rect, "primary" if i == 0 else "normal", true, keys[i][1])
 	if not _line("save_status").is_empty() and _view.get("unconfirmed", false):
-		_subtitle(safe, _view.save_status, maxi(2, rows) * (TARGET + GAP) + 2)
+		var below := _marquee.end.y / _unit - safe.position.y + GAP
+		_notice(_slice(safe, below, safe.size.y - below), _view.save_status)
 
 
 func _settings_ui(safe: Rect2) -> void:
@@ -339,14 +343,7 @@ func _playing(safe: Rect2) -> void:
 	_play_status(safe, pause)
 	var practice := bool(_view.get("practice", false))
 	if practice:
-		var hint := Rect2(rect.end.x + 10, rect.position.y, safe.end.x - rect.end.x - 10, rect.size.y)
-		if tall and safe.size.y >= 1.55 * safe.size.x:
-			hint = _slice(safe, TARGET if _rescue_meter.has_area() or not _life_ticks.is_empty() else 0, 108)
-			hint.size.x = pause.position.x - GAP - safe.position.x
-		else:
-			hint = _bottom(hint, minf(100, maxf(60, hint.size.y)))
-		_fill(hint, DARK)
-		_text(_line("lesson_hint"), hint.grow(-6), 15, PAPER, true, HORIZONTAL_ALIGNMENT_CENTER)
+		_play_note(safe, pause, _line("lesson_hint"))
 	var paired: bool = _view.get("paired", false)
 	var floors := int(_view.get("floors", 1))
 	if floors > 1 and (not practice or paired):
@@ -363,6 +360,15 @@ func _pause_key(safe: Rect2) -> Rect2:
 	return pause
 
 
+func _play_note(safe: Rect2, pause: Rect2, line: String) -> void:
+	var right := pause.position.x
+	for badge: Rect2 in [_rescue_meter, _shields, _life_ticks.front() if not _life_ticks.is_empty() else Rect2()]:
+		if badge.has_area():
+			right = minf(right, badge.position.x / _unit)
+	var width := minf(260, right - GAP - safe.position.x)
+	_text(line, Rect2(safe.position, Vector2(width, 76)), 13, PAPER, true, HORIZONTAL_ALIGNMENT_LEFT, 2)
+
+
 func _play_status(safe: Rect2, pause: Rect2) -> void:
 	var detail := PackedStringArray()
 	if not accessibility_description.is_empty():
@@ -376,11 +382,8 @@ func _play_status(safe: Rect2, pause: Rect2) -> void:
 		_fill(tag, DARK)
 		_text("Mix %d" % mix, tag, 15, GOLD, false, HORIZONTAL_ALIGNMENT_CENTER)
 		detail.append("Mix %d." % mix)
-		if _view.has("shields"):
-			_shields = _physical(Rect2(pause.position + Vector2(-70, 4), Vector2(30, 18)))
-			var count := clampi(_view.shields, 0, 3)
-			_paint.append(_shield_count.bind(count))
-			detail.append("%d shields." % count)
+	var right := pause.position.x - 5
+	var row := pause.position.y + 4
 	if _view.has("lives") and _view.get("show_lives", mode != Difficulty.EASY):
 		var lives := maxi(0, int(_view.get("lives", 0)))
 		for i in 3:
@@ -389,19 +392,34 @@ func _play_status(safe: Rect2, pause: Rect2) -> void:
 			_life_ticks.append(_physical(indicator))
 			_fill(indicator.grow(1), INK)
 			_fill(indicator, GOLD if i < lives else LINE)
+		right = pause.position.x - 38
 		detail.append("%d %s." % [lives, "life" if lives == 1 else "lives"])
 	var rescues := int(_view.get("rescues", -2))
 	if mode != Difficulty.HARD and rescues >= -1:
-		var meter := Rect2(pause.position + Vector2(-92, 24), Vector2(88, 20))
-		_rescue_meter = _physical(meter)
-		_fill(meter, DARK)
-		_text("Rescues: %s" % ("∞" if rescues == -1 else str(rescues)), meter, 13, MINT,
-			false, HORIZONTAL_ALIGNMENT_CENTER)
+		_rescue_meter = _physical(Rect2(right - 28, row, 28, 20))
+		_paint.append(_rescue_count.bind(rescues))
+		right -= 33
 		if rescues == -1:
 			detail.append("Unlimited crane rescues.")
 		else:
 			detail.append("%d crane %s left." % [rescues, "rescue" if rescues == 1 else "rescues"])
+	if _view.get("endless", false) and _view.has("shields"):
+		_shields = _physical(Rect2(right - 30, row, 30, 18))
+		var count := clampi(_view.shields, 0, 3)
+		_paint.append(_shield_count.bind(count))
+		detail.append("%d shields." % count)
 	accessibility_description = " ".join(detail)
+
+
+func _rescue_count(count: int) -> void:
+	var center := _rescue_meter.position + Vector2(7, 10) * _unit
+	var hook := PackedVector2Array()
+	for point: Vector2 in [Vector2(0, -6), Vector2(0, -1), Vector2(-3, 2), Vector2(-3, 4),
+			Vector2(-1, 6), Vector2(2, 6), Vector2(4, 4), Vector2(4, 2)]:
+		hook.append(center + point * _unit)
+	draw_polyline(hook, INK, 4.5 * _unit, true)
+	draw_polyline(hook, MINT if count != 0 else SOFT, 2 * _unit, true)
+	_outlined("∞" if count == -1 else str(count), center + Vector2(12, 0) * _unit, 13, PAPER)
 
 
 func _shield_count(count: int) -> void:
@@ -497,12 +515,14 @@ func _dialogue(safe: Rect2, line: String) -> void:
 	var kai: Vector2 = _view.get("kai", Vector2(0.81, 0.25)) * _area
 	var milo: Vector2 = _view.get("milo", Vector2(0.5, 0.62)) * _area
 	var film := _screen() in ["moving", "end"]
+	var rescue := _screen() == "rescue"
 	var speaker := _line("speaker", "kai")
 	var pad := SPEECH_PAD * _unit
 	var right := safe.end.x if film else kai.x - 22 * _unit
-	if not film and safe.size.y < 320 * _unit and milo.x > right - 36 * _unit:
+	if not film and not rescue and safe.size.y < 320 * _unit and milo.x > right - 36 * _unit:
 		right = minf(right, milo.x - 16 * _unit)
-	var limit := minf((210 if film else 188) * _unit, right - safe.position.x - 2 * pad.x)
+	var available := safe.size.x if rescue else right - safe.position.x
+	var limit := minf((148 if rescue else (210 if film else 188)) * _unit, available - 2 * pad.x)
 	var prefix := speaker.capitalize() + ": "
 	if film and not line.begins_with(prefix):
 		accessibility_description = prefix + accessibility_description
@@ -513,6 +533,9 @@ func _dialogue(safe: Rect2, line: String) -> void:
 	_speech.width = floorf(limit)
 	_speech.add_string(_bubble_text, ThemeDB.fallback_font, maxi(1, roundi(13 * _unit)))
 	var extent := _speech.get_size().ceil() + 2 * pad
+	if rescue:
+		_rescue_dialogue(safe, kai, milo, extent)
+		return
 	var at := Vector2(right - extent.x, kai.y - extent.y * 0.5)
 	if film:
 		# Only the bedroom camera supplies two face anchors. Keep the tail on the
@@ -546,7 +569,30 @@ func _dialogue(safe: Rect2, line: String) -> void:
 	_paint.append(_balloon.bind(film))
 
 
-func _balloon(film: bool) -> void:
+func _rescue_dialogue(safe: Rect2, kai: Vector2, milo: Vector2, extent: Vector2) -> void:
+	var pause: Rect2 = _specs.PAUSE.rect
+	var above := Vector2(clampf(kai.x - extent.x * 0.66, safe.position.x, safe.end.x - extent.x),
+		kai.y - 28 * _unit - extent.y)
+	var beside := Vector2(kai.x - 18 * _unit - extent.x,
+		clampf(kai.y - extent.y * 0.5, safe.position.y, safe.end.y - extent.y))
+	var controls: Array[Rect2] = [pause, _rescue_meter, _shields]
+	controls.append_array(_life_ticks)
+	for at: Vector2 in [above, beside]:
+		var tip := kai - Vector2(3, 6) * _unit if at == above else kai + Vector2(-4, 3) * _unit
+		var box := Rect2(at.round(), extent)
+		var space := box.expand(tip)
+		if safe.encloses(space) and not box.grow(4 * _unit).has_point(milo) \
+				and not controls.any(func(control: Rect2) -> bool: return space.intersects(control)):
+			_bubble = box
+			_tip = tip
+			_paint.append(_balloon.bind(at == above))
+			return
+	_bubble_text = ""
+	_play_note(Rect2(safe.position / _unit, safe.size / _unit),
+		Rect2(pause.position / _unit, pause.size / _unit), _line("subtitle"))
+
+
+func _balloon(vertical_tail: bool) -> void:
 	var rim := maxi(1, roundi(2 * _unit))
 	var paper := StyleBoxFlat.new()
 	paper.bg_color = PAPER
@@ -559,7 +605,7 @@ func _balloon(film: bool) -> void:
 	draw_style_box(paper, _bubble)
 	var join := _bubble.get_center()
 	var span := Vector2(0, 6) * _unit
-	if film:
+	if vertical_tail:
 		join.x = clampf(_tip.x - 12 * _unit, _bubble.position.x + 15 * _unit, _bubble.end.x - 15 * _unit)
 		join.y = _bubble.end.y - rim if _tip.y > join.y else _bubble.position.y + rim
 		span = Vector2(6, 0) * _unit
@@ -590,12 +636,10 @@ func _row(safe: Rect2, items: Array, offset := 0.0, maximum := 458.0) -> void:
 		_key(items[i][0], items[i][1], _cell(row, items.size(), 1, i), "primary" if i == 0 else "normal")
 
 
-func _subtitle(safe: Rect2, line: String, offset := 0.0) -> void:
-	var box := _centered(safe, Vector2(564, safe.size.y))
-	var strip := _bottom(box, 59 if box.size.x < 390 else 43)
-	strip.position.y -= offset
-	_fill(strip, DARK)
-	_text(line, strip.grow(-5), 15, PAPER, true, HORIZONTAL_ALIGNMENT_CENTER)
+func _notice(safe: Rect2, line: String) -> void:
+	accessibility_description = line
+	var top := _centered(_slice(safe, 0, minf(56, safe.size.y)), Vector2(420, 56))
+	_text(line, top, 14, PAPER, true, HORIZONTAL_ALIGNMENT_CENTER, 2)
 
 
 func _draft(safe: Rect2) -> void:
