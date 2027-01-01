@@ -5,7 +5,7 @@
 window.BlindfoldPages = (() => {
     const DEFAULT_PIXELS = 1_500_000;
     const PHONE_SOFTWARE_PIXELS = 100_000;
-    const WIDE_SOFTWARE_PIXELS = 85_000;
+    const WIDE_SOFTWARE_PIXELS = 64_000;
     const url = new URL(location.href);
     const requested = url.searchParams.get("mode");
     let phone = requested === "phone" || (requested !== "desktop" && innerHeight > innerWidth);

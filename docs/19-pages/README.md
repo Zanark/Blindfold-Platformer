@@ -23,6 +23,8 @@ the phone course occupies a tall, centered strip. The margins aren't
 controls. Resizing during play pauses the game without changing the route.
 Go back to **Menu** to switch. The address remembers an explicit choice
 on refresh. A fresh link without `mode` goes back to automatic selection.
+Software WebGL uses a smaller backing canvas, while visible layout and
+aim coordinates keep the same CSS size.
 
 ## The first crossing
 
