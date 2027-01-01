@@ -19,6 +19,9 @@ Completion evidence:
 
 Completion log:
   2027-01-01 - BP-36 | Count real browser frames
+    Live 268de17: run 53156599671 gated deployment 9007047855, and
+      all 16 served files matched. Active samples stayed above 37 FPS
+      wide and 42 FPS tall on the runner. Live Edge/Radeon was about 60.
     Decision: Test the same static package with sandboxed Chrome on
       both layouts. Render fewer repeated pixels and scenery commands
       without touching the level model, touch ownership or saves.

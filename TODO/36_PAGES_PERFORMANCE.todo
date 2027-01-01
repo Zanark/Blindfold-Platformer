@@ -27,9 +27,12 @@ Completion evidence:
   53154911608. Run 53155569408 passed with 36.2–42.2 FPS wide and
   39.3 FPS tall. The probe fixture rejected offscreen and empty draws.
   The 87 native tower/platform comparison frames were pixel-identical.
+  Release run 53156599671 passed at 37.4–37.7 FPS wide and 42.2–42.4 FPS
+  tall during play. Deployment 9007047855 served all 16 verified files.
+  Live Edge/Radeon replay was about 60 FPS in both layouts.
   A single software renderer does not predict every GPU or handset.
 
 Completion log:
   2027-01-01 - Started from the verified compact HUD release.
   2027-01-01 - Qualified the optimized runtime and strict 30 FPS gate
-    in the browser job. Deployment remains an independent result.
+    in the browser job, then verified the exact deployed package.

@@ -310,13 +310,16 @@ without caching the moving hardware. The flat CRT filter uses one
 picture sample. The bedroom's pixel budget is independent of the
 HUD. Physics and input keep their original timings and coordinates.
 
-[Run 53155569408](https://github.com/Zanark/Blindfold-Platformer/actions/runs/53155569408)
-passed in Chrome 158 with SwiftShader: **36.2–42.2 FPS** during
-desktop play and **39.3 FPS** during emulated phone play. The cold
-boot passed at 2.10 s and 1.46 s on the local runner host. The
-earlier [28–29 FPS run](https://github.com/Zanark/Blindfold-Platformer/actions/runs/53154911608)
+[Release run 53156599671](https://github.com/Zanark/Blindfold-Platformer/actions/runs/53156599671)
+passed in Chrome 158 with SwiftShader: **37.4–37.7 FPS** during
+desktop play and **42.2–42.4 FPS** during emulated phone play.
+The export opened in 2.48 s and 1.63 s on the local runner host.
+All 16 files on Pages matched its artifact. A separate test of the
+live site in Edge 159 on Radeon 780M measured about 60 FPS in both
+layouts. The earlier [28–29 FPS run](https://github.com/Zanark/Blindfold-Platformer/actions/runs/53154911608)
 failed before deployment. These are controlled CI numbers, not
-handset, display-compositor, or public-network measurements.
+handset or display-compositor measurements; runner startup excludes
+the public network.
 
 ```powershell
 python -m pip install -r .\tools\pages-performance-requirements.txt
