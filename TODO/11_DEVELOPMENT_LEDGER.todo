@@ -19,6 +19,9 @@ Completion evidence:
 
 Completion log:
   2027-01-01 - BP-37 | Don't let go yet
+    Live 1452297: run 53171893461, deployment 9008871251. All 16 files
+      matched the artifact. Both live input paths rode the cable and
+      completed the automatic climb. The v2.0.0-alpha.2 downloads matched.
     Decision: Keep real contact and a planted hand separate. A beam
       can carry Milo before release; a reachable lip can save a step,
       but a hand on the lip is neither a grounded exit nor beam credit.
@@ -26,11 +29,14 @@ Completion log:
       two-ring robot lesson so the effect is reproducible without
       waiting for a particular Story or Endless roll. Preserve the
       original dropped-bridge proof at the 73/74-tick boundary.
-    Evidence: Both browser inputs completed the practice candidate;
-      the native build covered both ledge directions and true foot
-      support. The separate Endless package used the real SDK in
-      the simulator. Canceling the last engine frame first caused
-      runtime exit; the pinned module now stays alive while paused.
+    Evidence: The game tracks support and the planted palm in world
+      coordinates. The pinned Playables module survives cancellation
+      of its final frame and resumes the same run in the real SDK suite.
+    Performance: Run 53170339352 blocked at 29.0-29.3 FPS desktop.
+      Leave the 30 FPS gate unchanged; only the desktop software
+      backing budget went from 85,000 to 64,000 pixels. The final
+      deployment ran 36.6-45.7 FPS active desktop and about 41.2
+      active emulated phone. This is not real device performance.
     Limit: Portal preview and submission need an invited channel;
       a cold simulator load missed the five-second recommendation.
 

@@ -67,6 +67,13 @@ follow the actual timber; the grip triggers only near the real edge.
 The lesson rings are aim targets, not scripted transfers.
 [Back to the exercise](#ride-the-beam-before-dropping-it).
 
+Both inputs completed this practice on the exact deployed
+[`1452297` build](https://github.com/Zanark/Blindfold-Platformer/actions/runs/53171893461).
+The [Web ZIP](https://github.com/Zanark/Blindfold-Platformer/releases/tag/v2.0.0-alpha.2)
+contains the same sixteen files. The 30 FPS gate measured 36.6 and
+45.7 FPS in desktop play and 41.2 FPS in both phone-emulated samples;
+the runner uses software WebGL, not a physical phone.
+
 Once the beam is free, tap on the beat to play along, hold to hurry or
 just watch. On a keyboard use arrows or WASD, release Space to drop,
 press Space for notes, and P to pause. **Pause → Retry** or R restarts

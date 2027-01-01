@@ -35,7 +35,7 @@ Workstreams:
   BP-34 | 34_RESCUE_DIFFICULTY.todo     | DONE        | BP-31
   BP-35 | 35_COMPACT_HUD.todo           | DONE        | BP-34
   BP-36 | 36_PAGES_PERFORMANCE.todo     | DONE        | BP-35
-  BP-37 | 37_ENDLESS_PLAYABLES.todo     | IN_PROGRESS | BP-34, BP-36
+  BP-37 | 37_ENDLESS_PLAYABLES.todo     | BLOCKED     | BP-34, BP-36
 
 Reading the queue:
   READY means the prerequisites are available, not that work or publication is authorized.
@@ -45,7 +45,7 @@ Reading the queue:
   BP-05 and BP-06 are provisional local implementation. BP-03 and player evidence are deferred, not passed.
   BP-07 through BP-10 remain separate promotion decisions and checks.
   BP-18 completes the native campaign/portrait source. BP-07's player balancing and BP-09's candidate proof are not done.
-  BP-37 authorizes an Endless Playables candidate, not portal acceptance. No App Store schedule is set.
+  BP-37 is live on Pages and GitHub Releases; YouTube needs an invited channel. No App Store schedule is set.
 
 Navigation:
   11_DEVELOPMENT_LEDGER.todo - ongoing history, not a feature issue.

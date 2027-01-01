@@ -57,7 +57,9 @@ the actual YouTube Android/iOS previews, IARC rating, and review.
 
 ### What the candidate passed
 
-The 11-file ZIP is 9,789,825 bytes. Its SHA-256 is
+The [Endless Playables ZIP on GitHub Releases](https://github.com/Zanark/Blindfold-Platformer/releases/tag/v2.0.0-alpha.2)
+is separate from the standalone Web ZIP. The 11-file Playables ZIP is
+9,789,825 bytes. Its SHA-256 is
 `ff5ae43ff2e0a1f6fe5ff81fe65d6a776972416c246d4bb7497b916ea6754179`.
 An extracted browser run passed cross-origin CSP, startup cancellation,
 host pause, audio, touch and fail-closed cloud cases. A real native

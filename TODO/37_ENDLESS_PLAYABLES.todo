@@ -1,4 +1,4 @@
-Status: IN_PROGRESS
+Status: BLOCKED
 Milestone: Ship a separated Endless Playables edition and the live crane update
 Dependencies: BP-34, BP-36
 Purpose: Give players an Endless-only YouTube build and more ways to use the real crane in both editions.
@@ -10,7 +10,7 @@ Tasks:
   [x] Implement cable-supported traversal and automatic ledge recovery without unearned clears.
   [x] Package the Endless-only edition with SDK lifecycle, cloud bests and no local storage.
   [x] Check package limits, responsive inputs, SDK host behavior, and unchanged rules across editions.
-  [ ] Publish the verified Pages build, public source and release files with the gameplay banner.
+  [x] Publish the verified Pages build, public source and release files with the gameplay banner.
   [ ] Complete Playables portal preview and submission if the invited channel is accessible.
 
 Acceptance criteria:
@@ -38,6 +38,23 @@ Completion evidence:
     Cold startup was 5.469 s against the 5 s recommendation; refreshed
     startup was 3.322 s. Pause/resume passed three times using Edge's
     disposable single-port loopback diagnostic. No device or portal approval.
+  Pages runtime 1452297, Actions run 53171893461, deployment 9008871251:
+    all 16 live files matched the artifact. Live Edge mouse and
+    emulated touch rode the beam, gripped the lip, and finished practice.
+    Runner active samples: 36.6/45.7 FPS desktop, 41.2/41.2 emulated phone.
+  GitHub v2.0.0-alpha.2: both ZIPs and SHA256SUMS matched anonymous
+    downloads. The real 960x336 gameplay banner and reduced-motion
+    still were checked at 390 and 1360 CSS pixels in both GitHub themes.
+  Remaining blocker: the official portal redirected to Google sign-in.
+    No invited, signed-in channel with manager access was available to
+    upload, preview, complete IARC or submit. The GitHub prerelease is
+    public; there is no live YouTube Playable.
 
 Completion log:
   2027-01-01 - Authorized a separate Endless Playables package, shared platform traversal, README refresh and deployment.
+  2027-01-01 - The first CI cut blocked at 29.0-29.3 desktop FPS.
+    Reduced only the software desktop pixel budget from 85k to 64k;
+    main passed, then master rebuilt and deployed. The 30 FPS floor,
+    hardware and phone scaling, and game rules stayed unchanged.
+  2027-01-01 - Verified hosted controls and downloads. Portal access,
+    real device previews and submission remain separate.
