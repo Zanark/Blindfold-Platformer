@@ -1,4 +1,4 @@
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Check the published game against a 30 FPS floor
 Dependencies: BP-35
 Purpose: Catch measurable browser slowdowns before a new Pages build reaches players.
@@ -8,8 +8,8 @@ GitHub issue: Pending (public mirror not yet adopted)
 Tasks:
   [x] Measure startup and rendered frames on the current build.
   [x] Add a reproducible Chromium benchmark to GitHub Actions.
-  [ ] Optimize the measured rendering cost without changing the puzzles.
-  [ ] Verify the performance floor, failure path, and real Pages build.
+  [x] Optimize rendering without changing the puzzles.
+  [x] Verify the FPS floor, failure path, and packaged browser build.
 
 Acceptance criteria:
   The benchmark runs the exact exported game, not a blank browser tab,
@@ -23,7 +23,13 @@ Acceptance criteria:
 Completion evidence:
   Baseline Edge/Radeon: about 60 FPS in both layouts. The same build
   on local SwiftShader: about 10 FPS wide and 7 FPS tall during play.
-  A single software render profile does not predict all GPUs or phones.
+  The hosted sandboxed Chrome gate rejected 28–29 FPS in run
+  53154911608. Run 53155569408 passed with 36.2–42.2 FPS wide and
+  39.3 FPS tall. The probe fixture rejected offscreen and empty draws.
+  The 87 native tower/platform comparison frames were pixel-identical.
+  A single software renderer does not predict every GPU or handset.
 
 Completion log:
   2027-01-01 - Started from the verified compact HUD release.
+  2027-01-01 - Qualified the optimized runtime and strict 30 FPS gate
+    in the browser job. Deployment remains an independent result.

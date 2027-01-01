@@ -246,7 +246,7 @@ The game does not reload the engine or download another game pack.
 | Speech | [Bedroom](../../MachineGame/cinema/Bedroom.gd) projects the two faces. [Route](../../MachineGame/campaign/Route.gd) and [Mix](../../MachineGame/campaign/Mix.gd) keep the rescue one-way. [Audio](../../MachineGame/audio/BrothersAudio.gd) places the three heel beats before Kai's two. |
 | Run | [PowerDeck](../../MachineGame/campaign/PowerDeck.gd) draws without replacement from nonmaxed cards. The controller spends charges, waits at the hook and credits each repair once. [Duet](../../MachineGame/simulation/Duet.gd) judges the beats. [VisorFeed](../../MachineGame/ui/VisorFeed.gd) shows the extra cues and time. |
 | Package | [Builder](../../tools/build_pages.py) freezes named sources only. In the fresh project it runs course, [feel](../../MachineGame/tests/verify_feel.gd), [touch](../../MachineGame/tests/verify_touch.gd), [difficulty](../../MachineGame/tests/verify_difficulty.gd), power, layout and controller checks. It exports `index.html` and compares the flat ZIP to the site. `build.json` records the engine, source revision on Actions and content hashes. |
-| Deployment | [GitHub Actions](../../.github/workflows/pages.yml) runs for relevant pushes to `master` or **Run workflow** on `master`. A read-only build job prepares the pinned editor and templates. Only the separate deployment job gets Pages and identity-token write permissions. |
+| Deployment | [GitHub Actions](../../.github/workflows/pages.yml) checks relevant pull requests and pushes to `main` and `master`. A read-only build job prepares the pinned editor and templates. Only a passing `master` run deploys; the separate deployment job alone gets Pages and identity-token write permissions. |
 
 The site uses relative URLs so the game works below `/Blindfold-Platformer/`.
 The Pages publishing source is **GitHub Actions**, not a directory of the
@@ -294,7 +294,7 @@ Browser touch emulation is not evidence about a particular physical phone.
 ### Measure browser performance
 
 The Pages workflow benchmarks the exact static export before deploying
-it. It loads a fresh Chromium profile for a 1024×640 desktop and a
+it. It loads a fresh, sandboxed Chrome profile for a 1024×640 desktop and a
 390×844 emulated phone with DPR 2, opens Story with real browser input,
 and samples the bedroom and two active attempts. It counts animation
 frames that submit actual WebGL draws to the game canvas, not browser
@@ -304,12 +304,19 @@ check. The job summary and `pages-performance` artifact record the
 renderer, backing size, frame pacing, and cold startup.
 
 Pages keeps the canvas the same visible size while limiting backing
-pixels on known software renderers. The harbor's distant scenery
-reuses rendered layers as the camera moves and the flat CRT filter
-uses one picture sample. The bedroom's pixel budget is independent
-of the HUD. Physics and input still use their original timings and
-coordinates. The benchmark is a repeatable software-rendered CI
-workload, not a claim about every phone or network.
+pixels on known software renderers. The harbor reuses its rendered
+scenery as the camera moves; fixed tower decks and rails are cached
+without caching the moving hardware. The flat CRT filter uses one
+picture sample. The bedroom's pixel budget is independent of the
+HUD. Physics and input keep their original timings and coordinates.
+
+[Run 53155569408](https://github.com/Zanark/Blindfold-Platformer/actions/runs/53155569408)
+passed in Chrome 158 with SwiftShader: **36.2–42.2 FPS** during
+desktop play and **39.3 FPS** during emulated phone play. The cold
+boot passed at 2.10 s and 1.46 s on the local runner host. The
+earlier [28–29 FPS run](https://github.com/Zanark/Blindfold-Platformer/actions/runs/53154911608)
+failed before deployment. These are controlled CI numbers, not
+handset, display-compositor, or public-network measurements.
 
 ```powershell
 python -m pip install -r .\tools\pages-performance-requirements.txt

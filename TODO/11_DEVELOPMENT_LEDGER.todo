@@ -18,6 +18,18 @@ Completion evidence:
   Source history is anchored to 422c71e; later planning documents are local additions.
 
 Completion log:
+  2027-01-01 - BP-36 | Count real browser frames
+    Decision: Test the same static package with sandboxed Chrome on
+      both layouts. Render fewer repeated pixels and scenery commands
+      without touching the level model, touch ownership or saves.
+    Correction: Implicit swap removed a profiler stall without fixing
+      FPS, so the stock engine loader stays intact. The downloaded
+      headless browser lacked a runner sandbox; installed Chrome worked.
+    Evidence: Run 53154911608 failed at 28–29 FPS. The optimized
+      af75cc9 run 53155569408 passed all six 30 FPS windows plus
+      the probe's offscreen, empty and deliberately slow fixtures.
+      These are software-rendered browser submissions, not handset data.
+
   2027-01-01 - BP-35 | Keep the bottom clear
     Feedback: The dark rescue dialogue strip covered the field and
       the long rescue badge did not match the small life indicators.

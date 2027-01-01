@@ -34,7 +34,7 @@ Workstreams:
   BP-32 | 32_README_SHOWCASE.todo       | DONE        | BP-31
   BP-34 | 34_RESCUE_DIFFICULTY.todo     | DONE        | BP-31
   BP-35 | 35_COMPACT_HUD.todo           | DONE        | BP-34
-  BP-36 | 36_PAGES_PERFORMANCE.todo     | IN_PROGRESS | BP-35
+  BP-36 | 36_PAGES_PERFORMANCE.todo     | DONE        | BP-35
 
 Reading the queue:
   READY means the prerequisites are available, not that work or publication is authorized.
@@ -82,3 +82,4 @@ Completion log:
   2027-01-01 - BP-32 kept the clips and shortened the front page.
   2027-01-01 - BP-34 adds difficulty, the rescue crane and touch response.
   2027-01-01 - BP-35 removes dialogue strips and compacts the rescue display.
+  2027-01-01 - BP-36 adds the 30 FPS Pages gate and optimizes Web rendering.
