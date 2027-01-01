@@ -53,8 +53,10 @@ var _origin := Vector2.ZERO
 var _initial := Vector2.ZERO
 var _last_aim := Vector2.INF
 var _aim_marker := Vector2.INF
+var _lesson_marker := Vector2.INF
 var _held: Dictionary = {}
 var _space := IDLE_POINTER
+var host_lifecycle := false
 
 
 func _ready() -> void:
@@ -62,7 +64,8 @@ func _ready() -> void:
 	texture_filter = TEXTURE_FILTER_NEAREST
 	_visor.hide()
 	add_child(_visor)
-	get_window().focus_exited.connect(cancel)
+	if not host_lifecycle:
+		get_window().focus_exited.connect(cancel)
 	visibility_changed.connect(cancel)
 
 
@@ -83,6 +86,10 @@ func _clear_pointer() -> void:
 
 func conducting() -> bool:
 	return _view.get("hands_free", false) and (_pointer != IDLE_POINTER or _space != IDLE_POINTER)
+
+
+func steering() -> bool:
+	return _view.get("hooked", false) and (_pointer != IDLE_POINTER or not _held.is_empty())
 
 
 func fit(area: Vector2, pixel_ratio: float, portrait: bool) -> Rect2:
@@ -163,7 +170,18 @@ func geometry() -> Dictionary:
 	data["slot"] = _slot
 	data["grab"] = _grab
 	data["aim_marker"] = _aim_marker
+	data["lesson_marker"] = _lesson_marker
 	return data
+
+
+func accessible_targets() -> Array[Dictionary]:
+	var targets: Array[Dictionary] = []
+	for spec: Dictionary in _specs.values():
+		var box: Rect2 = spec.rect
+		if spec.enabled:
+			targets.append({"label": spec.accessible, "x": box.position.x / _area.x,
+				"y": box.position.y / _area.y, "width": box.size.x / _area.x, "height": box.size.y / _area.y})
+	return targets
 
 
 func _refresh(refocus: bool) -> void:
@@ -176,6 +194,7 @@ func _refresh(refocus: bool) -> void:
 	_bubble_text = ""
 	_tip = Vector2.ZERO
 	_score = Rect2()
+	_lesson_marker = Vector2.INF
 	_rescue_meter = Rect2()
 	_shields = Rect2()
 	_ticks.clear()
@@ -219,7 +238,7 @@ func _refresh(refocus: bool) -> void:
 			"loading": _notice(safe, "Opening the bedroom…")
 	accessibility_name = _title
 	_apply_buttons(refocus)
-	if _specs.has("PAUSE") and not _buttons.PAUSE.has_meta("draw_icon"):
+	if not host_lifecycle and _specs.has("PAUSE") and not _buttons.PAUSE.has_meta("draw_icon"):
 		var pause: Button = _buttons.PAUSE
 		pause.draw.connect(_pause_icon.bind(pause))
 		pause.set_meta("draw_icon", true)
@@ -231,6 +250,9 @@ func _menu(safe: Rect2) -> void:
 	var box := _physical(_contain(_slice(safe, 0, maxf(height, 74)), WORDMARK.get_size()))
 	_marquee = Rect2(box.position.round(), box.size.round())
 	_paint.append(draw_texture_rect.bind(WORDMARK, _marquee, false))
+	if _view.get("yt_endless", false):
+		_endless_menu(safe)
+		return
 	var keys := [["START", "Start game"], ["ENDLESS", "Endless"], ["LEVELS", "Levels"],
 		["TUTORIAL", "Tutorial"], ["SETTINGS", "Settings"], ["EXIT", "Exit"]]
 	var switchable: bool = _view.get("layout_switch", false)
@@ -238,12 +260,13 @@ func _menu(safe: Rect2) -> void:
 		keys.append(["LAYOUT", "Desktop mode" if _portrait else "Phone mode"])
 	if int(_view.cleared) > 0 or _view.lives < 3:
 		keys.insert(0, ["CONTINUE", "Homecoming" if _view.cleared == 30 else "Continue"])
+	var rows := 1
 	if safe.size.x >= keys.size() * 86:
 		_row(safe, keys, 0, 940)
 	else:
 		var compact := switchable and safe.size.y < 350
 		var cols := 4 if keys.size() > 6 and (safe.size.x >= 336 or compact) else 3
-		var rows := ceili(float(keys.size()) / cols)
+		rows = ceili(float(keys.size()) / cols)
 		var bounds := _bottom(safe, rows * (TARGET + GAP) - GAP)
 		for i in keys.size():
 			var rect := _cell(bounds, cols, rows, i)
@@ -253,9 +276,34 @@ func _menu(safe: Rect2) -> void:
 			if switchable and rect.size.x < 94:
 				caption = "Home" if caption == "Homecoming" else caption.replace(" ", "\n")
 			_key(keys[i][0], caption, rect, "primary" if i == 0 else "normal", true, keys[i][1])
+	var demo := _centered(_bottom(safe, TARGET), Vector2(216, TARGET))
+	demo.position.y -= rows * (TARGET + GAP)
+	_key("RIDE_PRACTICE", "Crane & ledge practice", demo)
 	if not _line("save_status").is_empty() and _view.get("unconfirmed", false):
 		var below := _marquee.end.y / _unit - safe.position.y + GAP
 		_notice(_slice(safe, below, safe.size.y - below), _view.save_status)
+
+
+func _endless_menu(safe: Rect2) -> void:
+	var nav := _centered(_bottom(safe, TARGET), Vector2(456, TARGET))
+	var difficulty := _line("difficulty", Difficulty.NORMAL)
+	var tight := nav.size.x < 360.0
+	_key("ENDLESS", "Play\nEndless" if tight else "Play Endless", _cell(nav, 3, 1, 0), "primary",
+		true, "Play Endless")
+	_key("DIFFICULTY", "Difficulty\n" + difficulty if tight else "Difficulty: " + difficulty,
+		_cell(nav, 3, 1, 1), "normal", true, "Difficulty: " + difficulty)
+	_key("SETTINGS", "Settings", _cell(nav, 3, 1, 2))
+	var text := "Best: %d mixes" % int(_view.get("best", 0))
+	if _view.get("unconfirmed", false):
+		text += "  /  " + _line("save_status")
+	var ledge := Rect2(nav.position - Vector2(0, 58), Vector2(nav.size.x, 54))
+	var guide := "Move the crane. Milo can ride the beam before you drop it."
+	if nav.size.x < 300.0:
+		guide = "Move the crane. Milo can ride the beam."
+	_text(guide, ledge, 13, PAPER,
+		true, HORIZONTAL_ALIGNMENT_CENTER, 2)
+	_text(text, Rect2(nav.position - Vector2(0, 29), Vector2(nav.size.x, 22)), 12, MINT,
+		false, HORIZONTAL_ALIGNMENT_CENTER, 2)
 
 
 func _settings_ui(safe: Rect2) -> void:
@@ -274,10 +322,15 @@ func _settings_ui(safe: Rect2) -> void:
 	var sound := "Host" if hosted else ("Off" if _view.get("muted", false) else "On")
 	_key("MUSIC", "Music: %d%%" % int(_view.get("music", 100)), _cell(buttons, 2, 3, 0))
 	_key("EFFECTS", "Effects: %d%%" % int(_view.get("effects", 100)), _cell(buttons, 2, 3, 1))
-	_key("SOUND", "Sound: " + sound, _cell(buttons, 2, 3, 2), "normal", not hosted)
-	_key("CRT", "CRT: " + ("On" if _view.get("crt", true) else "Off"), _cell(buttons, 2, 3, 3))
-	_key("PACE", "Pace: %d%%" % int(_view.get("pace", 100)), _cell(buttons, 2, 3, 4))
-	_key("MOTION", "Motion: " + _line("motion", "system").capitalize(), _cell(buttons, 2, 3, 5))
+	var youtube := bool(_view.get("yt_endless", false))
+	if not youtube:
+		_key("SOUND", "Sound: " + sound, _cell(buttons, 2, 3, 2), "normal", not hosted)
+	_key("CRT", "CRT: " + ("On" if _view.get("crt", true) else "Off"), _cell(buttons, 2, 3, 2 if youtube else 3))
+	_key("PACE", "Pace: %d%%" % int(_view.get("pace", 100)), _cell(buttons, 2, 3, 3 if youtube else 4))
+	var motion := _cell(buttons, 2, 3, 5)
+	if youtube:
+		motion = Rect2(Vector2(buttons.position.x, motion.position.y), Vector2(buttons.size.x, motion.size.y))
+	_key("MOTION", "Motion: " + _line("motion", "system").capitalize(), motion)
 	var room := nav.position.y - buttons.end.y - (TARGET + GAP if stacked else 0.0)
 	if room > 17:
 		_text(_receipt(), Rect2(inner.position.x, buttons.end.y + 2, inner.size.x, room - 2),
@@ -344,6 +397,8 @@ func _playing(safe: Rect2) -> void:
 	var practice := bool(_view.get("practice", false))
 	if practice:
 		_play_note(safe, pause, _line("lesson_hint"))
+		if _view.has("crane_hint"):
+			_lesson_marker = _view.crane_hint * _area
 	var paired: bool = _view.get("paired", false)
 	var floors := int(_view.get("floors", 1))
 	if floors > 1 and (not practice or paired):
@@ -355,8 +410,9 @@ func _playing(safe: Rect2) -> void:
 
 
 func _pause_key(safe: Rect2) -> Rect2:
-	var pause := Rect2(safe.end.x - TARGET, safe.position.y, TARGET, TARGET)
-	_key("PAUSE", "", pause, "normal", true, "Pause")
+	var width := 60.0 if host_lifecycle else TARGET
+	var pause := Rect2(safe.end.x - width, safe.position.y, width, TARGET)
+	_key("PAUSE", "Pause" if host_lifecycle else "", pause, "normal", true, "Pause")
 	return pause
 
 
@@ -740,6 +796,9 @@ func _draw() -> void:
 		draw_arc(_aim_marker, 6 * _unit, 0, TAU, 20, INK, 4 * _unit, true)
 		draw_arc(_aim_marker, 6 * _unit, 0, TAU, 20, PAPER, 1.5 * _unit, true)
 		draw_circle(_aim_marker, 1.5 * _unit, PAPER, true, -1, true)
+	if _lesson_marker.is_finite():
+		draw_arc(_lesson_marker, 10 * _unit, 0, TAU, 24, INK, 4 * _unit, true)
+		draw_arc(_lesson_marker, 10 * _unit, 0, TAU, 24, PAPER, 2 * _unit, true)
 
 
 func _input(event: InputEvent) -> void:
@@ -798,7 +857,9 @@ func _input(event: InputEvent) -> void:
 			and _space == IDLE_POINTER and _armed.is_empty() and _available(point):
 		_pointer = id
 		var slop := TOUCH_SLOP * _unit if touch else 0.0
-		_grab = point.distance_to(_hook) <= 26.0 * _unit + slop or _pickup.grow(slop).has_point(point)
+		var practice_aim := _lesson_marker.is_finite() and point.distance_to(_lesson_marker) <= 24 * _unit
+		_grab = not practice_aim \
+			and (point.distance_to(_hook) <= 26.0 * _unit + slop or _pickup.grow(slop).has_point(point))
 		_origin = point
 		_initial = _controls
 		_steer(point)
@@ -819,6 +880,8 @@ func _available(point: Vector2, allow_visor := false) -> bool:
 func _steer(point: Vector2) -> void:
 	# Off-rig taps select both motor targets without a sustained drag.
 	var target := point * _field_scale - _field_offset - Vector2(0, _beam_origin_y)
+	if not _grab and _lesson_marker.is_finite() and point.distance_to(_lesson_marker) <= 24 * _unit:
+		target = _view.crane_target
 	var direct := _grab and _pointer.x == Source.TOUCH
 	if _grab:
 		var motion := point - _origin
@@ -849,7 +912,7 @@ func _keyboard(event: InputEventKey, live: bool) -> bool:
 		return false
 	if event.pressed and not event.echo:
 		var pausable := live or _screen() == "rescue"
-		if code in [KEY_P, KEY_ESCAPE] and (pausable or _screen() == "paused"):
+		if (code == KEY_P or (code == KEY_ESCAPE and not host_lifecycle)) and (pausable or _screen() == "paused"):
 			invoked.emit("PAUSE" if pausable else "RESUME")
 			return true
 		if code == KEY_R and live:

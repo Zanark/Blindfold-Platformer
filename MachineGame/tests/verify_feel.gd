@@ -13,6 +13,9 @@ func _initialize() -> void:
 	_replay()
 	_motors()
 	_narrow_landing()
+	_live_platform()
+	_ledge()
+	_carried_ledge()
 	print("Feel: %d failures." % _failures)
 	quit(int(_failures > 0))
 
@@ -201,6 +204,184 @@ func _narrow_landing() -> void:
 		sim.step([commands[tick]] if commands.has(tick) else [])
 	var state := sim.snapshot()
 	_check(state.crossed and state.phase == "clear", "short touch response lost the narrow L22 crossing")
+
+
+func _live_platform() -> void:
+	var floor := _floor([[1, "JUMP", 1.0, 117], [28, "WAIT", 0.0], [260, "JUMP", 1.0]],
+		Vector2(98, Flight.DECK))
+	floor.crane = {"x": 140, "width": 28, "cable": 65}
+	var sim := Flight.new(floor)
+	var events := sim.step(["GO"])
+	for tick in 67:
+		events.append_array(sim.step([]))
+	var waiting := sim.snapshot()
+	_check(waiting.waiting and waiting.support == "beam" and waiting.block == "hooked" \
+		and not waiting.stable and waiting.tension > 0
+		and events.filter(func(event: Dictionary) -> bool: return event.kind == "foot").size() == 1,
+		"a jumper from the side could not wait on a taut beam")
+	var pass_door := floor.duplicate(true)
+	pass_door.exit = 160
+	pass_door.moves.pop_back()
+	var shuttle := Flight.new(pass_door)
+	for tick in 160:
+		shuttle.step(["GO"] if tick == 0 else ([Vector2(186, 42)] if tick == 68 else []))
+	var overhead := shuttle.snapshot()
+	_check(overhead.phase == "running" and overhead.support == "beam" and overhead.foot.x > pass_door.exit + 8.0,
+		"passing the exit on a suspended beam stopped or cleared the rider: %s / %s / %s"
+			% [overhead.phase, overhead.support, overhead.foot])
+	var bounded := true
+	var offset := Vector2(waiting.foot) - Vector2(waiting.center)
+	for tick in 42:
+		events.append_array(sim.step([Vector2(186, 42)] if tick == 0 else []))
+		var state := sim.snapshot()
+		bounded = bounded and state.grounded and state.support == "beam" and state.waiting \
+			and state.block == "hooked" and state.tension >= 0 \
+			and state.hook.distance_to(state.pivot) <= state.cable + 0.002 \
+			and offset.distance_to(state.foot - state.center) < 0.002
+	var lifted := sim.snapshot()
+	_check(bounded and lifted.foot.x > waiting.foot.x + 10.0 and lifted.foot.y < waiting.foot.y - 8.0,
+		"steering the loaded rig did not preserve its rider's local footing")
+	var detached := sim.step(["RELEASE"])
+	var falling := sim.snapshot()
+	var expected: Vector2 = lifted.foot + lifted.velocity * Flight.STEP \
+		+ Vector2.DOWN * Rig.GRAVITY * Flight.STEP * Flight.STEP * 0.5
+	_check(detached.size() == 1 and detached[0].kind == "dispatch" and detached[0].velocity == lifted.velocity \
+		and falling.support.is_empty() and not falling.grounded and falling.foot.distance_to(expected) < 0.002,
+		"detaching under a rider did not preserve actual load and runner momentum")
+	_check(events.filter(func(event: Dictionary) -> bool: return event.kind == "foot").size() == 1,
+		"holding or steering awarded duplicate beam contact")
+
+	var jump_floor := floor.duplicate(true)
+	jump_floor.moves[2][0] = 111
+	var jump := Flight.new(jump_floor)
+	for tick in 110:
+		jump.step(["GO"] if tick == 0 else ([Vector2(186, 42)] if tick == 68 else []))
+	var grounded := jump.snapshot()
+	var launched := _jumped(jump.step([]))
+	var takeoff := jump.snapshot()
+	_check(launched and takeoff.motion == "jump" and not takeoff.grounded \
+		and is_equal_approx(takeoff.vertical, takeoff.velocity.y - Flight.JUMP_SPEED + Rig.GRAVITY * Flight.STEP) \
+		and is_equal_approx(takeoff.foot.x - grounded.foot.x, 1.0 + takeoff.velocity.x * Flight.STEP),
+		"a scheduled jump did not retain the moving support's velocity")
+
+	# Getting above the sprite by jumping through the wood does not create a floor.
+	floor.start.x = 100
+	floor.gap.x = 105
+	floor.crane.x = 120
+	floor.crane.width = 50
+	var below := Flight.new(floor)
+	for tick in 100:
+		below.step(["GO"] if tick == 0 else [])
+	var missed := below.snapshot()
+	_check(missed.phase == "miss" and not missed.crossed and missed.foot.y > missed.death_y,
+		"a leap vertically through the suspended beam was counted as landing")
+
+
+func _ledge() -> void:
+	for direction in [1, -1]:
+		var from := 68.0 if direction > 0 else 230.0
+		var lip := 116.0 if direction > 0 else 182.0
+		var floor := _floor([[1, "JUMP", direction * 1.45, 100]], Vector2(from, Flight.DECK))
+		floor.gap = Vector2(74, lip) if direction > 0 else Vector2(lip, 224)
+		floor.crane.x = 247 if direction > 0 else 69
+		floor.exit = lip + direction * 20
+		var sim := Flight.new(floor)
+		var caught := false
+		var climbed := false
+		var contact := false
+		var last := 0.0
+		for tick in 105:
+			var events := sim.step(["GO"] if tick == 0 else [])
+			contact = contact or events.any(func(event: Dictionary) -> bool: return event.kind == "foot")
+			var state := sim.snapshot()
+			if state.motion in ["ledge_hang", "ledge_climb"]:
+				caught = caught or state.motion == "ledge_hang"
+				climbed = climbed or state.motion == "ledge_climb"
+				_check(state.ledge_palm == Vector2(lip, Flight.DECK) and state.facing == direction \
+					and not state.grounded and state.support.is_empty() and state.ledge_progress >= last \
+					and (state.foot.y <= Flight.DECK or (state.foot.x - lip) * direction < 0),
+					"ledge grip drifted, counted as ground, or pulled feet through the face")
+				last = state.ledge_progress
+			if state.phase in ["clear", "miss"]:
+				break
+		var end := sim.snapshot()
+		_check(caught and climbed and last > 0.8 and not contact and not end.crossed \
+			and end.phase == "clear" and end.support == "deck" and not end.ledge_palm.is_finite(),
+			"near-lip jump did not become a bounded climb with zero beam credit")
+
+		var farther := floor.duplicate(true)
+		farther.gap[0 if direction < 0 else 1] += direction * 10
+		_check(_no_grip(farther), "an unrelated distant edge reached back to the runner")
+		var high := floor.duplicate(true)
+		high.shelves = [Rect2(lip - (18 if direction < 0 else 0), 92, 18, 8)]
+		high.gap[0 if direction < 0 else 1] += direction * 40
+		high.exit += direction * 45
+		for row: Array in high.moves:
+			row[2] = direction * 2.0
+			row[3] = 100
+		_check(_no_grip(high), "the runner caught a shelf he never climbed above")
+		var idle := floor.duplicate(true)
+		idle.start.x = lip - direction * 25
+		idle.gap[1 if direction < 0 else 0] = lip - direction * 22
+		idle.moves = [[1, "RIGHT" if direction > 0 else "LEFT", direction * 1.5]]
+		_check(_no_grip(idle), "an ordinary walk-off erased a needed rescue")
+
+	var low_shelf := _floor([[1, "JUMP", 1.45, 100]], Vector2(68, Flight.DECK))
+	low_shelf.gap = Vector2(235, 270)
+	low_shelf.crane.x = 240
+	low_shelf.shelves = [Rect2(100, 119, 27, 8)]
+	var approach := Flight.new(low_shelf)
+	for tick in 34:
+		approach.step(["GO"] if tick == 0 else [])
+	var on_top := approach.snapshot()
+	_check(on_top.support == "shelf" and on_top.grounded and on_top.foot.y == 119 and not on_top.crossed,
+		"a nearby raised shelf was bypassed just because there was a deck below")
+
+
+func _carried_ledge() -> void:
+	var arrival := _floor([[1, "RIGHT", 1.5]], Vector2(65, Flight.DECK))
+	arrival.gap = Vector2(250, 280)
+	arrival.exit = 100
+	var ledge := _floor([[1, "JUMP", 1.0, 117], [28, "WAIT", 0.0], [100, "RIGHT", 1.2]],
+		Vector2(98, Flight.DECK))
+	ledge.crane = {"x": 140, "width": 28, "cable": 65}
+	ledge.shelves = [Rect2(180, 108, 35, 8)]
+	ledge.exit = 207
+	ledge.exit_y = 108
+	var room := {"id": ledge.id, "floors": [arrival, ledge], "pitch": -236, "run": 320}
+	var sim := Attempt.new(room)
+	var state := sim.snapshot()
+	var touch := 0
+	var caught := false
+	for tick in 400:
+		var commands := ["GO"] if tick == 0 else []
+		if state.floor_index == 1 and state.local_tick == 68:
+			commands.append(Vector2(195, 53))
+		for event: Dictionary in sim.step(commands):
+			touch += int(event.kind == "foot" and event.station == 1)
+		state = sim.snapshot()
+		if state.motion == "ledge_hang":
+			caught = true
+			_check(state.ledge_palm == Vector2(500, -128) and state.foot.x < 500 and not state.riding \
+				and state.block == "hooked" and state.facing == 1,
+				"the carried ledge used a rail/camera origin instead of the floor offset")
+		if state.phase in ["clear", "miss"]:
+			break
+	_check(caught and touch == 1 and state.phase == "clear" and state.support == "shelf" \
+		and state.foot == Vector2(527, -128) and not state.ledge_palm.is_finite(),
+		"steering to a real shelf did not earn one beam contact and a grounded exit")
+
+
+func _no_grip(floor: Dictionary) -> bool:
+	var sim := Flight.new(floor)
+	for tick in 130:
+		sim.step(["GO"] if tick == 0 else [])
+		var state := sim.snapshot()
+		if state.ledge_palm.is_finite() or state.crossed:
+			return false
+		if state.phase == "miss":
+			return state.foot.y > state.death_y
+	return false
 
 
 func _check(ok: bool, reason: String) -> void:

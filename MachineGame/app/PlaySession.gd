@@ -15,6 +15,7 @@ var _pixel_ratio := 1.0
 var _portrait := false
 var _system_motion := false
 var _headless := false
+var _yt_endless := false
 var _audio_authorized := false
 var _host_frozen := false
 var _owns_tree_pause := false
@@ -36,8 +37,10 @@ var _web_motion: JavaScriptObject
 
 func _select_layout() -> void:
 	var view := get_viewport_rect().size
-	_portrait = OS.has_feature("parcel_portrait") or "--portrait" in OS.get_cmdline_user_args() or view.y > view.x
 	_headless = DisplayServer.get_name() == "headless"
+	var args := OS.get_cmdline_user_args()
+	_yt_endless = OS.has_feature("yt_endless") or (_headless and "--transient" in args and "--yt-endless" in args)
+	_portrait = _yt_endless or OS.has_feature("parcel_portrait") or "--portrait" in args or view.y > view.x
 
 
 func _bind_browser() -> void:
@@ -48,11 +51,12 @@ func _bind_browser() -> void:
 	if _window == null or _document == null:
 		return
 	_canvas = _document.getElementById("canvas")
-	_web_interrupt = JavaScriptBridge.create_callback(_on_web_interrupt)
-	_web_visibility = JavaScriptBridge.create_callback(_on_web_visibility)
-	_window.addEventListener("blur", _web_interrupt)
-	_window.addEventListener("pagehide", _web_interrupt)
-	_document.addEventListener("visibilitychange", _web_visibility)
+	if not _yt_endless:
+		_web_interrupt = JavaScriptBridge.create_callback(_on_web_interrupt)
+		_web_visibility = JavaScriptBridge.create_callback(_on_web_visibility)
+		_window.addEventListener("blur", _web_interrupt)
+		_window.addEventListener("pagehide", _web_interrupt)
+		_document.addEventListener("visibilitychange", _web_visibility)
 	_motion_query = _window.matchMedia("(prefers-reduced-motion: reduce)")
 	if _motion_query != null:
 		_system_motion = bool(_motion_query.matches)
@@ -85,13 +89,14 @@ func _on_web_visibility(_arguments: Array) -> void:
 
 func _on_web_motion(_arguments: Array) -> void:
 	_system_motion = bool(_motion_query.matches)
-	_refresh()
+	if not _host_frozen:
+		_refresh()
 
 
 func _notification(what: int) -> void:
 	if what in [NOTIFICATION_WM_WINDOW_FOCUS_OUT, NOTIFICATION_APPLICATION_FOCUS_OUT,
 			NOTIFICATION_APPLICATION_PAUSED] and is_node_ready() and is_instance_valid(_progress) \
-			and not _progress.hosted:
+			and not _yt_endless and not _progress.hosted:
 		_pause("Play paused when the game lost focus.")
 
 
@@ -100,7 +105,7 @@ func _on_progress() -> void:
 	if frozen != _host_frozen:
 		_host_frozen = frozen
 		if frozen:
-			_pause("YouTube paused the game.")
+			_suspend_host()
 			_owns_tree_pause = not get_tree().paused
 			get_tree().paused = true
 			RenderingServer.render_loop_enabled = false
@@ -112,11 +117,16 @@ func _on_progress() -> void:
 			_last_update_ms = Time.get_ticks_msec()
 	if _progress.loaded and _screen == "loading":
 		_screen = _menu_screen
-	_refresh()
+	if not (_yt_endless and _host_frozen):
+		_refresh()
+
+
+func _suspend_host() -> void:
+	_pause("YouTube paused the game.")
 
 
 func _check_interactive() -> void:
-	if _progress.hosted and _screen == _menu_screen and not _host_frozen and _stage_rect.has_area() \
+	if (_progress.hosted or _yt_endless) and _screen == _menu_screen and not _host_frozen and _stage_rect.has_area() \
 			and not _ready_sent and not _ready_notice:
 		_ready_notice = true
 		_notify_interactive()

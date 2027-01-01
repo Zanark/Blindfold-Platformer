@@ -6,6 +6,7 @@ const PowerDeck = preload("res://campaign/PowerDeck.gd")
 const Difficulty = preload("res://campaign/Difficulty.gd")
 const Practice = preload("res://campaign/Practice.gd")
 const RescueProgress = preload("res://campaign/RescueProgress.gd")
+const PlayablesProgress = preload("res://campaign/PlayablesProgress.gd")
 const Attempt = preload("res://simulation/Attempt.gd")
 const Duet = preload("res://simulation/Duet.gd")
 const Songbook = preload("res://audio/Songbook.gd")
@@ -47,7 +48,9 @@ const REUNION := "Milo: I saved you a spot."
 var _save := RescueProgress.new()
 var _other_save: RescueProgress
 var _pages: JavaScriptObject
+var _playables: JavaScriptObject
 var _pages_screen := ""
+var _playables_controls := ""
 var _hud := HUD.new()
 var _stage := Stage.new()
 var _bedroom := Bedroom.new()
@@ -109,7 +112,12 @@ var _subtitle := ""
 
 func _ready() -> void:
 	_select_layout()
-	if OS.has_feature("web") and OS.has_feature("github_pages"):
+	if _yt_endless:
+		_save.free()
+		_save = PlayablesProgress.new()
+		if OS.has_feature("web"):
+			_playables = JavaScriptBridge.get_interface("PlayablesEndless")
+	elif OS.has_feature("web") and OS.has_feature("github_pages"):
 		_pages = JavaScriptBridge.get_interface("BlindfoldPages")
 		if _pages != null:
 			_portrait = _pages.phone
@@ -118,11 +126,12 @@ func _ready() -> void:
 		get_window().title = "Blindfold Platformer | Watch My Feet"
 	_menu_screen = "menu"
 	_touch = _portrait or DisplayServer.is_touchscreen_available()
+	_hud.host_lifecycle = _yt_endless
 	_progress = _save
 	_progress.process_mode = PROCESS_MODE_ALWAYS
 	_world.disable_3d = true
 	_theatre.own_world_3d = true
-	if _pages != null:
+	if _pages != null or _yt_endless:
 		_stage.cache_scenery()
 	for viewport in [_world, _theatre]:
 		viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
@@ -132,8 +141,8 @@ func _ready() -> void:
 	_surface.mouse_filter = MOUSE_FILTER_IGNORE
 	_surface.texture_filter = TEXTURE_FILTER_NEAREST
 	_surface.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_glass.shader = HarborGlass if _pages != null else Glass
-	if _pages == null:
+	_glass.shader = HarborGlass if _pages != null or _yt_endless else Glass
+	if _glass.shader == Glass:
 		_glass.set_shader_parameter("geometry", Vector4.ZERO)
 		_glass.set_shader_parameter("guard_pixels", Vector2.ZERO)
 		_glass.set_shader_parameter("strength", 0.28)
@@ -180,22 +189,26 @@ func _switch_layout() -> void:
 
 func _fit() -> void:
 	var resized := _measure()
+	if _yt_endless and resized:
+		_release_owned_input()
 	_stage_rect = _hud.fit(_window_size, _pixel_ratio, _portrait)
 	_surface.size = _window_size
 	_shade.size = _window_size
 	_shutter.size = _window_size
 	_glass.set_shader_parameter("pixel_density", _pixel_ratio)
 	if not _stage_rect.has_area():
-		_pause("Hidden")
+		if not _yt_endless:
+			_pause("Hidden")
 		return
 	_world.size = Stage.field_size(_window_size, _portrait, _layout.get("pitch", 0))
 	var scale_factor := minf(1.0, 1152.0 / maxf(_window_size.x, _window_size.y))
-	if _pages != null:
+	if _pages != null or _yt_endless:
 		scale_factor = minf(scale_factor, sqrt(PAGES_THEATRE_PIXELS / (_window_size.x * _window_size.y)))
 	_theatre.size = Vector2i((_window_size * scale_factor).round()).max(Vector2i(2, 2))
-	if resized:
+	if resized and not _yt_endless:
 		_pause("Resized")
-	_refresh()
+	if not _host_frozen:
+		_refresh()
 
 
 func _live() -> bool:
@@ -241,10 +254,27 @@ func _pause(_reason: String) -> void:
 	_refresh()
 
 
+func _release_owned_input() -> void:
+	if _attempt != null and _hud.steering():
+		_attempt.cancel_drive()
+	_hud.cancel()
+	_queued.clear()
+	_hurry_at = -1
+
+
+func _suspend_host() -> void:
+	if not _yt_endless:
+		super._suspend_host()
+		return
+	_release_owned_input()
+	_audio.set_output(false)
+
+
 func _resume() -> void:
 	if _screen != "paused" or _host_frozen or not _stage_rect.has_area():
 		return
-	if not _progress.hosted and _document != null and (bool(_document.hidden) or not bool(_document.hasFocus())):
+	if not (_yt_endless or _progress.hosted) and _document != null \
+			and (bool(_document.hidden) or not bool(_document.hasFocus())):
 		return
 	_screen = _paused_screen
 	_paused_screen = ""
@@ -267,6 +297,9 @@ func _aim(target: Vector2, drag := false) -> void:
 
 func _act(action: String) -> void:
 	if _host_frozen or _screen == "loading" or not _stage_rect.has_area():
+		return
+	if _yt_endless and (action in ["LAYOUT", "START", "CONTINUE", "TUTORIAL", "RIDE_PRACTICE", "LEVELS", "EXIT", "SOUND"]
+			or action.begins_with("ROOM_")):
 		return
 	if _screen == "draft":
 		var slot := PICKS.find(action)
@@ -315,7 +348,10 @@ func _act(action: String) -> void:
 			_switch_layout()
 		"ENDLESS":
 			if _screen == "menu":
-				_move("tutorial", "endless")
+				if _yt_endless:
+					_start_mix()
+				else:
+					_move("tutorial", "endless")
 		"START":
 			if _screen == "menu":
 				_move("start", "new")
@@ -328,6 +364,11 @@ func _act(action: String) -> void:
 		"TUTORIAL":
 			if _screen == "menu":
 				_move("tutorial", "practice")
+		"RIDE_PRACTICE":
+			if _screen == "menu":
+				_practice_rescues = Difficulty.CRANE_USES
+				_practice_lives = RescueProgress.FULL
+				_begin(0, Practice.CABLE_LESSON)
 		"EXIT":
 			if _screen == "menu":
 				_move("exit", "sleep")
@@ -342,7 +383,11 @@ func _act(action: String) -> void:
 		"SETTINGS":
 			if _screen == "menu":
 				_settings_from = "menu"
-				_move("settings", "settings")
+				if _yt_endless:
+					_screen = "settings"
+					_refresh()
+				else:
+					_move("settings", "settings")
 			elif _screen == "paused":
 				_settings_from = "paused"
 				_screen = "settings"
@@ -351,7 +396,7 @@ func _act(action: String) -> void:
 			if _screen == "settings":
 				_update_setting(action)
 		"DIFFICULTY":
-			if _screen == "settings" and _settings_from == "menu":
+			if (_yt_endless and _screen == "menu") or (_screen == "settings" and _settings_from == "menu"):
 				_save.set_difficulty(Difficulty.next(_save.difficulty))
 		"MUSIC", "EFFECTS":
 			if _screen == "settings":
@@ -361,7 +406,10 @@ func _act(action: String) -> void:
 				_screen = "paused"
 				_refresh()
 			elif _screen in ["levels", "settings"]:
-				_move(_screen, "menu", true)
+				if _yt_endless:
+					_menu()
+				else:
+					_move(_screen, "menu", true)
 		"MENU":
 			if _screen in ["sleep", "paused"]:
 				_menu()
@@ -639,7 +687,7 @@ func _physics_process(_delta: float) -> void:
 	if not _live() or _host_frozen or not _stage_rect.has_area():
 		return
 	var now := Time.get_ticks_msec()
-	if _screen == "running" and now - _last_update_ms >= 250:
+	if not _yt_endless and _screen == "running" and now - _last_update_ms >= 250:
 		_pause("Interrupted")
 		return
 	_last_update_ms = now
@@ -715,7 +763,7 @@ func _tick_once() -> void:
 
 func _present_attempt() -> void:
 	# Web can run several physics steps before one visible frame.
-	if _pages != null and _live():
+	if (_pages != null or _yt_endless) and _live():
 		_view_pending = true
 	else:
 		_refresh()
@@ -884,7 +932,7 @@ func _gate_audio() -> void:
 
 func _refresh() -> void:
 	_view_pending = false
-	if not _stage_rect.has_area():
+	if not _stage_rect.has_area() or (_yt_endless and _host_frozen):
 		return
 	_gate_audio()
 	var field := _live() or _screen in ["paused", "rescue", "lesson_done", "lesson_fall", "clear", "draft"] \
@@ -924,7 +972,7 @@ func _present_hud() -> void:
 		"difficulty": _save.difficulty, "rescues": _rescues(), "show_lives": _save.difficulty != Difficulty.EASY,
 		"allow_difficulty": _settings_from == "menu",
 		"retry_allowed": _paused_screen != "rescue",
-		"layout_switch": _pages != null and not _save.hosted,
+		"layout_switch": _pages != null and not _save.hosted, "yt_endless": _yt_endless,
 		"endless": _endless, "score": _score, "best": _save.best, "index": _room_index,
 		"music": _save.mix.x, "effects": _save.mix.y, "hands_free": _hands_free(),
 		"save_status": _save.status, "hosted": _save.hosted, "title": _layout.get("title", "Blindfold Platformer"),
@@ -981,15 +1029,42 @@ func _present_hud() -> void:
 				else "New beam. Cover the second gap."
 		elif _hands_free():
 			model.lesson_hint = "Tap anywhere when the note crosses the box. Or hold to hurry. Both are optional."
+		if _lesson == Practice.CABLE_LESSON and _controllable():
+			_cable_hint(model)
 		model.lesson_result = ("%d practice %s left. Retrying the lesson." %
 				[_practice_lives, "life" if _practice_lives == 1 else "lives"]) if _screen == "lesson_fall" else card.result
 	_hud.present(model)
-	if _pages != null:
+	if _pages != null or _playables != null:
 		_describe_page()
 
 
+func _cable_hint(model: Dictionary) -> void:
+	var floor: Dictionary = _layout.floors[0]
+	var target := Vector2.INF
+	if _screen == "ready":
+		target = Vector2(floor.crane.x, floor.crane.cable)
+	elif _state.ledge_palm.is_finite():
+		model.lesson_hint = "The robot pulls itself up."
+	elif _state.support == "beam" and _state.waiting:
+		var transfer: Vector2 = floor.transfer + Vector2(0, floor.crane.get("rise", 0))
+		if _state.target.is_equal_approx(transfer):
+			model.lesson_hint = "Watch the beam carry the robot."
+		else:
+			target = transfer
+			model.lesson_hint = "Now aim at the right ring."
+	elif not _state.crossed:
+		model.lesson_hint = "Watch the robot land on the beam."
+	else:
+		model.lesson_hint = "The crane stays attached."
+	if target.is_finite():
+		# Float the ring above the wood so it reads as an aim point, not a pickup.
+		var point := Vector2(_stage._origin) + target + Vector2(0, _state.pivot.y - 12.0)
+		model.crane_hint = point / Vector2(_world.size)
+		model.crane_target = target
+
+
 func _describe_page() -> void:
-	var title: String = _layout.get("title", "Blindfold Platformer")
+	var title: String = _layout.get("title", "Blindfold Platformer: Endless" if _yt_endless else "Blindfold Platformer")
 	var detail := _hud.accessibility_description
 	if _live():
 		detail = "Hook %d of %d" % [_state.floor_index + 1, _state.floor_count]
@@ -1001,6 +1076,24 @@ func _describe_page() -> void:
 			detail += " %s %d of 3. %s" % [offer.name, offer.rank, offer.description]
 	if _screen != "rescue":
 		detail += " Difficulty: " + _save.difficulty + "."
+	if _yt_endless:
+		if _screen == "menu":
+			detail += " Best: %d mixes." % _save.best
+			if not _save.status.is_empty():
+				detail += " " + _save.status + "."
+		var controls := JSON.stringify(_hud.accessible_targets())
+		if controls != _playables_controls:
+			_playables_controls = controls
+			_playables.controls(controls)
+	if _lesson == Practice.CABLE_LESSON and _live():
+		var lesson := "Ready"
+		if _state.get("ledge_palm", Vector2.INF).is_finite():
+			lesson = "Grabbing the ledge"
+		elif _state.support == "beam" and _state.block == "hooked" and _state.waiting:
+			lesson = "Riding the attached beam"
+		elif _screen == "running":
+			lesson = "Jumping to the beam"
+		detail += " " + lesson + "."
 	if _live() or _screen == "death":
 		if _save.difficulty == Difficulty.EASY:
 			detail += " Unlimited crane rescues."
@@ -1011,4 +1104,5 @@ func _describe_page() -> void:
 	var key := _screen + title + detail
 	if key != _pages_screen:
 		_pages_screen = key
-		_pages.describe(_screen, title, detail)
+		var bridge := _playables if _yt_endless else _pages
+		bridge.describe(_screen, title, detail)

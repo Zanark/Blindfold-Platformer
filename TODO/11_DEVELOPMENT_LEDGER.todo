@@ -18,6 +18,22 @@ Completion evidence:
   Source history is anchored to 422c71e; later planning documents are local additions.
 
 Completion log:
+  2027-01-01 - BP-37 | Don't let go yet
+    Decision: Keep real contact and a planted hand separate. A beam
+      can carry Milo before release; a reachable lip can save a step,
+      but a hand on the lip is neither a grounded exit nor beam credit.
+    Correction: The old live build did not have either move. Use a
+      two-ring robot lesson so the effect is reproducible without
+      waiting for a particular Story or Endless roll. Preserve the
+      original dropped-bridge proof at the 73/74-tick boundary.
+    Evidence: Both browser inputs completed the practice candidate;
+      the native build covered both ledge directions and true foot
+      support. The separate Endless package used the real SDK in
+      the simulator. Canceling the last engine frame first caused
+      runtime exit; the pinned module now stays alive while paused.
+    Limit: Portal preview and submission need an invited channel;
+      a cold simulator load missed the five-second recommendation.
+
   2027-01-01 - BP-36 | Count real browser frames
     Live 268de17: run 53156599671 gated deployment 9007047855, and
       all 16 served files matched. Active samples stayed above 37 FPS

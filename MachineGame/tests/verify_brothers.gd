@@ -121,7 +121,7 @@ func _menu() -> void:
 		[Vector2i(640, 360), Vector2i(960, 270), Vector2i(1024, 640)]
 	for css: Vector2i in ratios:
 		_fit(css, 3 if _phone else 1)
-		_targets(["START", "ENDLESS", "LEVELS", "TUTORIAL", "SETTINGS", "EXIT"])
+		_targets(["START", "ENDLESS", "LEVELS", "TUTORIAL", "SETTINGS", "EXIT", "RIDE_PRACTICE"])
 		_check(not _game._hud.geometry().buttons.has("LAYOUT"), "non-Pages menu exposed the layout switch")
 		_game._act("LAYOUT")
 		_check(_game._portrait == _phone and _game._screen == "menu", "unguarded layout change")
@@ -175,7 +175,7 @@ func _pages_menu() -> void:
 	for cleared in [0, 1, 30]:
 		menu.cleared = cleared
 		hud.present(menu)
-		var actions := ["START", "ENDLESS", "LEVELS", "TUTORIAL", "SETTINGS", "EXIT", "LAYOUT"]
+		var actions := ["START", "ENDLESS", "LEVELS", "TUTORIAL", "SETTINGS", "EXIT", "LAYOUT", "RIDE_PRACTICE"]
 		if cleared:
 			actions.append("CONTINUE")
 		_targets(actions)
@@ -285,7 +285,55 @@ func _training() -> void:
 		if not _check(_game._screen == "lesson_done", "robot lesson %d did not finish" % (i + 1)):
 			return
 		_check(_game._save.cleared.is_empty() and _game._save.lives == 3, "tutorial wrote progress")
+	_advance()
+	_check(_game._lesson == Brothers.Practice.CABLE_LESSON, "tutorial skipped the cable lesson")
+	_press("PAUSE")
+	_press("MENU")
+	_press("RIDE_PRACTICE")
+	_check(_game._lesson == Brothers.Practice.CABLE_LESSON and _game._screen == "ready",
+		"direct practice did not start a fresh cable lesson")
+	await _cable_lesson()
 	_advance("menu")
+
+
+func _cable_lesson() -> void:
+	var ready: Vector2 = _game._hud.geometry().lesson_marker
+	if not _check(ready.is_finite(), "missing first cable aim ring"):
+		return
+	_pointer(ready, true)
+	_pointer(ready, false)
+	var boarded := Vector2.INF
+	var transfer_tick := -1
+	var hang := false
+	var climb := false
+	var shelf := false
+	for i in 512:
+		_game._tick_once()
+		var state := _game._state
+		if not _check(state.block == "hooked", "practice aim dropped the cable"):
+			return
+		if not boarded.is_finite() and state.support == "beam" and state.waiting:
+			boarded = state.foot
+			transfer_tick = state.tick + (90 if _phone else 1)
+		elif state.tick == transfer_tick:
+			var transfer: Vector2 = _game._hud.geometry().lesson_marker
+			if not _check(transfer.is_finite() and transfer.x > ready.x, "missing raised-bank aim ring"):
+				return
+			await _snap("cable-riding")
+			_pointer(transfer, true)
+			_pointer(transfer, false)
+		elif not hang and state.motion == "ledge_hang":
+			hang = boarded.is_finite() and state.foot.x > boarded.x + 20 \
+				and state.ledge_palm == Vector2(180, 108)
+			await _snap("cable-ledge")
+		climb = climb or (hang and state.motion == "ledge_climb")
+		shelf = shelf or (climb and state.grounded and state.support == "shelf" and state.foot.y == 108)
+		if not _game._live():
+			break
+	_check(hang and climb and shelf and _game._screen == "lesson_done",
+		"attached ride and automatic climb did not reach the raised exit")
+	_check(_game._save.cleared.is_empty() and _game._save.lives == 3 and _game._practice_rescues == 3,
+		"cable practice wrote progress or spent a rescue")
 
 
 func _play() -> void:

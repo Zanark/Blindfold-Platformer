@@ -32,6 +32,7 @@ GodotSrc_OLD/
 /MachineGame/shared/
 /MachineGame/export_credentials.cfg
 !/Pages/export_presets.cfg
+!/YouTubePlayables/export_presets.cfg
 /tools/__pycache__/
 
 # Private continuity, reference inputs, and review media

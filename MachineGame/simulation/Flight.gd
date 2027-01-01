@@ -11,6 +11,11 @@ const GATE_CLEARANCE := 8.0
 const STEP := 1.0 / 60.0
 const JUMP_SPEED := 157.0
 const COYOTE_TICKS := 6
+const GRIP_REACH := 4.0
+const GRIP_DEPTH := 13.0
+const GRIP_SPEED := 108.0
+const HANG_TICKS := 5
+const CLIMB_TICKS := 11
 const DRIVE := {
 	"LEFT": Vector2i(0, -1), "RIGHT": Vector2i(0, 1), "STOP_X": Vector2i(0, 0),
 	"UP": Vector2i(1, -1), "DOWN": Vector2i(1, 1), "STOP_Y": Vector2i(1, 0),
@@ -42,8 +47,17 @@ var _move := 0
 var _stride := 0.0
 var _waiting := false
 var _vertical := 0.0
+var _drift := 0.0
+var _air_top := INF
+var _can_grip := false
+var _under_beam := false
 var _facing := 1
 var _distance := 0.0
+var _ledge: Surface
+var _palm := Vector2.INF
+var _grip_foot: Vector2
+var _grip_facing := 1
+var _grip_tick := 0
 var _launched := false
 var _contact := false
 var _block := "hooked"
@@ -75,11 +89,12 @@ func _init(layout: Dictionary) -> void:
 			break
 	_build_terrain()
 	_stable = _balanced(_center)
-	var ground := _surface(_foot.x, _foot.y)
+	var ground := _surface(_foot.x, _foot.y, _stable)
 	if ground != null and is_equal_approx(ground.y, _foot.y):
 		_support = ground.kind
 	else:
 		_motion = "fall"
+		_air_top = _foot.y
 
 
 func _build_terrain() -> void:
@@ -114,6 +129,9 @@ func step(commands: Array) -> Array[Dictionary]:
 	_events = []
 	if _phase in ["miss", "clear"]:
 		return _events
+	var previous := _center
+	var was_hooked := _block == "hooked"
+	var before_velocity := _rig.velocity
 	for input: Variant in commands:
 		_control(input)
 	if at_rest():
@@ -124,13 +142,20 @@ func step(commands: Array) -> Array[Dictionary]:
 	_rig.advance()
 	_advance_tray()
 	_move_block()
+	# Keep impacts before footwork cues, but don't count mounting the beam as a collision.
+	var before_foot := _foot
+	var was_rider := _support == "beam"
+	var was_gripping := _ledge != null
+	var after_rig := _events.size()
+	_walk(previous, was_hooked, before_velocity)
 	var overlap := _block in ["hooked", "air"] and not _stable \
-		and absf(_center.x - _foot.x) < _rig.width * 0.5 + 4.0 \
-		and _center.y + Rig.HEIGHT * 0.5 > _foot.y - 18.0 and _center.y - Rig.HEIGHT * 0.5 < _foot.y
+		and not was_rider and _support != "beam" and not was_gripping and _ledge == null \
+		and absf(_center.x - before_foot.x) < _rig.width * 0.5 + 4.0 \
+		and _center.y + Rig.HEIGHT * 0.5 > before_foot.y - 18.0 and _center.y - Rig.HEIGHT * 0.5 < before_foot.y
 	if overlap and not _bump:
-		_emit("thud", {"reason": "bump", "foot": _foot})
+		_events.insert(after_rig, {"kind": "thud", "tick": _tick, "station": 0,
+			"reason": "bump", "foot": before_foot})
 	_bump = overlap
-	_walk()
 	return _events
 
 
@@ -277,18 +302,18 @@ func _advance_gate() -> void:
 		_emit("gate_open")
 
 
-func _walk_step() -> float:
+func _walk_step(travel: float) -> float:
 	_gate_blocked = false
-	if _gate.is_empty() or _gate_open == 1.0 or _stride * _gate.facing <= 0.0:
-		return _stride
+	if _gate.is_empty() or _gate_open == 1.0 or travel * _gate.facing <= 0.0:
+		return travel
 	if _foot.y < _gate.y - Rig.HEIGHT or _foot.y > _gate.y:
-		return _stride
+		return travel
 	var limit: float = _gate.x - _gate.facing * GATE_CLEARANCE
 	var ahead: float = (limit - _foot.x) * _gate.facing
-	if ahead >= -0.001 and _stride * _gate.facing > ahead:
+	if ahead >= -0.001 and travel * _gate.facing > ahead:
 		_gate_blocked = true
 		return limit - _foot.x
-	return _stride
+	return travel
 
 
 func _advance_tray() -> void:
@@ -304,14 +329,27 @@ func _advance_tray() -> void:
 		_emit("open")
 
 
-func _walk() -> void:
+func _walk(previous: Vector2, was_hooked: bool, before_velocity: Vector2) -> void:
 	_launched = false
+	var from := _foot
+	var was_rider := was_hooked and _support == "beam"
+	var carrying := was_rider and _block == "hooked"
+	var carry := _center - previous if carrying else Vector2.ZERO
+	var momentum := _rig.velocity if carrying else before_velocity
+	var holding := _block == "hooked"
+	if was_rider and not carrying and not _supported_at(_foot.x):
+		_motion = "fall"
+		_support = ""
+		_air_top = _foot.y
+		_can_grip = true
+		_drift = momentum.x
+		_vertical = momentum.y
 	if _move < _room.moves.size() and _room.moves[_move][0] == _tick:
 		var cue: Array = _room.moves[_move]
 		_move += 1
 		var action: String = cue[1]
 		var takeoff := action in ["JUMP", "DROP"]
-		var supported := _motion == "ground" and _supported_at(_foot.x)
+		var supported := _motion == "ground" and (carrying or _supported_at(_foot.x))
 		var coyote := action == "JUMP" and _motion == "fall" and _tick <= _coyote_until
 		if action == "WAIT":
 			_waiting = true
@@ -326,44 +364,92 @@ func _walk() -> void:
 			_stride = cue[2]
 			_facing = int(signf(_stride))
 			if takeoff:
-				var falling_speed := _vertical if coyote else 0.0
+				var falling_speed := _vertical if coyote else (momentum.y if carrying else 0.0)
+				if not coyote:
+					_air_top = _foot.y
+					_drift = momentum.x if carrying else 0.0
+				_can_grip = true
+				carry = Vector2.ZERO
 				_coyote_until = -1
 				_launched = action == "JUMP"
 				_motion = "jump" if _launched else "drop"
 				# Deliver the same impulse, without erasing any speed gained in the fall.
 				_vertical = falling_speed - _jump_impulse(cue)
 		_emit("move", {"action": action, "direction": _facing, "launched": _launched})
-	var from_x := _foot.x
-	var travel := _walk_step()
+	if _ledge != null:
+		_climb()
+		return
+	_foot.y += carry.y
+	var travel := _walk_step(_stride + carry.x + _drift * STEP)
 	_foot.x += travel
-	_distance += absf(travel)
-	var at_exit: bool = _move == _room.moves.size() \
-		and (_foot.x - _room.exit) * (_room.exit - _room.start.x) >= 0
-	if at_exit:
+	_distance += clampf((travel - carry.x - _drift * STEP) * signf(_stride), 0.0, absf(_stride))
+	var at_exit := _at_exit()
+	if at_exit and not carrying:
 		_foot.x = _room.exit
 	var walking := _motion == "ground"
-	var surface := _surface(_foot.x, _foot.y - Rig.HEIGHT if walking else _foot.y)
+	if carrying and walking and _try_ledge(from, true):
+		return
+	# Give a deliberate hop the same short reach at a raised face as at a missed bank.
+	if not walking and _can_grip and _try_ledge(from, false, true):
+		return
+	var surface := _surface(_foot.x, _foot.y - Rig.HEIGHT if walking else _foot.y,
+		not holding or carrying)
+	if holding and walking and not carrying:
+		# Step onto the timber from an exposed end, not up through its underside.
+		var half := _rig.width * 0.5
+		var top := _center.y - Rig.HEIGHT * 0.5
+		if absf(from.x - previous.x) >= half and absf(_foot.x - _center.x) <= half \
+				and top >= _foot.y - Rig.HEIGHT and top <= _foot.y \
+				and (surface == null or top < surface.y):
+			surface = Surface.new("beam", Vector2(_center.x - half, _center.x + half), top)
 	if not walking or surface == null or surface.y > _foot.y + Rig.HEIGHT:
 		# Only a step off a real surface grants grace; a vanished or unseated surface doesn't.
-		if walking and from_x != _foot.x and _supported_at(from_x):
-			_coyote_until = _tick + COYOTE_TICKS
+		if walking:
+			if not is_zero_approx(travel - carry.x) and (carrying or _supported_at(from.x)):
+				_coyote_until = _tick + COYOTE_TICKS
+			_air_top = from.y
+			_can_grip = _support == "beam"
+			if carrying:
+				# Walk-off starts ballistically at the old pose, with the load's real velocity.
+				_drift = momentum.x
+				_vertical = momentum.y
+				_foot.y = from.y
 		_support = ""
 		_foot.y += (_vertical + Rig.GRAVITY * STEP * 0.5) * STEP
 		_vertical += Rig.GRAVITY * STEP
+		_air_top = minf(_air_top, _foot.y)
 		if _foot.y > DEATH_Y:
 			_phase = "miss"
 			_motion = "fallen"
 			_reason = "fall"
 			_emit("miss", {"reason": _reason, "foot": _foot})
 			return
-		if _vertical < 0 or surface == null or _foot.y < surface.y:
+		var beam := _hooked_landing(from, previous) if holding else null
+		var on_beam := beam != null and (surface == null or beam.y < surface.y)
+		if on_beam:
+			surface = beam
+		elif _vertical < 0 or surface == null or _foot.y < surface.y:
+			if _can_grip and _try_ledge(from, false, false):
+				return
 			if walking or (_foot.y > DECK and _vertical >= 0):
 				_motion = "fall"
 			return
 		_distance = 0.0
+	_land(surface, at_exit)
+
+
+func _at_exit() -> bool:
+	return _move == _room.moves.size() and (_foot.x - _room.exit) * (_room.exit - _room.start.x) >= 0
+
+
+func _land(surface: Surface, at_exit: bool) -> void:
 	_motion = "ground"
 	_coyote_until = -1
 	_vertical = 0.0
+	_drift = 0.0
+	_air_top = INF
+	_can_grip = false
+	_under_beam = false
 	if _waiting:
 		# A long flight can outlast both WAIT and the next takeoff.
 		# Resume the stride on landing without adding a belated jump.
@@ -377,9 +463,114 @@ func _walk() -> void:
 	if _support == "beam" and not _contact:
 		_contact = true
 		_emit("foot", {"foot": _foot, "support": _support})
-	if at_exit:
+	if at_exit and (_block != "hooked" or _support != "beam") \
+			and (not _room.has("exit_y") or is_equal_approx(surface.y, float(_room.exit_y))) \
+			and (_support == "beam" or _inside(_room.exit, surface.span)):
+		_foot.x = _room.exit
 		_phase = "clear"
 		_emit("clear", {"foot": _foot})
+
+
+func _hooked_landing(from: Vector2, previous: Vector2) -> Surface:
+	var half := _rig.width * 0.5
+	var top := _center.y - Rig.HEIGHT * 0.5
+	var before := from.y - (previous.y - Rig.HEIGHT * 0.5)
+	var after := _foot.y - top
+	if absf(_foot.x - _center.x) > half:
+		_under_beam = false
+		return null
+	if (before > 0.0) == (after > 0.0) and before != 0.0 and after != 0.0:
+		return null
+	var phase := 0.0 if is_equal_approx(before, after) else before / (before - after)
+	if absf(lerpf(from.x - previous.x, _foot.x - _center.x, phase)) > half:
+		return null
+	if before > 0.0:
+		# Passing up through the suspended load cannot set up a landing on it.
+		_under_beam = true
+		return null
+	if after < 0.0 or _under_beam:
+		return null
+	return Surface.new("beam", Vector2(_center.x - half, _center.x + half), top)
+
+
+func _try_ledge(from: Vector2, riding: bool, above_floor := false) -> bool:
+	var direction := signf(_foot.x - from.x)
+	if direction == 0 or not riding and (_vertical < 0 or _vertical > GRIP_SPEED):
+		return false
+	var nearest := INF
+	var corner := Vector2.ZERO
+	var caught: Surface
+	for surface in _terrain:
+		if surface.kind in ["hatch", "stop"] or surface.span.y - surface.span.x < GRIP_REACH * 2.0 \
+				or (not riding and _air_top > surface.y) or (above_floor and surface.y >= from.y):
+			continue
+		var edge := surface.span.x if direction > 0 else surface.span.y
+		var ahead := (edge - from.x) * direction
+		var near := (edge - _foot.x) * direction
+		if ahead <= 0 or near > GRIP_REACH or ahead >= nearest:
+			continue
+		var grip_x := _foot.x if near > 0 else edge - direction * 0.25
+		var elapsed := clampf((grip_x - from.x) / (_foot.x - from.x), 0.0, 1.0)
+		var grip_y := lerpf(from.y, _foot.y, elapsed)
+		if grip_y <= surface.y or grip_y - surface.y > GRIP_DEPTH:
+			continue
+		# An adjoining or overhead top can hide the face or block the pull-up.
+		var stand_x := edge + direction * GRIP_REACH
+		var outside := edge - direction * 0.25
+		var backed := false
+		for other in _terrain:
+			if other != surface and other.y <= surface.y and surface.y - other.y <= GRIP_DEPTH \
+					and (_inside(outside, other.span) or _inside(stand_x, other.span)):
+				backed = true
+				break
+		if backed:
+			continue
+		if not _gate.is_empty() and _gate_open < 1.0 and direction == _gate.facing \
+				and absf(surface.y - _gate.y) <= Rig.HEIGHT \
+				and (edge - (_gate.x - _gate.facing * GATE_CLEARANCE)) * direction >= -GRIP_REACH:
+			continue
+		caught = surface
+		corner = Vector2(grip_x, grip_y)
+		nearest = ahead
+	if caught == null:
+		return false
+	_ledge = caught
+	_grip_facing = int(direction)
+	_palm = Vector2(caught.span.x if direction > 0 else caught.span.y, caught.y)
+	_foot = corner
+	_grip_foot = _foot
+	_grip_tick = _tick
+	_motion = "ledge_hang"
+	_support = ""
+	_vertical = 0.0
+	_drift = 0.0
+	_coyote_until = -1
+	_distance = 0.0
+	return true
+
+
+func _climb() -> void:
+	var age := _tick - _grip_tick
+	if age < HANG_TICKS:
+		return
+	_motion = "ledge_climb"
+	var progress := _ledge_progress()
+	var crest := Vector2(_grip_foot.x, _palm.y)
+	var top := _palm + Vector2(_grip_facing * GRIP_REACH, 0)
+	# Raise the soles outside the face, then step inward on the actual top.
+	_foot = _grip_foot.lerp(crest, progress * 1.5) if progress < 2.0 / 3.0 \
+		else crest.lerp(top, progress * 3.0 - 2.0)
+	if progress == 1.0:
+		var surface := _ledge
+		_ledge = null
+		_palm = Vector2.INF
+		var at_exit := _at_exit() and _inside(_room.exit, surface.span)
+		_land(surface, at_exit)
+
+
+func _ledge_progress() -> float:
+	return clampf(float(_tick - _grip_tick - HANG_TICKS) / CLIMB_TICKS, 0.0, 1.0) \
+		if _ledge != null else 0.0
 
 
 func _supported_at(x: float) -> bool:
@@ -387,19 +578,19 @@ func _supported_at(x: float) -> bool:
 	return underfoot != null and is_equal_approx(underfoot.y, _foot.y)
 
 
-func _surface(x: float, ceiling: float) -> Surface:
+func _surface(x: float, ceiling: float, allow_beam := true) -> Surface:
 	var ground: Surface
 	for surface in _terrain:
 		if surface.y >= ceiling and _inside(x, surface.span) and (ground == null or surface.y < ground.y):
 			ground = surface
-	if not _stable:
+	if not allow_beam or (not _stable and _block != "hooked"):
 		return ground
 	var half := _rig.width * 0.5
 	var inset := half - absf(_center.x - x)
 	if inset < 0:
 		return ground
 	var top := _center.y - Rig.HEIGHT * 0.5
-	if inset < 6.0:
+	if _block == "seated" and inset < 6.0:
 		# Ease the step across a supported end, even if the purchase is very narrow.
 		# A free end stays level so walking off it starts a real descent.
 		var edge := _center.x + signf(x - _center.x) * half
@@ -440,7 +631,8 @@ func snapshot() -> Dictionary:
 			guide = _rig.guide(aim, hit.time)
 	return {
 		"id": _room.id, "zone": _room.zone, "phase": _phase, "tick": _tick,
-		"foot": _foot, "facing": _facing, "motion": _motion, "stride": _distance,
+		"foot": _foot, "facing": _grip_facing if _ledge != null else _facing, "motion": _motion, "stride": _distance,
+		"ledge_palm": _palm, "ledge_progress": _ledge_progress(),
 		"vertical": _vertical, "cue": _cue(), "reason": _reason, "active": -1, "stations": [],
 		"grounded": _motion == "ground", "support": _support, "launched": _launched, "death_y": DEATH_Y,
 		"waiting": _motion == "ground" and (_waiting or _gate_blocked),

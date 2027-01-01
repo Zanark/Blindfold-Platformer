@@ -1,0 +1,43 @@
+Status: IN_PROGRESS
+Milestone: Ship a separated Endless Playables edition and the live crane update
+Dependencies: BP-34, BP-36
+Purpose: Give players an Endless-only YouTube build and more ways to use the real crane in both editions.
+ID: BP-37
+GitHub issue: Pending (public mirror not yet adopted)
+
+Tasks:
+  [x] Verify the local Playables reference, complete MeshBoard thread and platform requirements.
+  [x] Implement cable-supported traversal and automatic ledge recovery without unearned clears.
+  [x] Package the Endless-only edition with SDK lifecycle, cloud bests and no local storage.
+  [x] Check package limits, responsive inputs, SDK host behavior, and unchanged rules across editions.
+  [ ] Publish the verified Pages build, public source and release files with the gameplay banner.
+  [ ] Complete Playables portal preview and submission if the invited channel is accessible.
+
+Acceptance criteria:
+  Milo can use a live suspended platform and pull up only onto reachable
+  ledges; falling, rescue charges and real crossing credit stay meaningful.
+  The Playables ZIP starts in Endless, uses the official SDK before the
+  engine, pauses on host events, and saves records and preferences only
+  through the host. Original sprites, current upgrade choices and sound
+  stay intact. The ZIP has a root index.html and no private/update tooling.
+  Both layouts remain independently playable on Pages. A complete silent
+  gameplay beat and reduced-motion still lead the short public README.
+  Local verification, GitHub delivery, portal access and approval are
+  distinct gates. Never report a submission not performed.
+
+Completion evidence:
+  Local handoff and complete thread read; official integration, CSP, design, privacy and size requirements reviewed.
+  Native fixtures confirm attached contact, momentum, mirrored palm holds
+    and a grounded pull-up. The first exported practice build passed real
+    mouse and emulated touch. Practice keeps its own progress.
+  The exact Endless ZIP is 9,789,825 bytes, SHA-256
+    ff5ae43ff2e0a1f6fe5ff81fe65d6a776972416c246d4bb7497b916ea6754179.
+    Seven cross-origin browser cases passed. A native 16-hook clear
+    earned a best and draft; the official suite tested a setting save,
+    not an earned browser best. Its five reported MUST checks passed.
+    Cold startup was 5.469 s against the 5 s recommendation; refreshed
+    startup was 3.322 s. Pause/resume passed three times using Edge's
+    disposable single-port loopback diagnostic. No device or portal approval.
+
+Completion log:
+  2027-01-01 - Authorized a separate Endless Playables package, shared platform traversal, README refresh and deployment.

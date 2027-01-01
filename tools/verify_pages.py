@@ -1,22 +1,65 @@
-"""Drive the exported game via real browser input, with a fresh profile per device."""
+"""Drive the exported game via real browser input, with a fresh profile per device.
+
+Use --crane-practice --revision <full SHA> for the focused lesson receipt.
+For a build marked "local", pin the SHA-256 of its build.json with --build-sha256.
+"""
 
 import argparse
+import base64
 from contextlib import contextmanager
+from datetime import datetime, timezone
 import hashlib
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import math
 from pathlib import Path
+import platform
+import re
 from threading import Thread
+from time import monotonic
 from urllib.parse import urlsplit
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import Error, sync_playwright
 
 
 PREFIX = "/Blindfold-Platformer/"
 LIVE = "https://zanark.github.io" + PREFIX
 MIME = {".html": "text/html", ".js": "text/javascript", ".css": "text/css",
         ".wasm": "application/wasm", ".svg": "image/svg+xml", ".png": "image/png"}
+PRACTICE_FILES = ("index.html", "index.js", "index.pck", "index.wasm", "pages.js", "pages.css")
+PRACTICE_TITLE = "Ride the beam"
+RIDING = "Riding the attached beam"
+GRABBING = "Grabbing the ledge"
+
+# RescueHUD draws a cream (#fff1d2) outline with a dark rim, not a solid disk.
+# Sample the browser screenshot, never the WebGL context or an internal hit map.
+RING_PIXELS = """async ({png, x, y}) => {
+    const bytes = Uint8Array.from(atob(png), c => c.charCodeAt(0));
+    const image = await createImageBitmap(new Blob([bytes], {type: "image/png"}));
+    const size = 29;
+    const left = Math.floor(x) - 14, top = Math.floor(y) - 14;
+    const patch = new OffscreenCanvas(size, size).getContext("2d");
+    patch.drawImage(image, left, top, size, size, 0, 0, size, size);
+    image.close();
+    const data = patch.getImageData(0, 0, size, size).data;
+    const sectors = new Set();
+    let inside = 0, paleInside = 0;
+    for (let i = 0; i < data.length; i += 4) {
+        const dx = left + (i / 4) % size + 0.5 - x;
+        const dy = top + Math.floor(i / (4 * size)) + 0.5 - y;
+        const distance = Math.hypot(dx, dy);
+        const [r, g, b] = [data[i], data[i + 1], data[i + 2]];
+        const pale = r >= 147 && g >= 133 && b >= 110 &&
+            r >= g && r - g <= 30 && g - b >= 7 && r - b <= 65;
+        if (distance < 6) {
+            inside++;
+            if (pale) paleInside++;
+        } else if (distance >= 7.5 && distance <= 12.5 && pale) {
+            sectors.add(Math.floor((Math.atan2(dy, dx) + Math.PI) * 8 / Math.PI) % 16);
+        }
+    }
+    return {paleSectors: sectors.size, paleCenterFraction: paleInside / inside};
+}"""
 
 
 @contextmanager
@@ -71,25 +114,32 @@ def press(page, box, x, y, touch):
     click(box["x"] + x, box["y"] + y)
 
 
-def menu(page, mode, action, touch, continuing=False):
-    box = wait(page, "menu", mode)
+def menu_point(box, action, continuing):
     w, h = box["width"], box["height"]
     margin = min(24, max(8, int(min(w, h) * .035)))
     count = 8 if continuing else 7
-    index = ["start", "endless", "levels", "tutorial", "settings", "exit", "switch"].index(action)
-    index += int(continuing)
     width = w - 2 * margin
     if width >= count * 86:
         cols = count
         width = min(width, 940)
     else:
         cols = 4 if width >= 336 or h - 2 * margin < 350 else 3
+    rows = math.ceil(count / cols)
+    if action == "crane-practice":
+        # RescueHUD puts practice above the existing rows, not in the button grid.
+        return w / 2, h - margin - 24 - 56 * rows
+    index = ["start", "endless", "levels", "tutorial", "settings", "exit", "switch"].index(action)
+    index += int(continuing)
     row, col = divmod(index, cols)
     pitch = (width + 8) / cols
     span = cols - col if index == count - 1 else 1
     x = (w - width) / 2 + pitch * (col + span / 2) - 4
-    y = h - margin - 24 - 56 * (math.ceil(count / cols) - row - 1)
-    press(page, box, x, y, touch)
+    return x, h - margin - 24 - 56 * (rows - row - 1)
+
+
+def menu(page, mode, action, touch, continuing=False):
+    box = wait(page, "menu", mode)
+    press(page, box, *menu_point(box, action, continuing), touch)
 
 
 def label(page):
@@ -304,6 +354,218 @@ def exercise(browser, url, out, touch):
         context.close()
 
 
+def practice_build(pw, url, expected, expected_sha, receipt):
+    request = pw.request.new_context(extra_http_headers={"Cache-Control": "no-cache"})
+    try:
+        response = request.get(url + "build.json", max_redirects=0)
+        assert response.status == 200, f"build.json returned HTTP {response.status}"
+        data = response.body()
+    finally:
+        request.dispose()
+    sha = hashlib.sha256(data).hexdigest()
+    build = json.loads(data)
+    receipt["build"] = {**build, "manifestSha256": sha}
+    assert build["revision"] == expected, f"Expected revision {expected}, received {build['revision']}"
+    if expected_sha:
+        assert sha == expected_sha, f"Expected build.json SHA-256 {expected_sha}, received {sha}"
+    for name in PRACTICE_FILES:
+        assert re.fullmatch(r"[a-f0-9]{64}", build["sha256"].get(name, "")), f"Missing hash for {name}"
+    return build["sha256"]
+
+
+def track_practice_assets(page, url, entry):
+    paths = {url + name: name for name in PRACTICE_FILES if name != "index.html"}
+    paths[entry] = "index.html"
+    responses = {}
+    page.on("response", lambda item: responses.update({paths[item.url]: item}) if item.url in paths else None)
+    return responses
+
+
+def check_practice_assets(responses, context, hashes, receipt):
+    for name in PRACTICE_FILES:
+        assert name in responses, f"The browser did not load {name}"
+        response = responses[name]
+        assert response.status == 200 and not response.from_service_worker, f"Unexpected response for {name}"
+        # The inspector can evict or clip the 38 MB WASM response.
+        proof = "browser-response"
+        if name != "index.wasm":
+            data = response.body()
+        else:
+            copy = context.request.get(response.url, headers={"Cache-Control": "no-cache", "Accept-Encoding": "identity"})
+            try:
+                assert copy.status == 200
+                data = copy.body()
+                proof = "independent-http-readback"
+            finally:
+                copy.dispose()
+        sha = hashlib.sha256(data).hexdigest()
+        receipt[name] = {"sha256": sha, "bytes": len(data), "http": response.status, "hashSource": proof}
+        assert sha == hashes[name], f"{name} differs from build.json: {sha}"
+
+
+def practice_trace(page):
+    return page.evaluate_handle("""() => {
+        const canvas = document.getElementById("canvas");
+        const stages = [], pointers = [];
+        const record = () => {
+            const screen = canvas.dataset.screen, label = canvas.getAttribute("aria-label");
+            const last = stages.at(-1);
+            if (last?.screen === screen && last?.label === label) return;
+            stages.push({index: stages.length, screen, label, atMs: performance.now()});
+        };
+        record();
+        new MutationObserver(record).observe(canvas, {
+            attributes: true, attributeFilter: ["data-screen", "aria-label"]
+        });
+        canvas.addEventListener("pointerdown", event => pointers.push({
+            type: event.pointerType, trusted: event.isTrusted, x: event.clientX, y: event.clientY
+        }), {passive: true});
+        return {stages, pointers};
+    }""")
+
+
+def practice_stage(page, trace, mode, screen, text="", *, after=0):
+    layout = "vertical phone" if mode == "phone" else "desktop"
+    match = {"prefix": f"{PRACTICE_TITLE}, {layout} mode, {screen.replace('_', ' ')}.",
+             "screen": screen, "text": text, "after": after}
+    # A DOM-only observer retains the short ledge label even if the driver wakes a frame late.
+    event = page.wait_for_function("""({trace, match}) => trace.stages.slice(match.after + 1).find(stage =>
+        ["paused", "rescue", "death", "lesson_fall", "lesson_done"].includes(stage.screen) ||
+        (stage.screen === match.screen && stage.label?.startsWith(match.prefix) &&
+         stage.label.includes(match.text)))""", arg={"trace": trace, "match": match}, timeout=12000).json_value()
+    assert event["screen"] == screen and event["label"].startswith(match["prefix"]) \
+        and text in event["label"], f"Expected {screen} {text!r}, observed {event['label']!r}"
+    return event["index"]
+
+
+def practice_ring_point(box, backing, touch, transfer):
+    # Stage.field_size/field_origin for the single-floor lesson, in backing then CSS units.
+    minimum = (214, 244) if touch else (320, 200)
+    scale = min(backing[0] / minimum[0], backing[1] / minimum[1])
+    w, h = (math.floor(size / scale + .5) for size in backing)
+    origin = ((w - 320) // 2, math.floor(h * (.55 if h > w else .62) + .5) - 128)
+    # Brothers._cable_hint cancels portrait rail rise against extra cable.
+    world = (195, 92) if transfer else (140, 96)
+    return ((origin[0] + world[0]) * box["width"] / w,
+            (origin[1] + world[1]) * box["height"] / h)
+
+
+def practice_ring(page, out, box, point):
+    x, y = box["x"] + point[0], box["y"] + point[1]
+    deadline = monotonic() + 5
+    while True:
+        png = page.screenshot(scale="css", timeout=3000)
+        evidence = page.evaluate(RING_PIXELS, {"png": base64.b64encode(png).decode("ascii"), "x": x, "y": y})
+        if evidence["paleSectors"] >= 12 and evidence["paleCenterFraction"] < .65:
+            out.write_bytes(png)
+            return evidence
+        if monotonic() >= deadline:
+            out.write_bytes(png)
+            raise AssertionError(f"No rendered pale ring at ({x:.1f}, {y:.1f}): {evidence}")
+        page.wait_for_timeout(50)
+
+
+def check_practice_input(planned, observed, device):
+    assert len(observed) == len(planned), f"Unexpected {device} pointer trace: {observed}"
+    for action, event in zip(planned, observed):
+        assert event["type"] == device and event["trusted"] \
+            and math.hypot(event["x"] - action["x"], event["y"] - action["y"]) <= 1.5, (action, event)
+
+
+def exercise_crane(browser, url, out, touch, hashes, run):
+    device, mode = ("touch", "phone") if touch else ("mouse", "desktop")
+    viewport = {"width": 390, "height": 844} if touch else {"width": 1024, "height": 640}
+    dpr = 2 if touch else 1
+    errors, assets, inputs = [], {}, []
+    run.update(input=device, mode=mode, viewport=viewport, deviceScaleFactor=dpr,
+               resources=assets, browserErrors=errors, actions=inputs)
+    context = browser.new_context(viewport=viewport, has_touch=touch, is_mobile=touch,
+                                  device_scale_factor=dpr, service_workers="block")
+    page = context.new_page()
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.on("console", lambda msg: errors.append(msg.text[:400]) if msg.type == "error" else None)
+    trace = None
+
+    def click(name, box, point, screenshot, **evidence):
+        inputs.append({"target": name, "x": box["x"] + point[0], "y": box["y"] + point[1],
+                       "screenshot": screenshot.name, **evidence})
+        press(page, box, *point, touch)
+
+    try:
+        entry = url + "?mode=" + mode
+        run["url"] = entry
+        responses = track_practice_assets(page, url, entry)
+        page.goto(entry, wait_until="domcontentloaded")
+        assert page.url == entry, f"Unexpected navigation: {page.url}"
+        menu_box = wait(page, "menu", mode)
+        check_practice_assets(responses, context, hashes, assets)
+        trace = practice_trace(page)
+        menu_image = out / f"{device}-crane-menu.png"
+        page.screenshot(path=menu_image, scale="css", timeout=3000)
+        click("Crane & ledge practice", menu_box, menu_point(menu_box, "crane-practice", False), menu_image)
+        cursor = practice_stage(page, trace, mode, "ready", "Ready.")
+        canvas = page.locator("#canvas")
+        box = canvas.bounding_box()
+        assert box == menu_box, f"Canvas moved between menu and lesson: {menu_box} -> {box}"
+        backing = canvas.evaluate("c => [c.width, c.height]")
+        run["canvas"] = {"cssBox": box, "backing": backing}
+        run["checkpoints"] = [cursor]
+        for transfer, name in ((False, "start"), (True, "transfer")):
+            point = practice_ring_point(box, backing, touch, transfer)
+            screenshot = out / f"{device}-{name}-ring.png"
+            evidence = practice_ring(page, screenshot, box, point)
+            stage = label(page)
+            assert ("Ready." if not transfer else RIDING + ".") in stage, stage
+            click(name + " pale ring", box, point, screenshot, **evidence)
+            cursor = practice_stage(page, trace, mode, "running", (GRABBING if transfer else RIDING) + ".",
+                                    after=cursor)
+            run["checkpoints"].append(cursor)
+        run["checkpoints"].append(practice_stage(page, trace, mode, "lesson_done", after=cursor))
+        result_image = out / f"{device}-crane-result.png"
+        page.screenshot(path=result_image, scale="css", timeout=3000)
+        run["resultScreenshot"] = result_image.name
+        assert not errors, errors
+        run.update(trace.json_value())
+        check_practice_input(inputs, run["pointers"], device)
+    except Exception:
+        try:
+            run["lastLabel"] = page.locator("#canvas").get_attribute("aria-label", timeout=1000)
+            page.screenshot(path=out / f"{device}-crane-failure.png", scale="css", timeout=3000)
+        except Error:
+            pass
+        raise
+    finally:
+        try:
+            if trace is not None and "stages" not in run:
+                try:
+                    run.update(trace.json_value())
+                except Error:
+                    pass
+        finally:
+            context.close()
+
+
+def focused_practice(args, url, pw, receipt):
+    hashes = practice_build(pw, url, args.revision, args.build_sha256, receipt)
+    browser = pw.chromium.launch(channel=args.browser if args.browser == "msedge" else None,
+                                 headless=True, chromium_sandbox=True, args=["--mute-audio"])
+    try:
+        receipt["version"] = browser.version
+        for touch, device in ((False, "mouse"), (True, "touch")):
+            run = {"input": device}
+            receipt["runs"].append(run)
+            try:
+                exercise_crane(browser, url, args.out, touch, hashes, run)
+                run["status"] = "passed"
+                print(f"{device}: both pale rings, {RIDING}, {GRABBING}, lesson_done", flush=True)
+            except Exception as error:
+                run.update(status="failed", error=str(error))
+                print(f"{device}: {error}", flush=True)
+        return all(run["status"] == "passed" for run in receipt["runs"])
+    finally:
+        browser.close()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     location = parser.add_mutually_exclusive_group(required=True)
@@ -311,8 +573,48 @@ def main():
     location.add_argument("--live", action="store_true", help="use the published project URL")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--browser", choices=("msedge", "chromium"), default="msedge")
+    parser.add_argument("--crane-practice", action="store_true",
+                        help="only verify the rendered crane and ledge lesson using mouse and emulated touch")
+    parser.add_argument("--revision", type=str.lower,
+                        help="required for --crane-practice: exact 40-character Pages revision or local")
+    parser.add_argument("--build-sha256", type=str.lower,
+                        help="also pin the SHA-256 of build.json (required for revision local)")
     args = parser.parse_args()
+    if args.crane_practice:
+        if not __debug__:
+            parser.error("--crane-practice requires Python assertions to be enabled")
+        if args.revision == "local":
+            if args.live or not args.build_sha256:
+                parser.error("revision local requires --web-root and --build-sha256")
+        elif not re.fullmatch(r"[a-f0-9]{40}", args.revision or ""):
+            parser.error("--crane-practice requires an exact --revision")
+        if args.build_sha256 and not re.fullmatch(r"[a-f0-9]{64}", args.build_sha256):
+            parser.error("--build-sha256 must be a full SHA-256 digest")
+    elif args.revision or args.build_sha256:
+        parser.error("--revision and --build-sha256 require --crane-practice")
     args.out.mkdir(parents=True)
+    if args.crane_practice:
+        result = {"check": "crane-practice", "status": "failed", "browser": args.browser,
+                  "startedAt": datetime.now(timezone.utc).isoformat(), "runs": [],
+                  "target": "live" if args.live else "local", "expectedRevision": args.revision,
+                  "platform": platform.platform(), "expectedManifestSha256": args.build_sha256}
+        if args.web_root is not None:
+            result["webRoot"] = str(args.web_root.resolve())
+        try:
+            with site(args.web_root) as url, sync_playwright() as pw:
+                result["url"] = url
+                if focused_practice(args, url, pw, result):
+                    result["status"] = "passed"
+        except Exception as error:
+            result["error"] = str(error)
+            print(error, flush=True)
+        receipt = args.out / "result.json"
+        result["finishedAt"] = datetime.now(timezone.utc).isoformat()
+        receipt.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+        print(f"Crane practice {result['status']}: {receipt}", flush=True)
+        if result["status"] != "passed":
+            raise SystemExit(1)
+        return
     with site(args.web_root) as url, sync_playwright() as pw:
         browser = pw.chromium.launch(channel=args.browser if args.browser == "msedge" else None,
                                      headless=True, chromium_sandbox=True, args=["--mute-audio"])

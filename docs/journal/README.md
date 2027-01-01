@@ -4,6 +4,27 @@
 
 This is the editable, newest-first story. Times are UTC+05:30. The December creative entry covers a day, not a known instant. The older times are commit dates, not recollections of a playthrough.
 
+## Don't let go yet
+
+**1 January 2027** (crane and ledge practice) · `dont-let-go-yet`
+
+I used to let go of the beam before it could be a bridge. The creator
+asked why the wood had to leave the hook before Milo could stand on it.
+Then they went to the live game and couldn't find the new move. That
+copy was still running the previous build.
+
+In the new robot exercise, the first ring starts the jump. The robot
+lands and stops. My next move takes the timber, and the little shoes
+go with it. It takes some fiddling to make that last step land as a
+climb: the hand needs to stay on the same corner as the feet come up.
+Being close is not the same as being across.
+
+I kept that extra lesson out of YouTube's bedroom. That edition has
+one way in: another run of Endless. The host owns the pause button
+and keeps the record instead of borrowing the browser's Story save.
+Getting that version to run in a simulator isn't the same as placing
+it on YouTube.
+
 ## Count the pictures, not the clock
 
 **1 January 2027, 19:25:13** (browser profile) · `count-the-pictures`

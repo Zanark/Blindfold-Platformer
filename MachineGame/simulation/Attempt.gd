@@ -133,7 +133,7 @@ func _scuff(landing: Dictionary, state: Dictionary) -> Dictionary:
 			for platform: Rect2 in platforms:
 				if x >= platform.position.x and x < platform.end.x:
 					height = minf(height, platform.position.y)
-			if state.stable and absf(state.center.x - x) < landing.crane.width * 0.5:
+			if (state.stable or state.support == "beam") and absf(state.center.x - x) < landing.crane.width * 0.5:
 				height = minf(height, state.center.y - 5)
 			return {"x": x, "y": height, "direction": int(signf(velocity)), "impulse": Flight._jump_impulse(row)}
 	return {}
@@ -158,6 +158,8 @@ func snapshot() -> Dictionary:
 	if state.landed >= 0:
 		state.landed += _origin_tick
 	state.foot += offset
+	if state.ledge_palm.is_finite():
+		state.ledge_palm += offset
 	state.death_y += state.travel_y
 	if _ride >= 0:
 		var next: Dictionary = _room.floors[_floor + 1]

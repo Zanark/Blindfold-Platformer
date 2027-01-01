@@ -1,0 +1,37 @@
+{
+  "shot": "One Hop Out (L01), first bay of desktop Story. Kai steers and drops the suspended beam into the second gap. Milo jumps the first gap, walks over the seated beam and reaches the far deck.",
+  "source": {
+    "revision": "268de171e69cb9d68366e38d41c22deb3d938925",
+    "engine": "Godot 4.5.1.stable.official.f62fdbde1",
+    "capture": "Scripted native replay from a frozen BP-36 snapshot; its Web payloads matched the deployed build. Not browser footage or a BP-37 physics preview.",
+    "title": "MachineGame/art/Title.svg"
+  },
+  "reproduction": {
+    "routeSeed": 4533,
+    "physicsHz": 60,
+    "input": "Start a fresh desktop Story and skip the intro. At local tick 0, drag the first crane to its rehearsed motor target (153, 34); release at tick 142. Beam contact is tick 218 and Milo is grounded on the far deck at tick 267.",
+    "framing": "Read the 320x200 world viewport with no HUD or CRT, and crop [0, 18, 320, 130] (left, top, exclusive right and bottom). Scale 3x with nearest neighbor. Place the same title at (574, 132), nearest-neighbor scaled 2x (368x124).",
+    "timing": "Take every fourth tick from 0 through 284. The shutter starts at 4.80 s, finishes closing at 5.33 s, and reopens on the exact tick-0 frame. Keep the title stationary. Frame delays are 60 or 70 ms, with no reversed footage.",
+    "still": "Tick 248, with Milo walking on the beam."
+  },
+  "width": 960,
+  "height": 336,
+  "frames": 90,
+  "durationMs": 6000,
+  "averageFps": 15,
+  "files": {
+    "banner.gif": {
+      "bytes": 528433,
+      "sha256": "b6e491898464ff86441dc3d84c06ca19ff1339038dde180bc1ca7978aac3dba7"
+    },
+    "banner.png": {
+      "bytes": 10207,
+      "sha256": "ad5bdb13cd8d4d95e57624a5b52377378bbe2c981631207a4324904cf9ca85ef"
+    }
+  },
+  "verified": {
+    "seam": "Decoded frames 89 and 0 are pixel-identical; the shutter is an editorial cut, not a game action.",
+    "seamRgbSha256": "80a5a8966b08cce07d8b386ee9b029d0af24f5d36e0975add4ebbcecfd1a78ed",
+    "review": "Three consecutive repeats inspected in a local Edge fixture at 390 and 1024 CSS pixels. The reduced-motion picture selects the PNG at both widths. This is not a hosted GitHub or physical-device check."
+  }
+}

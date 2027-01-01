@@ -57,12 +57,25 @@ const LESSONS := [
 		"tray": Vector2(194, 214), "plate": Vector2(162, 188),
 		"moves": [[106, "RIGHT", 0.88], [192, "LEFT", -0.90]],
 	},
+	{
+		"title": "Ride the beam",
+		"touch": "Tap the pale ring. Keep the beam attached.",
+		"keys": "Click the pale ring. Keep the beam attached.",
+		"result": "The beam stayed on the cable. When the robot reached the lip, it climbed up.",
+		"start": Vector2(98, 128), "exit": 184, "exit_y": 108, "gap": Vector2(104, 230),
+		"crane": {"x": 140, "width": 28, "cable": 65},
+		"transfer": Vector2(195, 61),
+		"shelves": [Rect2(180, 108, 35, 8)],
+		"moves": [[24, "JUMP", 1.5, 117], [59, "WAIT", 0.0]],
+	},
 ]
+
+const CABLE_LESSON := 6
 
 
 static func room(index: int, portrait: bool) -> Dictionary:
 	var floors := [LESSONS[index].duplicate(true)]
-	if portrait and index == LESSONS.size() - 1:
+	if portrait and index == CABLE_LESSON - 1:
 		var left := {
 			"start": Vector2(224, 128), "exit": 82, "gap": Vector2(141, 165),
 			"crane": {"x": 197, "width": 58, "cable": 34},
@@ -79,8 +92,9 @@ static func room(index: int, portrait: bool) -> Dictionary:
 		if portrait:
 			landing.crane.rise = 25
 			landing.crane.cable += 25
-	return {
+	var room := {
 		"id": "L01", "zone": "home", "title": LESSONS[index].title, "line": "",
 		"pitch": -264 if floors.size() > 1 else 0, "floors": floors, "robots": true,
 		"paired": floors.size() > 1,
 	}
+	return room

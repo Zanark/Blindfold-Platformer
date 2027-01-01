@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Blindfold Platformer: Endless</title>
+    <style>
+        html, body { height: 100%; margin: 0; }
+        body {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            grid-template-rows: minmax(0, 1fr) auto;
+            overflow: hidden;
+            background: #110d19;
+            color: #fff3dc;
+            font: 1rem system-ui, sans-serif;
+        }
+        #stage { position: relative; display: grid; place-items: center; min-width: 0; min-height: 0; overflow: hidden; }
+        #canvas { display: block; border: 0; touch-action: none; contain: size; }
+        #canvas:focus { outline: none; }
+        #status {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            padding: .5rem;
+            background: #110d19;
+            text-align: center;
+        }
+        #status-progress { width: min(65vw, 14rem); accent-color: #fac676; }
+        #preview { padding: .3rem .5rem; text-align: center; font-size: .75rem; }
+        [hidden] { display: none !important; }
+    </style>
+    $GODOT_HEAD_INCLUDE
+    <script src="https://www.youtube.com/game_api/v1"></script>
+    <script defer src="wasm.js"></script>
+    <script defer src="host.js"></script>
+</head>
+<body>
+    <main id="stage" data-engine="$GODOT_URL" data-threads="$GODOT_THREADS_ENABLED">
+        <canvas id="canvas" width="280" height="300" tabindex="0" inert
+            aria-label="Blindfold Platformer: Endless, vertical phone mode, loading" data-screen="loading">
+            This game requires canvas support.
+        </canvas>
+        <div id="status" role="status">
+            <div>
+                <p id="status-message">Loading Blindfold Platformer: Endless…</p>
+                <progress id="status-progress" aria-label="Game download"></progress>
+                <noscript><p>JavaScript is required to play.</p></noscript>
+            </div>
+        </div>
+    </main>
+    <div id="preview" hidden>Session-only preview — progress is not saved</div>
+    <script type="application/json" id="godot-config">$GODOT_CONFIG</script>
+</body>
+</html>

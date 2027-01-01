@@ -3,6 +3,7 @@
 **[Play the current game](https://zanark.github.io/Blindfold-Platformer/)** ·
 [One address, two walks](19-pages/README.md) explains the desktop and
 vertical courses, eight floors, automatic doors, [three difficulties](19-pages/README.md#choose-a-difficulty),
+[crane and ledge practice](19-pages/README.md#ride-the-beam-before-dropping-it),
 [Endless powers](19-pages/README.md#build-an-endless-run) and the Pages build.
 
 [Watch the rescue](../README.md) · [Desktop jump](showcase/jump.gif) · [Tower climb](showcase/tower.gif) · [Endless draft](showcase/endless.gif)
@@ -54,6 +55,7 @@ The house, construction site, sewer progression, later danger, bell-shaped diffi
 | [09 / The picture tube](09-picture-tube/README.md) | Which parts belong to the CRT, and how does the curved picture keep its aim? |
 | [10 / Thirty rooms, one board](10-thirty-rooms/README.md) | How can a phone and a TV tell the same joke without changing the timing or losing the held case? |
 | [19 / One address, two walks](19-pages/README.md) | How can one static game switch between two courses without mixing up their saves? |
+| [20 / One more mix](20-youtube-playables/README.md) | How does the Endless-only edition fit inside the YouTube game host? |
 
 **First creative edition · 29 December 2026.** The original game is the Ludum Dare 46 project at `422c71e`. This is a design proposal, not a new build. The board arranges existing pixels; later staging, sounds, captions and room layouts are described on paper. No new game art, playtest results or distribution approvals are implied.
 

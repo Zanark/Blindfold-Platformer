@@ -38,8 +38,32 @@ guide looks right. Another finger cannot drop what you are holding.
 
 Milo has **100 ms of coyote time**: a scheduled jump can still launch
 up to six simulation ticks after his shoes leave real support. It does
-not let him jump again in midair or make an unsupported beam hold his
-weight.
+not let him jump again in midair.
+
+### Ride the beam before dropping it
+
+Choose **Crane & ledge practice** on the bedroom menu. Click or tap
+the first pale ring. The robot jumps and waits on the timber with
+the cable still attached. Use the ring on the right to carry it to
+the raised platform. Its hand catches the lip; it pulls itself onto
+the top without another input. The lesson returns you to the bedroom.
+
+The same rules apply to Milo in Story and Endless. A correctly placed
+beam can support him while it is hanging or moving. A drop is still
+useful when he needs a bridge after you let go. When he leaves a moving
+beam he keeps its momentum. An exposed ledge has to be within reach;
+ordinary falls still cost a rescue or life according to the difficulty.
+Grabbing an edge alone does not earn a beam contact or a duet.
+
+**Predict the rescue.** With the robot standing on the beam, click an
+empty spot instead of the second ring. Does the timber automatically
+take him to the ledge? [Check the answer](#attached-answer).
+
+<a id="attached-answer"></a>
+**Answer:** An empty spot steers the crane, not the robot. His feet
+follow the actual timber; the grip triggers only near the real edge.
+The lesson rings are aim targets, not scripted transfers.
+[Back to the exercise](#ride-the-beam-before-dropping-it).
 
 Once the beam is free, tap on the beat to play along, hold to hurry or
 just watch. On a keyboard use arrows or WASD, release Space to drop,
@@ -108,9 +132,10 @@ crane or the checkpoint bring you back. You keep the
 first beam and its duet. The gaps stay put but Milo changes his steps.
 Read the visor again. Neither a checkpoint nor a voluntary Retry
 refunds a life. After the last life, story restarts the current room.
-The first five robot exercises teach individual moves; the last phone
+The first five robot exercises teach individual moves; the sixth phone
 lesson lets you practice a pair on either side of a climb without
-spending Story lives or rescue charges.
+spending Story lives or rescue charges. The final exercise is the
+suspended-beam ride and lip climb, also available from the bedroom.
 
 ### Where does the next hook go?
 

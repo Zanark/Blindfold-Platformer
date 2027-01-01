@@ -23,7 +23,7 @@ RUNTIME = (
     "audio/BrothersAudio.gd", "audio/ComedyScore.gd", "audio/Songbook.gd",
     "campaign/Campaign.gd", "campaign/Dance.gd", "campaign/Difficulty.gd", "campaign/Director.gd",
     "campaign/Mix.gd", "campaign/PairedDeck.gd", "campaign/PowerDeck.gd",
-    "campaign/Practice.gd", "campaign/RescueProgress.gd",
+    "campaign/Practice.gd", "campaign/RescueProgress.gd", "campaign/PlayablesProgress.gd",
     "campaign/RoomRhythm.gd", "campaign/Route.gd",
     "simulation/Attempt.gd", "simulation/DeckPath.gd", "simulation/Duet.gd", "simulation/Flight.gd",
     "simulation/Rehearsal.gd", "simulation/TowerRig.gd",

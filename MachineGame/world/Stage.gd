@@ -2,6 +2,7 @@ extends Node2D
 
 const Rig = preload("res://simulation/TowerRig.gd")
 const Path = preload("res://simulation/DeckPath.gd")
+const People = preload("res://art/People.gd")
 const SIZE := Vector2i(320, 200)
 const PHONE_FIELD := Vector2i(214, 244)
 const DECK := int(Rig.DECK)
@@ -32,7 +33,7 @@ const ENAMEL := {
 }
 
 var _depth := preload("res://world/HarborDepth.gd").new()
-var _people := preload("res://art/People.gd").new()
+var _people := People.new()
 var _rescue := Node2D.new()
 var _cache_platforms := false
 var _platforms: Dictionary[int, PlatformTile] = {}
@@ -310,7 +311,9 @@ func _draw() -> void:
 		if landing.get("draft", 0) != 0:
 			_windsock(roundi(live.pivot.y), landing.draft)
 		if i == floors.size() - 1:
+			_at(at + Vector2i(0, int(landing.get("exit_y", DECK)) - DECK))
 			_exit(int(landing.exit), live.get("phase") == "clear")
+			_at(at)
 		_walk(landing, live, tile if tile != null and tile.deck else null)
 		if _tower and i >= focus and not (i == focus and _state.riding) \
 				and Path.link(_room, i) in ["lift", "pulley"]:
@@ -487,7 +490,8 @@ func _accent_age(event: String) -> int:
 
 
 func _runner() -> void:
-	if _state.motion == "fallen":
+	var motion: String = _state.motion
+	if motion == "fallen":
 		return
 	var foot := _foot
 	if _entry > 0.0 and not _still:
@@ -508,6 +512,12 @@ func _runner() -> void:
 			_box(foot.x + side * 8 - 2, y, 5, 5, INK)
 			_box(foot.x + side * 8 - 1, y + 1, 3, 3, LIGHT)
 		return
+	if motion == "ledge_hang" or motion == "ledge_climb":
+		var palm: Vector2 = _state.get("ledge_palm", Vector2.INF)
+		if palm.is_finite():
+			_ledge_pose(foot, Vector2i(palm.round()), _state.facing,
+				float(_state.get("ledge_progress", 0.0)))
+			return
 	var touch := _accent_age("touch_tick")
 	if touch >= 0 and _state.support == "beam":
 		var spread := touch >> 2
@@ -521,7 +531,7 @@ func _runner() -> void:
 		return
 	var step := 0
 	var pose := "idle"
-	match _state.motion:
+	match motion:
 		"belt":
 			pose = "walk"
 			step = 0 if _still else int(_state.tick / 5) % 4
@@ -541,6 +551,26 @@ func _runner() -> void:
 			elif _state.phase == "ready":
 				pose = "play"
 	_actor("runner" if _robots else "milo", pose, foot, _state.facing, step)
+
+
+func _ledge_pose(foot: Vector2i, palm: Vector2i, facing: int, progress: float) -> void:
+	var airborne := not _still and progress < 0.75
+	var tucked := airborne and progress >= 0.3
+	var pose := "idle" if _robots or not airborne else ("jump" if tucked else "fall")
+	# Lean away from the wall, then move over the planted hand. Keep the
+	# sprite's sole on the simulated foot in reduced motion.
+	var lean := 0 if _still else roundi(6.0 * (1.0 - smoothstep(0.42, 1.0, progress)))
+	var sprite_foot := foot + Vector2i(-lean * facing, 2 if airborne and not _robots else 0)
+	_actor("runner" if _robots else "milo", pose, sprite_foot, facing, int(tucked))
+	var shoulder := sprite_foot + Vector2i(3 * facing, -9 - int(tucked))
+	var elbow := shoulder + (palm - shoulder) / 2 + Vector2i(-facing, 2 if shoulder.y <= palm.y else 0)
+	var pixel := Vector2(0.5, 0.5)
+	var arm := PackedVector2Array([Vector2(shoulder) + pixel, Vector2(elbow) + pixel,
+		Vector2(palm) + pixel])
+	_pen.draw_polyline(arm, People.INK.A, 5)
+	_pen.draw_polyline(arm, People.INK.E if _robots else People.INK.C, 3)
+	_box(palm.x - 2, palm.y - 2, 5, 4, People.INK.A)
+	_box(palm.x - 1, palm.y - 1, 3, 2, People.INK.Y if _robots else People.INK.L)
 
 
 func _shuffle(foot: Vector2i, facing: int) -> void:
