@@ -29,9 +29,12 @@ Completion evidence:
   spent exactly three Normal rescues, paid for a Hard fall and reloaded
   Easy without a life change. The builder verified 43 runtime inputs
   and the 16-file package. This is not physical-phone evidence.
+  Public c6b14aa deployed in Actions run 53141571677 (deployment
+  9005271053). All 16 hosted files matched the uploaded artifact.
+  Both browser paths passed again at the live URL.
 
 Completion log:
   2027-01-01 - Started from the synchronized public main and preserved
     the creative checkpoint. No changes to original character sheets.
   2027-01-01 - Qualified the final package and the three fall policies.
-    Hosted deployment and owner play are separate from this verification.
+    Checked the deployed build. Owner play is a separate milestone.

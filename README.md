@@ -37,11 +37,12 @@
       <img src="docs/showcase/endless.gif" width="360" alt="Picking Safety Net II in Endless gives Kai two shields for the next room.">
     </picture>
   </a><br>
-  <strong>Tower</strong> · Two bridges per floor. &nbsp; <strong>Endless</strong> · Five powers, three ranks each.
+  <strong>Tower</strong> · Two bridges per floor. &nbsp; <strong>Endless</strong> · Draft three-rank powers.
 </p>
 
 <p align="center">
   <a href="docs/19-pages/README.md">Controls &amp; build</a> ·
+  <a href="docs/19-pages/README.md#choose-a-difficulty">Difficulty</a> ·
   <a href="docs/README.md">Design notes</a> ·
   <a id="story" href="docs/02-archive/README.md">Ludum Dare 46</a> ·
   <a id="assets" href="Pages/credits.txt">Credits</a>

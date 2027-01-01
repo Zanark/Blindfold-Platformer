@@ -286,6 +286,24 @@ the `index.pck` response and the `application/wasm` type. A workflow file,
 a successful upload and a running game are three different observations.
 Browser touch emulation is not evidence about a particular physical phone.
 
+## Three-difficulty release
+
+[Run 53141571677](https://github.com/Zanark/Blindfold-Platformer/actions/runs/53141571677)
+deployed [c6b14aa](https://github.com/Zanark/Blindfold-Platformer/commit/c6b14aadb7f48785e8368686401567bed5c3b508).
+All 16 files on Pages matched its artifact. The native replay cleared
+60 Story rooms and 62 Endless mixes across both courses. The director
+also forced 400 falls by withholding the second tower bridge.
+Edge 159 mouse and emulated touch both cleared the first robot lesson
+with a drag, spent three Normal catches before a life, and confirmed
+Hard's unassisted fall and Easy's saved setting. No handset was used.
+
+The first touch ramp kept accelerating differently long after the
+finger stopped. On the seventh hook of L22 both beams reached the deck,
+but a shift of less than half a world pixel made one miss its landing
+foot. The fixture keeps that exact dance and motor trace. The final
+version boosts only the onset, for six 120 Hz motor steps. The
+separate six-tick coyote window uses the 60 Hz simulation clock.
+
 ## Eight-floor release
 
 The results below apply to the earlier eight-floor build, before the

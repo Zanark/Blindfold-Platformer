@@ -19,6 +19,9 @@ Completion evidence:
 
 Completion log:
   2027-01-01 - BP-34 | The other crane
+    Live c6b14aa: run 53141571677, deployment 9005271053. All 16 hosted
+      files matched. Both Edge 159 mouse and emulated touch paths
+      verified the rules in the packaged and hosted game.
     Decision: Easy catches every fall without spending a life. Normal
       gets three catches per Story session or Endless run, then falls
       cost lives. Hard has no catch. Practice does not spend Story's
