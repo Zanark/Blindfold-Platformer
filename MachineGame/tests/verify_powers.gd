@@ -18,18 +18,28 @@ func _initialize() -> void:
 
 
 func _drafts() -> void:
+	for mode: String in PowerDeck.Difficulty.MODES:
+		_rank_path(mode)
+
+
+func _rank_path(mode: String) -> void:
 	var openings := {}
+	var allowed := ["net", "breath", "scout", "beat", "patch", "spare"] if mode == PowerDeck.Difficulty.NORMAL \
+		else (["breath", "scout", "beat", "patch"] if mode == PowerDeck.Difficulty.HARD else ["breath", "scout", "beat"])
 	for roll in 12:
-		var deck := PowerDeck.new(roll)
-		var replay := PowerDeck.new(roll)
-		var earned := {"net": 0, "breath": 0, "scout": 0, "beat": 0, "patch": 0}
+		var deck := PowerDeck.new(roll, mode)
+		var replay := PowerDeck.new(roll, mode)
+		var earned := {}
+		for id: String in allowed:
+			earned[id] = 0
 		_check(deck.draft(0).is_empty() and not deck.pick(1, 0) and deck.summary().is_empty(),
 			"new run received an unearned power")
-		for cleared in range(1, 16):
+		var choices := earned.size() * PowerDeck.MAX_RANK
+		for cleared in range(1, choices + 1):
 			var cards := deck.draft(cleared)
 			var expected := replay.draft(cleared)
-			if not _check(cards == expected and cards.size() == mini(3, 5 - earned.values().count(3)),
-					"wrong offer for seed %d, clear %d" % [roll, cleared]):
+			if not _check(cards == expected and cards.size() == mini(3, earned.size() - earned.values().count(3)),
+					"wrong offer for %s, seed %d, clear %d" % [mode, roll, cleared]):
 				return
 			if cleared == 1:
 				openings[hash(cards)] = true
@@ -55,11 +65,11 @@ func _drafts() -> void:
 				and deck.rank(id) == earned[id] and deck.rank("fake") == 0, "wrong card granted")
 			_check(not deck.pick(cleared, index) and deck.draft(cleared).is_empty()
 				and deck.draft(cleared - 1).is_empty(), "replayed a spent choice")
-		_check(deck.draft(16).is_empty() and deck.draft(100).is_empty() and not deck.pick(100, 0),
+		_check(deck.draft(choices + 1).is_empty() and deck.draft(100).is_empty() and not deck.pick(100, 0),
 			"maxed deck still requires a choice")
 		var summary := deck.summary()
 		for id: String in earned:
-			_check(deck.rank(id) == 3 and id.capitalize() + "3" in summary and summary.length() <= 39,
+			_check(deck.rank(id) == 3 and id.capitalize() + "3" in summary and summary.length() <= 44,
 				"missing rank or oversized pause summary")
 	_check(openings.size() > 1, "seed did not affect the draft")
 
@@ -70,7 +80,7 @@ func _charges() -> void:
 	_check(not deck.absorb(), "shield before Safety Net")
 	for i in 7:
 		_check(not deck.bank_duet(), "healed before Patch Kit")
-	for cleared in range(1, 16):
+	for cleared in range(1, deck.eligible().size() * PowerDeck.MAX_RANK + 1):
 		var cards := deck.draft(cleared)
 		if not _check(deck.pick(cleared, 0), "could not exercise every rank"):
 			return

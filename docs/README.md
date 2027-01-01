@@ -2,7 +2,7 @@
 
 **[Play the current game](https://zanark.github.io/Blindfold-Platformer/)** ·
 [One address, two walks](19-pages/README.md) explains the desktop and
-vertical courses, eight floors, automatic doors, the five
+vertical courses, eight floors, automatic doors, [three difficulties](19-pages/README.md#choose-a-difficulty),
 [Endless powers](19-pages/README.md#build-an-endless-run) and the Pages build.
 
 [Watch the rescue](../README.md) · [Desktop jump](showcase/jump.gif) · [Tower climb](showcase/tower.gif) · [Endless draft](showcase/endless.gif)

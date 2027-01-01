@@ -1,0 +1,37 @@
+Status: DONE
+Milestone: Three difficulties and a crane that responds to touch
+Dependencies: BP-31
+Purpose: Let the player choose the consequences of a fall while keeping
+  the same bridges, visible footwork and physical collisions.
+ID: BP-34
+GitHub issue: Pending (public mirror not yet adopted)
+
+Tasks:
+  [x] Verify and sync the public main parent before making changes.
+  [x] Add a recoverable Easy catch and a finite Normal rescue crane.
+  [x] Keep every Hard fall costly, and add Spare Hook to Normal Endless.
+  [x] Give Milo late-jump grace and improve the crane's drag response.
+  [x] Verify gameplay, saved preferences, native touch and the Pages package.
+
+Acceptance criteria:
+  Easy never spends lives. Normal begins with three rescue uses per
+  play session or Endless run, then falls cost lives. Hard never uses a
+  rescue crane. Story uses neither Tutorial nor Endless counters.
+  Normal Endless spends existing Safety Nets only after the crane.
+  A catch returns to the same station without advancing the level.
+  Difficulty and layout are separate choices. Old progress stays valid.
+  Late jumps remain bounded; the hook respects contact ownership.
+
+Completion evidence:
+  Godot 4.5.1: 60 Story clears, 62 Endless clears and 400 second-bridge
+  omission falls. The exact L22 landing caught a sustained-ramp bug.
+  Edge 159: mouse and emulated touch cleared the first robot lesson,
+  spent exactly three Normal rescues, paid for a Hard fall and reloaded
+  Easy without a life change. The builder verified 43 runtime inputs
+  and the 16-file package. This is not physical-phone evidence.
+
+Completion log:
+  2027-01-01 - Started from the synchronized public main and preserved
+    the creative checkpoint. No changes to original character sheets.
+  2027-01-01 - Qualified the final package and the three fall policies.
+    Hosted deployment and owner play are separate from this verification.

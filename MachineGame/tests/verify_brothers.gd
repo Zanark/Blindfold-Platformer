@@ -149,7 +149,7 @@ func _menu() -> void:
 	_complete("menu")
 	_press("SETTINGS")
 	_complete("settings")
-	_targets(["PACE", "MOTION", "SOUND", "CRT", "MUSIC", "EFFECTS", "BACK"])
+	_targets(["PACE", "MOTION", "SOUND", "CRT", "MUSIC", "EFFECTS", "DIFFICULTY", "BACK"])
 	await _snap("settings")
 	_press("PACE")
 	_press("MOTION")
@@ -249,7 +249,8 @@ func _training() -> void:
 		_game._tick_once()
 	_check(_game._state.tick == tick + 3, "75% clock")
 	_wait_for_fall()
-	_check(_game._screen == "lesson_fall" and _game._save.lives == 3, "practice is free")
+	_check(_game._screen == "rescue" and _game._save.lives == 3 and _game._rescues() == 2,
+		"practice used its own crane charge")
 	_advance()
 	_key(KEY_ESCAPE, true)
 	_key(KEY_ESCAPE, false)
@@ -259,6 +260,7 @@ func _training() -> void:
 	_press("BACK")
 	_press("RESUME")
 	_check(not _game._reduced_motion() and _game._pace == 100, "practice resume")
+	_check(_game._story_rescues == 3, "practice spent the story crane")
 	var rise := 25 if _phone else 0
 	var first := [[0, Vector2(155, 34 + rise)], [155, "RELEASE"]]
 	var lessons := [
@@ -424,8 +426,14 @@ func _endless() -> void:
 	var deck := _game._powers
 	var shields := deck.shields
 	if not _sample:
-		for id: String in Brothers.PowerDeck.NAMES:
+		for id: String in deck.eligible():
 			_check(deck.rank(id) == 3, "run did not finish the " + id + " upgrade path")
+	var cranes := _game._rescues()
+	for i in cranes:
+		_omit()
+		_check(_game._screen == "rescue" and _game._lives() == 3 and deck.shields == shields
+			and _game._rescues() == cranes - i - 1, "Endless did not use a finite crane charge first")
+		_advance()
 	for i in shields:
 		_omit()
 		_check(_game._lives() == 3 and _game._protected and deck.shields == shields - i - 1
@@ -446,7 +454,7 @@ func _endless() -> void:
 		if n > 0:
 			_check(_game._director.blueprint == site and _game._score == saved_best and _game._powers == deck,
 				"endless retry lost the run")
-	_check(_game._score == 0 and _game._run_lives == 3 and _game._save.best == saved_best \
+	_check(_game._score == 0 and _game._run_lives == 3 and _game._rescues() == 3 and _game._save.best == saved_best \
 		and _game._powers != deck and _game._powers.summary().is_empty() and _game._powers.shields == 0,
 		"new run or high score")
 	_to_menu()
@@ -486,7 +494,9 @@ func _omit() -> void:
 
 
 func _advance(expected := "ready") -> void:
-	_check(_game._hud.geometry().buttons.is_empty(), "a result still requires a button")
+	var buttons: Dictionary = _game._hud.geometry().buttons
+	_check(buttons.is_empty() or (_game._screen == "rescue" and buttons.keys() == ["PAUSE"]),
+		"a result still requires a button")
 	# Simulated gameplay steps do not run the background preparation clock.
 	if _game._standby != null:
 		_game._standby.advance(0)
@@ -496,7 +506,7 @@ func _advance(expected := "ready") -> void:
 
 
 func _choose_power(cleared: int) -> void:
-	if cleared > 15:
+	if cleared > _game._powers.eligible().size() * Brothers.PowerDeck.MAX_RANK:
 		_advance()
 		return
 	_advance("draft")
@@ -511,7 +521,7 @@ func _choose_power(cleared: int) -> void:
 	_game._tick_once()
 	_check(_game._state.tick == tick and _game._offers == cards and _game._screen == "draft",
 		"draft advanced or rerolled by itself")
-	if cleared in [1, 8, 15]:
+	if cleared in [1, 8, 15, 18]:
 		await _snap("draft-%02d" % cleared)
 	var slot := (cleared - 1) % cards.size()
 	var card: Dictionary = cards[slot]
@@ -600,6 +610,12 @@ func _interrupt() -> void:
 
 
 func _lives() -> void:
+	for n in range(2, -1, -1):
+		_omit()
+		_check(_game._screen == "rescue" and _game._lives() == 3 and _game._rescues() == n \
+			and _game._state.foot.y > _game._state.death_y and _game._surface.visible,
+			"Normal must spend a crane before a life")
+		_advance()
 	for n in range(3, 0, -1):
 		var hook: Vector2 = _game._hud.geometry().hook
 		_pointer(hook, true)
@@ -628,6 +644,7 @@ func _lives() -> void:
 		_check(_game._layout.floors[_game._state.floor_index].moves != moves, "fall replayed the failed dance")
 		_check(_game._screen == "ready" and _game._save.lives == (3 if n == 1 else n - 1),
 			"life balance on retry")
+		_check(_game._rescues() == 0, "retry replenished a Story-session charge")
 
 
 func _no_refund() -> void:
@@ -914,14 +931,18 @@ func _saves(isolation: String) -> void:
 	store.record_clear("L01")
 	store.lose_life()
 	store.set_setting("motion", "reduced")
+	store.set_difficulty(Brothers.Difficulty.HARD)
 	store.free()
 	store = _load_family(true)
-	_check(store.lives == 3 and store.cleared.is_empty() and store.settings.motion == "system", "phone isolation")
+	_check(store.lives == 3 and store.cleared.is_empty() and store.settings.motion == "system" \
+		and store.difficulty == Brothers.Difficulty.NORMAL, "phone isolation")
+	store.set_difficulty(Brothers.Difficulty.EASY)
 	for n in 3:
 		store.lose_life()
 	store.free()
 	store = _load_family(false)
-	_check(store.lives == 2 and store.cleared == ["L01"] and store.settings.motion == "reduced",
+	_check(store.lives == 2 and store.cleared == ["L01"] and store.settings.motion == "reduced" \
+		and store.difficulty == Brothers.Difficulty.HARD,
 		"landscape settings and lives")
 	_check(store.best == 0, "old save should have no best")
 	store.record_mix(17)
@@ -945,6 +966,7 @@ func _saves(isolation: String) -> void:
 	for invalid in [store._payload(["L01"], store.settings, 2, 1, {"L01": 9}),
 			store._payload(["L01"], store.settings, 2, 1, {"L02": 1}),
 			store._payload(["L01"], store.settings, 2, 1, {}, 9),
+			store._payload([], store.settings, 2, 1, {}, 0, Family.LOUD, "Impossible"),
 			store._payload([], store.settings, 2, 1, {}, 0, Vector2i(57, 50))]:
 		_check(store._decode(invalid).is_empty(), "impossible music record accepted")
 	_check(store._decode(bytes.get_string_from_utf8()).is_empty()
@@ -952,7 +974,8 @@ func _saves(isolation: String) -> void:
 	store.free()
 	store = _load_family(true)
 	_check(store.lives == 0 and store.cleared.is_empty() and store.best == 0 and store.duets.is_empty()
-		and store.best_duets == 0 and store.mix == Vector2i(100, 100), "last life reload and song isolation")
+		and store.best_duets == 0 and store.mix == Vector2i(100, 100) \
+		and store.difficulty == Brothers.Difficulty.EASY, "last life reload and song isolation")
 	var old := store._payload(["L01"], store.settings, 2, 1, {"L01": 3}, 3)
 	_check(store._decode(old).get("duets", {}) == {"L01": 3}, "pre-pair record lost or inflated")
 	store.record_mix(1, 16)

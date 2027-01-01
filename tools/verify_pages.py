@@ -92,52 +92,94 @@ def menu(page, mode, action, touch, continuing=False):
     press(page, box, x, y, touch)
 
 
-def story_drop(page, mode, touch):
-    menu(page, mode, "start", touch)
-    box = wait(page, "moving", mode)
-    press(page, box, box["width"] - 54, 37, touch)
-    box = wait(page, "ready", mode)
-    hooks = 16 if mode == "phone" else 8
-    assert f"Hook 1 of {hooks}" in page.locator("#canvas").get_attribute("aria-label")
+def label(page):
+    return page.locator("#canvas").get_attribute("aria-label")
+
+
+def difficulty(page, mode, touch, current, wanted, continuing=False):
+    menu(page, mode, "settings", touch, continuing)
+    box = wait(page, "settings", mode)
     w, h = box["width"], box["height"]
-    # The first release is deliberately too early. Use the actual hook, not a game API.
-    if mode == "phone":
-        height = math.ceil((78 + 274 + 24) / (1 - .35 * w / h))
-        scale = min(w / 214, h / height)
-        width, height = round(w / scale), round(h / scale)
-        x = (105 + (width - 320) // 2) * w / width
-        y = (min(352, height - math.ceil(width * .35) - 24) - 128 + 92) * h / height
-    else:
-        x, y = 109 * w / 320, 88 * h / 200
-    press(page, box, x, y, touch)
+    margin = min(24, max(8, int(min(w, h) * .035)))
+    width, height = min(438, w - 2 * margin), min(376, h - 2 * margin)
+    nav = (h + height) / 2 - 32
+    stacked = height - 16 >= 5 * 56
+    assert f"Difficulty: {current}." in label(page)
+    choices = ("Easy", "Normal", "Hard")
+    while current != wanted:
+        press(page, box, w / 2 if stacked else (w / 2 - (width - 8) / 4),
+              nav - 56 if stacked else nav, touch)
+        current = choices[(choices.index(current) + 1) % len(choices)]
+        page.locator(f'canvas[data-screen="settings"][aria-label*="Difficulty: {current}."]').wait_for(timeout=3000)
+    press(page, box, w / 2 if stacked else (w / 2 + (width - 8) / 4), nav, touch)
+    wait(page, "menu", mode)
+
+
+def start_story(page, mode, touch, continuing=False):
+    menu(page, mode, "start", touch, continuing)
+    box = wait(page, "moving", mode)
+    margin = min(24, max(8, int(min(box["width"], box["height"]) * .035)))
+    press(page, box, box["width"] - margin - 35, margin + 24, touch)
+    wait(page, "ready", mode)
+    hooks = 16 if mode == "phone" else 8
+    assert f"Hook 1 of {hooks}" in label(page)
+
+
+def omit_bridge(page, mode, touch, result):
+    box = wait(page, "ready", mode)
+    # Aim in empty space, leaving the crane attached. No game API or seeded state.
+    press(page, box, box["width"] * .28, box["height"] * .25, touch)
     wait(page, "running", mode)
-    return wait(page, "death", mode)
+    return wait(page, result, mode)
 
 
-def tutorial(page, mode, touch, out):
-    menu(page, mode, "tutorial", touch)
-    wait(page, "ready", mode)
-    # First lesson, aim at the middle of the gap and let the swing settle.
-    if touch:
-        page.touchscreen.tap(186, 399)
-        page.wait_for_timeout(2490)
-        page.touchscreen.tap(186, 399)
-    else:
-        page.mouse.move(349, 282)
-        page.mouse.down()
-        page.mouse.move(496, 282, steps=4)
-        page.wait_for_timeout(2390)
-        page.mouse.up()
-    wait(page, "lesson_done", mode)
-    assert "Milo:" not in page.locator("#canvas").get_attribute("aria-label")
-    page.screenshot(path=out / f"{mode}-result.png")
-    # No Enter, tap, or Next button: leave the door entirely to the walker.
-    wait(page, "ready", mode)
-    assert "Clear the post" in page.locator("#canvas").get_attribute("aria-label")
-    page.keyboard.press("p")
+def to_menu(page, mode, touch, *, paused=False):
+    if not paused:
+        box = wait(page, "ready", mode)
+        margin = min(24, max(8, int(min(box["width"], box["height"]) * .035)))
+        press(page, box, box["width"] - margin - 24, margin + 24, touch)
     box = wait(page, "paused", mode)
     press(page, box, box["width"] / 2 + 53, box["height"] / 2 + 89, touch)
     wait(page, "menu", mode)
+
+
+def tutorial(page, mode, touch, out, context):
+    menu(page, mode, "tutorial", touch)
+    box = wait(page, "ready", mode)
+    # First lesson, aim at the middle of the gap and let the swing settle.
+    if touch:
+        # Hook and desired movement in the same world units as the mouse drill.
+        w, h = box["width"], box["height"]
+        scale = min(w / 214, h / 244)
+        extent = (round(w / scale), round(h / scale))
+        x = (109 + (extent[0] - 320) // 2) * w / extent[0]
+        y = (round(extent[1] * .55) - 128 + 77) * h / extent[1]
+        distance = 46 * w / extent[0]
+        cdp = context.new_cdp_session(page)
+        try:
+            for step in range(5):
+                cdp.send("Input.dispatchTouchEvent", {
+                    "type": "touchStart" if step == 0 else "touchMove",
+                    "touchPoints": [{"x": box["x"] + x + distance * step / 4,
+                                     "y": box["y"] + y, "id": 1}],
+                })
+            page.wait_for_timeout(2350)
+            cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+        finally:
+            cdp.detach()
+    else:
+        page.mouse.move(box["x"] + 349, box["y"] + 282)
+        page.mouse.down()
+        page.mouse.move(box["x"] + 496, box["y"] + 282, steps=4)
+        page.wait_for_timeout(2390)
+        page.mouse.up()
+    wait(page, "lesson_done", mode)
+    assert "Milo:" not in label(page)
+    page.screenshot(path=out / f"{mode}-result.png")
+    # No Enter, tap, or Next button: leave the door entirely to the walker.
+    wait(page, "ready", mode)
+    assert "Clear the post" in label(page)
+    to_menu(page, mode, touch)
 
 
 def saved(page):
@@ -155,7 +197,10 @@ def saved(page):
           req.onsuccess = () => ok(req.result);
           req.onerror = () => fail(req.error);
         });
-        if (value) result[key] = JSON.parse(value.slice(value.indexOf(':') + 1)).lives;
+        if (value) {
+          const data = JSON.parse(value.slice(value.indexOf(':') + 1));
+          result[key] = { lives: data.lives, difficulty: data.difficulty || 'Normal', cleared: data.cleared };
+        }
       }
       db.close();
       return result;
@@ -181,6 +226,7 @@ def exercise(browser, url, out, touch):
     try:
         page.goto(url, wait_until="domcontentloaded")
         wait(page, "menu", mode)
+        assert "Difficulty: Normal." in label(page)
         assert not page.evaluate("crossOriginIsolated")
         capture("default")
         menu(page, mode, "switch", touch)
@@ -190,34 +236,66 @@ def exercise(browser, url, out, touch):
         page.reload(wait_until="domcontentloaded")
         wait(page, "menu", other)
         menu(page, other, "switch", touch)
-        tutorial(page, mode, touch, out)
-        story_drop(page, mode, touch)
-        capture("fall")
+        tutorial(page, mode, touch, out, context)
         key = "portrait" if touch else "landscape"
-        assert saved(page) == {key: 2}, saved(page)
-        # The reaction scene spends one life and returns to a rerolled hook.
+        start_story(page, mode, touch)
+        for remaining in [2, 1, 0]:
+            omit_bridge(page, mode, touch, "rescue")
+            line = label(page)
+            assert "Normal" in line and "3 lives." in line and f"{remaining} crane rescue" in line, line
+            if remaining == 2:
+                capture("normal-rescue")
+            wait(page, "ready", mode)
+            line = label(page)
+            assert "Hook 1 of" in line and f"{remaining} crane rescue" in line, line
+            if remaining == 2:
+                to_menu(page, mode, touch)
+                start_story(page, mode, touch)
+                assert "2 crane rescues left." in label(page), label(page)
+        omit_bridge(page, mode, touch, "death")
+        assert "2 lives." in label(page) and "0 crane rescues left." in label(page), label(page)
+        capture("normal-out-of-rescues")
         wait(page, "ready", mode)
-        capture("retry")
-        assert saved(page) == {key: 2}
+        assert saved(page) == {key: {"lives": 2, "difficulty": "Normal", "cleared": []}}, saved(page)
         page.set_viewport_size({"width": 844, "height": 390} if touch else {"width": 1100, "height": 700})
-        box = wait(page, "paused", mode)
+        wait(page, "paused", mode)
         capture("paused")
-        press(page, box, box["width"] / 2 + 53, box["height"] / 2 + 89, touch)
-        wait(page, "menu", mode)
+        to_menu(page, mode, touch, paused=True)
         page.set_viewport_size({"width": 390, "height": 844} if touch else {"width": 1024, "height": 640})
+        difficulty(page, mode, touch, "Normal", "Hard", continuing=True)
+        start_story(page, mode, touch, continuing=True)
+        omit_bridge(page, mode, touch, "death")
+        assert "Difficulty: Hard. 2 lives." in label(page) and "crane rescues left" not in label(page), label(page)
+        capture("hard-fall")
+        wait(page, "ready", mode)
+        to_menu(page, mode, touch)
+        difficulty(page, mode, touch, "Hard", "Easy", continuing=True)
+        # A reload restores the selected mode. An Easy start or fall must not refill or use the stored lives.
+        page.reload(wait_until="domcontentloaded")
+        wait(page, "menu", mode)
+        assert "Difficulty: Easy." in label(page), label(page)
+        start_story(page, mode, touch, continuing=True)
+        omit_bridge(page, mode, touch, "rescue")
+        assert "Unlimited crane rescues." in label(page) and "2 lives." not in label(page), label(page)
+        capture("easy-rescue")
+        wait(page, "ready", mode)
+        to_menu(page, mode, touch)
         menu(page, mode, "switch", touch, continuing=True)
         wait(page, "menu", other)
+        assert "Difficulty: Normal." in label(page), label(page)
         menu(page, other, "endless", touch)
         wait(page, "ready", other)
-        label = page.locator("#canvas").get_attribute("aria-label")
-        assert "Bedroom Mix 1" in label and f"Hook 1 of {8 if touch else 16}" in label, label
+        line = label(page)
+        assert "Bedroom Mix 1" in line and f"Hook 1 of {8 if touch else 16}" in line \
+            and "3 crane rescues left." in line, line
         capture("endless")
-        assert saved(page) == {key: 2}
+        assert saved(page) == {key: {"lives": 2, "difficulty": "Easy", "cleared": []}}, saved(page)
         assert all(responses.get(PREFIX + f) == 200 for f in
                    ["index.wasm", "index.pck", "index.js", "pages.js", "pages.css"]), responses
         assert not errors, errors
-        return {"input": device, "opened": mode, "endless": other, "savedLives": saved(page),
-                "autoLesson": "Clear the post", "autoRetry": True}
+        return {"input": device, "opened": mode, "endless": other, "saves": saved(page),
+                "autoLesson": "Clear the post", "tutorialDrag": True, "autoRetry": True,
+                "normalCatches": 3, "hardLifeLost": True, "easyLifePreserved": True}
     except Exception:
         capture("failure")
         print(device, page.url, page.locator("canvas").get_attribute("aria-label"), errors[:5], flush=True)

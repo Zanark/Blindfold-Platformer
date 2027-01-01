@@ -1,8 +1,9 @@
 extends RefCounted
 
+const Difficulty = preload("res://campaign/Difficulty.gd")
 const NAMES := {
 	"net": "Safety Net", "breath": "Breather", "scout": "Scout",
-	"beat": "Beat Pad", "patch": "Patch Kit",
+	"beat": "Beat Pad", "patch": "Patch Kit", "spare": "Spare Hook",
 }
 const MAX_RANK := 3
 const PATCH_INTERVAL := [0, 5, 4, 3]
@@ -13,10 +14,23 @@ var _ranks: Dictionary[String, int] = {}
 var _offered_at := 0
 var _cards: Array[Dictionary] = []
 var _duets := 0
+var _mode: String
 
 
-func _init(seed_value: int) -> void:
+func _init(seed_value: int, mode := Difficulty.NORMAL) -> void:
 	_rng.seed = seed_value
+	_mode = mode
+
+
+func eligible() -> Array[String]:
+	var ids: Array[String] = []
+	for id: String in NAMES:
+		if id in ["net", "spare"] and _mode != Difficulty.NORMAL:
+			continue
+		if id == "patch" and _mode == Difficulty.EASY:
+			continue
+		ids.append(id)
+	return ids
 
 
 func rank(id: String) -> int:
@@ -31,7 +45,7 @@ func draft(cleared: int) -> Array[Dictionary]:
 		return []
 	_offered_at = cleared
 	var pool: Array[String] = []
-	for id: String in NAMES:
+	for id in eligible():
 		if rank(id) < MAX_RANK:
 			pool.append(id)
 	while not pool.is_empty() and _cards.size() < 3:
@@ -61,6 +75,7 @@ func _describe(id: String, level: int) -> String:
 		"scout": return "See %d extra cue%s ahead." % [level, plural]
 		"beat": return "Tap %d tick%s earlier or later." % [level, plural]
 		"patch": return "Regain 1 life every %d duets." % PATCH_INTERVAL[level]
+		"spare": return "+1 rescue this run. No refill."
 	return ""
 
 

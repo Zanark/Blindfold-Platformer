@@ -31,6 +31,16 @@ drag to move the trolley and winch, then lift the same finger to release.
 Or tap an empty spot to aim and tap the rig to drop. Look for the yellow
 takeoff marks: Milo may jump over the gap you were going to cover.
 
+On touch, the aim ring appears above the finger while you hold the hook.
+The trolley and winch respond sooner, but the ring is not the beam.
+Wood still swings under the cable; lift your finger once the landing
+guide looks right. Another finger cannot drop what you are holding.
+
+Milo has **100 ms of coyote time**: a scheduled jump can still launch
+up to six simulation ticks after his shoes leave real support. It does
+not let him jump again in midair or make an unsupported beam hold his
+weight.
+
 Once the beam is free, tap on the beat to play along, hold to hurry or
 just watch. On a keyboard use arrows or WASD, release Space to drop,
 press Space for notes, and P to pause. **Pause → Retry** or R restarts
@@ -50,6 +60,36 @@ not the other way around. The earlier echo belongs to a pipe. Only
 once the headset is up does Milo speak, with his own bubble back on
 the rug. The small numbers at the top record duets, not lives.
 
+## Choose a difficulty
+
+In the bedroom, open **Settings → Difficulty**. It applies to Story,
+Endless and the robot tutorial on both courses. Select it before you
+play; a paused run keeps its rules. The game remembers the selection
+with that layout's save. Existing saves begin on Normal.
+
+| Setting | What happens when Milo falls |
+| --- | --- |
+| Easy | A separate crane carries him back every time. No lives to lose. |
+| Normal | The rescue crane starts with three uses. When it runs out, a fall costs a life unless an Endless Safety Net catches it. |
+| Hard | No rescue crane or Safety Net. Each fall costs a life. |
+
+A rescue does not clear a bridge for you. The crane lifts Milo back to
+the same hook. Earlier bridges and their duets stay put; the missed
+Story or Endless crossing gets a new dance. Normal's Story charges
+stay spent across rooms, retries, and layout switches in the same
+session. A page reload starts a new session. Endless gets a new supply
+only when a new run begins, and Tutorial has its own practice supply
+and lives.
+
+**Predict the fourth fall.** Start on Normal. Use two rescues, return
+to the bedroom, then continue Story. What happens on the next two
+falls? [Check the answer](#crane-answer).
+
+<a id="crane-answer"></a>
+**Answer:** The first fall spends the last catch. The next costs one
+life. Going back to the bedroom doesn't replenish Story's crane.
+[Back to difficulty](#choose-a-difficulty).
+
 ## A second hook, then a climb
 
 On the tower, start by reading across. The next hook belongs to this
@@ -58,13 +98,14 @@ the second opening. Drop another beam there. Now read up or down:
 some shafts have rungs, some a counterweight and some a lift car.
 The cabin stays in view while the camera follows his shoes.
 
-**Try changing your mind.** Miss the second bridge. With a life left,
-watch the reaction and let the checkpoint bring you back. You keep the
+**Try changing your mind.** Miss the second bridge. Let the rescue
+crane or the checkpoint bring you back. You keep the
 first beam and its duet. The gaps stay put but Milo changes his steps.
 Read the visor again. Neither a checkpoint nor a voluntary Retry
 refunds a life. After the last life, story restarts the current room.
 The first five robot exercises teach individual moves; the last phone
-lesson lets you practice a pair on either side of a climb for free.
+lesson lets you practice a pair on either side of a climb without
+spending Story lives or rescue charges.
 
 ### Where does the next hook go?
 
@@ -75,7 +116,7 @@ flowchart TB
   decision -->|Yes| shaft["Climb a ladder or take a pulley or lift"]
   shaft -->|Reverse direction| A
   decision -->|No| clear["Walk through the lit door"]
-  B -->|Fall with lives left| retry["Keep the first beam"]
+  B -->|Rescue or life remaining| retry["Keep the first beam"]
   retry -->|New dance| B
 ```
 
@@ -113,18 +154,20 @@ The belt and climb are two different moves. [Back to the question](#where-does-t
 
 ## Build an Endless run
 
-The first room starts with three lives and no powers. After a clear,
-choose one of up to three cards. On a keyboard, Tab moves the highlight
+The first room starts with no powers and the usual lives and rescues
+for its difficulty. After a clear, choose one of up to three cards.
+On a keyboard, Tab moves the highlight
 and Enter takes the card. There is no second confirmation. A card says
 which rank you will get, **not** how many charges are left.
 
 | Power | Rank I | Rank II | Rank III |
 | --- | --- | --- | --- |
-| Safety Net | Protect the first fall each room | First two | First three |
+| Safety Net (Normal) | Protect the first fall each room after the crane runs out | First two | First three |
 | Breather | Up to 1 second to read a new hook | 2 seconds | 3 seconds |
 | Scout | Show 1 extra move on the visor | 2 moves | 3 moves |
 | Beat Pad | Allow 1 extra tick either side | 2 ticks | 3 ticks |
-| Patch Kit | Heal 1 life every 5 duets | Every 4 | Every 3 |
+| Patch Kit (Normal and Hard) | Heal 1 life every 5 duets | Every 4 | Every 3 |
+| Spare Hook (Normal) | Add 1 rescue to this run | Add 1 more | Add 1 more |
 
 Breather ends as soon as you steer. Scout's **LATER** strip leaves
 room for the note lane when you drop the beam. Beat Pad widens the
@@ -133,22 +176,22 @@ at 60 ticks a second. It doesn't widen the three-tick perfect band.
 Patch Kit needs completed phrases **and** safe crossings. Three lives
 is still the limit. Pause shows the ranks you've collected.
 
-**A choice worth trying.** With one life and a gusty room coming up,
-Safety Net protects a miss right away. Beat Pad helps a player who has
-already taken Patch Kit, but the life comes back only on a safe duet.
-What if you restart the room after using the net?
+**A choice worth trying.** On Normal, with the crane out of uses and a
+gusty room coming up, Spare Hook adds one catch for the whole run.
+Safety Net instead covers a miss in each new room. What if you restart
+the room after spending both?
 [Check the answer](#net-answer).
 
-Ranks stop at III. Maxed cards leave the pool. With all fifteen upgrades
-earned, the door continues automatically instead of offering a useless
-card. Losing the last life starts a fresh run with a new harbor and no
+Ranks stop at III. Maxed cards leave the pool. After all ranks available
+on your difficulty are earned, the door continues automatically.
+Losing the last life starts a fresh run with a new harbor and no
 powers. Returning to the bedroom also ends the run. Personal bests stay
 in the selected course's save; upgrades never carry into the story.
 
 <a id="net-answer"></a>
-**Answer:** Retry changes Milo's moves but doesn't recharge a spent
-net. The next room does. A duetted hook can't be farmed for a second
-repair by replaying it either. [Back to the choice](#build-an-endless-run).
+**Answer:** Retry changes Milo's moves but doesn't recharge either.
+The next room replenishes only the net. A duetted hook cannot earn a
+second repair by replaying it. [Back to the choice](#build-an-endless-run).
 
 ## Which save comes back?
 
@@ -170,10 +213,11 @@ flowchart TB
 *The layout choice belongs to the menu. The camera can move or resize
 without selecting another set of floors.*
 
-**Try it.** Lose a life in the tower, return to the menu and select
-desktop. The first desktop visit still starts with three lives. Switch
-back to the tower and there should be two. The two sets of progress,
-settings and personal bests stay separate on that browser and origin.
+**Try it.** Choose Hard in the tower and lose a life. Return to the menu
+and select desktop. The first desktop visit starts on Normal with three
+lives. Switch back to the tower: Hard, two lives. Progress, settings and
+personal bests stay separate on that browser and origin. Crane charges
+are session state, not part of either save.
 If storage is unavailable the game can play in memory, but a reload may
 lose those changes. There is no account or cross-device sync.
 
@@ -190,11 +234,13 @@ The game does not reload the engine or download another game pack.
 | Site only | [Pages preset](../../Pages/export_presets.cfg) adds `github_pages` and uses the non-threaded Web template. [The shell](../../Pages/pages.js) sizes the actual canvas, including pixel density. The browser does not need cross-origin isolation headers. |
 | Game | [Brothers](../../MachineGame/app/Brothers.gd) binds the page bridge only for Web **and** the Pages feature. [RescueHUD](../../MachineGame/ui/RescueHUD.gd) places the switch only on the main menu. Other exports do not inherit it. |
 | Gameplay | [PairedDeck](../../MachineGame/campaign/PairedDeck.gd) adds the second opening. [Director](../../MachineGame/campaign/Director.gd) rehearses both, then the connected run. [DeckPath](../../MachineGame/simulation/DeckPath.gd) gives the walker, camera and foreground one route. [RescueProgress](../../MachineGame/campaign/RescueProgress.gd) separates the saves. |
+| Fall rules | [Flight](../../MachineGame/simulation/Flight.gd) gives a scheduled jump six ticks of grace after a step off actual support. [Brothers](../../MachineGame/app/Brothers.gd) handles a completed fall, not a predicted miss. It selects the rescue or life path, and [Stage](../../MachineGame/world/Stage.gd) draws the separate crane without moving the simulation. |
+| Touch | [RescueHUD](../../MachineGame/ui/RescueHUD.gd) owns the finger, aim preview and release sample. [TowerRig](../../MachineGame/simulation/TowerRig.gd) briefly accelerates in response to a changed drag position, then returns to the regular ramp. Top speeds, limits, obstacle checks and real release momentum are unchanged. |
 | Art | The five character sheets used by [People](../../MachineGame/art/People.gd) are the same bytes used for native play. The builder checks their hashes, with no redrawing or fallback. It needs no reference downloads, jam background pack, old font or review recordings. See [credits](../../Pages/credits.txt). |
 | Movement | [Dance](../../MachineGame/campaign/Dance.gd) rolls an opening. [Attempt](../../MachineGame/simulation/Attempt.gd) retains the landed prefix on a fall. [Stage](../../MachineGame/world/Stage.gd) draws the final threshold. [Doorway](../../MachineGame/ui/Doorway.gd) closes and opens around the actual actor. |
 | Speech | [Bedroom](../../MachineGame/cinema/Bedroom.gd) projects the two faces. [Route](../../MachineGame/campaign/Route.gd) and [Mix](../../MachineGame/campaign/Mix.gd) keep the rescue one-way. [Audio](../../MachineGame/audio/BrothersAudio.gd) places the three heel beats before Kai's two. |
 | Run | [PowerDeck](../../MachineGame/campaign/PowerDeck.gd) draws without replacement from nonmaxed cards. The controller spends charges, waits at the hook and credits each repair once. [Duet](../../MachineGame/simulation/Duet.gd) judges the beats. [VisorFeed](../../MachineGame/ui/VisorFeed.gd) shows the extra cues and time. |
-| Package | [Builder](../../tools/build_pages.py) freezes named sources only. It imports a fresh project, runs the [course checks](../../MachineGame/tests/verify_director.gd), [power checks](../../MachineGame/tests/verify_powers.gd), [layout checks](../../MachineGame/tests/verify_results.gd) and [controller smoke](../../MachineGame/tests/verify_brothers.gd), exports `index.html` and checks the flat ZIP against the site. `build.json` records the engine, source revision on Actions and content hashes. |
+| Package | [Builder](../../tools/build_pages.py) freezes named sources only. In the fresh project it runs course, [feel](../../MachineGame/tests/verify_feel.gd), [touch](../../MachineGame/tests/verify_touch.gd), [difficulty](../../MachineGame/tests/verify_difficulty.gd), power, layout and controller checks. It exports `index.html` and compares the flat ZIP to the site. `build.json` records the engine, source revision on Actions and content hashes. |
 | Deployment | [GitHub Actions](../../.github/workflows/pages.yml) runs for relevant pushes to `master` or **Run workflow** on `master`. A read-only build job prepares the pinned editor and templates. Only the separate deployment job gets Pages and identity-token write permissions. |
 
 The site uses relative URLs so the game works below `/Blindfold-Platformer/`.
@@ -241,6 +287,9 @@ a successful upload and a running game are three different observations.
 Browser touch emulation is not evidence about a particular physical phone.
 
 ## Eight-floor release
+
+The results below apply to the earlier eight-floor build, before the
+difficulty selector and rescue crane.
 
 [Run 53046205118](https://github.com/Zanark/Blindfold-Platformer/actions/runs/53046205118)
 deployed [ddfaa13](https://github.com/Zanark/Blindfold-Platformer/commit/ddfaa13182a1bff0f46b31f43fbac31c296a3a16).

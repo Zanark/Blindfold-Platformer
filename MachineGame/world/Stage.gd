@@ -16,6 +16,11 @@ const SOCK := Color("#f5ff3c")
 const RUST := Color("#b65c3d")
 const STOP := Color("#ff675c")
 const MINT := Color("#63f3d1")
+const RESCUE_TEAL := Color("#246e76")
+const RESCUE_DROP := Vector2i(0, 7)
+const RESCUE_CATCH := 0.28
+const RESCUE_LIFT := 0.37
+const RESCUE_SETTLED := 0.94
 const ENAMEL := {
 	"home": Color("#ffc052"), "works": Color("#ffaf37"), "sewer": Color("#78d1b8"),
 	"plant": Color("#df8774"), "return": Color("#91c7e2"), "market": Color("#e87561"),
@@ -24,6 +29,8 @@ const ENAMEL := {
 
 var _depth := preload("res://world/HarborDepth.gd").new()
 var _people := preload("res://art/People.gd").new()
+var _rescue := Node2D.new()
+var _pen: CanvasItem = self
 var _room: Dictionary = {}
 var _state: Dictionary = {}
 var _waiting: Array[Dictionary] = []
@@ -43,11 +50,19 @@ var _entry := 0.0
 var _mast := 0
 var _booth := Vector2i.ZERO
 var _paint := GOLD
+var _rescue_progress := 0.0
+var _rescue_fall := Vector2i.ZERO
+var _rescue_start := Vector2i.ZERO
 
 
 func _init() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(_depth)
+	# Keep the catch in front of the harbor's foreground cutouts.
+	_rescue.z_index = 2
+	_rescue.hide()
+	_rescue.draw.connect(_draw_rescue)
+	add_child(_rescue)
 
 
 static func field_size(view: Vector2, tower := false, pitch := 0) -> Vector2i:
@@ -75,6 +90,7 @@ static func field_origin(extent: Vector2i, pitch := 0) -> Vector2i:
 
 
 func present(room: Dictionary, state: Dictionary, reduced: bool, robots := false) -> Vector2i:
+	_rescue.hide()
 	if _room.get("floors") != room.floors:
 		_waiting.clear()
 		for landing: Dictionary in room.floors:
@@ -116,6 +132,20 @@ func present(room: Dictionary, state: Dictionary, reduced: bool, robots := false
 	_depth.present(room, state, _extent, anchor, _camera, reduced)
 	queue_redraw()
 	return _origin
+
+
+func present_rescue(progress: float, from_world: Vector2, start_world: Vector2) -> void:
+	_rescue_progress = 1.0 if _still else clampf(progress, 0.0, 1.0)
+	# Frame the whole sling and leave a few pixels for the final drop into it.
+	var lo := Vector2(21, 74)
+	var hi := Vector2(_extent) - Vector2(21, 9)
+	var camera := Vector2(_camera)
+	_rescue_fall = Vector2i((from_world + camera).clamp(lo, hi - Vector2(RESCUE_DROP)).round())
+	_rescue_start = Vector2i((start_world + camera).clamp(lo, hi).round())
+	if not _rescue.visible:
+		_rescue.show()
+		queue_redraw()
+	_rescue.queue_redraw()
 
 
 # The walker is in world space. Cable and beam coordinates belong to their landing.
@@ -222,7 +252,8 @@ func _draw() -> void:
 			_takeoff(_state.takeoff)
 		_rigging(floors[focus], _state, true)
 	_at(_camera)
-	_runner()
+	if not _rescue.visible:
+		_runner()
 	if _taps != Vector3i.ZERO:
 		var side := 1 if _camera.x + _foot.x < _extent.x / 2 else -1
 		_sounds(_foot.x + 20 * side, _foot.y, _taps.y, GOLD)
@@ -230,6 +261,72 @@ func _draw() -> void:
 		_sounds(_booth.x - 19, rail_y + 15, _taps.x, MINT)
 		_sounds(_booth.x - 8, _booth.y + 28, _taps.z, STEEL)
 	_at(Vector2i.ZERO)
+
+
+func _draw_rescue() -> void:
+	_pen = _rescue
+	_at(Vector2i.ZERO)
+	var t := _rescue_progress
+	var start := _rescue_start
+	var caught := _rescue_fall + RESCUE_DROP
+	var top := mini(caught.y, start.y)
+	var travel_y := maxi(66, top - 50)
+	var rail := maxi(11, top - 112)
+	var foot := caught
+	var sling := caught
+	if t < RESCUE_CATCH:
+		var reach := smoothstep(0.0, RESCUE_CATCH, t)
+		var stowed := maxi(travel_y, mini(start.y - 12, caught.y - 18))
+		sling.y = roundi(lerpf(stowed, caught.y, reach))
+		foot.y = roundi(lerpf(_rescue_fall.y, caught.y, reach * reach))
+	else:
+		# Reel up before crossing the deck; lower the load only over the start.
+		foot.x = roundi(lerpf(caught.x, start.x, smoothstep(0.59, 0.81, t)))
+		var raised := lerpf(caught.y, travel_y, smoothstep(RESCUE_LIFT, 0.59, t))
+		foot.y = roundi(lerpf(raised, start.y, smoothstep(0.81, RESCUE_SETTLED, t)))
+		sling = foot
+	var latched := t >= RESCUE_CATCH
+	var spread := 15 - roundi(4.0 * smoothstep(RESCUE_CATCH, RESCUE_LIFT, t))
+	var head := sling - Vector2i(0, 33)
+	var left := mini(caught.x, start.x) - 15
+	var right := maxi(caught.x, start.x) + 15
+	var lamp := MINT if latched else GOLD
+
+	_box(left, rail - 2, right - left + 1, 5, INK)
+	_box(left + 2, rail - 1, right - left - 3, 2, RESCUE_TEAL)
+	_box(left + 3, rail - 1, right - left - 5, 1, EDGE)
+	for x in [left + 3, right - 3]:
+		_box(x - 3, rail - 6, 7, 9, INK)
+		_box(x - 2, rail - 5, 5, 6, RESCUE_TEAL)
+		_box(x - 1, rail - 4, 3, 2, EDGE)
+
+	_line(Vector2i(sling.x, rail + 8), head, INK, 3)
+	_line(Vector2i(sling.x, rail + 8), head, LIGHT)
+	_box(sling.x - 9, rail - 3, 19, 12, INK)
+	_box(sling.x - 8, rail - 2, 17, 10, RESCUE_TEAL)
+	_box(sling.x - 7, rail - 2, 15, 1, EDGE)
+	_box(sling.x - 1, rail - 1, 3, 7, LIGHT)
+	_box(sling.x - 3, rail + 1, 7, 3, LIGHT)
+	_box(sling.x + 5, rail + 3, 2, 3, lamp)
+	for side in [-1, 1]:
+		var pin := sling + Vector2i(side * spread, -8)
+		_line(head, pin, INK, 3)
+		_line(head, pin, EDGE)
+	_box(head.x - 4, head.y - 2, 9, 5, INK)
+	_box(head.x - 3, head.y - 1, 7, 3, lamp)
+
+	var pose := "idle" if t >= RESCUE_SETTLED else "fall"
+	_actor("runner" if _robots else "milo", pose, foot, _state.facing, int(latched and pose == "fall"))
+	_box(sling.x - spread + 2, sling.y, (spread - 2) * 2 + 1, 5, INK)
+	_box(sling.x - spread + 3, sling.y + 1, (spread - 3) * 2 + 1, 2, RESCUE_TEAL)
+	_box(sling.x - 5, sling.y + 1, 11, 1, lamp)
+	for side in [-1, 1]:
+		var pin := sling + Vector2i(side * spread, -8)
+		var toe := sling + Vector2i(side * (spread - 4), 2)
+		_line(pin, toe, INK, 5)
+		_line(pin, toe, RESCUE_TEAL, 3)
+		_box(pin.x - 1, pin.y - 2, 3, 3, lamp)
+	_pen = self
 
 
 func _sounds(x: int, y: int, count: int, color: Color) -> void:
@@ -270,23 +367,23 @@ func _story_details() -> void:
 
 func _at(point: Vector2i) -> void:
 	_offset = point
-	draw_set_transform(Vector2(point))
+	_pen.draw_set_transform(Vector2(point))
 
 
 func _box(x: int, y: int, w: int, h: int, color: Color) -> void:
 	if w > 0 and h > 0:
-		draw_rect(Rect2(x, y, w, h), color)
+		_pen.draw_rect(Rect2(x, y, w, h), color)
 
 
 func _line(a: Vector2i, b: Vector2i, color: Color, width := 1) -> void:
 	var edge := Vector2(0.5, 0.5) if width % 2 else Vector2.ZERO
-	draw_line(Vector2(a) + edge, Vector2(b) + edge, color, width)
+	_pen.draw_line(Vector2(a) + edge, Vector2(b) + edge, color, width)
 
 
 func _actor(who: String, pose: String, foot: Vector2i, facing: int, step := 0) -> void:
-	draw_set_transform(Vector2(_offset + foot), 0.0, Vector2(facing, 1))
-	draw_texture(_people.frame(who, pose, step), Vector2(-16, -32))
-	draw_set_transform(Vector2(_offset))
+	_pen.draw_set_transform(Vector2(_offset + foot), 0.0, Vector2(facing, 1))
+	_pen.draw_texture(_people.frame(who, pose, step), Vector2(-16, -32))
+	_pen.draw_set_transform(Vector2(_offset))
 
 
 func _accent_age(event: String) -> int:

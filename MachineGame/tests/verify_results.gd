@@ -33,6 +33,7 @@ func _run() -> void:
 				await _snap("last-line")
 			_losses()
 			_controls()
+			_difficulty_controls()
 			_upgrade_cards()
 			if size == normal:
 				await _snap("draft-fixture")
@@ -69,7 +70,7 @@ func _results() -> void:
 		_layout(model, card.result)
 	_no_progress_input()
 	model.screen = "lesson_fall"
-	model.lesson_result = "Practice is free. Try that crossing again."
+	model.lesson_result = "1 practice life left. Retrying the lesson."
 	_layout(model, model.lesson_result)
 	_no_progress_input()
 
@@ -154,12 +155,85 @@ func _controls() -> void:
 	_check(model.powers in hud.accessibility_description, "pause omitted powers")
 
 
+func _difficulty_controls() -> void:
+	var hud := _game._hud
+	var model := {"screen": "settings"}
+	var settings := ["MUSIC", "EFFECTS", "SOUND", "CRT", "PACE", "MOTION", "BACK"]
+	hud.present(model)
+	var paused_layout: Dictionary = hud.geometry().buttons
+	_targets(settings)
+	model.allow_difficulty = true
+	for mode in ["Easy", "Normal", "Hard"]:
+		model.difficulty = mode
+		hud.present(model)
+		_targets(settings + ["DIFFICULTY"])
+		var button: Button = hud._buttons.DIFFICULTY
+		_check(button.accessibility_name == "Difficulty: " + mode and not button.disabled,
+			"bedroom difficulty button mislabelled")
+		_actions.clear()
+		_press("DIFFICULTY")
+		_check(_actions == ["DIFFICULTY"], "difficulty action")
+	model.allow_difficulty = false
+	hud.present(model)
+	_check(hud.geometry().buttons == paused_layout, "paused settings exposed difficulty or moved controls")
+
+	model = {"screen": "ready", "practice": true, "lesson_hint": "Hold the beam.", "lives": 2}
+	hud.present(model)
+	_check(hud.geometry().life_ticks.size() == 3 and not hud.geometry().rescue_meter.has_area(),
+		"legacy model with lives should default to Normal without inventing rescues")
+	for mode in ["Easy", "Normal", "Hard"]:
+		model.difficulty = mode
+		model.show_lives = mode != "Easy"
+		for count: int in ([-1] if mode == "Easy" else ([0, 1, 6] if mode == "Normal" else [0])):
+			model.rescues = count
+			hud.present(model)
+			var ui := hud.geometry()
+			_targets(["PAUSE"])
+			_check(ui.buttons.keys() == ["PAUSE"] and (ui.life_ticks.size() == 3) == model.show_lives,
+				"practice lives or live controls")
+			_check(ui.rescue_meter.has_area() == (mode != "Hard")
+				and not ui.rescue_meter.intersects(ui.buttons.PAUSE), "rescue meter visibility or overlap")
+			for tick: Rect2 in ui.life_ticks:
+				_check(not tick.intersects(ui.rescue_meter), "rescue meter covers life marks")
+			var detail: String = hud.accessibility_description
+			_check("Hold the beam." in detail and ("2 lives." in detail) == model.show_lives
+				and ("Difficulty: %s." % mode) in detail, "practice description")
+			var expected := "Unlimited crane rescues." if mode == "Easy" else \
+				"%d crane %s left." % [count, "rescue" if count == 1 else "rescues"]
+			_check((expected in detail) == (mode != "Hard"), "incorrect rescue description: " + detail)
+
+	model = {"screen": "rescue", "subtitle": "Kai: Hold on. I've got you.",
+		"difficulty": "Normal", "rescues": 1, "show_lives": true, "lives": 3, "hooked": true}
+	hud.present(model)
+	_targets(["PAUSE"])
+	_check(hud.geometry().buttons.keys() == ["PAUSE"] and hud.accessibility_description.begins_with(model.subtitle),
+		"active rescue should announce Kai and offer only Pause")
+	_actions.clear()
+	hud._buttons.PAUSE.release_focus()
+	for code: Key in [KEY_R, KEY_SPACE, KEY_RIGHT, KEY_P, KEY_ESCAPE]:
+		_key(code, true)
+		_key(code, false)
+	_check(_actions == ["PAUSE", "PAUSE"], "rescue inputs or Pause shortcuts: " + str(_actions))
+	_actions.clear()
+	_press("PAUSE")
+	_check(_actions == ["PAUSE"], "rescue Pause button")
+	model.screen = "paused"
+	model.retry_allowed = false
+	hud.present(model)
+	_targets(["RESUME", "SETTINGS", "MENU"])
+	_check(not hud.geometry().buttons.has("RETRY"), "rescue pause offered Retry")
+
+
 func _upgrade_cards() -> void:
+	# Exercise the current offers without making the layout fixture enforce deck composition.
 	var hud := _game._hud
 	var deck := Brothers.PowerDeck.new(321)
 	var sizes := {}
-	for i in Brothers.PowerDeck.NAMES.size() * Brothers.PowerDeck.MAX_RANK:
-		var offers := deck.draft(i + 1)
+	var clear := 1
+	while true:
+		var offers := deck.draft(clear)
+		if offers.is_empty():
+			break
 		var actions := Brothers.PICKS.slice(0, offers.size())
 		hud.present({"screen": "draft", "endless": true, "offers": offers})
 		_targets(actions)
@@ -186,8 +260,10 @@ func _upgrade_cards() -> void:
 			_key(KEY_ENTER, true)
 			_key(KEY_ENTER, false)
 			_check(_actions == [actions.back(), "PICK_0"], "upgrade pointer, focus order or Enter")
-		_check(deck.pick(i + 1, 0), "fixture could not select its offer")
-	_check(sizes.size() == 3, "missing short drafts")
+		if not _check(deck.pick(clear, 0), "fixture could not select its offer"):
+			break
+		clear += 1
+	_check(sizes.size() == 3, "missing full or short drafts")
 	if not _frames.is_empty():
 		hud.present({"screen": "draft", "endless": true, "offers": Brothers.PowerDeck.new(321).draft(1)})
 

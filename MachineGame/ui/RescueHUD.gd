@@ -1,9 +1,11 @@
 extends "res://ui/MachineHUD.gd"
 
 signal aimed(point: Vector2)
+signal dragged(point: Vector2)
 
 const Feed = preload("res://ui/VisorFeed.gd")
 const Rig = preload("res://simulation/TowerRig.gd")
+const Difficulty = preload("res://campaign/Difficulty.gd")
 const WORDMARK := preload("res://art/Title.svg")
 const DARK := Color("#121d31eb")
 const KEYS := {
@@ -11,6 +13,7 @@ const KEYS := {
 	KEY_UP: "UP", KEY_W: "UP", KEY_DOWN: "DOWN", KEY_S: "DOWN",
 }
 const IDLE_POINTER := Vector3i.ZERO
+const TOUCH_SLOP := 8.0
 const FEED_ASPECT := 1.74
 const SPEECH_PAD := Vector2(12, 7)
 const OUTTAKES := [
@@ -34,6 +37,8 @@ var _score := Rect2()
 var _speech := TextParagraph.new()
 var _counts := TextParagraph.new()
 var _ticks: Array[Rect2] = []
+var _life_ticks: Array[Rect2] = []
+var _rescue_meter := Rect2()
 var _shields := Rect2()
 var _hook := Vector2.ZERO
 var _beam := Rect2()
@@ -46,6 +51,8 @@ var _grab := false
 var _pointer := IDLE_POINTER
 var _origin := Vector2.ZERO
 var _initial := Vector2.ZERO
+var _last_aim := Vector2.INF
+var _aim_marker := Vector2.INF
 var _held: Dictionary = {}
 var _space := IDLE_POINTER
 
@@ -61,10 +68,16 @@ func _ready() -> void:
 
 func cancel() -> void:
 	_cancel_press()
-	_pointer = IDLE_POINTER
+	_clear_pointer()
 	_held.clear()
 	_space = IDLE_POINTER
+
+
+func _clear_pointer() -> void:
+	_pointer = IDLE_POINTER
 	_grab = false
+	_last_aim = Vector2.INF
+	_aim_marker = Vector2.INF
 	queue_redraw()
 
 
@@ -124,6 +137,7 @@ func present(view: Dictionary) -> void:
 	if (_view.get("hooked", false) and not view.get("hooked", false)) \
 			or _view.get("hands_free", false) != view.get("hands_free", false) \
 			or _view.get("offers") != view.get("offers") \
+			or (_screen() in ["ready", "running"] and view.get("screen") not in ["ready", "running"]) \
 			or _view.get("station_token") != view.get("station_token"):
 		cancel()
 	super.present(view)
@@ -137,6 +151,8 @@ func geometry() -> Dictionary:
 	data["bubble_tip"] = _tip
 	data["score"] = _score
 	data["ticks"] = _ticks.duplicate()
+	data["life_ticks"] = _life_ticks.duplicate()
+	data["rescue_meter"] = _rescue_meter
 	data["shields"] = _shields
 	data["visor"] = _visor.get_rect() if _visor.visible else Rect2()
 	data["beam"] = _beam
@@ -146,6 +162,7 @@ func geometry() -> Dictionary:
 	data["clearance"] = _clearance
 	data["slot"] = _slot
 	data["grab"] = _grab
+	data["aim_marker"] = _aim_marker
 	return data
 
 
@@ -159,8 +176,10 @@ func _refresh(refocus: bool) -> void:
 	_bubble_text = ""
 	_tip = Vector2.ZERO
 	_score = Rect2()
+	_rescue_meter = Rect2()
 	_shields = Rect2()
 	_ticks.clear()
+	_life_ticks.clear()
 	_title = _line("title", "Blindfold Platformer")
 	accessibility_description = "Your brother plays VR. You build his way home." if _screen() == "menu" \
 		else _line("subtitle", _line("lesson_hint"))
@@ -181,6 +200,9 @@ func _refresh(refocus: bool) -> void:
 			"levels": _map(safe)
 			"settings": _settings_ui(safe)
 			"ready", "running": _playing(safe)
+			"rescue":
+				_play_status(safe, _pause_key(safe))
+				_subtitle(safe, _line("subtitle"))
 			"paused": _pause_ui(safe)
 			"death": _loss(safe)
 			"lesson_done", "lesson_fall", "clear", "end": _result_ui(safe)
@@ -234,25 +256,35 @@ func _menu(safe: Rect2) -> void:
 
 func _settings_ui(safe: Rect2) -> void:
 	_title = "Settings"
-	var box := _centered(safe, Vector2(438, 320))
+	var difficulty := bool(_view.get("allow_difficulty", false))
+	var box := _centered(safe, Vector2(438, 376 if difficulty else 320))
 	_fill(box, DARK)
 	var inner := box.grow(-8)
 	var nav := _bottom(inner, TARGET)
-	var pad := clampf(inner.size.y - 4 * (TARGET + GAP), 0, 42)
+	var stacked := difficulty and inner.size.y >= 5 * (TARGET + GAP)
+	var pad := clampf(inner.size.y - (5 if stacked else 4) * (TARGET + GAP), 0, 42)
 	if pad >= 20:
 		_text("Settings", _slice(inner, 0, pad), 22, PAPER, false, HORIZONTAL_ALIGNMENT_CENTER)
 	var buttons := _slice(inner, pad + GAP, TARGET * 3 + 2 * GAP)
-	var sound := "Host" if _view.hosted else ("Off" if _view.muted else "On")
-	_key("MUSIC", "Music: %d%%" % _view.music, _cell(buttons, 2, 3, 0))
-	_key("EFFECTS", "Effects: %d%%" % _view.effects, _cell(buttons, 2, 3, 1))
-	_key("SOUND", "Sound: " + sound, _cell(buttons, 2, 3, 2), "normal", not _view.hosted)
-	_key("CRT", "CRT: " + ("On" if _view.crt else "Off"), _cell(buttons, 2, 3, 3))
-	_key("PACE", "Pace: %d%%" % _view.pace, _cell(buttons, 2, 3, 4))
-	_key("MOTION", "Motion: " + str(_view.motion).capitalize(), _cell(buttons, 2, 3, 5))
-	var room := nav.position.y - buttons.end.y
+	var hosted := bool(_view.get("hosted", false))
+	var sound := "Host" if hosted else ("Off" if _view.get("muted", false) else "On")
+	_key("MUSIC", "Music: %d%%" % int(_view.get("music", 100)), _cell(buttons, 2, 3, 0))
+	_key("EFFECTS", "Effects: %d%%" % int(_view.get("effects", 100)), _cell(buttons, 2, 3, 1))
+	_key("SOUND", "Sound: " + sound, _cell(buttons, 2, 3, 2), "normal", not hosted)
+	_key("CRT", "CRT: " + ("On" if _view.get("crt", true) else "Off"), _cell(buttons, 2, 3, 3))
+	_key("PACE", "Pace: %d%%" % int(_view.get("pace", 100)), _cell(buttons, 2, 3, 4))
+	_key("MOTION", "Motion: " + _line("motion", "system").capitalize(), _cell(buttons, 2, 3, 5))
+	var room := nav.position.y - buttons.end.y - (TARGET + GAP if stacked else 0.0)
 	if room > 17:
 		_text(_receipt(), Rect2(inner.position.x, buttons.end.y + 2, inner.size.x, room - 2),
 			12, MINT, false, HORIZONTAL_ALIGNMENT_CENTER)
+	if difficulty:
+		var mode := _line("difficulty", Difficulty.NORMAL)
+		var label := "Difficulty: " + mode
+		var choice := Rect2(nav.position - Vector2(0, TARGET + GAP), nav.size) if stacked else _cell(nav, 2, 1, 0)
+		_key("DIFFICULTY", label if stacked else "Difficulty\n" + mode, choice, "normal", true, label)
+		if not stacked:
+			nav = _cell(nav, 2, 1, 1)
 	_key("BACK", "Back", nav, "primary")
 
 
@@ -303,38 +335,73 @@ func _playing(safe: Rect2) -> void:
 	_slot = _physical(rect)
 	_place_feed()
 	_visor.show()
-	var pause := Rect2(safe.end.x - TARGET, safe.position.y, TARGET, TARGET)
-	_key("PAUSE", "", pause, "normal", true, "Pause")
-	if _view.practice:
+	var pause := _pause_key(safe)
+	_play_status(safe, pause)
+	var practice := bool(_view.get("practice", false))
+	if practice:
 		var hint := Rect2(rect.end.x + 10, rect.position.y, safe.end.x - rect.end.x - 10, rect.size.y)
 		if tall and safe.size.y >= 1.55 * safe.size.x:
-			hint = _slice(safe, 0, 108)
+			hint = _slice(safe, TARGET if _rescue_meter.has_area() or not _life_ticks.is_empty() else 0, 108)
 			hint.size.x = pause.position.x - GAP - safe.position.x
 		else:
 			hint = _bottom(hint, minf(100, maxf(60, hint.size.y)))
 		_fill(hint, DARK)
-		_text(_view.lesson_hint, hint.grow(-6), 15, PAPER, true, HORIZONTAL_ALIGNMENT_CENTER)
-	else:
-		if _view.endless:
-			var tag := Rect2(safe.position, Vector2(95, 28))
-			_fill(tag, DARK)
-			_text("Mix %d" % (_view.score + 1), tag, 15, GOLD, false, HORIZONTAL_ALIGNMENT_CENTER)
-			_shields = _physical(Rect2(pause.position + Vector2(-70, 4), Vector2(30, 18)))
-			var count := clampi(_view.get("shields", 0), 0, 3)
-			_paint.append(_shield_count.bind(count))
-			accessibility_description = "Mix %d. %d lives. %d shields." % [_view.score + 1, _view.lives, count]
-		for i in 3:
-			var x := pause.position.x - 14 - 9 * (2 - i)
-			var indicator := Rect2(x, pause.position.y + 7, 6, 12)
-			_fill(indicator.grow(1), INK)
-			_fill(indicator, GOLD if i < _view.lives else LINE)
+		_text(_line("lesson_hint"), hint.grow(-6), 15, PAPER, true, HORIZONTAL_ALIGNMENT_CENTER)
 	var paired: bool = _view.get("paired", false)
-	if int(_view.floors) > 1 and (not _view.practice or paired):
-		for i in int(_view.floors):
+	var floors := int(_view.get("floors", 1))
+	if floors > 1 and (not practice or paired):
+		for i in floors:
 			var cell := Vector2(i % 2 - 1, i >> 1) if paired else Vector2(0, i)
 			var tick := Rect2(Vector2(safe.end.x - 6, pause.end.y + 11) + cell * 10, Vector2(6, 6))
 			_ticks.append(_physical(tick))
-			_fill(tick, MINT if i <= _view.floor_index else INK)
+			_fill(tick, MINT if i <= int(_view.get("floor_index", 0)) else INK)
+
+
+func _pause_key(safe: Rect2) -> Rect2:
+	var pause := Rect2(safe.end.x - TARGET, safe.position.y, TARGET, TARGET)
+	_key("PAUSE", "", pause, "normal", true, "Pause")
+	return pause
+
+
+func _play_status(safe: Rect2, pause: Rect2) -> void:
+	var detail := PackedStringArray()
+	if not accessibility_description.is_empty():
+		detail.append(accessibility_description)
+	var mode := _line("difficulty", Difficulty.NORMAL)
+	if _view.has("difficulty"):
+		detail.append("Difficulty: %s." % mode)
+	if _view.get("endless", false):
+		var mix := int(_view.get("score", 0)) + 1
+		var tag := Rect2(safe.position, Vector2(95, 28))
+		_fill(tag, DARK)
+		_text("Mix %d" % mix, tag, 15, GOLD, false, HORIZONTAL_ALIGNMENT_CENTER)
+		detail.append("Mix %d." % mix)
+		if _view.has("shields"):
+			_shields = _physical(Rect2(pause.position + Vector2(-70, 4), Vector2(30, 18)))
+			var count := clampi(_view.shields, 0, 3)
+			_paint.append(_shield_count.bind(count))
+			detail.append("%d shields." % count)
+	if _view.has("lives") and _view.get("show_lives", mode != Difficulty.EASY):
+		var lives := maxi(0, int(_view.get("lives", 0)))
+		for i in 3:
+			var x := pause.position.x - 14 - 9 * (2 - i)
+			var indicator := Rect2(x, pause.position.y + 7, 6, 12)
+			_life_ticks.append(_physical(indicator))
+			_fill(indicator.grow(1), INK)
+			_fill(indicator, GOLD if i < lives else LINE)
+		detail.append("%d %s." % [lives, "life" if lives == 1 else "lives"])
+	var rescues := int(_view.get("rescues", -2))
+	if mode != Difficulty.HARD and rescues >= -1:
+		var meter := Rect2(pause.position + Vector2(-92, 24), Vector2(88, 20))
+		_rescue_meter = _physical(meter)
+		_fill(meter, DARK)
+		_text("Rescues: %s" % ("∞" if rescues == -1 else str(rescues)), meter, 13, MINT,
+			false, HORIZONTAL_ALIGNMENT_CENTER)
+		if rescues == -1:
+			detail.append("Unlimited crane rescues.")
+		else:
+			detail.append("%d crane %s left." % [rescues, "rescue" if rescues == 1 else "rescues"])
+	accessibility_description = " ".join(detail)
 
 
 func _shield_count(count: int) -> void:
@@ -363,25 +430,29 @@ func _pause_ui(safe: Rect2) -> void:
 	var box := _centered(safe, Vector2(406, 246 if powers.is_empty() else 286))
 	_fill(box, DARK)
 	var inner := box.grow(-10)
-	var heading := "Mix %d    /    Best %d" % [_view.score + 1, _view.best] if _view.endless else _title
+	var heading := "Mix %d    /    Best %d" % [int(_view.get("score", 0)) + 1, int(_view.get("best", 0))] \
+		if _view.get("endless", false) else _title
 	_text(heading, _slice(inner, 0, 28), 20, PAPER, false, HORIZONTAL_ALIGNMENT_CENTER)
 	var track := _line("song")
 	if not _line("act").is_empty():
 		track = _line("act") + "  /  " + track
 	_text(track, _slice(inner, 28, 21), 14, GOLD, false, HORIZONTAL_ALIGNMENT_CENTER)
-	_text(_line("trick", _line("lesson_hint")), _slice(inner, 52, 37), 14, PAPER, true, HORIZONTAL_ALIGNMENT_CENTER)
+	var retry := bool(_view.get("retry_allowed", true))
+	var note := _line("trick", _line("lesson_hint")) if retry else _line("subtitle")
+	_text(note, _slice(inner, 52, 37), 14, PAPER, true, HORIZONTAL_ALIGNMENT_CENTER)
 	var keys := _bottom(inner, TARGET * 2 + GAP)
 	var info := _slice(inner, 89, keys.position.y - inner.position.y - 89)
-	if powers.is_empty() or info.size.y >= 54:
+	if retry and (powers.is_empty() or info.size.y >= 54):
 		_text("After drop: tap on beat or hold to hurry", _slice(info, 0, 20), 13, MINT, false, HORIZONTAL_ALIGNMENT_CENTER)
 		info = _slice(info, 22, info.size.y - 22)
 	if not powers.is_empty():
 		_text(powers, info, 12, GOLD, true, HORIZONTAL_ALIGNMENT_CENTER)
-		accessibility_description = powers
+		accessibility_description = powers if retry or note.is_empty() else note + " " + powers
 	_key("RESUME", "Resume", _cell(keys, 2, 2, 0), "primary")
 	_key("SETTINGS", "Settings", _cell(keys, 2, 2, 1))
-	_key("RETRY", "Retry", _cell(keys, 2, 2, 2))
-	_key("MENU", "Menu", _cell(keys, 2, 2, 3))
+	if retry:
+		_key("RETRY", "Retry", _cell(keys, 2, 2, 2))
+	_key("MENU", "Menu", _cell(keys, 2, 2, 3) if retry else _bottom(keys, TARGET))
 
 
 func _result_ui(safe: Rect2) -> void:
@@ -621,9 +692,15 @@ func _draw() -> void:
 			var angle := side * PI + 0.6
 			draw_arc(_hook, radius, angle, angle + 1.94, 18, INK, 3.5 * _unit, true)
 			draw_arc(_hook, radius, angle, angle + 1.94, 18, MINT if _grab else PAPER, 1.8 * _unit, true)
+	if _aim_marker.is_finite():
+		draw_arc(_aim_marker, 6 * _unit, 0, TAU, 20, INK, 4 * _unit, true)
+		draw_arc(_aim_marker, 6 * _unit, 0, TAU, 20, PAPER, 1.5 * _unit, true)
+		draw_circle(_aim_marker, 1.5 * _unit, PAPER, true, -1, true)
 
 
 func _input(event: InputEvent) -> void:
+	if not is_visible_in_tree():
+		return
 	var live := _screen() in ["ready", "running"]
 	if event is InputEventKey and _keyboard(event, live):
 		get_viewport().set_input_as_handled()
@@ -635,20 +712,22 @@ func _input(event: InputEvent) -> void:
 	var touch := event is InputEventScreenTouch or event is InputEventScreenDrag
 	if not touch and not (event is InputEventMouseMotion or event is InputEventMouseButton):
 		return
-	if not touch and (event.device == InputEvent.DEVICE_ID_EMULATION or
-			(event is InputEventMouseButton and event.button_index != MOUSE_BUTTON_LEFT)):
+	if event.device == InputEvent.DEVICE_ID_EMULATION or \
+			(event is InputEventMouseButton and event.button_index != MOUSE_BUTTON_LEFT):
 		return
 	var id := Vector3i(Source.TOUCH, event.device, event.index) if touch \
 		else Vector3i(Source.MOUSE, event.device, MOUSE_BUTTON_LEFT)
-	var point: Vector2 = event.position
-	var press := event is InputEventScreenTouch or event is InputEventMouseButton
+	var point: Vector2 = get_global_transform_with_canvas().affine_inverse() * event.position
+	var edge := event is InputEventScreenTouch or event is InputEventMouseButton
+	var lost: bool = event.is_canceled() \
+		or (event is InputEventMouseMotion and not (event.button_mask & MOUSE_BUTTON_MASK_LEFT))
 	if free:
 		# Like a piano key, the note sounds on contact. Lifting ends haste.
 		if _pointer == id:
-			if event.is_canceled() or (press and not event.is_pressed()) or not _available(point, true):
-				_pointer = IDLE_POINTER
+			if lost or (edge and not event.is_pressed()) or not _available(point, true):
+				_clear_pointer()
 			get_viewport().set_input_as_handled()
-		elif press and event.is_pressed() and not event.is_canceled() and not conducting() \
+		elif edge and event.is_pressed() and not lost and not conducting() \
 				and _armed.is_empty() and _available(point, true):
 			_pointer = id
 			invoked.emit("BEAT")
@@ -657,21 +736,25 @@ func _input(event: InputEvent) -> void:
 			super._input(event)
 		return
 	if _pointer == id:
-		if event.is_canceled() or (press and not event.is_pressed()):
-			var drop := _grab and not event.is_canceled() and _available(point)
-			_pointer = IDLE_POINTER
-			_grab = false
+		if lost or not Rect2(Vector2.ZERO, _area).has_point(point):
+			_clear_pointer()
+		elif edge and not event.is_pressed():
+			var available := _available(point)
+			var drop := _grab and available
+			if available:
+				_steer(point)
+			_clear_pointer()
 			if drop:
 				invoked.emit("RELEASE")
-			queue_redraw()
-		else:
+		elif not edge:
 			_steer(point)
 		get_viewport().set_input_as_handled()
 		return
-	if press and event.is_pressed() and not event.is_canceled() and _pointer == IDLE_POINTER \
-			and _armed.is_empty() and _available(point):
+	if edge and event.is_pressed() and not lost and _pointer == IDLE_POINTER \
+			and _space == IDLE_POINTER and _armed.is_empty() and _available(point):
 		_pointer = id
-		_grab = point.distance_to(_hook) <= 26.0 * _unit or _pickup.has_point(point)
+		var slop := TOUCH_SLOP * _unit if touch else 0.0
+		_grab = point.distance_to(_hook) <= 26.0 * _unit + slop or _pickup.grow(slop).has_point(point)
 		_origin = point
 		_initial = _controls
 		_steer(point)
@@ -691,13 +774,29 @@ func _available(point: Vector2, allow_visor := false) -> bool:
 
 func _steer(point: Vector2) -> void:
 	# Off-rig taps select both motor targets without a sustained drag.
-	if not _grab:
-		aimed.emit(point * _field_scale - _field_offset - Vector2(0, _beam_origin_y))
+	var target := point * _field_scale - _field_offset - Vector2(0, _beam_origin_y)
+	var direct := _grab and _pointer.x == Source.TOUCH
+	if _grab:
+		var motion := point - _origin
+		if direct:
+			# The small transition damps finger jitter but preserves exact larger drags.
+			motion.y *= smoothstep(0.75, 2.5, absf(motion.y) / _unit)
+			var marker := (point - Vector2(0, 28) * _unit).clamp(Vector2.ONE * 9 * _unit,
+				_area - Vector2.ONE * 9 * _unit)
+			_aim_marker = marker if _available(marker) else Vector2.INF
+		elif absf(motion.y) <= 4 * _unit:
+			motion.y = 0
+		target = _initial + motion * _field_scale
+		queue_redraw()
+	if _last_aim.is_equal_approx(target):
 		return
-	var motion := (point - _origin) * _field_scale
-	var x := _initial.x + motion.x
-	var y := _initial.y + (motion.y if absf(point.y - _origin.y) > 4 * _unit else 0.0)
-	aimed.emit(Vector2(x, y))
+	# Keep the initial pickup on the same aim path as taps and mouse input.
+	var moved := _last_aim.is_finite()
+	_last_aim = target
+	if moved and direct:
+		dragged.emit(target)
+	else:
+		aimed.emit(target)
 
 
 func _keyboard(event: InputEventKey, live: bool) -> bool:
@@ -705,8 +804,9 @@ func _keyboard(event: InputEventKey, live: bool) -> bool:
 	if event.pressed and (event.alt_pressed or event.meta_pressed or event.ctrl_pressed):
 		return false
 	if event.pressed and not event.echo:
-		if code in [KEY_P, KEY_ESCAPE] and (live or _screen() == "paused"):
-			invoked.emit("PAUSE" if live else "RESUME")
+		var pausable := live or _screen() == "rescue"
+		if code in [KEY_P, KEY_ESCAPE] and (pausable or _screen() == "paused"):
+			invoked.emit("PAUSE" if pausable else "RESUME")
 			return true
 		if code == KEY_R and live:
 			invoked.emit("RETRY")
@@ -723,7 +823,7 @@ func _keyboard(event: InputEventKey, live: bool) -> bool:
 				_space = IDLE_POINTER
 				if not event.is_canceled() and _view.get("hooked", false):
 					invoked.emit("RELEASE")
-		elif not event.echo and _space == IDLE_POINTER and _armed.is_empty():
+		elif not event.echo and _space == IDLE_POINTER and _pointer == IDLE_POINTER and _armed.is_empty():
 			if _view.get("hands_free", false) and not conducting():
 				_space = source
 				invoked.emit("BEAT")

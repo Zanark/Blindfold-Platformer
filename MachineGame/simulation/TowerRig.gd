@@ -15,6 +15,8 @@ const DRIVE_SPEED := 82.0
 const LIFT_SPEED := 46.0
 const DRIVE_ACCEL := 310.0
 const LIFT_ACCEL := 235.0
+const DRAG_ACCEL := Vector2(390.0, 300.0)
+const DRAG_STEPS := 6
 const DT := 1.0 / 120.0
 
 
@@ -39,6 +41,7 @@ var target: Vector2
 var _previous := PackedVector2Array()
 var _motor := Vector2.ZERO
 var _held := Vector2.ZERO
+var _drag_steps := Vector2i.ZERO
 var _stops: Array[Rect2] = []
 var _limits := Vector2(MIN_X, MAX_X)
 var _pay_out := MAX_LINE
@@ -72,14 +75,16 @@ func beam() -> Vector2:
 	return hook + Vector2.DOWN * (SLING + HEIGHT * 0.5)
 
 
-func aim(point: Vector2) -> void:
+func aim(point: Vector2, drag := false) -> void:
 	_held = Vector2.ZERO
+	_drag_steps = Vector2i.ONE * DRAG_STEPS if drag else Vector2i.ZERO
 	target = point.clamp(Vector2(_limits.x, MIN_LINE), Vector2(_limits.y, _pay_out))
 
 
 func drive(axis: int, direction: int) -> void:
 	_held[axis] = direction
 	var acceleration := DRIVE_ACCEL if axis == 0 else LIFT_ACCEL
+	_drag_steps[axis] = 0
 	var position := pivot.x if axis == 0 else cable
 	var bounds := _limits if axis == 0 else Vector2(MIN_LINE, _pay_out)
 	if direction != 0:
@@ -107,6 +112,7 @@ func advance() -> void:
 		_advance_motor()
 		_advance_hook()
 		_reeve()
+		_drag_steps = (_drag_steps - Vector2i.ONE).max(Vector2i.ZERO)
 
 
 func _speed(axis: int, current: float, limit: float, acceleration: float) -> float:
@@ -118,8 +124,9 @@ func _speed(axis: int, current: float, limit: float, acceleration: float) -> flo
 
 
 func _advance_motor() -> void:
-	_motor.x = _speed(0, pivot.x, DRIVE_SPEED, DRIVE_ACCEL)
-	_motor.y = _speed(1, cable, LIFT_SPEED, LIFT_ACCEL)
+	# Boost the response to a new finger position, not the whole trip to it.
+	_motor.x = _speed(0, pivot.x, DRIVE_SPEED, DRAG_ACCEL.x if _drag_steps.x > 0 else DRIVE_ACCEL)
+	_motor.y = _speed(1, cable, LIFT_SPEED, DRAG_ACCEL.y if _drag_steps.y > 0 else LIFT_ACCEL)
 	var next := Vector2(pivot.x, cable) + _motor * DT
 	next = next.clamp(Vector2(_limits.x, MIN_LINE), Vector2(_limits.y, _pay_out))
 	# Interlock the drive at low clearance. Hoisting remains available against a stop.

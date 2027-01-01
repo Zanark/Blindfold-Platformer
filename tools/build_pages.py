@@ -21,7 +21,7 @@ RUNTIME = (
     "project.godot", "app/Main.tscn", "app/PlaySession.gd", "app/Brothers.gd",
     "art/People.gd", "art/Title.svg", "art/visor.svg", "cinema/Bedroom.gd",
     "audio/BrothersAudio.gd", "audio/ComedyScore.gd", "audio/Songbook.gd",
-    "campaign/Campaign.gd", "campaign/Dance.gd", "campaign/Director.gd",
+    "campaign/Campaign.gd", "campaign/Dance.gd", "campaign/Difficulty.gd", "campaign/Director.gd",
     "campaign/Mix.gd", "campaign/PairedDeck.gd", "campaign/PowerDeck.gd",
     "campaign/Practice.gd", "campaign/RescueProgress.gd",
     "campaign/RoomRhythm.gd", "campaign/Route.gd",
@@ -164,7 +164,7 @@ def main():
     admission = invoke(command, run / "courses.log", "--headless", "--script", str(tests / "verify_director.gd"))
     if "Director: 100 admitted" not in admission or not admission.endswith("0 failures."):
         raise ValueError(f"Course verification did not finish:\n{admission[-1200:]}")
-    for fixture in ("powers", "results"):
+    for fixture in ("feel", "touch", "powers", "results", "difficulty"):
         checks = invoke(command, run / f"{fixture}.log", "--headless", "--script",
                         str(tests / f"verify_{fixture}.gd"), "--", "--transient")
         if fixture.capitalize() not in checks or not checks.endswith("0 failures."):

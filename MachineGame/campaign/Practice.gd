@@ -51,7 +51,7 @@ const LESSONS := [
 		"title": "The return trip",
 		"touch": "The red plate raises its own bridge. Cover the left gap for the turn back.",
 		"keys": "The red plate raises its own bridge. Cover the left gap for the turn back.",
-		"result": "Only a fall costs a life. Pause to retry, or press R for a new dance.",
+		"result": "Practice has its own rescues and lives. Pause to retry, or press R.",
 		"start": Vector2(154, 128), "exit": 82, "gap": Vector2(110, 138),
 		"crane": {"x": 192, "width": 48, "cable": 36},
 		"tray": Vector2(194, 214), "plate": Vector2(162, 188),

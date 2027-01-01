@@ -1,6 +1,7 @@
 extends "res://shared/CampaignProgress.gd"
 
 const Deck = preload("res://campaign/PairedDeck.gd")
+const Difficulty = preload("res://campaign/Difficulty.gd")
 const FAMILY := "bp23-brothers-v1"
 const FULL := 3
 const LEVELS := [100, 50, 0]
@@ -11,6 +12,13 @@ var best := 0
 var best_duets := 0
 var duets := {}
 var mix := LOUD
+var difficulty := Difficulty.NORMAL
+
+
+func set_difficulty(mode: String) -> void:
+	if loaded and mode in Difficulty.MODES and difficulty != mode:
+		difficulty = mode
+		_mutated()
 
 
 func adjust(part: int) -> void:
@@ -80,15 +88,16 @@ func _finish_load(writable: bool, data: Dictionary) -> void:
 	best_duets = data.get("best_duets", 0)
 	duets = data.get("duets", {})
 	mix = Vector2i(data.get("music", 100), data.get("effects", 100))
+	difficulty = data.get("difficulty", Difficulty.NORMAL)
 	super._finish_load(writable, data)
 
 
 func _encode(rooms: Array, preferences: Dictionary) -> String:
-	return _payload(rooms, preferences, lives, best, duets, best_duets, mix)
+	return _payload(rooms, preferences, lives, best, duets, best_duets, mix, difficulty)
 
 
 func _payload(rooms: Array, preferences: Dictionary, remaining: int, record := 0,
-		parts := {}, high := 0, levels := LOUD) -> String:
+		parts := {}, high := 0, levels := LOUD, mode := Difficulty.NORMAL) -> String:
 	var data := {"cleared": rooms, "settings": preferences, "lives": remaining}
 	# Defaults are absent so both earlier generations of the family save stay canonical.
 	if record > 0:
@@ -101,6 +110,8 @@ func _payload(rooms: Array, preferences: Dictionary, remaining: int, record := 0
 		data.music = levels.x
 	if levels.y != 100:
 		data.effects = levels.y
+	if mode != Difficulty.NORMAL:
+		data.difficulty = mode
 	return FAMILY + ":" + JSON.stringify(data)
 
 
@@ -134,7 +145,9 @@ func _decode(raw: Variant) -> Dictionary:
 	var record := int(data.get("best", 0))
 	var high := int(data.get("best_duets", 0))
 	var levels := Vector2i(data.get("music", 100), data.get("effects", 100))
-	if high > _mix_limit(record) or levels.x not in LEVELS or levels.y not in LEVELS:
+	var mode: Variant = data.get("difficulty", Difficulty.NORMAL)
+	if not mode is String or mode not in Difficulty.MODES \
+			or high > _mix_limit(record) or levels.x not in LEVELS or levels.y not in LEVELS:
 		return {}
 	var parts: Variant = data.get("duets", {})
 	if not parts is Dictionary or parts.size() > rooms.size():
@@ -146,4 +159,4 @@ func _decode(raw: Variant) -> Dictionary:
 				or bars < 1 or bars > crossings(index):
 			return {}
 		parts[id] = int(bars)
-	return data if raw == _payload(rooms, prefs, data.lives, record, parts, high, levels) else {}
+	return data if raw == _payload(rooms, prefs, data.lives, record, parts, high, levels, mode) else {}

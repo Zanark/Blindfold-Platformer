@@ -26,6 +26,10 @@ func in_transit() -> bool:
 	return _ride >= 0
 
 
+func station_start() -> Vector2:
+	return _room.floors[_floor].start + _offset(_floor)
+
+
 func _init(layout: Dictionary) -> void:
 	_room = layout
 	_flight = Flight.new(_room.floors.front())

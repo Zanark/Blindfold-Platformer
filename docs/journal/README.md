@@ -4,6 +4,27 @@
 
 This is the editable, newest-first story. Times are UTC+05:30. The December creative entry covers a day, not a known instant. The older times are commit dates, not recollections of a playthrough.
 
+## The other crane
+
+**1 January 2027, 18:19:20** (integration review) · `the-other-crane`
+
+The creator wanted three answers to the same fall. On Easy, another
+crane fishes Milo out and there is no life to count. On Normal, it can
+do that three times. On Hard, it stays in the shed.
+
+The teal crane takes him back to the hook he just missed, not across
+the gap. That leaves the joke intact. In Endless, I can spend a reward
+on a Spare Hook for one more catch instead of asking the crane to
+forget what it already spent.
+
+The phone change nearly fooled me. The first robot cleared on a
+drag, and the route checker cleared the harbor. The long touch replay
+got to the seventh hook of L22 and fell through the edge. Both beams
+landed. The faster swing had put its edge less than half a pixel
+farther left, just out of reach of this particular jump. Now the
+motor responds quickly as the finger moves, then returns to its
+ordinary ramp. The guide still follows the actual wood.
+
 ## The gap he didn't need
 
 **1 January 2027, 04:19:13** (README preview) · `the-gap-he-didnt-need`

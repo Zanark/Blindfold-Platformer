@@ -18,6 +18,20 @@ Completion evidence:
   Source history is anchored to 422c71e; later planning documents are local additions.
 
 Completion log:
+  2027-01-01 - BP-34 | The other crane
+    Decision: Easy catches every fall without spending a life. Normal
+      gets three catches per Story session or Endless run, then falls
+      cost lives. Hard has no catch. Practice does not spend Story's
+      balances; a catch never counts a bridge.
+    Correction: The first full touch replay missed the seventh hook
+      of L22. Both beams seated, but the sustained faster ramp left
+      the real beam edge 0.415 world pixels short of the other trace.
+      Use a short response boost and then the original ramp. Keep the
+      same speed limits, collision model and physical release.
+    Evidence: verify_feel exercises the exact crossing, six-tick grace
+      and unassisted controls. Chapter 19 and the editable diary
+      explain the new rules; the older printed editions are unchanged.
+
   2027-01-01 - BP-32 | Put the game first
     The creator wanted less copy around the four GIFs. Keep the play
     links, a one-line control tip and short captions. Link to the guide,

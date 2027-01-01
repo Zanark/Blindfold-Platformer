@@ -10,6 +10,7 @@ const GATE_TICKS := 14
 const GATE_CLEARANCE := 8.0
 const STEP := 1.0 / 60.0
 const JUMP_SPEED := 157.0
+const COYOTE_TICKS := 6
 const DRIVE := {
 	"LEFT": Vector2i(0, -1), "RIGHT": Vector2i(0, 1), "STOP_X": Vector2i(0, 0),
 	"UP": Vector2i(1, -1), "DOWN": Vector2i(1, 1), "STOP_Y": Vector2i(1, 0),
@@ -36,6 +37,7 @@ var _reason := ""
 var _foot: Vector2
 var _motion := "ground"
 var _support := ""
+var _coyote_until := -1
 var _move := 0
 var _stride := 0.0
 var _waiting := false
@@ -147,6 +149,8 @@ func _control(input: Variant) -> void:
 		return
 	if input is Vector2 and input.is_finite():
 		_rig.aim(input)
+	elif input is Dictionary and input.get("drag") is Vector2 and input.drag.is_finite():
+		_rig.aim(input.drag, true)
 	elif input is String and DRIVE.has(input):
 		var axis: Vector2i = DRIVE[input]
 		_rig.drive(axis.x, axis.y)
@@ -305,10 +309,11 @@ func _walk() -> void:
 	if _move < _room.moves.size() and _room.moves[_move][0] == _tick:
 		var cue: Array = _room.moves[_move]
 		_move += 1
-		var takeoff: bool = cue[1] in ["JUMP", "DROP"]
-		var underfoot := _surface(_foot.x, _foot.y)
-		var supported := _motion == "ground" and underfoot != null and is_equal_approx(underfoot.y, _foot.y)
-		if cue[1] == "WAIT":
+		var action: String = cue[1]
+		var takeoff := action in ["JUMP", "DROP"]
+		var supported := _motion == "ground" and _supported_at(_foot.x)
+		var coyote := action == "JUMP" and _motion == "fall" and _tick <= _coyote_until
+		if action == "WAIT":
 			_waiting = true
 			if supported:
 				_stride = 0.0
@@ -316,15 +321,19 @@ func _walk() -> void:
 			if not _gate.is_empty() and _tick == _gate.start:
 				_gate_call = true
 				_emit("gate_call")
-		elif not takeoff or supported:
+		elif not takeoff or supported or coyote:
 			_waiting = false
 			_stride = cue[2]
 			_facing = int(signf(_stride))
 			if takeoff:
-				_launched = cue[1] == "JUMP"
+				var falling_speed := _vertical if coyote else 0.0
+				_coyote_until = -1
+				_launched = action == "JUMP"
 				_motion = "jump" if _launched else "drop"
-				_vertical = -_jump_impulse(cue)
-		_emit("move", {"action": cue[1], "direction": _facing, "launched": _launched})
+				# Deliver the same impulse, without erasing any speed gained in the fall.
+				_vertical = falling_speed - _jump_impulse(cue)
+		_emit("move", {"action": action, "direction": _facing, "launched": _launched})
+	var from_x := _foot.x
 	var travel := _walk_step()
 	_foot.x += travel
 	_distance += absf(travel)
@@ -335,6 +344,9 @@ func _walk() -> void:
 	var walking := _motion == "ground"
 	var surface := _surface(_foot.x, _foot.y - Rig.HEIGHT if walking else _foot.y)
 	if not walking or surface == null or surface.y > _foot.y + Rig.HEIGHT:
+		# Only a step off a real surface grants grace; a vanished or unseated surface doesn't.
+		if walking and from_x != _foot.x and _supported_at(from_x):
+			_coyote_until = _tick + COYOTE_TICKS
 		_support = ""
 		_foot.y += (_vertical + Rig.GRAVITY * STEP * 0.5) * STEP
 		_vertical += Rig.GRAVITY * STEP
@@ -345,11 +357,12 @@ func _walk() -> void:
 			_emit("miss", {"reason": _reason, "foot": _foot})
 			return
 		if _vertical < 0 or surface == null or _foot.y < surface.y:
-			if walking or _foot.y > DECK:
+			if walking or (_foot.y > DECK and _vertical >= 0):
 				_motion = "fall"
 			return
 		_distance = 0.0
 	_motion = "ground"
+	_coyote_until = -1
 	_vertical = 0.0
 	if _waiting:
 		# A long flight can outlast both WAIT and the next takeoff.
@@ -367,6 +380,11 @@ func _walk() -> void:
 	if at_exit:
 		_phase = "clear"
 		_emit("clear", {"foot": _foot})
+
+
+func _supported_at(x: float) -> bool:
+	var underfoot := _surface(x, _foot.y)
+	return underfoot != null and is_equal_approx(underfoot.y, _foot.y)
 
 
 func _surface(x: float, ceiling: float) -> Surface:

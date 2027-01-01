@@ -38,12 +38,12 @@ func _run() -> void:
 				var score_before := _game._run_duets
 				if i == 0:
 					await _checkpoint()
-				if endless and i == 15:
+				if endless and i == 18:
 					# The real run has earned every rank. Use up the nets,
 					# then let the next set of safe phrases repair a life.
 					_check(_game._state.scout.size() == 3, "missing three cues from Scout")
 					var lives := _game._lives()
-					for miss in 4:
+					for miss in _game._rescues() + _game._powers.shields + 1:
 						_omit()
 						_advance()
 					_check(_game._lives() == lives - 1 and _game._powers.shields == 0,
@@ -59,7 +59,7 @@ func _run() -> void:
 					_check(_game._pace == 75 and _game._save.settings.muted and not _game._audio._output
 						and _game._reduced_motion(), "muted slow visual reply")
 				await _perform(i)
-				if endless and i == 15:
+				if endless and i == 18:
 					_check(_game._lives() == Brothers.RescueProgress.FULL, "Patch Kit failed to heal on safe duets")
 				if i == 1:
 					_game._save.set_setting("pace", 100)
@@ -248,6 +248,7 @@ func _answer(state: Dictionary) -> void:
 func _checkpoint() -> void:
 	var room := _game._layout.duplicate(true)
 	var lives := _game._lives()
+	var rescues := _game._rescues()
 	var points := _game._score
 	var arrival := {}
 	for frame in 3600:
@@ -263,7 +264,7 @@ func _checkpoint() -> void:
 		elif arrival.is_empty():
 			arrival = s.duplicate(true)
 		_game._tick_once()
-	if not _check(_game._screen == "death" and _game._duet.bars == 1 and not arrival.is_empty(),
+	if not _check(_game._screen == "rescue" and _game._duet.bars == 1 and not arrival.is_empty(),
 			"omitting the second rescue should fall after one completed duet"):
 		return
 	_game._process(1.1)
@@ -279,8 +280,8 @@ func _checkpoint() -> void:
 		and _game._layout.floors[0] == room.floors[0] and _game._layout.floors[1].gap == room.floors[1].gap
 		and _game._layout.floors[1].moves != room.floors[1].moves,
 		"checkpoint must retain the first bridge and change the second dance")
-	_check(_game._duet.bars == 1 and _game._lives() == lives - 1 and _game._score == points,
-		"checkpoint issued a refund or score")
+	_check(_game._duet.bars == 1 and _game._lives() == lives and _game._rescues() == rescues - 1 \
+		and _game._score == points, "crane checkpoint changed life or score")
 	_restored += 1
 
 
@@ -299,7 +300,7 @@ func _perform(index: int) -> void:
 			break
 		var s := _game._state
 		_visor(frame == 0)
-		if _game._endless and index == 15:
+		if _game._endless and index == 18:
 			if not breath and s.floor_index == 1 and s.local_tick == 0:
 				var held: int = s.tick
 				_check(_game._grace == 180, "wrong Breather duration")
@@ -329,7 +330,7 @@ func _perform(index: int) -> void:
 				answered = true
 		_answer(s)
 		_game._tick_once()
-	if _game._endless and index == 15:
+	if _game._endless and index == 18:
 		_check(breath and saw_pad, "missing Breather or Beat Pad")
 	_check(_game._screen == "clear" and _game._state.tick == _game._director.summary.ticks,
 		"playing the tune changed a physical crossing")

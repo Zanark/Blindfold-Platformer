@@ -3,6 +3,7 @@ extends "res://app/PlaySession.gd"
 const Route = preload("res://campaign/Route.gd")
 const Director = preload("res://campaign/Director.gd")
 const PowerDeck = preload("res://campaign/PowerDeck.gd")
+const Difficulty = preload("res://campaign/Difficulty.gd")
 const Practice = preload("res://campaign/Practice.gd")
 const RescueProgress = preload("res://campaign/RescueProgress.gd")
 const Attempt = preload("res://simulation/Attempt.gd")
@@ -20,6 +21,8 @@ const DRIVE := ["LEFT", "RIGHT", "UP", "DOWN", "STOP_X", "STOP_Y", "RELEASE"]
 const HOLD_TICKS := 16
 const HURRY_STEPS := 3
 const DOOR_TIME := 0.42
+const RESCUE_TIME := 1.65
+const STILL_RESCUE_TIME := 0.65
 const HOLD := {"clear": 2.25, "lesson_done": 4.0, "lesson_fall": 2.0, "death": 2.15, "end": 2.8}
 const PICKS := ["PICK_0", "PICK_1", "PICK_2"]
 const DURATIONS := {"start": 14.0, "home": 9.0, "tutorial": 1.45, "levels": 1.0,
@@ -67,6 +70,10 @@ var _endless := false
 var _mix_seed := 0
 var _score := 0
 var _run_lives := RescueProgress.FULL
+var _practice_lives := RescueProgress.FULL
+var _story_rescues := Difficulty.CRANE_USES
+var _practice_rescues := Difficulty.CRANE_USES
+var _run_rescues := Difficulty.CRANE_USES
 var _powers: PowerDeck
 var _offers: Array = []
 var _protected := false
@@ -131,6 +138,7 @@ func _ready() -> void:
 		add_child(node)
 	_hud.invoked.connect(_act)
 	_hud.aimed.connect(_aim)
+	_hud.dragged.connect(func(point: Vector2) -> void: _aim(point, true))
 	_progress.changed.connect(_on_progress)
 	get_viewport().size_changed.connect(_fit)
 	_bind_browser()
@@ -213,7 +221,7 @@ func _respond() -> void:
 
 func _pause(_reason: String) -> void:
 	_hud.cancel()
-	if not _live():
+	if not _live() and _screen != "rescue":
 		return
 	_queued.clear()
 	_hurry_at = -1
@@ -239,13 +247,14 @@ func _resume() -> void:
 	_audio.observe([], _screen)
 
 
-func _aim(target: Vector2) -> void:
+func _aim(target: Vector2, drag := false) -> void:
 	if not _controllable() or not target.is_finite():
 		return
-	if not _queued.is_empty() and _queued.back() is Vector2:
-		_queued[-1] = target
+	var command: Variant = {"drag": target} if drag else target
+	if not _queued.is_empty() and (_queued.back() is Vector2 or _queued.back() is Dictionary):
+		_queued[-1] = command
 	else:
-		_queued.append(target)
+		_queued.append(command)
 
 
 func _act(action: String) -> void:
@@ -253,7 +262,10 @@ func _act(action: String) -> void:
 		return
 	if _screen == "draft":
 		var slot := PICKS.find(action)
+		var extra_rescue: bool = slot >= 0 and slot < _offers.size() and _offers[slot].id == "spare"
 		if slot >= 0 and _powers.pick(_score, slot):
+			if extra_rescue:
+				_run_rescues += 1
 			_offers = []
 			_screen = "clear"
 			_subtitle = ""
@@ -330,6 +342,9 @@ func _act(action: String) -> void:
 		"PACE", "CRT", "MOTION", "SOUND", "RETRY_SAVE":
 			if _screen == "settings":
 				_update_setting(action)
+		"DIFFICULTY":
+			if _screen == "settings" and _settings_from == "menu":
+				_save.set_difficulty(Difficulty.next(_save.difficulty))
 		"MUSIC", "EFFECTS":
 			if _screen == "settings":
 				_save.adjust(0 if action == "MUSIC" else 1)
@@ -345,13 +360,14 @@ func _act(action: String) -> void:
 		"PAUSE": _pause("Paused")
 		"RESUME": _resume()
 		"RETRY":
-			if _attempt != null and (_live() or _screen == "paused"):
+			if _attempt != null and (_live() or (_screen == "paused" and _paused_screen != "rescue")):
 				_begin(_room_index, _lesson, true)
 
 
 func _menu() -> void:
 	_shutter.hide()
 	_reveal = 0.0
+	_paused_screen = ""
 	_attempt = null
 	_director = null
 	_previous = null
@@ -419,13 +435,16 @@ func _finish_move() -> void:
 	_elapsed = 0.0
 	match _destination:
 		"new":
-			_save.restart_run()
+			if _save.difficulty != Difficulty.EASY:
+				_save.restart_run()
 			_begin(0)
 		"continue":
 			_begin(_save.cleared.size())
 		"endless":
 			_start_mix(false)
 		"practice":
+			_practice_rescues = Difficulty.CRANE_USES
+			_practice_lives = RescueProgress.FULL
 			_begin(0, 0)
 		"end":
 			_screen = "end"
@@ -451,15 +470,41 @@ func _start_mix(fresh_seed := true) -> void:
 	_score = 0
 	_run_duets = 0
 	_run_lives = RescueProgress.FULL
+	_run_rescues = Difficulty.CRANE_USES
 	if fresh_seed:
 		_mix_seed = _rng.randi()
-	_powers = PowerDeck.new(_mix_seed)
+	_powers = PowerDeck.new(_mix_seed, _save.difficulty)
 	_offers = []
 	_begin(0)
 
 
 func _lives() -> int:
+	if _lesson >= 0:
+		return _practice_lives
 	return _run_lives if _endless else _save.lives
+
+
+func _rescues() -> int:
+	if _save.difficulty == Difficulty.EASY:
+		return -1
+	if _save.difficulty == Difficulty.HARD:
+		return 0
+	if _lesson >= 0:
+		return _practice_rescues
+	return _run_rescues if _endless else _story_rescues
+
+
+func _catch_fall() -> bool:
+	match _rescues():
+		-1: return true
+		0: return false
+	if _lesson >= 0:
+		_practice_rescues -= 1
+	elif _endless:
+		_run_rescues -= 1
+	else:
+		_story_rescues -= 1
+	return true
 
 
 func _request_key(number: int, endless: bool, retry: bool) -> String:
@@ -489,9 +534,13 @@ func _begin(index: int, lesson := -1, retry := false, checkpoint := false) -> vo
 	_lesson = lesson
 	_room_index = index
 	if lesson >= 0:
-		_launch(Practice.room(lesson, _portrait))
+		if checkpoint and _attempt.retry_here():
+			_duet.reset_floor(_attempt.station())
+			_ready_hook()
+		else:
+			_launch(Practice.room(lesson, _portrait))
 		return
-	if not _endless and _save.lives == 0:
+	if not _endless and _save.difficulty != Difficulty.EASY and _save.lives == 0:
 		_save.restart_run()
 	if not retry:
 		_upcoming = null
@@ -605,6 +654,10 @@ func _tick_once() -> void:
 		_quarter -= 4
 	# A hold only spends unsteerable time. Simulate every intermediate
 	# collision, and give the approach to the next hook back at normal pace.
+	# Give a final drag sample one motor step before dropping at its actual position.
+	var finish_drag: bool = _queued.size() >= 2 and _queued.back() == "RELEASE" and _queued[-2] is Dictionary
+	if finish_drag:
+		_queued.pop_back()
 	var fast := _hurry()
 	for i in (HURRY_STEPS if fast else 1):
 		var events := _attempt.step(_queued)
@@ -627,19 +680,10 @@ func _tick_once() -> void:
 			break
 	_state.duet = _duet.snapshot(_state.tick, _hurry())
 	_state.touch_tick = _duet.touch_tick
+	if finish_drag and _controllable():
+		_queued.append("RELEASE")
 	if _screen == "miss":
-		_elapsed = 0
-		if _lesson >= 0:
-			_screen = "lesson_fall"
-		else:
-			_screen = "death"
-			if _endless:
-				_protected = _powers.absorb()
-				if not _protected:
-					_run_lives -= 1
-			else:
-				_save.lose_life()
-			_audio.cue("reset" if _protected else "fall")
+		_handle_fall()
 	elif _screen == "clear":
 		_elapsed = 0
 		if _lesson >= 0:
@@ -661,12 +705,38 @@ func _tick_once() -> void:
 	_refresh()
 
 
+func _handle_fall() -> void:
+	_elapsed = 0
+	_hud.cancel()
+	if _catch_fall():
+		_screen = "rescue"
+		_subtitle = "Rescue crane at work." if _lesson >= 0 else "Kai: Hold on. I've got you."
+		_audio.cue("rescue")
+	elif _lesson >= 0:
+		_practice_lives -= 1
+		_screen = "lesson_fall"
+		_audio.cue("fall")
+	else:
+		_screen = "death"
+		if _endless:
+			_protected = _powers.absorb()
+			if not _protected:
+				_run_lives -= 1
+		else:
+			_save.lose_life()
+		_audio.cue("reset" if _protected else "fall")
+
+
+func _rescue_duration() -> float:
+	return STILL_RESCUE_TIME if _reduced_motion() else RESCUE_TIME
+
+
 func _process(delta: float) -> void:
 	if _host_frozen or not _stage_rect.has_area():
 		return
 	# Rehearse the retry first, then the next room. A door never admits an
 	# unchecked course, even when a slow device runs out of spare frames.
-	if _standby != null and not _standby.finished and _screen in ["moving", "ready", "running", "clear", "death", "draft"]:
+	if _standby != null and not _standby.finished and _screen in ["moving", "ready", "running", "clear", "death", "rescue", "draft"]:
 		_standby.advance(1200 if _live() else 4500)
 	elif _live() and _upcoming != null and not _upcoming.finished:
 		_upcoming.advance(1200)
@@ -680,6 +750,12 @@ func _process(delta: float) -> void:
 		_shade.visible = _fade > 0
 	if _screen == "tuning":
 		_rehearse()
+	elif _screen == "rescue":
+		_elapsed += delta
+		if _elapsed >= _rescue_duration() and (_lesson >= 0 or _standby == null or _standby.finished):
+			_begin(_room_index, _lesson, true, true)
+		else:
+			_show_rescue()
 	elif HOLD.has(_screen):
 		_transition(delta)
 	elif _screen == "moving":
@@ -702,6 +778,11 @@ func _show_door() -> void:
 	var taps := Sound.taps(_layout.id, 1.0 if _reduced_motion() else _elapsed)
 	var step := smoothstep(0.95, 1.85, _elapsed)
 	_stage.through_door(step, taps if _lesson < 0 else Vector3i.ZERO)
+	_world.render_target_update_mode = SubViewport.UPDATE_ONCE
+
+
+func _show_rescue() -> void:
+	_stage.present_rescue(minf(1, _elapsed / _rescue_duration()), _state.foot, _attempt.station_start())
 	_world.render_target_update_mode = SubViewport.UPDATE_ONCE
 
 
@@ -736,6 +817,8 @@ func _transition(delta: float) -> void:
 				_shutter.hide()
 				_menu()
 		"lesson_fall":
+			if _practice_lives == 0:
+				_practice_lives = RescueProgress.FULL
 			_begin(0, _lesson, true)
 		"death":
 			if _endless and _run_lives == 0:
@@ -785,7 +868,7 @@ func _refresh() -> void:
 	if not _stage_rect.has_area():
 		return
 	_gate_audio()
-	var field := _live() or _screen in ["paused", "lesson_done", "lesson_fall", "clear", "draft"] \
+	var field := _live() or _screen in ["paused", "rescue", "lesson_done", "lesson_fall", "clear", "draft"] \
 		or (_screen == "settings" and _settings_from == "paused")
 	_fall.visible = _screen == "death"
 	_surface.visible = not _fall.visible
@@ -798,6 +881,8 @@ func _refresh() -> void:
 		_world.render_target_update_mode = SubViewport.UPDATE_ONCE
 		if _screen in ["clear", "lesson_done", "draft"]:
 			_show_door()
+		elif _screen == "rescue" or _paused_screen == "rescue":
+			_show_rescue()
 		if _live():
 			var landing: Dictionary = _layout.floors[_state.floor_index]
 			if _endless:
@@ -817,6 +902,9 @@ func _present_hud() -> void:
 	var model := _save.settings
 	model.merge({
 		"screen": _screen, "page": _page, "cleared": _save.cleared.size(), "lives": _lives(),
+		"difficulty": _save.difficulty, "rescues": _rescues(), "show_lives": _save.difficulty != Difficulty.EASY,
+		"allow_difficulty": _settings_from == "menu",
+		"retry_allowed": _paused_screen != "rescue",
 		"layout_switch": _pages != null and not _save.hosted,
 		"endless": _endless, "score": _score, "best": _save.best, "index": _room_index,
 		"music": _save.mix.x, "effects": _save.mix.y, "hands_free": _hands_free(),
@@ -835,7 +923,8 @@ func _present_hud() -> void:
 		model.merge(_bedroom.dialogue_anchors())
 		model.speaker = "milo" if _screen == "end" else "kai"
 	if _endless:
-		model.shields = _powers.shields
+		if _save.difficulty == Difficulty.NORMAL:
+			model.shields = _powers.shields
 		model.protected = _protected
 		if _screen == "draft":
 			model.offers = _offers
@@ -873,7 +962,8 @@ func _present_hud() -> void:
 				else "New beam. Cover the second gap."
 		elif _hands_free():
 			model.lesson_hint = "Tap anywhere when the note crosses the box. Or hold to hurry. Both are optional."
-		model.lesson_result = "Practice is free. Try that crossing again." if _screen == "lesson_fall" else card.result
+			model.lesson_result = ("%d practice %s left. Retrying the lesson." %
+				[_practice_lives, "life" if _practice_lives == 1 else "lives"]) if _screen == "lesson_fall" else card.result
 	_hud.present(model)
 	if _pages != null:
 		_describe_page()
@@ -890,6 +980,15 @@ func _describe_page() -> void:
 		detail = "Choose one upgrade."
 		for offer: Dictionary in _offers:
 			detail += " %s %d of 3. %s" % [offer.name, offer.rank, offer.description]
+	if _screen != "rescue":
+		detail += " Difficulty: " + _save.difficulty + "."
+	if _live() or _screen == "death":
+		if _save.difficulty == Difficulty.EASY:
+			detail += " Unlimited crane rescues."
+		else:
+			detail += " %d %s." % [_lives(), "life" if _lives() == 1 else "lives"]
+			if _save.difficulty == Difficulty.NORMAL:
+				detail += " %d crane %s left." % [_rescues(), "rescue" if _rescues() == 1 else "rescues"]
 	var key := _screen + title + detail
 	if key != _pages_screen:
 		_pages_screen = key
