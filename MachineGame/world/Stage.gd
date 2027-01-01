@@ -16,6 +16,10 @@ const SOCK := Color("#f5ff3c")
 const RUST := Color("#b65c3d")
 const STOP := Color("#ff675c")
 const MINT := Color("#63f3d1")
+const PLATFORM_TILE := Rect2i(48, -48, 224, 200)
+const PLATFORM_RAIL := Rect2i(48, -48, 224, 144)
+const PLATFORM_DECK := Rect2i(48, DECK, 224, 24)
+const FIXED_RAILS := ["home", "works", "market", "roof", "bedroom"]
 const RESCUE_TEAL := Color("#246e76")
 const RESCUE_DROP := Vector2i(0, 7)
 const RESCUE_CATCH := 0.28
@@ -30,6 +34,8 @@ const ENAMEL := {
 var _depth := preload("res://world/HarborDepth.gd").new()
 var _people := preload("res://art/People.gd").new()
 var _rescue := Node2D.new()
+var _cache_platforms := false
+var _platforms: Dictionary[int, PlatformTile] = {}
 var _pen: CanvasItem = self
 var _room: Dictionary = {}
 var _state: Dictionary = {}
@@ -55,6 +61,23 @@ var _rescue_fall := Vector2i.ZERO
 var _rescue_start := Vector2i.ZERO
 
 
+class PlatformTile extends SubViewport:
+	var painter := Node2D.new()
+	var key: Array = []
+	var holes: Array[Vector2] = []
+	var rail := false
+	var deck := false
+	var rail_y := 0
+	var rail_zone := ""
+
+	func _init() -> void:
+		size = PLATFORM_TILE.size
+		disable_3d = true
+		transparent_bg = true
+		render_target_update_mode = SubViewport.UPDATE_DISABLED
+		add_child(painter)
+
+
 func _init() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(_depth)
@@ -67,6 +90,7 @@ func _init() -> void:
 
 func cache_scenery() -> void:
 	_depth.cache_scenery = true
+	_cache_platforms = true
 
 
 static func field_size(view: Vector2, tower := false, pitch := 0) -> Vector2i:
@@ -134,6 +158,8 @@ func present(room: Dictionary, state: Dictionary, reduced: bool, robots := false
 	if _step.x != 0 and not _still:
 		_booth.x -= signi(_step.x) * roundi(8 * sin(TAU * state.lift))
 	_depth.present(room, state, _extent, anchor, _camera, reduced)
+	if _cache_platforms and _tower and is_inside_tree():
+		_prepare_platforms()
 	queue_redraw()
 	return _origin
 
@@ -167,6 +193,63 @@ func _live(index: int) -> Dictionary:
 	if index == _state.floor_index:
 		return _state
 	return _state.departed[index] if index < _state.floor_index else _waiting[index]
+
+
+func _floor_visible(at: Vector2i) -> bool:
+	return at.y >= -190 and at.y <= _extent.y + 72 \
+		and at.x >= -SIZE.x - 32 and at.x <= _extent.x + 32
+
+
+func _prepare_platforms() -> void:
+	var fixed_rail: bool = _room.zone in FIXED_RAILS or (_room.zone == "return" and _room.id == "L18")
+	for i in _room.floors.size():
+		if not _floor_visible(_floor_origin(i)):
+			continue
+		var landing: Dictionary = _room.floors[i]
+		var y := roundi(_live(i).pivot.y)
+		var cache_rail := fixed_rail and y >= 2 and y <= 85
+		var key := [_room.zone, y if cache_rail else null, landing.gap,
+			landing.get("cuts"), landing.get("leap"), landing.get("tray")]
+		var tile: PlatformTile = _platforms.get(i)
+		if tile != null and tile.key == key:
+			continue
+		var holes := _holes(landing)
+		var cache_deck := not holes.any(func(hole: Vector2) -> bool: return int(hole.x) > 249)
+		if tile == null:
+			tile = PlatformTile.new()
+			tile.painter.draw.connect(_bake_platform.bind(tile))
+			add_child(tile)
+			_platforms[i] = tile
+		tile.key = key.duplicate(true)
+		tile.holes = holes
+		tile.rail = cache_rail
+		tile.deck = cache_deck
+		tile.rail_y = y
+		tile.rail_zone = _room.zone
+		tile.painter.queue_redraw()
+		tile.render_target_update_mode = SubViewport.UPDATE_ONCE
+
+
+func _bake_platform(tile: PlatformTile) -> void:
+	# Keep moving hardware between the same opaque layers.
+	if not _tower or tile.rail_zone != _room.zone \
+			or (tile.rail and tile.rail_zone == "return" and _room.id != "L18"):
+		tile.key.clear()
+		return
+	var offset := _offset
+	_pen = tile.painter
+	_at(-PLATFORM_TILE.position)
+	if tile.rail:
+		_rail({"pivot": Vector2(0, tile.rail_y), "cable": 0})
+	if tile.deck:
+		_deck(tile.holes)
+	_pen = self
+	_offset = offset
+
+
+func _platform_slice(tile: PlatformTile, area: Rect2i) -> void:
+	draw_texture_rect_region(tile.get_texture(), Rect2(area),
+		Rect2(area.position - PLATFORM_TILE.position, area.size))
 
 
 func hook_on_field() -> Vector2:
@@ -213,18 +296,22 @@ func _draw() -> void:
 				_join_jibs(seam)
 	for i in floors.size():
 		var at := _floor_origin(i)
-		if at.y < -190 or at.y > _extent.y + 72 or at.x < -SIZE.x - 32 or at.x > _extent.x + 32:
+		if not _floor_visible(at):
 			continue
 		_at(at)
 		var live := _live(i)
 		var landing: Dictionary = floors[i]
+		var tile: PlatformTile = _platforms.get(i) if _cache_platforms and _tower else null
 		_inner_bank(roundi(live.pivot.y))
-		_rail(live)
+		if tile != null and tile.rail:
+			_platform_slice(tile, PLATFORM_RAIL)
+		else:
+			_rail(live)
 		if landing.get("draft", 0) != 0:
 			_windsock(roundi(live.pivot.y), landing.draft)
 		if i == floors.size() - 1:
 			_exit(int(landing.exit), live.get("phase") == "clear")
-		_walk(landing, live)
+		_walk(landing, live, tile if tile != null and tile.deck else null)
 		if _tower and i >= focus and not (i == focus and _state.riding) \
 				and Path.link(_room, i) in ["lift", "pulley"]:
 			_lift_car(Vector2i(landing.exit, DECK), 1 if landing.exit > 160 else -1)
@@ -1011,18 +1098,30 @@ func _exit(x: int, open: bool) -> void:
 	_box(x - 1, DECK - 39, 3, 4, light)
 
 
-func _walk(landing: Dictionary, live: Dictionary) -> void:
+func _holes(landing: Dictionary) -> Array[Vector2]:
 	var holes: Array[Vector2] = [landing.gap]
 	holes.append_array(landing.get("cuts", []))
 	for key in ["leap", "tray"]:
 		if landing.has(key):
 			holes.append(landing[key])
 	holes.sort_custom(func(a: Vector2, b: Vector2) -> bool: return a.x < b.x)
+	return holes
+
+
+func _deck(holes: Array[Vector2]) -> void:
 	var x := 60 if _tower else 0
 	for hole in holes:
 		_bank(x, int(hole.x), DECK)
 		x = maxi(x, int(hole.y))
 	_bank(x, 249 if _tower else SIZE.x, DECK)
+
+
+func _walk(landing: Dictionary, live: Dictionary, tile: PlatformTile) -> void:
+	var holes := _holes(landing) if tile == null else tile.holes
+	if tile == null:
+		_deck(holes)
+	else:
+		_platform_slice(tile, PLATFORM_DECK)
 	if landing.has("hatch"):
 		_hatch(landing, live)
 	for shelf: Rect2 in landing.get("shelves", []):

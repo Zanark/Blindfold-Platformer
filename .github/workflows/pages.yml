@@ -10,6 +10,7 @@ on:
       - 'tools/build_pages.py'
       - 'tools/verify_pages.py'
       - 'tools/verify_pages_performance.py'
+      - 'tools/test_pages_performance.py'
       - 'tools/pages-performance-requirements.txt'
       - 'AlphaGame/save/CampaignProgress.gd'
       - 'AlphaGame/ui/CrtScreen.gdshader'
@@ -46,6 +47,7 @@ jobs:
             /tools/build_pages.py
             /tools/verify_pages.py
             /tools/verify_pages_performance.py
+            /tools/test_pages_performance.py
             /tools/pages-performance-requirements.txt
             /AlphaGame/save/CampaignProgress.gd
             /AlphaGame/ui/CrtScreen.gdshader
@@ -91,6 +93,11 @@ jobs:
           "$RUNNER_TEMP/pages-bench/bin/python" -B tools/verify_pages_performance.py
           --browser chrome --web-root AlphaBuilds/pages/web --revision "$GITHUB_SHA" --software-gl
           --out "$RUNNER_TEMP/pages-performance"
+
+      - name: Check frame probe rejects offscreen and empty draws
+        run: >-
+          "$RUNNER_TEMP/pages-bench/bin/python" -B tools/test_pages_performance.py
+          --browser chrome --software-gl
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: ${{ !cancelled() }}
