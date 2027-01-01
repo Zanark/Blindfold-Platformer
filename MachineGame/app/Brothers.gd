@@ -16,6 +16,8 @@ const Doorway = preload("res://ui/Doorway.gd")
 const HUD = preload("res://ui/RescueHUD.gd")
 const Sound = preload("res://audio/BrothersAudio.gd")
 const Glass = preload("res://shared/CrtScreen.gdshader")
+const HarborGlass = preload("res://ui/HarborScreen.gdshader")
+const PAGES_THEATRE_PIXELS := 160_000.0
 
 const DRIVE := ["LEFT", "RIGHT", "UP", "DOWN", "STOP_X", "STOP_Y", "RELEASE"]
 const HOLD_TICKS := 16
@@ -52,6 +54,7 @@ var _bedroom := Bedroom.new()
 var _fall := Fall.new()
 var _shutter := Doorway.new()
 var _reveal := 0.0
+var _view_pending := false
 var _audio := Sound.new()
 var _world := SubViewport.new()
 var _theatre := SubViewport.new()
@@ -119,6 +122,8 @@ func _ready() -> void:
 	_progress.process_mode = PROCESS_MODE_ALWAYS
 	_world.disable_3d = true
 	_theatre.own_world_3d = true
+	if _pages != null:
+		_stage.cache_scenery()
 	for viewport in [_world, _theatre]:
 		viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
 		add_child(viewport)
@@ -127,10 +132,11 @@ func _ready() -> void:
 	_surface.mouse_filter = MOUSE_FILTER_IGNORE
 	_surface.texture_filter = TEXTURE_FILTER_NEAREST
 	_surface.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_glass.shader = Glass
-	_glass.set_shader_parameter("geometry", Vector4.ZERO)
-	_glass.set_shader_parameter("guard_pixels", Vector2.ZERO)
-	_glass.set_shader_parameter("strength", 0.28)
+	_glass.shader = HarborGlass if _pages != null else Glass
+	if _pages == null:
+		_glass.set_shader_parameter("geometry", Vector4.ZERO)
+		_glass.set_shader_parameter("guard_pixels", Vector2.ZERO)
+		_glass.set_shader_parameter("strength", 0.28)
 	_shade.mouse_filter = MOUSE_FILTER_IGNORE
 	_shade.color = Color("#18172c")
 	_shade.hide()
@@ -184,6 +190,8 @@ func _fit() -> void:
 		return
 	_world.size = Stage.field_size(_window_size, _portrait, _layout.get("pitch", 0))
 	var scale_factor := minf(1.0, 1152.0 / maxf(_window_size.x, _window_size.y))
+	if _pages != null:
+		scale_factor = minf(scale_factor, sqrt(PAGES_THEATRE_PIXELS / (_window_size.x * _window_size.y)))
 	_theatre.size = Vector2i((_window_size * scale_factor).round()).max(Vector2i(2, 2))
 	if resized:
 		_pause("Resized")
@@ -644,7 +652,7 @@ func _tick_once() -> void:
 	if _grace > 0:
 		if _queued.is_empty():
 			_grace -= 1
-			_refresh()
+			_present_attempt()
 			return
 		_grace = 0
 	if _screen == "running":
@@ -702,7 +710,15 @@ func _tick_once() -> void:
 			_standby = _upcoming
 			_standby_key = _request_key(_score + 1 if _endless else _room_index + 2, _endless, false)
 			_upcoming = null
-	_refresh()
+	_present_attempt()
+
+
+func _present_attempt() -> void:
+	# Web can run several physics steps before one visible frame.
+	if _pages != null and _live():
+		_view_pending = true
+	else:
+		_refresh()
 
 
 func _handle_fall() -> void:
@@ -734,6 +750,8 @@ func _rescue_duration() -> float:
 func _process(delta: float) -> void:
 	if _host_frozen or not _stage_rect.has_area():
 		return
+	if _view_pending:
+		_refresh()
 	# Rehearse the retry first, then the next room. A door never admits an
 	# unchecked course, even when a slow device runs out of spare frames.
 	if _standby != null and not _standby.finished and _screen in ["moving", "ready", "running", "clear", "death", "rescue", "draft"]:
@@ -865,6 +883,7 @@ func _gate_audio() -> void:
 
 
 func _refresh() -> void:
+	_view_pending = false
 	if not _stage_rect.has_area():
 		return
 	_gate_audio()

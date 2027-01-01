@@ -1,13 +1,16 @@
 name: Build and deploy Blindfold Platformer
 
 on:
-  push:
-    branches: [master]
-    paths:
+  pull_request:
+    branches: [main, master]
+    paths: &runtime_paths
       - '.github/workflows/pages.yml'
       - 'MachineGame/**'
       - 'Pages/**'
       - 'tools/build_pages.py'
+      - 'tools/verify_pages.py'
+      - 'tools/verify_pages_performance.py'
+      - 'tools/pages-performance-requirements.txt'
       - 'AlphaGame/save/CampaignProgress.gd'
       - 'AlphaGame/ui/CrtScreen.gdshader'
       - 'AlphaAssets/game/art/milo.png'
@@ -15,17 +18,19 @@ on:
       - 'AlphaAssets/game/art/offer.png'
       - 'AlphaAssets/game/art/friend.png'
       - 'AlphaAssets/game/art/foreman.png'
+  push:
+    branches: [main, master]
+    paths: *runtime_paths
   workflow_dispatch:
 
 permissions: {}
 
 concurrency:
-  group: github-pages
-  cancel-in-progress: false
+  group: github-pages-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
-    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
@@ -39,6 +44,9 @@ jobs:
             /MachineGame/
             /Pages/
             /tools/build_pages.py
+            /tools/verify_pages.py
+            /tools/verify_pages_performance.py
+            /tools/pages-performance-requirements.txt
             /AlphaGame/save/CampaignProgress.gd
             /AlphaGame/ui/CrtScreen.gdshader
             /AlphaAssets/game/art/milo.png
@@ -71,12 +79,34 @@ jobs:
           --godot "$RUNNER_TEMP/Godot_v4.5.1-stable_linux.x86_64"
           --notices "$RUNNER_TEMP/notices"
 
+      - name: Prepare pinned Chromium for the FPS test
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/pages-bench"
+          "$RUNNER_TEMP/pages-bench/bin/python" -m pip install --no-deps -r tools/pages-performance-requirements.txt
+          "$RUNNER_TEMP/pages-bench/bin/python" -m playwright install --with-deps --only-shell chromium
+
+      - name: Require 30 FPS on desktop and phone
+        run: >-
+          "$RUNNER_TEMP/pages-bench/bin/python" -B tools/verify_pages_performance.py
+          --web-root AlphaBuilds/pages/web --revision "$GITHUB_SHA" --software-gl
+          --out "$RUNNER_TEMP/pages-performance"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: ${{ !cancelled() }}
+        with:
+          name: pages-performance
+          path: ${{ runner.temp }}/pages-performance/performance.json
+          if-no-files-found: ignore
+
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
         with:
           path: AlphaBuilds/pages/web
 
   deploy:
     needs: build
+    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:

@@ -65,6 +65,10 @@ func _init() -> void:
 	add_child(_rescue)
 
 
+func cache_scenery() -> void:
+	_depth.cache_scenery = true
+
+
 static func field_size(view: Vector2, tower := false, pitch := 0) -> Vector2i:
 	var minimum := PHONE_FIELD if tower else SIZE
 	if view.x <= 0 or view.y <= 0:

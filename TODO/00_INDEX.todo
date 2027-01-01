@@ -34,6 +34,7 @@ Workstreams:
   BP-32 | 32_README_SHOWCASE.todo       | DONE        | BP-31
   BP-34 | 34_RESCUE_DIFFICULTY.todo     | DONE        | BP-31
   BP-35 | 35_COMPACT_HUD.todo           | DONE        | BP-34
+  BP-36 | 36_PAGES_PERFORMANCE.todo     | IN_PROGRESS | BP-35
 
 Reading the queue:
   READY means the prerequisites are available, not that work or publication is authorized.
@@ -56,7 +57,7 @@ Navigation:
   docs/GITHUB-TRACKING.md - preview only; no live mirror yet.
   docs/19-pages/README.md - current Pages edition, build pipeline and controls.
   BP-19 through BP-28 and BP-33 are reserved milestones outside this public index.
-  Append new work at 36 or higher. The ledger keeps number 11.
+  Append new work at 37 or higher. The ledger keeps number 11.
 
 Acceptance criteria:
   Each real file appears once with its stable ID, exact status and direct prerequisites.
@@ -64,7 +65,7 @@ Acceptance criteria:
   The index and ledger stay outside the issue inventory.
 
 Completion evidence:
-  Twenty-three public workstreams and two continuing records. BP-02 records the original ten-workstream cut.
+  Twenty-four public workstreams and two continuing records. BP-02 records the original ten-workstream cut.
   The public issue and Project mirror is pending, not a prerequisite for local paper work.
 
 Completion log:

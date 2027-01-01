@@ -27,7 +27,8 @@ RUNTIME = (
     "campaign/RoomRhythm.gd", "campaign/Route.gd",
     "simulation/Attempt.gd", "simulation/DeckPath.gd", "simulation/Duet.gd", "simulation/Flight.gd",
     "simulation/Rehearsal.gd", "simulation/TowerRig.gd",
-    "ui/Doorway.gd", "ui/FallScene.gd", "ui/MachineHUD.gd", "ui/RescueHUD.gd", "ui/VisorFeed.gd",
+    "ui/Doorway.gd", "ui/FallScene.gd", "ui/HarborScreen.gdshader", "ui/MachineHUD.gd",
+    "ui/RescueHUD.gd", "ui/VisorFeed.gd",
     "world/HarborDepth.gd", "world/Stage.gd",
 )
 SHARED = {

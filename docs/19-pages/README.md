@@ -291,6 +291,33 @@ the `index.pck` response and the `application/wasm` type. A workflow file,
 a successful upload and a running game are three different observations.
 Browser touch emulation is not evidence about a particular physical phone.
 
+### Measure browser performance
+
+The Pages workflow benchmarks the exact static export before deploying
+it. It loads a fresh Chromium profile for a 1024×640 desktop and a
+390×844 emulated phone with DPR 2, opens Story with real browser input,
+and samples the bedroom and two active attempts. It counts animation
+frames that submit actual WebGL draws to the game canvas, not browser
+callbacks with no game render. Each window must average **at least
+30 FPS**. A 250 ms frame gap or a 20 s cold startup also fails the
+check. The job summary and `pages-performance` artifact record the
+renderer, backing size, frame pacing, and cold startup.
+
+Pages keeps the canvas the same visible size while limiting backing
+pixels on known software renderers. The harbor's distant scenery
+reuses rendered layers as the camera moves and the flat CRT filter
+uses one picture sample. The bedroom's pixel budget is independent
+of the HUD. Physics and input still use their original timings and
+coordinates. The benchmark is a repeatable software-rendered CI
+workload, not a claim about every phone or network.
+
+```powershell
+python -m pip install -r .\tools\pages-performance-requirements.txt
+python -m playwright install --only-shell chromium
+python -B .\tools\verify_pages_performance.py --web-root "$run\web" --software-gl --out "$run\performance"
+python -B .\tools\verify_pages_performance.py --live --browser msedge --out "$run\hosted-performance"
+```
+
 ## Three-difficulty release
 
 [Run 53141571677](https://github.com/Zanark/Blindfold-Platformer/actions/runs/53141571677)

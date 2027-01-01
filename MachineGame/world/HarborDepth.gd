@@ -25,6 +25,9 @@ const INKS := {
 }
 
 var _planes: Array[Node2D] = []
+var cache_scenery := false
+var _bakes: Array[SubViewport] = []
+var _tiles: Array[Sprite2D] = []
 var _pen: Node2D
 var _extent := Vector2i.ZERO
 var _origin := Vector2i.ZERO
@@ -80,6 +83,8 @@ func present(room: Dictionary, state: Dictionary, extent: Vector2i, origin: Vect
 		_zone = zone
 		_number = number
 		_compose()
+		if cache_scenery:
+			_bake_scenery()
 		for canvas in _planes:
 			canvas.queue_redraw()
 
@@ -108,6 +113,44 @@ func present(room: Dictionary, state: Dictionary, extent: Vector2i, origin: Vect
 		_planes[Layer.BASCULE].queue_redraw()
 
 
+func _bake_scenery() -> void:
+	var origin := Vector2i(_west - 64, -320)
+	var extent := Vector2i(_east - origin.x + 64, _extent.y - origin.y + 192)
+	# Keep unusual ultrawide/reflow cases on the original drawing path.
+	if extent.x > 2048 or extent.y > 2048 or extent.x * extent.y > 1_500_000:
+		for tile in _tiles:
+			tile.hide()
+		return
+	for layer in Layer.EDGE:
+		if layer == _bakes.size():
+			var viewport := SubViewport.new()
+			viewport.disable_3d = true
+			viewport.transparent_bg = true
+			var canvas := Node2D.new()
+			canvas.draw.connect(_paint.bind(layer, canvas))
+			viewport.add_child(canvas)
+			_planes[layer].add_child(viewport)
+			_bakes.append(viewport)
+			var tile := Sprite2D.new()
+			tile.centered = false
+			tile.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			var material := CanvasItemMaterial.new()
+			material.blend_mode = CanvasItemMaterial.BLEND_MODE_PREMULT_ALPHA
+			tile.material = material
+			tile.show_behind_parent = true
+			tile.texture = viewport.get_texture()
+			_planes[layer].add_child(tile)
+			_tiles.append(tile)
+		var bake := _bakes[layer]
+		var painter := bake.get_child(0) as Node2D
+		bake.size = extent
+		painter.position = Vector2(-origin)
+		painter.queue_redraw()
+		bake.render_target_update_mode = SubViewport.UPDATE_ONCE
+		_tiles[layer].position = Vector2(origin)
+		_tiles[layer].show()
+
+
 func _compose() -> void:
 	_mid = _origin.x + 160
 	_focus = _mid
@@ -134,10 +177,12 @@ func _compose() -> void:
 		_sky = _sky.lerp(_ink, (_number - 1) * 0.055)
 
 
-func _paint(i: int) -> void:
+func _paint(i: int, canvas: Node2D = null) -> void:
 	if _extent == Vector2i.ZERO:
 		return
-	_pen = _planes[i]
+	if canvas == null and i < _tiles.size() and _tiles[i].visible:
+		return
+	_pen = _planes[i] if canvas == null else canvas
 	match i:
 		Layer.SKY: _light()
 		Layer.HEADLAND: _headland()

@@ -1,0 +1,29 @@
+Status: IN_PROGRESS
+Milestone: Check the published game against a 30 FPS floor
+Dependencies: BP-35
+Purpose: Catch measurable browser slowdowns before a new Pages build reaches players.
+ID: BP-36
+GitHub issue: Pending (public mirror not yet adopted)
+
+Tasks:
+  [x] Measure startup and rendered frames on the current build.
+  [x] Add a reproducible Chromium benchmark to GitHub Actions.
+  [ ] Optimize the measured rendering cost without changing the puzzles.
+  [ ] Verify the performance floor, failure path, and real Pages build.
+
+Acceptance criteria:
+  The benchmark runs the exact exported game, not a blank browser tab,
+  and measures both layouts in the bedroom and while Milo is walking.
+  At least 30 foreground WebGL frame submissions per second in each
+  measured window. A slower sample or severe hitch blocks deployment.
+  Preserve original art, sound, input ownership, simulation and saves.
+  Report the browser, renderer, actual backing resolution, cold
+  startup, sample FPS and frame gaps. Phone emulation is not hardware.
+
+Completion evidence:
+  Baseline Edge/Radeon: about 60 FPS in both layouts. The same build
+  on local SwiftShader: about 10 FPS wide and 7 FPS tall during play.
+  A single software render profile does not predict all GPUs or phones.
+
+Completion log:
+  2027-01-01 - Started from the verified compact HUD release.

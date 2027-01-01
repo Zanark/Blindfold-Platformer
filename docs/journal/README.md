@@ -4,6 +4,24 @@
 
 This is the editable, newest-first story. Times are UTC+05:30. The December creative entry covers a day, not a known instant. The older times are commit dates, not recollections of a playthrough.
 
+## Count the pictures, not the clock
+
+**1 January 2027, 19:25:13** (browser profile) · `count-the-pictures`
+
+The creator wanted the browser game checked at thirty frames a
+second. My graphics card was already drawing about sixty. The same
+walk on a browser rendering in software struggled to show ten.
+
+At first the profiler seemed to blame a call in the browser's swap.
+Removing it made the call disappear. The game did not get faster.
+The wait had told me where the browser was paying for the picture,
+not what made the picture expensive.
+
+The skyline hardly changes as Milo walks. I can paint those layers
+once and still move them at different speeds. And the thirty to test
+are the frames the game actually draws, not sixty messages from an
+otherwise empty browser tab.
+
 ## Leave the landing in view
 
 **1 January 2027, 18:45:43** (HUD check) · `leave-the-landing-in-view`
