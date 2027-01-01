@@ -53,8 +53,8 @@ Navigation:
   docs/10-thirty-rooms/README.md - earlier campaign, portrait research and native evidence.
   docs/GITHUB-TRACKING.md - preview only; no live mirror yet.
   docs/19-pages/README.md - current Pages edition, build pipeline and controls.
-  BP-19 through BP-28 are reserved milestones outside this public index.
-  Append new work at 33 or higher. The ledger keeps number 11.
+  BP-19 through BP-28 and BP-33 are reserved milestones outside this public index.
+  Append new work at 34 or higher. The ledger keeps number 11.
 
 Acceptance criteria:
   Each real file appears once with its stable ID, exact status and direct prerequisites.
@@ -76,3 +76,4 @@ Completion log:
   2027-01-01 - BP-29 deployed the brothers campaign to Pages and verified both modes.
   2027-01-01 - BP-30 and BP-31 shipped the eight-floor game and Endless power draft on Pages.
   2027-01-01 - BP-32 illustrated the README with four gameplay loops and still alternatives.
+  2027-01-01 - BP-32 kept the clips and shortened the front page.
