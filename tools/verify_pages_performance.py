@@ -196,7 +196,7 @@ def main():
     location.add_argument("--web-root", type=Path)
     location.add_argument("--live", action="store_true")
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--browser", choices=("chromium", "msedge"), default="chromium")
+    parser.add_argument("--browser", choices=("chromium", "chrome", "msedge"), default="chromium")
     parser.add_argument("--software-gl", action="store_true")
     parser.add_argument("--revision", help="require this exact build.json revision")
     parser.add_argument("--min-fps", type=float, default=30)
@@ -223,7 +223,7 @@ def main():
                     raise AssertionError("The benchmark did not receive the expected Pages revision")
             finally:
                 request.dispose()
-            browser = pw.chromium.launch(channel="msedge" if args.browser == "msedge" else None,
+            browser = pw.chromium.launch(channel=None if args.browser == "chromium" else args.browser,
                                          chromium_sandbox=True, args=SOFTWARE_GL if args.software_gl else [])
             try:
                 record["browser"] = {"name": args.browser, "version": browser.version}

@@ -79,17 +79,17 @@ jobs:
           --godot "$RUNNER_TEMP/Godot_v4.5.1-stable_linux.x86_64"
           --notices "$RUNNER_TEMP/notices"
 
-      - name: Prepare pinned Chromium for the FPS test
+      - name: Prepare the browser benchmark
         run: |
           set -euo pipefail
           python3 -m venv "$RUNNER_TEMP/pages-bench"
           "$RUNNER_TEMP/pages-bench/bin/python" -m pip install --no-deps -r tools/pages-performance-requirements.txt
-          "$RUNNER_TEMP/pages-bench/bin/python" -m playwright install --with-deps --only-shell chromium
+          google-chrome --version
 
       - name: Require 30 FPS on desktop and phone
         run: >-
           "$RUNNER_TEMP/pages-bench/bin/python" -B tools/verify_pages_performance.py
-          --web-root AlphaBuilds/pages/web --revision "$GITHUB_SHA" --software-gl
+          --browser chrome --web-root AlphaBuilds/pages/web --revision "$GITHUB_SHA" --software-gl
           --out "$RUNNER_TEMP/pages-performance"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
